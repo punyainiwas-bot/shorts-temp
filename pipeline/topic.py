@@ -9,12 +9,20 @@ from common import WORK, get, history, jsave, log, similar, norm_words
 import llm
 
 TRENDS = [('IN', 'https://trends.google.com/trending/rss?geo=IN'), ('US', 'https://trends.google.com/trending/rss?geo=US')]
-NEWS_SECTIONS = ['TECHNOLOGY', 'SCIENCE', 'BUSINESS', 'ENTERTAINMENT']
+NEWS_SECTIONS = ['TECHNOLOGY', 'SCIENCE', 'BUSINESS', 'ENTERTAINMENT', 'HEALTH']
 # anything here is skipped: violence, crime, politics, adult, gambling, death. Calm, informative topics only.
 BLOCK = re.compile(r"\b(murder\w*|kill\w*|dead|death\w*|dies|died|suicide\w*|rape\w*|assault\w*|shoot\w*|stab\w*|terror\w*|attack\w*|bomb\w*|blast\w*|war|wars|"
                    r"election\w*|vote\w*|voting|poll|polls|bjp|congress|trump|modi|biden|harris|netanyahu|putin|zelensk\w*|hamas|israel\w*|gaza|ukrain\w*|"
                    r"riot\w*|protest\w*|arrest\w*|scandal\w*|porn\w*|nude|leak\w*|casino|bet|betting|lottery|horoscope|crash\w*|victim\w*|abuse\w*|"
                    r"hostage\w*|missile\w*|army|military|police|court|trial|lawsuit|fraud|scam|hate|racis\w*|lgbt\w*|abortion|gun|guns|drug\w*)\b", re.I)
+
+
+# match fixtures, standings, odds, lineups: not explainable stories
+FIXTURE = re.compile(r"\b(vs\.?|v|standings|scorecard|inactives|odds|prediction|predictions|lineups?|fantasy\w*|schedule|fixtures?|highlights|live score|match|matches)\b", re.I)
+
+
+def latin(s):
+    return sum(ord(c) < 0x250 for c in s) / max(1, len(s)) > 0.9
 
 
 def parse_traffic(s):
@@ -63,11 +71,11 @@ def fetch_news_sections():
             log(f'news {sec}: HTTP {r.status_code}')
             root = ET.fromstring(r.content)
             for k, it in enumerate(root.iter('item')):
-                if k >= 6:
+                if k >= 4:
                     break
                 title = (it.findtext('title') or '').rsplit(' - ', 1)[0].strip()
                 src = (it.findtext('source') or '').strip()
-                out.append({'title': title, 'traffic': 1000 - k, 'geo': 'IN', 'news': [{'title': it.findtext('title') or '', 'url': it.findtext('link') or '', 'source': src}]})
+                out.append({'title': title, 'traffic': 0, 'geo': 'news', 'section': sec, 'news': [{'title': it.findtext('title') or '', 'url': it.findtext('link') or '', 'source': src}]})
         except Exception as e:
             log(f'news {sec} failed: {type(e).__name__}: {e}')
     return out
@@ -143,48 +151,53 @@ def gather(c, need=2, want=3):
     return arts if len(arts) >= need else []
 
 
+def headline(c):
+    return (c['news'][0]['title'] if c['news'] else c['title']).rsplit(' - ', 1)[0].strip()
+
+
 def rank_with_llm(cands):
     if not llm.up():
         return list(range(len(cands)))
-    lines = '\n'.join(f'{i}: {c["title"]} | {c["news"][0]["title"] if c["news"] else ""}' for i, c in enumerate(cands))
+    lines = '\n'.join(f'{i}: {headline(c)}' + (f'  [trending, {c["traffic"]}+ searches]' if c['traffic'] else '') for i, c in enumerate(cands))
     try:
-        r = llm.chat('You choose topics for a family-friendly, educational 30-second news explainer channel.',
-                     'Pick the 5 best topics from this list of what is trending right now. Best = people are curious about it, it can be explained with '
-                     'clear facts in 30 seconds, it is calm and positive or neutral (technology, science, space, money, business, entertainment releases, '
-                     'gadgets, health news, education, records, new products). Avoid sports scores, gossip, politics, crime and tragedies.\n'
-                     f'{lines}\n\nReturn JSON: {{"picks": [indexes, best first]}}', temperature=0.1, num_predict=120)
+        r = llm.chat('You choose topics for a family-friendly, educational 30-second news explainer channel for a young audience in India.',
+                     'Pick the 5 best stories from this list. Best = lots of people would be curious, it can be explained with clear facts in 30 seconds, '
+                     'and it is calm and positive or neutral: new technology and gadgets, space and science discoveries, money and prices, business news, '
+                     'entertainment releases, records, health findings, education. Skip sports scores, gossip about people, politics, crime and tragedies.\n'
+                     f'{lines}\n\nReturn JSON: {{"picks": [numbers, best first]}}', temperature=0.1, num_predict=80)
         order = [int(i) for i in r.get('picks', []) if str(i).isdigit() and 0 <= int(i) < len(cands)]
-        return order + [i for i in range(len(cands)) if i not in order]
+        return list(dict.fromkeys(order)) + [i for i in range(len(cands)) if i not in order]
     except Exception as e:
-        log(f'ranking failed ({e}); using traffic order')
+        log(f'ranking failed ({e}); using list order')
         return list(range(len(cands)))
 
 
 def pick(skip=()):
     cands = fetch_trends()
-    if not cands:
-        log('no trends: falling back to top news sections')
-        cands = fetch_news_sections()
-    log(f'{len(cands)} candidates')
+    log(f'{len(cands)} trending searches')
+    cands = [c for c in cands if not FIXTURE.search(c['title']) and latin(c['title']) and c['news']]
+    cands = sorted(cands, key=lambda c: -c['traffic'])[:14] + fetch_news_sections()
     hist = history()[-40:]
     keep = []
-    for c in sorted(cands, key=lambda c: -c['traffic']):
+    for c in cands:
         blob = c['title'] + ' ' + ' '.join(n['title'] for n in c['news'][:2])
-        if BLOCK.search(blob):
+        if BLOCK.search(blob) or not latin(headline(c)):
             continue
-        if any(similar(c['title'], h.get('topic', '')) for h in hist) or any(similar(c['title'], s) for s in skip):
+        if any(similar(headline(c), h.get('topic', '')) for h in hist) or any(similar(headline(c), s) for s in skip):
             continue
-        if any(similar(c['title'], k['title']) for k in keep):
+        if any(similar(headline(c), headline(k)) for k in keep):
             continue
         keep.append(c)
-    log(f'{len(keep)} safe + fresh candidates: ' + '; '.join(c['title'] for c in keep[:12]))
-    keep = keep[:15]
-    for i in rank_with_llm(keep)[:6]:
+    log(f'{len(keep)} safe + fresh candidates')
+    keep = keep[:30]
+    order = rank_with_llm(keep)
+    log('ranked: ' + ' | '.join(headline(keep[i])[:70] for i in order[:6]))
+    for i in order[:6]:
         c = keep[i]
-        log(f'trying: {c["title"]} ({c["geo"]}, {c["traffic"]})')
+        log(f'trying: {headline(c)[:90]} ({c["geo"]}, {c["traffic"]})')
         arts = gather(c)
         if arts:
-            return {'topic': c['title'], 'geo': c['geo'], 'traffic': c['traffic'], 'articles': arts}
+            return {'topic': headline(c), 'geo': c['geo'], 'traffic': c['traffic'], 'articles': arts}
     return None
 
 

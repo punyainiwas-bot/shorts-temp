@@ -122,15 +122,20 @@ def youtube(video, cover, meta):
             log(f'no playlist called "{PLAYLIST_TITLE}" found; create it once in YouTube Studio or set YT_PLAYLIST_ID')
     except Exception as e:
         log('playlist failed:', e)
-    if meta.get('localizations'):
-        try:
-            loc = {k: v for k, v in meta['localizations'].items() if v.get('title') and v.get('description')}
-            body = {'id': vid, 'snippet': body['snippet'], 'localizations': loc}
-            l = requests.put('https://www.googleapis.com/youtube/v3/videos?part=snippet,localizations', headers={**H, 'Content-Type': 'application/json'}, data=json.dumps(body), timeout=60)
-            log('localizations:', l.status_code, len(loc), 'languages')
-        except Exception as e:
-            log('localizations failed:', e)
     return out
+
+
+def youtube_localizations(vid, meta, localizations):
+    """translated titles + descriptions (shown to viewers in their own language); optional, never blocks a post"""
+    tok = yt_token()
+    loc = {k: v for k, v in localizations.items() if v.get('title') and v.get('description')}
+    if not loc:
+        return 0
+    snippet = {'title': meta['yt_title'], 'description': meta['yt_description'], 'tags': meta['tags'], 'categoryId': '27', 'defaultLanguage': 'en'}
+    r = requests.put('https://www.googleapis.com/youtube/v3/videos?part=snippet,localizations', headers={'Authorization': f'Bearer {tok}', 'Content-Type': 'application/json'},
+                     data=json.dumps({'id': vid, 'snippet': snippet, 'localizations': loc}), timeout=60)
+    log('localizations:', r.status_code, len(loc), 'languages', '' if r.ok else r.text[:200])
+    return len(loc) if r.ok else 0
 
 
 # ───────────────────────── Meta (Facebook Page + Instagram Reel) ─────────────────────────

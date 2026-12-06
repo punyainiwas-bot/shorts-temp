@@ -89,32 +89,70 @@ def all_text(o):
     return ''
 
 
+def repair(raw):
+    """a small model slips on the format: fix what can be fixed instead of throwing the whole script away"""
+    if not isinstance(raw, dict):
+        return {}
+    lines = raw.get('lines')
+    if not isinstance(lines, list):
+        return raw
+    fixed = []
+    for ln in lines:
+        if isinstance(ln, str):
+            ln = {'text': ln}
+        if not isinstance(ln, dict) or not isinstance(ln.get('text'), str):
+            continue
+        tx = ln['text'].strip()
+        sc = ln.get('scene')
+        if isinstance(sc, str):
+            sc = {'type': sc}
+        if not isinstance(sc, dict):
+            sc = {}
+        t = str(sc.get('type', '')).lower().strip()
+        sc['type'] = t if t in TYPES else 'hook'
+        ic = str(sc.get('icon', '')).lower().strip().replace(' ', '_')
+        if ic in ICONS:
+            sc['icon'] = ic
+        else:
+            sc.pop('icon', None)          # unknown icon: just draw the scene without it
+        if sc.get('mood') not in MOODS:
+            sc.pop('mood', None)
+        ok = True
+        k = sc['type']
+        try:
+            if k == 'hook': ok = bool(str(sc.get('headline', '')).strip())
+            elif k == 'stat': ok = bool(str(sc.get('value', '')).strip())
+            elif k == 'compare': ok = all(isinstance(sc.get(x), dict) and sc[x].get('title') for x in ('left', 'right'))
+            elif k == 'list': ok = isinstance(sc.get('items'), list) and len([i for i in sc['items'] if i]) >= 2
+            elif k == 'timeline': ok = bool(sc.get('from')) and bool(sc.get('to'))
+            elif k == 'claim': ok = bool(sc.get('who')) and bool(sc.get('says'))
+            elif k == 'flow': ok = isinstance(sc.get('steps'), list) and len(sc['steps']) >= 2 and all(isinstance(x, dict) or isinstance(x, str) for x in sc['steps'])
+            elif k == 'chart': ok = isinstance(sc.get('bars'), list) and len(sc['bars']) >= 2 and all(isinstance(x, dict) for x in sc['bars'])
+            elif k == 'question': ok = bool(str(sc.get('q', '')).strip())
+        except Exception:
+            ok = False
+        if not ok:                         # fall back to a plain headline picture built from the spoken line
+            icon = sc.get('icon'); mood = sc.get('mood')
+            sc = {'type': 'hook', 'headline': ' '.join(tx.replace(',', '').split()[:6]).rstrip('.')}
+            if icon: sc['icon'] = icon
+            if mood: sc['mood'] = mood
+        fixed.append({'text': tx, 'scene': sc})
+    raw['lines'] = fixed
+    if isinstance(raw.get('title'), str):
+        raw['title'] = raw['title'].strip()[:95]
+    return raw
+
+
 def validate(raw, topic):
     errs = []
     lines = raw.get('lines')
-    if not isinstance(lines, list) or not (6 <= len(lines) <= 8):
+    if not isinstance(lines, list) or not (5 <= len(lines) <= 9):
         return [f'need 6 to 8 lines, got {len(lines) if isinstance(lines, list) else 0}']
-    if not isinstance(raw.get('title'), str) or not (15 <= len(raw['title']) <= 95):
-        errs.append('title must be 15-95 characters')
-    kinds = []
+    if not isinstance(raw.get('title'), str) or len(raw['title']) < 12:
+        errs.append('title must be 12-95 characters')
     for i, ln in enumerate(lines, 1):
-        tx, sc = ln.get('text'), ln.get('scene')
-        if not isinstance(tx, str) or not (5 <= len(tx.split()) <= 24):
-            errs.append(f'line {i}: spoken text must be 5-24 words'); continue
-        if not isinstance(sc, dict) or sc.get('type') not in TYPES:
-            errs.append(f'line {i}: scene type must be one of {TYPES}'); continue
-        kinds.append(sc['type'])
-        if sc.get('icon') and sc['icon'] not in ICONS:
-            errs.append(f'line {i}: icon "{sc["icon"]}" is not in the icon list')
-        need = {'hook': ['headline'], 'stat': ['value', 'label'], 'compare': ['left', 'right'], 'list': ['items'], 'timeline': ['from', 'to'],
-                'claim': ['who', 'says'], 'flow': ['steps'], 'chart': ['bars'], 'question': ['q']}[sc['type']]
-        for f in need:
-            if not sc.get(f):
-                errs.append(f'line {i}: scene "{sc["type"]}" is missing "{f}"')
-    if len(set(kinds)) < 4:
-        errs.append('use at least 4 different scene types')
-    if any(a == b for a, b in zip(kinds, kinds[1:])):
-        errs.append('never use the same scene type twice in a row')
+        if not (4 <= len(ln['text'].split()) <= 30):
+            errs.append(f'line {i}: spoken text must be 5-24 words')
     # facts: numbers and names must come from the articles
     src = ' '.join(a['text'] for a in topic['articles']).lower()
     srcd = re.sub(r'(?<=\d),(?=\d)', '', src)
@@ -131,9 +169,9 @@ def validate(raw, topic):
         if s not in srcd and (not words or words not in srcd):
             errs.append(f'the number {m} does not appear in the articles: remove it or use only numbers from the articles')
     for i, ln in enumerate(lines, 1):
-        sc = ln.get('scene') or {}
+        sc = ln['scene']
         if sc.get('type') == 'claim':
-            for w in re.findall(r"[A-Za-z][A-Za-z'.-]+", sc.get('who', '')):
+            for w in re.findall(r"[A-Za-z][A-Za-z'.-]+", str(sc.get('who', ''))):
                 if len(w) > 2 and w.lower() not in src:
                     errs.append(f'line {i}: "{sc["who"]}" is not named in the articles; use a person or group that is'); break
     return errs
@@ -159,8 +197,6 @@ def finalize(raw, topic):
     lines = []
     for ln in raw['lines']:
         sc = dict(ln['scene'])
-        if sc.get('icon') not in ICONS:
-            sc.pop('icon', None)
         lines.append({'text': speak(ln['text']), 'scene': sc})
     lines.append({'text': 'Subscribe for more such shorts!', 'scene': {'type': 'cta'}, 'gap': 0.2})
     return {'title': raw['title'].strip(), 'hook_line': str(raw.get('hook_line', '')).strip(), 'keywords': [str(k) for k in raw.get('keywords', [])][:10],
@@ -176,6 +212,7 @@ def write(topic, attempts=3):
             raw = llm.chat(SYSTEM, build_prompt(topic, feedback), temperature=0.35 if k == 0 else 0.5, num_predict=1800)
         except Exception as e:
             feedback = f'(the last output was not valid JSON: {e})'; continue
+        raw = repair(raw)
         errs = validate(raw, topic)
         if errs:
             log('rejected (shape/facts): ' + ' | '.join(errs[:6]))

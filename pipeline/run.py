@@ -45,10 +45,15 @@ def main():
             out = ROOT / 'out'; out.mkdir(exist_ok=True)
             shutil.copy(video, out / 'short.mp4'); shutil.copy(cover, out / 'cover.jpg'); shutil.copy(WORK / 'script.json', out / 'script.json')
             meta = meta_mod.build(script, meta_mod.sources_of(script))
-            if not a.no_localize and not a.dry and not a.script:
-                meta['localizations'] = meta_mod.localize(script, meta)
             jsave(out / 'meta.json', meta)
             res, errs = pub_mod.publish(video, cover, meta, dry=a.dry)
+            if res.get('youtube') and not a.no_localize and not a.dry and not a.script:
+                try:    # after the post is safely live: translations are a bonus, a failure here changes nothing
+                    loc = meta_mod.localize(script, meta)
+                    jsave(out / 'localizations.json', loc)
+                    pub_mod.youtube_localizations(res['youtube']['id'], meta, loc)
+                except Exception as e:
+                    log('translations skipped:', repr(e)[:200])
             rec.update(status='dry run ok' if a.dry else ('published' if res else 'upload failed'), results=res, errors=errs, duration=round(dur, 1))
             if not a.dry:
                 if res:

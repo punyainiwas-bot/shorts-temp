@@ -44,16 +44,7 @@ jobs:
             ~/.ollama/models
           key: models-v1-${{ hashFiles('pipeline/requirements.txt') }}
           restore-keys: models-v1-
-      - name: A. Render the sample video (no language model needed)
-        continue-on-error: true
-        run: |
-          python pipeline/run.py --dry --script samples/sample1.json --no-localize 2>&1 | tee logs/A_render.log
-          cp out/short.mp4 logs/sample1.mp4 || true
-      - name: B. Find today's trending topic and read the articles
-        continue-on-error: true
-        run: |
-          python pipeline/topic.py 2>&1 | tee logs/B_topic.log
-      - name: C. Start the language model
+      - name: A. Start the language model
         continue-on-error: true
         run: |
           command -v ollama >/dev/null || curl -fsSL https://ollama.com/install.sh | sh
@@ -61,16 +52,22 @@ jobs:
           mkdir -p "$OLLAMA_MODELS"
           nohup ollama serve > logs/ollama.log 2>&1 &
           for i in $(seq 1 40); do curl -s localhost:11434/api/tags >/dev/null && break; sleep 2; done
-          ollama pull "$OLLAMA_MODEL" 2>&1 | tail -2 | tee logs/C_model.log
-      - name: D. Write and fact-check the script
+          ollama pull "$OLLAMA_MODEL" 2>&1 | tail -2 | tee logs/A_model.log
+      - name: B. Full dry run (topic, script, video, everything but the upload)
         continue-on-error: true
         run: |
-          python pipeline/topic.py 2>&1 | tee logs/D_topic.log
-          python pipeline/write.py 2>&1 | tee logs/D_write.log
-      - name: E. Full dry run (topic, script, video, everything but the upload)
+          python pipeline/run.py --dry --no-localize 2>&1 | tee logs/B_full.log
+      - name: C. Translations test (language model only)
         continue-on-error: true
         run: |
-          python pipeline/run.py --dry 2>&1 | tee logs/E_full.log
+          python - <<'PY' 2>&1 | tee logs/C_localize.log
+          import sys, json; sys.path.insert(0, 'pipeline')
+          import meta
+          s = json.load(open('samples/sample1.json'))
+          m = meta.build(s, meta.sources_of(s))
+          loc = meta.localize(s, m)
+          print(json.dumps(loc, ensure_ascii=False, indent=1)[:1800])
+          PY
       - name: Publish results to branch ci-out
         if: always()
         env:
