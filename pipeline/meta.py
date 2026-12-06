@@ -1,0 +1,55 @@
+"""Titles, descriptions, tags and hashtags for the three platforms, built from the script (no extra model call except translations)."""
+import re
+from urllib.parse import urlparse
+import llm
+from common import log
+
+DISCLOSURE = '🤖 Made with AI tools (AI voice and animation). Facts come from news reports; always check the sources.'
+LANGS = {'hi': 'Hindi', 'es': 'Spanish', 'pt': 'Portuguese', 'fr': 'French', 'id': 'Indonesian', 'ar': 'Arabic'}
+
+
+def hashtag(s):
+    w = re.sub(r'[^A-Za-z0-9 ]+', '', s).title().replace(' ', '')
+    return '#' + w if 2 < len(w) <= 28 else ''
+
+
+def build(script, source_names):
+    title = script['title'].strip()[:95]
+    spoken = [l['text'] for l in script['lines'] if l.get('scene', {}).get('type') != 'cta']
+    bullets = '\n'.join(f'• {t}' for t in spoken[:5])
+    kws = [k for k in script.get('keywords', []) if k]
+    tags = list(dict.fromkeys([k.lower() for k in kws] + [w.lower() for w in re.findall(r'[A-Za-z]{4,}', script.get('topic', ''))] + ['shorts', 'news explained', 'learnfromanshh']))[:15]
+    tags = [t for t in tags if len(t) < 30]
+    hts = [h for h in dict.fromkeys(hashtag(k) for k in kws[:5]) if h][:5] + ['#LearnFromAnshh']
+    ht_line = ' '.join(hts)
+    src = ('Sources: ' + ', '.join(dict.fromkeys(source_names))) if source_names else ''
+    hook = script.get('hook_line') or title
+    yt_desc = f'{hook}\n\n{bullets}\n\n{src}\n\n🔔 Subscribe to LearnfromAnshh for more such shorts!\n\n{DISCLOSURE}\n\n{ht_line} #shorts'
+    ig = f'{hook}\n\n{bullets}\n\n{src}\n\n🔔 Follow @learnfromanshh for more such shorts!\n\n{DISCLOSURE}\n\n{ht_line} #reels #shorts'
+    fb = f'{hook}\n\n{bullets}\n\n{src}\n\n🔔 Follow LearnfromAnshh for more such shorts!\n\n{DISCLOSURE}\n\n{ht_line}'
+    return {'yt_title': title, 'yt_description': yt_desc[:4900], 'tags': tags, 'ig_caption': ig[:2150], 'fb_title': title, 'fb_description': fb[:4900], 'hashtags': hts}
+
+
+def localize(script, meta, langs=LANGS):
+    """translated titles and descriptions for YouTube (non-fatal: any failure just skips that language)"""
+    out = {}
+    if not llm.up():
+        return out
+    for code, name in langs.items():
+        try:
+            r = llm.chat('You are a careful translator for a news explainer channel.',
+                         f'Translate into {name}. Keep names, numbers and hashtags unchanged. Return JSON {{"title":"...","description":"..."}}.\n'
+                         f'TITLE: {meta["yt_title"]}\nDESCRIPTION: {script.get("hook_line") or meta["yt_title"]}', temperature=0.1, num_predict=400, retries=1)
+            if r.get('title') and r.get('description'):
+                out[code] = {'title': str(r['title'])[:95], 'description': str(r['description'])[:600] + '\n\n' + ' '.join(meta['hashtags']) + ' #shorts'}
+        except Exception as e:
+            log(f'translation to {name} failed: {e}')
+    return out
+
+
+def sources_of(script):
+    names = []
+    for s in script.get('sources', []):
+        m = re.match(r'(.+?): (https?://\S+)', s)
+        names.append((m.group(1) if m else urlparse(s).netloc).strip())
+    return names

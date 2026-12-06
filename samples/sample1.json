@@ -1,0 +1,110 @@
+{
+ "title": "Sample space",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.28,
+ "music": "bed",
+ "channel": "LEARNFROMANSHH",
+ "lines": [
+  {
+   "text": "A new planet just got a name, and it might be warm enough for water.",
+   "scene": {
+    "type": "hook",
+    "headline": "A WARM PLANET FOUND",
+    "hi": "WARM",
+    "icon": "planet",
+    "mood": "surprised",
+    "at": "warm"
+   }
+  },
+  {
+   "text": "It sits forty light years away, which is close, in space terms.",
+   "scene": {
+    "type": "stat",
+    "value": "40",
+    "label": "LIGHT YEARS AWAY",
+    "icon": "rocket",
+    "mood": "explain",
+    "at": "forty"
+   }
+  },
+  {
+   "text": "Astronomers spotted it after watching its star dim for six years.",
+   "scene": {
+    "type": "timeline",
+    "from": "2020",
+    "to": "2026",
+    "label": "6 YEARS WATCHING",
+    "icon": "clock",
+    "mood": "shrug",
+    "at": "six"
+   }
+  },
+  {
+   "text": "One scientist says the planet's orbit is almost perfectly circular.",
+   "scene": {
+    "type": "claim",
+    "who": "LEAD ASTRONOMER",
+    "says": "THE ORBIT IS ALMOST PERFECTLY CIRCULAR",
+    "hi": "CIRCULAR",
+    "icon": "star",
+    "mood": "point",
+    "at": "circular"
+   }
+  },
+  {
+   "text": "First the star dims, then telescopes measure the dip, and then computers work out the planet's size.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "STAR DIMS",
+      "icon": "sun"
+     },
+     {
+      "text": "MEASURE DIP",
+      "icon": "chart_down"
+     },
+     {
+      "text": "SIZE FOUND",
+      "icon": "planet"
+     }
+    ],
+    "mood": "explain"
+   }
+  },
+  {
+   "text": "Three things still need checking: the air, the water, and the heat.",
+   "scene": {
+    "type": "list",
+    "items": [
+     "THE AIR",
+     "THE WATER",
+     "THE HEAT"
+    ],
+    "icon": "flask",
+    "mood": "think"
+   }
+  },
+  {
+   "text": "So, could anything live there?",
+   "scene": {
+    "type": "question",
+    "q": "COULD ANYTHING LIVE THERE?",
+    "hi": "LIVE",
+    "icon": "leaf",
+    "mood": "think",
+    "at": "live"
+   }
+  },
+  {
+   "text": "Subscribe for more such shorts!",
+   "scene": {
+    "type": "cta"
+   },
+   "gap": 0.2
+  }
+ ]
+}

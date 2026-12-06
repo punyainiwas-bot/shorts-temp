@@ -1,0 +1,62 @@
+"""Setup check: tests every login without posting anything. Writes state/doctor.json and prints a plain-English report.
+Run it from GitHub: Actions tab > "Check my setup" > Run workflow."""
+import json, os, sys, time
+import requests
+from common import STATE, jsave, log
+from publish import env, yt_token, yt_playlist_id, meta_ids, GRAPH
+
+
+def check():
+    rep = []
+    def add(name, ok, msg):
+        rep.append({'check': name, 'ok': bool(ok), 'detail': msg}); print(('PASS ' if ok else 'FAIL ') + name + ': ' + msg, flush=True)
+
+    # YouTube
+    miss = [k for k in ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN') if not env(k)]
+    if miss:
+        add('YouTube login', False, 'missing secrets: ' + ', '.join(miss))
+    else:
+        try:
+            tok = yt_token(); H = {'Authorization': f'Bearer {tok}'}
+            c = requests.get('https://www.googleapis.com/youtube/v3/channels', params={'part': 'snippet', 'mine': 'true'}, headers=H, timeout=30).json()
+            items = c.get('items', [])
+            add('YouTube login', bool(items), f'channel "{items[0]["snippet"]["title"]}"' if items else f'no channel returned: {json.dumps(c)[:200]}')
+            pid = yt_playlist_id(tok)
+            add('YouTube playlist', bool(pid), f'playlist found ({pid})' if pid else 'no playlist called "News Explained" (videos will upload without one; create it in YouTube Studio or set YT_PLAYLIST_ID)')
+        except Exception as e:
+            add('YouTube login', False, str(e)[:300])
+    # Meta
+    if not env('META_PAGE_TOKEN'):
+        add('Facebook login', False, 'missing secret: META_PAGE_TOKEN'); add('Instagram login', False, 'missing secret: META_PAGE_TOKEN')
+    else:
+        try:
+            tok, page, ig, j = meta_ids()
+            add('Facebook login', True, f'Page "{j.get("name")}" (id {page})')
+            if ig:
+                u = requests.get(f'{GRAPH}/{ig}', params={'fields': 'username', 'access_token': tok}, timeout=30).json()
+                add('Instagram login', 'username' in u, f'@{u.get("username")} (id {ig})' if 'username' in u else json.dumps(u)[:200])
+            else:
+                add('Instagram login', False, 'no Instagram business account is linked to this Facebook Page')
+            d = requests.get(f'{GRAPH}/debug_token', params={'input_token': tok, 'access_token': tok}, timeout=30).json().get('data', {})
+            if d:
+                exp = d.get('expires_at', 0)
+                add('Facebook token lifetime', exp == 0, 'never expires' if exp == 0 else 'expires ' + time.strftime('%Y-%m-%d', time.gmtime(exp)) + ' (make a never-expiring Page token, see SETUP.md step 6)')
+        except Exception as e:
+            add('Facebook login', False, str(e)[:300]); add('Instagram login', False, 'could not check')
+    # tools
+    for cmd in (['ffmpeg', '-version'], ['node', '--version']):
+        try:
+            import subprocess
+            ok = subprocess.run(cmd, capture_output=True).returncode == 0
+        except Exception:
+            ok = False
+        add(cmd[0], ok, 'installed' if ok else 'missing')
+    STATE.mkdir(exist_ok=True)
+    jsave(STATE / 'doctor.json', {'when': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'report': rep})
+    bad = [r for r in rep if not r['ok'] and 'playlist' not in r['check']]
+    print('\nALL GOOD: the daily short can post to every platform.' if not bad else f'\n{len(bad)} thing(s) to fix: ' + '; '.join(r['check'] for r in bad))
+    return 0 if not bad else 1
+
+
+if __name__ == '__main__':
+    sys.exit(check())

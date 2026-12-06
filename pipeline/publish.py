@@ -1,0 +1,218 @@
+"""Upload the finished short to YouTube, Instagram and Facebook with the official APIs (free).
+
+Secrets (GitHub repo > Settings > Secrets and variables > Actions):
+  YT_CLIENT_ID  YT_CLIENT_SECRET  YT_REFRESH_TOKEN      Google OAuth (YouTube Data API v3, scope youtube)
+  META_PAGE_TOKEN                                         never-expiring Facebook Page access token (also posts to the linked Instagram)
+  optional: FB_PAGE_ID  IG_USER_ID (found from the token if absent)  YT_PLAYLIST_ID (found by title if absent)
+A platform whose secrets are missing is skipped with a clear message; the others still upload.
+"""
+import json, os, re, subprocess, time
+from pathlib import Path
+import requests
+from common import log, get
+
+GRAPH = 'https://graph.facebook.com/v21.0'
+PLAYLIST_TITLE = os.environ.get('YT_PLAYLIST_TITLE', 'News Explained')
+
+
+def env(k, default=''):
+    return (os.environ.get(k) or default).strip()
+
+
+# ───────────────────────── temporary public hosting (Instagram needs a URL it can fetch) ─────────────────────────
+class Host:
+    """pushes the files to a throw-away branch of THIS repo (from a temp folder, the job's own checkout is untouched),
+    serves them from raw.githubusercontent.com, then deletes the branch"""
+    def __init__(self, files):
+        self.files, self.repo, self.tok = files, env('GITHUB_REPOSITORY'), env('GITHUB_TOKEN')
+        self.branch = f'upload-{time.strftime("%Y%m%d-%H%M%S")}'
+        self.urls, self.dir = {}, None
+
+    def _git(self, *a, check=True):
+        return subprocess.run(['git', '-C', str(self.dir), *a], check=check, capture_output=True, text=True)
+
+    def up(self):
+        import tempfile
+        if not (self.repo and self.tok):
+            raise RuntimeError('GITHUB_REPOSITORY / GITHUB_TOKEN missing (hosting only works inside GitHub Actions)')
+        self.dir = Path(tempfile.mkdtemp(prefix='host-'))
+        (self.dir / 'host').mkdir()
+        for src, name in self.files:
+            subprocess.run(['cp', str(src), str(self.dir / 'host' / name)], check=True)
+            self.urls[name] = f'https://raw.githubusercontent.com/{self.repo}/{self.branch}/host/{name}'
+        self._git('init', '-q'); self._git('checkout', '-q', '-b', self.branch); self._git('add', '-A')
+        self._git('-c', 'user.name=shorts-bot', '-c', 'user.email=shorts-bot@users.noreply.github.com', 'commit', '-q', '-m', 'temporary upload files')
+        self._git('remote', 'add', 'origin', f'https://x-access-token:{self.tok}@github.com/{self.repo}.git')
+        r = self._git('push', '-q', 'origin', f'HEAD:refs/heads/{self.branch}', check=False)
+        if r.returncode:
+            raise RuntimeError('could not push the hosting branch: ' + r.stderr.replace(self.tok, '***')[-300:])
+        for name, url in self.urls.items():
+            for k in range(36):
+                try:
+                    h = requests.head(url, timeout=15, allow_redirects=True)
+                    if h.status_code == 200:
+                        break
+                except Exception:
+                    pass
+                time.sleep(5)
+            else:
+                raise RuntimeError(f'hosted file never became reachable (is the repo public?): {url}')
+        log('hosted:', ', '.join(self.urls.values()))
+        return self.urls
+
+    def down(self):
+        try:
+            if self.dir:
+                self._git('push', '-q', 'origin', '--delete', self.branch, check=False)
+                log('hosting branch removed')
+        except Exception as e:
+            log('could not remove the hosting branch:', e)
+
+
+# ───────────────────────── YouTube ─────────────────────────
+def yt_token():
+    r = requests.post('https://oauth2.googleapis.com/token', data={'client_id': env('YT_CLIENT_ID'), 'client_secret': env('YT_CLIENT_SECRET'),
+                                                                   'refresh_token': env('YT_REFRESH_TOKEN'), 'grant_type': 'refresh_token'}, timeout=30)
+    if not r.ok:
+        raise RuntimeError(f'YouTube login failed ({r.status_code}): {r.text[:300]}')
+    return r.json()['access_token']
+
+
+def yt_playlist_id(tok):
+    if env('YT_PLAYLIST_ID'):
+        return env('YT_PLAYLIST_ID')
+    r = requests.get('https://www.googleapis.com/youtube/v3/playlists', params={'part': 'snippet', 'mine': 'true', 'maxResults': 50}, headers={'Authorization': f'Bearer {tok}'}, timeout=30)
+    for it in r.json().get('items', []):
+        if PLAYLIST_TITLE.lower() in it['snippet']['title'].lower():
+            return it['id']
+    return None
+
+
+def youtube(video, cover, meta):
+    tok = yt_token(); H = {'Authorization': f'Bearer {tok}'}
+    body = {'snippet': {'title': meta['yt_title'], 'description': meta['yt_description'], 'tags': meta['tags'], 'categoryId': '27',
+                        'defaultLanguage': 'en', 'defaultAudioLanguage': 'en'},
+            'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': True, 'embeddable': True,
+                       'license': 'youtube', 'publicStatsViewable': True}}
+    size = Path(video).stat().st_size
+    r = requests.post('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', headers={**H, 'Content-Type': 'application/json; charset=UTF-8',
+                      'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': str(size)}, data=json.dumps(body), timeout=60)
+    if not r.ok:
+        raise RuntimeError(f'YouTube refused the upload ({r.status_code}): {r.text[:400]}')
+    with open(video, 'rb') as f:
+        u = requests.put(r.headers['Location'], data=f, headers={'Content-Type': 'video/mp4', 'Content-Length': str(size)}, timeout=900)
+    if not u.ok:
+        raise RuntimeError(f'YouTube upload failed ({u.status_code}): {u.text[:400]}')
+    vid = u.json()['id']; log('youtube uploaded:', vid)
+    out = {'id': vid, 'url': f'https://www.youtube.com/watch?v={vid}'}
+    try:    # thumbnail
+        with open(cover, 'rb') as f:
+            t = requests.post(f'https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}', headers={**H, 'Content-Type': 'image/jpeg'}, data=f, timeout=120)
+        log('thumbnail:', t.status_code)
+    except Exception as e:
+        log('thumbnail failed:', e)
+    try:    # playlist
+        pid = yt_playlist_id(tok)
+        if pid:
+            p = requests.post('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet', headers={**H, 'Content-Type': 'application/json'},
+                              data=json.dumps({'snippet': {'playlistId': pid, 'resourceId': {'kind': 'youtube#video', 'videoId': vid}}}), timeout=60)
+            log('playlist:', p.status_code, p.text[:120] if not p.ok else '')
+            out['playlist'] = pid
+        else:
+            log(f'no playlist called "{PLAYLIST_TITLE}" found; create it once in YouTube Studio or set YT_PLAYLIST_ID')
+    except Exception as e:
+        log('playlist failed:', e)
+    if meta.get('localizations'):
+        try:
+            loc = {k: v for k, v in meta['localizations'].items() if v.get('title') and v.get('description')}
+            body = {'id': vid, 'snippet': body['snippet'], 'localizations': loc}
+            l = requests.put('https://www.googleapis.com/youtube/v3/videos?part=snippet,localizations', headers={**H, 'Content-Type': 'application/json'}, data=json.dumps(body), timeout=60)
+            log('localizations:', l.status_code, len(loc), 'languages')
+        except Exception as e:
+            log('localizations failed:', e)
+    return out
+
+
+# ───────────────────────── Meta (Facebook Page + Instagram Reel) ─────────────────────────
+def meta_ids():
+    tok = env('META_PAGE_TOKEN')
+    r = requests.get(f'{GRAPH}/me', params={'fields': 'id,name,instagram_business_account{id,username}', 'access_token': tok}, timeout=30)
+    if not r.ok:
+        raise RuntimeError(f'Facebook token rejected ({r.status_code}): {r.text[:300]}')
+    j = r.json()
+    page = env('FB_PAGE_ID') or j['id']
+    ig = env('IG_USER_ID') or (j.get('instagram_business_account') or {}).get('id', '')
+    return tok, page, ig, j
+
+
+def facebook(video, meta):
+    tok, page, _, _ = meta_ids()
+    with open(video, 'rb') as f:
+        r = requests.post(f'https://graph-video.facebook.com/v21.0/{page}/videos', data={'access_token': tok, 'title': meta['fb_title'], 'description': meta['fb_description']},
+                          files={'source': ('short.mp4', f, 'video/mp4')}, timeout=900)
+    if not r.ok:
+        raise RuntimeError(f'Facebook refused the video ({r.status_code}): {r.text[:400]}')
+    vid = r.json().get('id'); log('facebook posted:', vid)
+    return {'id': vid, 'url': f'https://www.facebook.com/{page}/videos/{vid}'}
+
+
+def instagram(video_url, cover_url, meta):
+    tok, _, ig, _ = meta_ids()
+    if not ig:
+        raise RuntimeError('no Instagram business account is linked to this Facebook Page')
+    r = requests.post(f'{GRAPH}/{ig}/media', data={'media_type': 'REELS', 'video_url': video_url, 'cover_url': cover_url, 'caption': meta['ig_caption'], 'share_to_feed': 'true', 'access_token': tok}, timeout=120)
+    if not r.ok:
+        raise RuntimeError(f'Instagram refused the reel ({r.status_code}): {r.text[:400]}')
+    cid = r.json()['id']; log('instagram container', cid)
+    for k in range(60):
+        time.sleep(10)
+        s = requests.get(f'{GRAPH}/{cid}', params={'fields': 'status_code,status', 'access_token': tok}, timeout=30).json()
+        st = s.get('status_code')
+        if st == 'FINISHED':
+            break
+        if st == 'ERROR' or st == 'EXPIRED':
+            raise RuntimeError(f'Instagram could not process the video: {s}')
+    else:
+        raise RuntimeError('Instagram is still processing after 10 minutes')
+    p = requests.post(f'{GRAPH}/{ig}/media_publish', data={'creation_id': cid, 'access_token': tok}, timeout=120)
+    if not p.ok:
+        raise RuntimeError(f'Instagram publish failed ({p.status_code}): {p.text[:400]}')
+    mid = p.json()['id']; log('instagram published:', mid)
+    link = ''
+    try:
+        link = requests.get(f'{GRAPH}/{mid}', params={'fields': 'permalink', 'access_token': tok}, timeout=30).json().get('permalink', '')
+    except Exception:
+        pass
+    return {'id': mid, 'url': link}
+
+
+# ───────────────────────── all three ─────────────────────────
+def publish(video, cover, meta, dry=False):
+    res, errs = {}, {}
+    have_yt = all(env(k) for k in ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN'))
+    have_meta = bool(env('META_PAGE_TOKEN'))
+    if dry:
+        log('dry run: nothing is uploaded'); return res, errs
+    if not have_yt:
+        errs['youtube'] = 'not configured (missing YT_ secrets)'
+    else:
+        try:
+            res['youtube'] = youtube(video, cover, meta)
+        except Exception as e:
+            errs['youtube'] = str(e); log('YOUTUBE FAILED:', e)
+    if not have_meta:
+        errs['facebook'] = errs['instagram'] = 'not configured (missing META_PAGE_TOKEN)'
+    else:
+        try:
+            res['facebook'] = facebook(video, meta)
+        except Exception as e:
+            errs['facebook'] = str(e); log('FACEBOOK FAILED:', e)
+        host = Host([(video, 'short.mp4'), (cover, 'cover.jpg')])
+        try:
+            u = host.up()
+            res['instagram'] = instagram(u['short.mp4'], u['cover.jpg'], meta)
+        except Exception as e:
+            errs['instagram'] = str(e); log('INSTAGRAM FAILED:', e)
+        finally:
+            host.down()
+    return res, errs

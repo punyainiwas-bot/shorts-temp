@@ -1,0 +1,140 @@
+{
+ "title": "Sample money",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.28,
+ "music": "bed",
+ "channel": "LEARNFROMANSHH",
+ "lines": [
+  {
+   "text": "Gold prices just hit a record, and nobody saw it coming.",
+   "scene": {
+    "type": "hook",
+    "headline": "GOLD HITS A NEW RECORD",
+    "hi": "RECORD",
+    "icon": "medal",
+    "mood": "surprised",
+    "at": "record"
+   }
+  },
+  {
+   "text": "A year ago gold cost much less, and now it keeps climbing every month.",
+   "scene": {
+    "type": "chart",
+    "title": "GOLD PRICE PER 10 GRAMS",
+    "bars": [
+     {
+      "label": "JAN",
+      "value": 62,
+      "display": "₹62K"
+     },
+     {
+      "label": "MAR",
+      "value": 68,
+      "display": "₹68K"
+     },
+     {
+      "label": "JUN",
+      "value": 75,
+      "display": "₹75K"
+     },
+     {
+      "label": "SEP",
+      "value": 83,
+      "display": "₹83K"
+     },
+     {
+      "label": "NOW",
+      "value": 95,
+      "display": "₹95K"
+     }
+    ],
+    "icon": "coin",
+    "mood": "point"
+   }
+  },
+  {
+   "text": "Gold or the stock market? Here is how they compare this year.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "GOLD",
+     "sub": "UP 52 PERCENT",
+     "icon": "coin"
+    },
+    "right": {
+     "title": "STOCKS",
+     "sub": "UP 9 PERCENT",
+     "icon": "chart_up"
+    },
+    "mood": "think",
+    "at": "gold"
+   }
+  },
+  {
+   "text": "That is a gain of fifty two percent in just twelve months.",
+   "scene": {
+    "type": "stat",
+    "value": "+52%",
+    "label": "GOLD IN 12 MONTHS",
+    "icon": "chart_up",
+    "mood": "cheer",
+    "at": "fifty"
+   }
+  },
+  {
+   "text": "Experts say three things are pushing the price up.",
+   "scene": {
+    "type": "list",
+    "items": [
+     "A WEAK RUPEE",
+     "WAR WORRIES",
+     "BIG BANK BUYING"
+    ],
+    "icon": "building",
+    "mood": "explain"
+   }
+  },
+  {
+   "text": "The war worries come first, because people run to gold when they feel unsafe.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "WAR NEWS",
+      "icon": "warning"
+     },
+     {
+      "text": "PEOPLE WORRY",
+      "icon": "people"
+     },
+     {
+      "text": "BUY GOLD",
+      "icon": "coin"
+     }
+    ],
+    "mood": "explain"
+   }
+  },
+  {
+   "text": "Should you buy now, or wait?",
+   "scene": {
+    "type": "question",
+    "q": "BUY NOW OR WAIT?",
+    "hi": "WAIT",
+    "icon": "clock",
+    "mood": "think",
+    "at": "wait"
+   }
+  },
+  {
+   "text": "Subscribe for more such shorts!",
+   "scene": {
+    "type": "cta"
+   },
+   "gap": 0.2
+  }
+ ]
+}

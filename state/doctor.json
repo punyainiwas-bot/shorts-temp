@@ -1,0 +1,30 @@
+{
+ "when": "2026-12-06 17:03 UTC",
+ "report": [
+  {
+   "check": "YouTube login",
+   "ok": false,
+   "detail": "missing secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN"
+  },
+  {
+   "check": "Facebook login",
+   "ok": false,
+   "detail": "missing secret: META_PAGE_TOKEN"
+  },
+  {
+   "check": "Instagram login",
+   "ok": false,
+   "detail": "missing secret: META_PAGE_TOKEN"
+  },
+  {
+   "check": "ffmpeg",
+   "ok": true,
+   "detail": "installed"
+  },
+  {
+   "check": "node",
+   "ok": true,
+   "detail": "installed"
+  }
+ ]
+}

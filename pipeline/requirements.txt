@@ -1,0 +1,8 @@
+numpy
+scipy
+kokoro-onnx
+faster-whisper
+requests
+trafilatura
+googlenewsdecoder
+num2words

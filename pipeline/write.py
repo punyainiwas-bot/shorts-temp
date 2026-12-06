@@ -1,0 +1,212 @@
+"""Write today's script from the articles with a local open-source model, then check it hard before it is allowed to air.
+
+  python write.py            work/topic.json -> work/script.json        (returns exit code 3 if no script passes the checks)
+
+The checks (a script that fails is rewritten with the problems pointed out, up to 3 times):
+  1. shape: 6-8 lines + subscribe line, short spoken lines, valid scene types, >= 4 different scene types
+  2. every number of 10 or more in the script, and every person/organisation named in a scene, must appear in the articles
+  3. a second model pass judges each line against the articles and flags anything they do not support
+Anything uncertain has to be worded as a claim ("says", "reportedly"). If nothing passes, the day is skipped, never faked.
+"""
+import json, re, sys
+from pathlib import Path
+from common import ROOT, WORK, jload, jsave, log
+import llm
+
+ICONS = re.findall(r'^  (\w+)\(\) \{', (ROOT / 'engine/src/core/icons.js').read_text(encoding='utf-8'), re.M)
+TYPES = ['hook', 'stat', 'compare', 'list', 'timeline', 'claim', 'flow', 'chart', 'question']
+MOODS = ['surprised', 'explain', 'think', 'shrug', 'point', 'cheer', 'sad', 'thumbs_up', 'hips', 'please', 'laugh', 'scared']
+
+SYSTEM = f"""You write 30-second YouTube Shorts scripts for the channel LearnfromAnshh. The narrator is Anshhu, a cheerful, curious kid who explains today's trending news to friends in simple, friendly spoken English.
+
+HARD RULES
+- Use ONLY facts that are written in the ARTICLES. Never invent or "round up" numbers, names, dates, places or quotes. If you are not sure, leave it out.
+- If something is a claim, a plan, a rumour or not yet confirmed, say so ("says", "claims", "reportedly", "plans to", "might").
+- Calm and neutral. No opinions, no blame, no insults, no violence or gore, no medical advice.
+- Spoken lines sound like a friend talking: contractions, connecting words, 8 to 18 words per line. Digits are fine (the voice reads them).
+- Structure: line 1 = a hook that makes people curious (what happened, in one punchy sentence), lines 2-6 = the story in order of importance, last line = a thought-provoking closing line or question. 7 lines in total (the channel adds the subscribe line itself).
+
+EVERY LINE HAS A PICTURE ("scene"). Use at least 5 different scene types, never the same type twice in a row. Types and their fields:
+ hook     {{"type":"hook","headline":"max 6 words","hi":"one word of the headline","icon":""}}
+ stat     {{"type":"stat","value":"max 8 chars, like $1M or 40% or 3.5","label":"max 4 words","icon":""}}
+ compare  {{"type":"compare","left":{{"title":"max 2 words","sub":"max 4 words","icon":""}},"right":{{"title":"","sub":"","icon":""}}}}
+ list     {{"type":"list","items":["max 4 words","max 4 words","max 4 words"],"icon":""}}   (2 or 3 items)
+ timeline {{"type":"timeline","from":"date or value","to":"date or value","label":"max 3 words","icon":""}}
+ claim    {{"type":"claim","who":"a person or organisation NAMED in the articles, max 3 words","says":"max 12 words, what they said","hi":"one key word","icon":""}}
+ flow     {{"type":"flow","steps":[{{"text":"max 3 words","icon":""}},{{"text":"","icon":""}},{{"text":"","icon":""}}]}}   (exactly 3 steps: how it works / what happens next)
+ chart    {{"type":"chart","title":"max 5 words","bars":[{{"label":"max 3 words","value":number,"display":"12K"}}],"icon":""}}   (3 to 5 bars, ONLY real numbers from the articles)
+ question {{"type":"question","q":"max 8 words","hi":"one key word","icon":""}}
+Every scene also has "mood" (how Anshhu reacts: one of {', '.join(MOODS)}) and "at" (one word that is SPOKEN in that line; the picture's big reveal lands on it).
+"icon" must be one of: {', '.join(ICONS)}   (pick the one that fits best; always fill it in)
+
+Return ONLY this JSON:
+{{"title":"YouTube title, max 85 characters, the main search keyword first, honest, no all-caps","hook_line":"one sentence summary for the video description","keywords":["6 to 8 search phrases people type"],"lines":[{{"text":"spoken line","scene":{{...}}}}]}}
+"""
+
+
+def build_prompt(topic, feedback=''):
+    arts = '\n\n'.join(f'ARTICLE {i + 1} ({a["source"]}): {a["title"]}\n{a["text"][:2600]}' for i, a in enumerate(topic['articles']))
+    p = f'TRENDING TOPIC: {topic["topic"]}\n\n{arts}\n\nWrite the script now.'
+    if feedback:
+        p += f'\n\nYOUR LAST ATTEMPT WAS REJECTED. Fix these problems and keep everything else supported by the articles:\n{feedback}'
+    return p
+
+
+# ───────────────────────── numbers for the voice ─────────────────────────
+def speak(text):
+    from num2words import num2words
+    t = str(text)
+    unit = {'k': 'thousand', 'm': 'million', 'b': 'billion', 'bn': 'billion', 'cr': 'crore', 'crore': 'crore', 'lakh': 'lakh', 'million': 'million', 'billion': 'billion', 'thousand': 'thousand', 'trillion': 'trillion'}
+    cur = {'$': 'dollars', '₹': 'rupees', '€': 'euros', '£': 'pounds', 'Rs': 'rupees', 'Rs.': 'rupees'}
+
+    def n2w(s):
+        s = s.replace(',', '')
+        try:
+            return num2words(float(s) if '.' in s else int(s)).replace(' and ', ' ').replace(',', '')
+        except Exception:
+            return s
+
+    def money(m):
+        n = n2w(m.group(2)); u = (m.group(3) or '').lower()
+        return f'{n} {unit[u] + " " if u in unit else ""}{cur.get(m.group(1), cur.get(m.group(1).capitalize(), "rupees"))}'
+    t = re.sub(r'(\$|₹|€|£|Rs\.?)\s?([\d][\d,]*(?:\.\d+)?)(?:\s?(thousand|million|billion|trillion|crore|lakh|bn|cr|k|m|b)\b)?', money, t, flags=re.I)
+    t = re.sub(r'(\d[\d,]*(?:\.\d+)?)\s?%', lambda m: n2w(m.group(1)) + ' percent', t)
+    t = re.sub(r'\b(\d+(?:\.\d+)?)\s?(k|m|bn|b)\b', lambda m: n2w(m.group(1)) + ' ' + unit[m.group(2).lower()], t, flags=re.I)
+    t = re.sub(r'\b(in|since|from|by|until|year|before|after|during|of|to|and)\s+(1[0-9]{3}|20[0-9]{2})\b', lambda m: m.group(1) + ' ' + num2words(int(m.group(2)), to='year'), t, flags=re.I)
+    t = re.sub(r'\b(19\d\d|20\d\d)\b', lambda m: num2words(int(m.group(1)), to='year'), t)
+    t = re.sub(r'\b(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\b', lambda m: n2w(m.group(1)), t)
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+# ───────────────────────── checks ─────────────────────────
+def all_text(o):
+    if isinstance(o, str):
+        return o
+    if isinstance(o, dict):
+        return ' '.join(all_text(v) for v in o.values())
+    if isinstance(o, list):
+        return ' '.join(all_text(v) for v in o)
+    return ''
+
+
+def validate(raw, topic):
+    errs = []
+    lines = raw.get('lines')
+    if not isinstance(lines, list) or not (6 <= len(lines) <= 8):
+        return [f'need 6 to 8 lines, got {len(lines) if isinstance(lines, list) else 0}']
+    if not isinstance(raw.get('title'), str) or not (15 <= len(raw['title']) <= 95):
+        errs.append('title must be 15-95 characters')
+    kinds = []
+    for i, ln in enumerate(lines, 1):
+        tx, sc = ln.get('text'), ln.get('scene')
+        if not isinstance(tx, str) or not (5 <= len(tx.split()) <= 24):
+            errs.append(f'line {i}: spoken text must be 5-24 words'); continue
+        if not isinstance(sc, dict) or sc.get('type') not in TYPES:
+            errs.append(f'line {i}: scene type must be one of {TYPES}'); continue
+        kinds.append(sc['type'])
+        if sc.get('icon') and sc['icon'] not in ICONS:
+            errs.append(f'line {i}: icon "{sc["icon"]}" is not in the icon list')
+        need = {'hook': ['headline'], 'stat': ['value', 'label'], 'compare': ['left', 'right'], 'list': ['items'], 'timeline': ['from', 'to'],
+                'claim': ['who', 'says'], 'flow': ['steps'], 'chart': ['bars'], 'question': ['q']}[sc['type']]
+        for f in need:
+            if not sc.get(f):
+                errs.append(f'line {i}: scene "{sc["type"]}" is missing "{f}"')
+    if len(set(kinds)) < 4:
+        errs.append('use at least 4 different scene types')
+    if any(a == b for a, b in zip(kinds, kinds[1:])):
+        errs.append('never use the same scene type twice in a row')
+    # facts: numbers and names must come from the articles
+    src = ' '.join(a['text'] for a in topic['articles']).lower()
+    srcd = re.sub(r'(?<=\d),(?=\d)', '', src)
+    from num2words import num2words
+    for m in set(re.findall(r'\d[\d,]*(?:\.\d+)?', all_text(lines).replace('$', ' '))):
+        s = m.replace(',', '')
+        try:
+            v = float(s)
+        except ValueError:
+            continue
+        if v < 10 or 1900 <= v <= 2100:
+            continue
+        words = num2words(int(v)).replace(' and ', ' ') if v == int(v) and v < 10**7 else ''
+        if s not in srcd and (not words or words not in srcd):
+            errs.append(f'the number {m} does not appear in the articles: remove it or use only numbers from the articles')
+    for i, ln in enumerate(lines, 1):
+        sc = ln.get('scene') or {}
+        if sc.get('type') == 'claim':
+            for w in re.findall(r"[A-Za-z][A-Za-z'.-]+", sc.get('who', '')):
+                if len(w) > 2 and w.lower() not in src:
+                    errs.append(f'line {i}: "{sc["who"]}" is not named in the articles; use a person or group that is'); break
+    return errs
+
+
+def judge(raw, topic):
+    """second pass: which lines are NOT supported by the articles?"""
+    arts = '\n\n'.join(f'ARTICLE {i + 1}: {a["text"][:2400]}' for i, a in enumerate(topic['articles']))
+    lines = '\n'.join(f'{i}. {ln["text"]}' for i, ln in enumerate(raw['lines'], 1))
+    try:
+        r = llm.chat('You are a strict fact-checker. You only trust the ARTICLES.',
+                     f'{arts}\n\nSCRIPT LINES:\n{lines}\n\nFor each line, is every fact in it (numbers, names, dates, who did what) stated in or clearly implied by the articles? '
+                     'A line that adds a fact that is not in the articles, or changes it, is UNSUPPORTED. Wording changes are fine.\n'
+                     'Return JSON: {"unsupported":[{"line":1,"why":"short reason"}]}  (empty list if all lines are supported)', temperature=0.0, num_predict=300)
+        un = [u for u in r.get('unsupported', []) if isinstance(u, dict) and str(u.get('line', '')).isdigit()]
+        return un
+    except Exception as e:
+        log(f'judge failed ({e}); relying on the programmatic checks')
+        return []
+
+
+def finalize(raw, topic):
+    lines = []
+    for ln in raw['lines']:
+        sc = dict(ln['scene'])
+        if sc.get('icon') not in ICONS:
+            sc.pop('icon', None)
+        lines.append({'text': speak(ln['text']), 'scene': sc})
+    lines.append({'text': 'Subscribe for more such shorts!', 'scene': {'type': 'cta'}, 'gap': 0.2})
+    return {'title': raw['title'].strip(), 'hook_line': str(raw.get('hook_line', '')).strip(), 'keywords': [str(k) for k in raw.get('keywords', [])][:10],
+            'voice': 'am_michael', 'speed': 1.1, 'lead': 0.4, 'outro': 0.9, 'gap': 0.28, 'music': 'bed', 'channel': 'LEARNFROMANSHH',
+            'sources': [f'{a["source"]}: {a["url"]}' for a in topic['articles']], 'topic': topic['topic'], 'lines': lines}
+
+
+def write(topic, attempts=3):
+    feedback = ''
+    for k in range(attempts):
+        log(f'writing script, attempt {k + 1}/{attempts}')
+        try:
+            raw = llm.chat(SYSTEM, build_prompt(topic, feedback), temperature=0.35 if k == 0 else 0.5, num_predict=1800)
+        except Exception as e:
+            feedback = f'(the last output was not valid JSON: {e})'; continue
+        errs = validate(raw, topic)
+        if errs:
+            log('rejected (shape/facts): ' + ' | '.join(errs[:6]))
+            feedback = '\n'.join('- ' + e for e in errs[:8]); continue
+        un = judge(raw, topic)
+        if len(un) >= 2:
+            log(f'rejected by the fact judge: {un}')
+            feedback = '\n'.join(f'- line {u["line"]} is not supported by the articles ({u.get("why", "")}); rewrite it using only what the articles say' for u in un)
+            continue
+        if len(un) == 1:      # one doubtful line: ask for a safer version of just that line
+            i = int(un[0]['line']) - 1
+            log(f'repairing line {i + 1}: {un[0]}')
+            try:
+                fix = llm.chat(SYSTEM, build_prompt(topic) + f'\n\nHere is a script. Rewrite ONLY line {i + 1} so it states only facts from the articles (or hedge it with "says"/"reportedly"). '
+                               f'Return JSON {{"text":"...","scene":{{...}}}} for that line.\nSCRIPT:\n' + json.dumps(raw['lines'], ensure_ascii=False), temperature=0.2, num_predict=500)
+                if fix.get('text') and fix.get('scene', {}).get('type') in TYPES:
+                    raw['lines'][i] = {'text': fix['text'], 'scene': fix['scene']}
+                    if validate(raw, topic):
+                        raise ValueError('repaired line fails the checks')
+            except Exception as e:
+                log(f'repair failed ({e}); rewriting everything'); feedback = f'- line {i + 1} is not supported: {un[0].get("why", "")}'; continue
+        return finalize(raw, topic)
+    return None
+
+
+if __name__ == '__main__':
+    topic = jload(WORK / 'topic.json')
+    if not topic:
+        sys.exit('work/topic.json is missing: run topic.py first')
+    s = write(topic)
+    if not s:
+        log('NO SCRIPT PASSED THE CHECKS'); sys.exit(3)
+    jsave(WORK / 'script.json', s)
+    log('script ok:', s['title'])
