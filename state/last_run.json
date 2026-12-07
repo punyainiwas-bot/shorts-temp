@@ -1,9 +1,13 @@
 {
- "date": "2026-12-06 17:02 UTC",
- "status": "dry run ok",
- "topic": "Sample money",
- "title": "Sample money",
+ "date": "2026-12-07 14:08 UTC",
+ "status": "upload failed",
+ "topic": "India wants to be a chip powerhouse. What's standing in its way?",
+ "title": "India's Chip Ambitions: What's the Hurdle?",
  "results": {},
- "errors": {},
- "duration": 27.9
+ "errors": {
+  "youtube": "not configured (add the ZAPIER_HOOK_URL secret)",
+  "facebook": "not configured (missing META_PAGE_TOKEN)",
+  "instagram": "not configured (missing META_PAGE_TOKEN)"
+ },
+ "duration": 37.0
 }
