@@ -40,7 +40,14 @@ def localize(script, meta, langs=LANGS):
             r = llm.chat('You are a careful translator for a news explainer channel.',
                          f'Translate into {name}. Keep names, numbers and hashtags unchanged. Return JSON {{"title":"...","description":"..."}}.\n'
                          f'TITLE: {meta["yt_title"]}\nDESCRIPTION: {script.get("hook_line") or meta["yt_title"]}', temperature=0.1, num_predict=400, retries=1)
-            if r.get('title') and r.get('description'):
+            ttl, dsc = str(r.get('title', '')), str(r.get('description', ''))
+            if re.search(r'[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]', ttl + dsc):   # the model slipped into Chinese/Japanese/Korean: drop this language
+                log(f'translation to {name} rejected (wrong script)'); continue
+            if code == 'hi' and not re.search(r'[\u0900-\u097f]', ttl):
+                continue
+            if code == 'ar' and not re.search(r'[\u0600-\u06ff]', ttl):
+                continue
+            if ttl and dsc:
                 out[code] = {'title': str(r['title'])[:95], 'description': str(r['description'])[:600] + '\n\n' + ' '.join(meta['hashtags']) + ' #shorts'}
         except Exception as e:
             log(f'translation to {name} failed: {e}')

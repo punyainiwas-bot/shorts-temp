@@ -56,6 +56,12 @@ def build_prompt(topic, feedback=''):
 def speak(text):
     from num2words import num2words
     t = str(text)
+    for ab, full in (('Jan', 'January'), ('Feb', 'February'), ('Mar', 'March'), ('Apr', 'April'), ('Jun', 'June'), ('Jul', 'July'), ('Aug', 'August'), ('Sept', 'September'),
+                     ('Sep', 'September'), ('Oct', 'October'), ('Nov', 'November'), ('Dec', 'December')):
+        t = re.sub(rf'\b{ab}\.(?=\s)', full, t)
+    t = re.sub(r'\bNo\.\s?(?=\d)', 'number ', t)
+    t = re.sub(r'\b(vs|v)\.?\s', 'versus ', t)
+    t = re.sub(r'\bU\.S\.', 'US', t).replace('&', ' and ')
     unit = {'k': 'thousand', 'm': 'million', 'b': 'billion', 'bn': 'billion', 'cr': 'crore', 'crore': 'crore', 'lakh': 'lakh', 'million': 'million', 'billion': 'billion', 'thousand': 'thousand', 'trillion': 'trillion'}
     cur = {'$': 'dollars', '₹': 'rupees', '€': 'euros', '£': 'pounds', 'Rs': 'rupees', 'Rs.': 'rupees'}
 
@@ -87,6 +93,19 @@ def all_text(o):
     if isinstance(o, list):
         return ' '.join(all_text(v) for v in o)
     return ''
+
+
+STOP = {'the', 'a', 'an', 'in', 'of', 'to', 'and', 'for', 'with', 'on', 'at', 'by', 'is', 'are', 'was', 'were', 'it', 'its', 'that', 'this', 'as', 'but', 'or', 'from', 'will', 'has', 'have', 'now', 'so'}
+
+
+def short_headline(tx):
+    ws = re.sub(r'[,;:]', '', tx).split()
+    while ws and ws[0].lower() in STOP:
+        ws.pop(0)
+    ws = ws[:4]
+    while len(ws) > 1 and ws[-1].lower().strip('.!?') in STOP:
+        ws.pop()
+    return ' '.join(ws).rstrip('.!?') or 'Big news'
 
 
 def repair(raw):
@@ -133,7 +152,7 @@ def repair(raw):
             ok = False
         if not ok:                         # fall back to a plain headline picture built from the spoken line
             icon = sc.get('icon'); mood = sc.get('mood')
-            sc = {'type': 'hook', 'headline': ' '.join(tx.replace(',', '').split()[:6]).rstrip('.')}
+            sc = {'type': 'hook', 'headline': short_headline(tx)}
             if icon: sc['icon'] = icon
             if mood: sc['mood'] = mood
         fixed.append({'text': tx, 'scene': sc})
@@ -228,8 +247,9 @@ def write(topic, attempts=3):
             try:
                 fix = llm.chat(SYSTEM, build_prompt(topic) + f'\n\nHere is a script. Rewrite ONLY line {i + 1} so it states only facts from the articles (or hedge it with "says"/"reportedly"). '
                                f'Return JSON {{"text":"...","scene":{{...}}}} for that line.\nSCRIPT:\n' + json.dumps(raw['lines'], ensure_ascii=False), temperature=0.2, num_predict=500)
-                if fix.get('text') and fix.get('scene', {}).get('type') in TYPES:
-                    raw['lines'][i] = {'text': fix['text'], 'scene': fix['scene']}
+                fixed = repair({'lines': [fix]})['lines'] if isinstance(fix, dict) else []
+                if fixed:
+                    raw['lines'][i] = fixed[0]
                     if validate(raw, topic):
                         raise ValueError('repaired line fails the checks')
             except Exception as e:

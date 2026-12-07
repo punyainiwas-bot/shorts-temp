@@ -9,6 +9,17 @@ from common import WORK, get, history, jsave, log, similar, norm_words
 import llm
 
 TRENDS = [('IN', 'https://trends.google.com/trending/rss?geo=IN'), ('US', 'https://trends.google.com/trending/rss?geo=US')]
+# publisher feeds with direct article links (all verified reachable + readable from the GitHub runner)
+FEEDS = [('BBC', 'https://feeds.bbci.co.uk/news/technology/rss.xml'), ('BBC', 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml'),
+         ('BBC', 'https://feeds.bbci.co.uk/news/business/rss.xml'), ('BBC', 'https://feeds.bbci.co.uk/news/health/rss.xml'),
+         ('BBC', 'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml'),
+         ('NPR', 'https://feeds.npr.org/1019/rss.xml'), ('NPR', 'https://feeds.npr.org/1007/rss.xml'), ('NPR', 'https://feeds.npr.org/1128/rss.xml'),
+         ('TechCrunch', 'https://techcrunch.com/feed/'), ('WIRED', 'https://www.wired.com/feed/rss'),
+         ('Space.com', 'https://www.space.com/feeds/all'), ('ScienceDaily', 'https://www.sciencedaily.com/rss/top/science.xml'),
+         ('Phys.org', 'https://phys.org/rss-feed/'), ('The Hindu', 'https://www.thehindu.com/sci-tech/technology/feeder/default.rss'),
+         ('The Hindu', 'https://www.thehindu.com/sci-tech/science/feeder/default.rss'), ('Mint', 'https://www.livemint.com/rss/technology'),
+         ('Economic Times', 'https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms'), ('Ars Technica', 'https://feeds.arstechnica.com/arstechnica/index')]
+MAX_AGE_H = 40
 NEWS_SECTIONS = ['TECHNOLOGY', 'SCIENCE', 'BUSINESS', 'ENTERTAINMENT', 'HEALTH']
 # anything here is skipped: violence, crime, politics, adult, gambling, death. Calm, informative topics only.
 BLOCK = re.compile(r"\b(murder\w*|kill\w*|dead|death\w*|dies|died|suicide\w*|rape\w*|assault\w*|shoot\w*|stab\w*|terror\w*|attack\w*|bomb\w*|blast\w*|war|wars|"
@@ -19,6 +30,12 @@ BLOCK = re.compile(r"\b(murder\w*|kill\w*|dead|death\w*|dies|died|suicide\w*|rap
 
 # match fixtures, standings, odds, lineups: not explainable stories
 FIXTURE = re.compile(r"\b(vs\.?|v|standings|scorecard|inactives|odds|prediction|predictions|lineups?|fantasy\w*|schedule|fixtures?|highlights|live score|match|matches)\b", re.I)
+
+
+# sports are skipped: results, rankings and predictions go out of date in hours and are not "explainers"
+SPORTS = re.compile(r"\b(nfl|nba|nhl|mlb|ncaa|ipl|bcci|fifa|uefa|cfp|playoffs?|football|basketball|baseball|hockey|cricket|tennis|golf|wwe|ufc|boxing|"
+                    r"premier league|la liga|serie a|bundesliga|champions league|super bowl|world series|quarterback|touchdown|innings|wicket|coach|seed|bowl game|"
+                    r"transfer window|f1|formula 1|grand prix|olympic\w*|medal|tournament|semi-?finals?|quarter-?finals?)\b", re.I)
 
 
 def latin(s):
@@ -58,6 +75,45 @@ def fetch_trends():
                     out.append(c)
         except Exception as e:
             log(f'trends {geo} failed: {type(e).__name__}: {e}')
+    return out
+
+
+def fetch_feeds(per_feed=4):
+    from email.utils import parsedate_to_datetime
+    from datetime import datetime, timezone
+    out, now = [], datetime.now(timezone.utc)
+    for name, url in FEEDS:
+        try:
+            r = get(url, timeout=20)
+            if not r.ok:
+                log(f'feed {name} HTTP {r.status_code}'); continue
+            n = 0
+            for it in ET.fromstring(r.content).iter('item'):
+                title, link = (it.findtext('title') or '').strip(), (it.findtext('link') or '').strip()
+                if not title or not link:
+                    continue
+                try:
+                    age = (now - parsedate_to_datetime(it.findtext('pubDate'))).total_seconds() / 3600
+                except Exception:
+                    age = 0
+                if age > MAX_AGE_H:
+                    continue
+                out.append({'title': title, 'traffic': 0, 'geo': 'feed', 'section': name, 'news': [{'title': title, 'url': link, 'source': name}]})
+                n += 1
+                if n >= per_feed:
+                    break
+        except Exception as e:
+            log(f'feed {name} failed: {type(e).__name__}: {str(e)[:80]}')
+    log(f'{len(out)} fresh stories from {len(FEEDS)} publisher feeds')
+    return out
+
+
+def interleave(lists):
+    """round robin so no single publisher fills the candidate list"""
+    out, i = [], 0
+    while any(i < len(l) for l in lists):
+        out += [l[i] for l in lists if i < len(l)]
+        i += 1
     return out
 
 
@@ -102,8 +158,9 @@ def resolve(url):
     try:
         from googlenewsdecoder import gnewsdecoder
         d = gnewsdecoder(url, interval=1)
-        if d.get('status'):
+        if d.get('success') or d.get('status'):
             return d['decoded_url']
+        log('decode refused:', str(d)[:120])
     except Exception as e:
         log(f'decode failed: {type(e).__name__}: {str(e)[:100]}')
     return None
@@ -129,26 +186,35 @@ def article_text(url):
         return ''
 
 
-def gather(c, need=2, want=3):
-    """collect readable articles for a candidate; need >= 2 different sites"""
-    pool = list(c['news']) + search_news(c['title'])
+def gather(c, want=3):
+    """collect readable articles for a candidate: its own story first (needs real text), then other sites on the same story (best effort)"""
     arts, seen = [], set()
-    for n in pool:
-        if len(arts) >= want:
-            break
+
+    def add(n, minlen):
         url = resolve(n['url'])
         if not url:
-            continue
+            return
         dom = urlparse(url).netloc.replace('www.', '')
         if dom in seen or 'news.google' in dom:
-            continue
+            return
+        seen.add(dom)
         txt = article_text(url)
         log(f'  article {dom}: {len(txt)} chars')
-        if len(txt) < 500:
-            continue
-        seen.add(dom)
-        arts.append({'title': n['title'], 'source': n['source'] or dom, 'url': url, 'text': txt[:3200]})
-    return arts if len(arts) >= need else []
+        if len(txt) >= minlen:
+            arts.append({'title': n['title'], 'source': n['source'] or dom, 'url': url, 'text': txt[:3200]})
+    for n in c['news'][:3]:
+        add(n, 1200 if not arts else 600)
+        if len(arts) >= want:
+            break
+    if not arts:
+        return []
+    extra = 0
+    for n in search_news(headline(c)):
+        if len(arts) >= want or extra >= 4:
+            break
+        extra += 1
+        add(n, 600)
+    return arts
 
 
 def headline(c):
@@ -175,8 +241,11 @@ def rank_with_llm(cands):
 def pick(skip=()):
     cands = fetch_trends()
     log(f'{len(cands)} trending searches')
-    cands = [c for c in cands if not FIXTURE.search(c['title']) and latin(c['title']) and c['news']]
-    cands = sorted(cands, key=lambda c: -c['traffic'])[:14] + fetch_news_sections()
+    cands = [c for c in cands if not FIXTURE.search(c['title']) and not SPORTS.search(c['title'] + ' ' + headline(c)) and latin(c['title']) and c['news']]
+    trends = sorted(cands, key=lambda c: -c['traffic'])[:8]
+    feeds = fetch_feeds()
+    sections = fetch_news_sections()
+    cands = interleave([trends, feeds, sections])
     hist = history()[-40:]
     keep = []
     for c in cands:
@@ -189,7 +258,7 @@ def pick(skip=()):
             continue
         keep.append(c)
     log(f'{len(keep)} safe + fresh candidates')
-    keep = keep[:30]
+    keep = keep[:36]
     order = rank_with_llm(keep)
     log('ranked: ' + ' | '.join(headline(keep[i])[:70] for i in order[:6]))
     for i in order[:6]:

@@ -14,11 +14,11 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     env:
       NO_SANDBOX: '1'
       OLLAMA_MODELS: /home/runner/.ollama/models
-      OLLAMA_MODEL: qwen2.5:7b-instruct
+      OLLAMA_MODEL: qwen2.5:14b-instruct
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -41,9 +41,8 @@ jobs:
           path: |
             ~/.faceless-shorts
             ~/.cache/huggingface
-            ~/.ollama/models
-          key: models-v1-${{ hashFiles('pipeline/requirements.txt') }}
-          restore-keys: models-v1-
+          key: models-v2-${{ hashFiles('pipeline/requirements.txt') }}
+          restore-keys: models-v2-
       - name: A. Start the language model
         continue-on-error: true
         run: |
@@ -52,7 +51,8 @@ jobs:
           mkdir -p "$OLLAMA_MODELS"
           nohup ollama serve > logs/ollama.log 2>&1 &
           for i in $(seq 1 40); do curl -s localhost:11434/api/tags >/dev/null && break; sleep 2; done
-          ollama pull "$OLLAMA_MODEL" 2>&1 | tail -2 | tee logs/A_model.log
+          df -h / | tail -1 | tee logs/A_model.log; free -g | sed -n 2p | tee -a logs/A_model.log
+          ollama pull "$OLLAMA_MODEL" 2>&1 | tail -2 | tee -a logs/A_model.log
       - name: B. Full dry run (topic, script, video, everything but the upload)
         continue-on-error: true
         run: |

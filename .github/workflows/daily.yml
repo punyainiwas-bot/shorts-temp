@@ -22,11 +22,11 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     env:
       NO_SANDBOX: '1'
       OLLAMA_MODELS: /home/runner/.ollama/models
-      OLLAMA_MODEL: qwen2.5:7b-instruct
+      OLLAMA_MODEL: qwen2.5:14b-instruct
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -61,9 +61,8 @@ jobs:
           path: |
             ~/.faceless-shorts
             ~/.cache/huggingface
-            ~/.ollama/models
-          key: models-v1-${{ hashFiles('pipeline/requirements.txt') }}
-          restore-keys: models-v1-
+          key: models-v2-${{ hashFiles('pipeline/requirements.txt') }}
+          restore-keys: models-v2-
 
       - name: Start the open-source language model (Ollama + Qwen2.5)
         run: |
@@ -72,7 +71,10 @@ jobs:
           mkdir -p "$OLLAMA_MODELS"
           nohup ollama serve > ollama.log 2>&1 &
           for i in $(seq 1 40); do curl -s localhost:11434/api/tags >/dev/null && break; sleep 2; done
-          ollama pull "$OLLAMA_MODEL"
+          df -h / | tail -1; free -g | sed -n 2p
+          if ! ollama pull "$OLLAMA_MODEL"; then   # the bigger model could not be fetched today: the smaller one still works
+            echo "OLLAMA_MODEL=qwen2.5:7b-instruct" >> "$GITHUB_ENV"; ollama pull qwen2.5:7b-instruct
+          fi
 
       - name: Make and post today's short
         id: run
