@@ -1,0 +1,134 @@
+{
+ "title": "India's Chip Ambitions: What's the Hurdle?",
+ "hook_line": "India aims to build a semiconductor industry but faces challenges.",
+ "keywords": [
+  "India chip industry",
+  "semiconductor mission",
+  "chip fabrication"
+ ],
+ "voice": "am_michael",
+ "speed": 1.1,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.28,
+ "music": "bed",
+ "channel": "LEARNFROMANSHH",
+ "sources": [
+  "BBC: https://www.bbc.co.uk/news/articles/c54gn3mwgx8no?at_medium=RSS&at_campaign=rss",
+  "BBC: https://www.bbc.com/news/articles/c54gn3mwgx8no",
+  "Al Jazeera: https://www.aljazeera.com/news/2026/5/18/tata-asml-deal-how-significant-is-it-for-indias-semiconductor-push"
+ ],
+ "topic": "India wants to be a chip powerhouse. What's standing in its way?",
+ "lines": [
+  {
+   "text": "India wants to make its own chips, but it's not easy.",
+   "show": "India wants to make its own chips, but it's not easy.",
+   "scene": {
+    "type": "hook",
+    "headline": "India's chip dream",
+    "hi": "dream",
+    "icon": "chip",
+    "mood": "think",
+    "at": "dream"
+   }
+  },
+  {
+   "text": "The government launched a ten billion dollars mission in twenty twenty-one.",
+   "show": "The government launched a $10bn mission in 2021.",
+   "scene": {
+    "type": "stat",
+    "value": "$10bn",
+    "label": "mission",
+    "icon": "coin",
+    "mood": "explain",
+    "at": "mission"
+   }
+  },
+  {
+   "text": "Now, chip plants are being built and companies are investing.",
+   "show": "Now, chip plants are being built and companies are investing.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "build",
+      "icon": "building"
+     },
+     {
+      "text": "invest",
+      "icon": "coin"
+     },
+     {
+      "text": "produce",
+      "icon": "check"
+     }
+    ],
+    "mood": "cheer",
+    "at": "invest"
+   }
+  },
+  {
+   "text": "India aims to reduce reliance on imported chips by twenty thirty.",
+   "show": "India aims to reduce reliance on imported chips by 2030.",
+   "scene": {
+    "type": "timeline",
+    "from": "2021",
+    "to": "2030",
+    "label": "reliance",
+    "icon": "clock",
+    "mood": "think",
+    "at": "reliance"
+   }
+  },
+  {
+   "text": "But, advanced chips still need tech from other countries.",
+   "show": "But, advanced chips still need tech from other countries.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "India",
+     "sub": "building",
+     "icon": "building"
+    },
+    "right": {
+     "title": "Others",
+     "sub": "advanced",
+     "icon": "globe"
+    },
+    "mood": "shrug",
+    "at": "Others"
+   }
+  },
+  {
+   "text": "India's chip consumption is expected to double by twenty thirty.",
+   "show": "India's chip consumption is expected to double by 2030.",
+   "scene": {
+    "type": "stat",
+    "value": "$100bn",
+    "label": "consumption",
+    "icon": "coin",
+    "mood": "explain",
+    "at": "consumption"
+   }
+  },
+  {
+   "text": "So, what's the next big step for India's chip dream?",
+   "show": "So, what's the next big step for India's chip dream?",
+   "scene": {
+    "type": "question",
+    "q": "next step?",
+    "hi": "step",
+    "icon": "question",
+    "mood": "point",
+    "at": "step"
+   }
+  },
+  {
+   "text": "Subscribe for more such shorts!",
+   "scene": {
+    "type": "cta"
+   },
+   "gap": 0.2
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+08:46:47 trends IN: HTTP 200, 21224 bytes
+08:46:47 trends US: HTTP 200, 20742 bytes
+08:46:47 20 trending searches
+08:46:50 65 fresh stories from 18 publisher feeds
+08:46:51 news TECHNOLOGY: HTTP 200
+08:46:52 news SCIENCE: HTTP 200
+08:46:52 news BUSINESS: HTTP 200
+08:46:53 news ENTERTAINMENT: HTTP 200
+08:46:53 news HEALTH: HTTP 200
+08:46:53 79 safe + fresh candidates
+08:47:38 llm: 32 chars in 45s
+08:47:38 ranked: India wants to be a chip powerhouse. What's standing in its way? | US-based AI note-taker Plaud bets on India to become its biggest APAC  | Otters make 'remarkable' return to rivers after 50 years | Five celestial events to look out for this winter | China's Tianwen-2 Successfully Collects First Samples from Earth Quasi | Ball by Ball Commentary & Live Score - CAN vs UAE, 8th Match
+08:47:38 trying: India wants to be a chip powerhouse. What's standing in its way? (feed, 0)
+08:47:38   article bbc.co.uk: 6667 chars
+08:47:40   article bbc.com: 6439 chars
+08:47:42   article manufacturingtodayindia.com: 0 chars
+08:47:43   article aljazeera.com: 10963 chars
+08:47:43 writing script, attempt 1/3
+08:52:57 llm: 2483 chars in 314s
+08:54:21 llm: 18 chars in 84s
+08:54:30 $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/shorts-temp/shorts-temp/pipeline/voice.py  ->  0
+     4  15.86- 18.57  But, advanced chips still need tech from other countries.
+     5  18.86- 22.78  India's chip consumption is expected to double by twenty thirty.
+     6  23.06- 25.73  So, what's the next big step for India's chip dream?
+     7  26.01- 27.76  Subscribe for more such shorts!
+    data/narration.wav (28.86 s, am_michael x1.1) + data/lines.json. Next: words.py
+    [0;93m2026-12-07 08:54:22.509742726 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+08:54:35 $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/shorts-temp/shorts-temp/pipeline/words.py  ->  0
+    data/words.json: 77 words (Whisper heard 73)
+08:54:43 $ node tools/capture.mjs check  ->  0
+       26.47–26.95  *SUBSCRIBE FOR MORE
+       26.95–28.86  SUCH *SHORTS!
+    CHECK OK
+08:54:44 $ node tools/capture.mjs cues  ->  0
+    data/cues.json: 30 cues, 28.86 s
+08:54:45 $ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python tools/mix.py .  ->  0
+    data/mix.wav: 28.86 s · voice: yes · music: bed · 30 cues
+08:55:10 $ node tools/capture.mjs video renders/short.mp4  ->  0
+    /home/runner/work/shorts-temp/shorts-temp/work/project/renders/short.mp4 (866 frames, with data/mix.wav, 24 s)
+08:55:10 rendered short.mp4: 28.9s, 8.3 MB
+08:55:10 $ node tools/capture.mjs frames review/cover 2.0  ->  0
+    /home/runner/work/shorts-temp/shorts-temp/work/project/review/cover
+08:55:10 dry run: nothing is uploaded
+08:55:10 RESULT: {"status": "dry run ok", "topic": "India wants to be a chip powerhouse. What's standing in its way?", "title": "India's Chip Ambitions: What's the Hurdle?", "results": {}, "errors": {}}

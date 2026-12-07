@@ -1,0 +1,32 @@
+08:55:22 llm: 62 chars in 11s
+08:55:27 llm: 61 chars in 5s
+08:55:34 llm: 68 chars in 7s
+08:55:44 llm: 97 chars in 10s
+08:55:51 llm: 62 chars in 7s
+08:55:57 llm: 60 chars in 6s
+{
+ "hi": {
+  "title": "नमूना अंतराल",
+  "description": "नमूना अंतराल\n\n#LearnFromAnshh #shorts"
+ },
+ "es": {
+  "title": "Espacio muestral",
+  "description": "Espacio muestral\n\n#LearnFromAnshh #shorts"
+ },
+ "pt": {
+  "title": "Espaço amostral",
+  "description": "Espaço amostral\n\n#LearnFromAnshh #shorts"
+ },
+ "fr": {
+  "title": "Espace d’Ωchantillonnage",
+  "description": "Espace d’Ωchantillonnage\n\n#LearnFromAnshh #shorts"
+ },
+ "id": {
+  "title": "Ruang Sampel",
+  "description": "Ruang Sampel\n\n#LearnFromAnshh #shorts"
+ },
+ "ar": {
+  "title": "فضاء العينة",
+  "description": "فضاء العينة\n\n#LearnFromAnshh #shorts"
+ }
+}
