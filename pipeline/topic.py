@@ -258,7 +258,7 @@ def pick(skip=()):
             continue
         keep.append(c)
     log(f'{len(keep)} safe + fresh candidates')
-    keep = keep[:36]
+    keep = keep[:24]
     order = rank_with_llm(keep)
     log('ranked: ' + ' | '.join(headline(keep[i])[:70] for i in order[:6]))
     for i in order[:6]:
