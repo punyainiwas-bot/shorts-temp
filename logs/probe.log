@@ -1,0 +1,75 @@
+FEED bbc-tech             HTTP 200 items=21 India's chipmaking ambitions are taking off, but the real challenge is
+FEED bbc-science          HTTP 200 items=42 Five celestial events to look out for this winter
+FEED bbc-business         HTTP 200 items=55 Wall Street's new 23-hour-a-day trading kicks off in Asia
+FEED bbc-health           HTTP 200 items=57 Hospital bosses given one month to draw up plans to end corridor care
+FEED bbc-ent              HTTP 200 items=24 New plot lines and corners of Hogwarts – Harry Potter cast on the new 
+FEED guardian-tech        HTTP 403 items=0 
+FEED guardian-science     HTTP 403 items=0 
+FEED guardian-business    HTTP 403 items=0 
+FEED npr-tech             HTTP 200 items=10 Inside a tech rehab center
+FEED npr-science          HTTP 200 items=10 Could a new treatment for West Nile and dengue come from… iguanas?
+FEED npr-health           HTTP 200 items=10 People ask AI chatbots for diet advice. It could be making their eatin
+FEED ars                  HTTP 200 items=20 Prime Video drops Vought Rising trailer at CCXP Brazil
+FEED techcrunch           HTTP 200 items=20 Vibe-coding startup Anything shuts down its AI app builder a year afte
+FEED verge                HTTP 200 items=0 
+FEED wired                HTTP 200 items=50 Tidal Is Building a Safe Haven From AI Music Slop
+FEED thehindu-tech        HTTP 200 items=60 U.K. MI6 spy chief warns of AI peril, says conflict with Russia not 'i
+FEED thehindu-sci         HTTP 200 items=60 Scientists modify tobacco plant to make chemo drug 
+FEED thehindu-biz         HTTP 200 items=60 Textile Minister calls upon textile machinery manufacturers to go in f
+FEED indianexpress-tech   HTTP 403 items=0 
+FEED gadgets360           HTTP 403 items=0 
+FEED ndtv-tech            HTTP 200 items=100 Jio AirFiber vs Airtel Xstream AirFiber: Plans, Speeds, Installation a
+FEED space                HTTP 200 items=50  'Star Trek VI: The Undiscovered Country' at 35: This Cold War allegor
+FEED sciencedaily         HTTP 200 items=60 Popular joint pain supplement glucosamine linked to faster Alzheimer’s
+FEED phys                 HTTP 200 items=30 AI is writing police reports, but studies find it doesn't save time an
+FEED livemint-tech        HTTP 200 items=35 China unveiled humanoid robot soldier and wolves? Visuals surface. Che
+FEED economictimes-tech   HTTP 200 items=50 Taiwan working with US to investigate transshipment of AI servers to C
+FEED toi-tech             HTTP 200 items=20 From iPhone 17 to Voltas AC: 13 Best Deals in Flipkart Big Billion Day
+
+--- can the article text be read? (first 2 items of each working feed)
+ART  bbc-tech              6667 chars  0.3s https://www.bbc.co.uk/news/articles/c54gn3mwgx8no?at_medium=RSS&at_campaign=rss
+ART  bbc-tech              9411 chars  0.1s https://www.bbc.co.uk/news/articles/cwm25d75l8gro?at_medium=RSS&at_campaign=rss
+ART  bbc-science           5346 chars  0.1s https://www.bbc.co.uk/weather/articles/cr15e70gwe20o?at_medium=RSS&at_campaign=r
+ART  bbc-science           6044 chars  0.1s https://www.bbc.co.uk/news/articles/cr4g1gx9d477o?at_medium=RSS&at_campaign=rss
+ART  bbc-business          2197 chars  0.1s https://www.bbc.co.uk/news/articles/cm7025epy6n3o?at_medium=RSS&at_campaign=rss
+ART  bbc-business          5627 chars  0.1s https://www.bbc.co.uk/news/articles/cklyew7pg22go?at_medium=RSS&at_campaign=rss
+ART  bbc-health            4263 chars  0.1s https://www.bbc.co.uk/news/articles/c6808m5exr8eo?at_medium=RSS&at_campaign=rss
+ART  bbc-health            4427 chars  0.1s https://www.bbc.co.uk/news/articles/c6zxvp2z2ndlo?at_medium=RSS&at_campaign=rss
+ART  bbc-ent               6764 chars  0.1s https://www.bbc.co.uk/news/articles/cq39g790rmngo?at_medium=RSS&at_campaign=rss
+ART  bbc-ent               6563 chars  0.1s https://www.bbc.co.uk/news/articles/cqrmg8m28gd2o?at_medium=RSS&at_campaign=rss
+ART  npr-tech              7811 chars  0.5s https://www.npr.org/2026/12/06/nx-s1-6065228/inside-a-tech-rehab-center
+ART  npr-tech              6415 chars  0.1s https://www.npr.org/2026/12/06/nx-s1-6063651/worries-swirl-that-encryption-could
+ART  npr-science           4602 chars  0.2s https://www.npr.org/2026/12/06/nx-s1-6066552/new-treatment-virus-west-nile-dengu
+ART  npr-science           4732 chars  0.3s https://www.npr.org/2026/11/30/nx-s1-6053180/researchers-use-seabirds-as-spies-t
+ART  npr-health            7051 chars  0.1s https://www.npr.org/2026/12/06/nx-s1-5985251/people-ask-ai-chatbots-for-diet-adv
+ART  npr-health            5916 chars  0.1s https://www.npr.org/2026/12/06/nx-s1-6062450/mortality-gap-between-black-and-whi
+ART  ars                   1804 chars  0.3s https://arstechnica.com/culture/2026/12/prime-video-drops-vought-rising-trailer-
+ART  ars                   1896 chars  0.3s https://arstechnica.com/gaming/2026/12/steams-canceled-next-fest-leaves-indie-de
+ART  techcrunch            3344 chars  0.1s https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai
+ART  techcrunch            1094 chars  0.1s https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen
+ART  wired                 4019 chars  0.2s https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/
+ART  wired                22213 chars  0.2s https://www.wired.com/gallery/the-best-space-heaters/
+ART  thehindu-tech         3962 chars  0.2s https://www.thehindu.com/news/international/uk-mi6-spy-chief-warns-of-ai-peril-s
+ART  thehindu-tech         1953 chars  0.2s https://www.thehindu.com/news/cities/chennai/experts-call-for-standalone-ai-law-
+ART  thehindu-sci           625 chars  0.1s https://www.thehindu.com/sci-tech/science/scientists-modify-tobacco-plant-to-mak
+ART  thehindu-sci          1640 chars  0.2s https://www.thehindu.com/sci-tech/science/like-balloons-underwater-yeast-cells-t
+ART  thehindu-biz          1881 chars  0.1s https://www.thehindu.com/news/cities/Coimbatore/textile-minister-calls-upon-text
+ART  thehindu-biz          2143 chars  0.2s https://www.thehindu.com/business/Industry/indian-oil-approves-projects-worth-16
+ART  ndtv-tech                0 chars  0.1s https://www.gadgets360.com/internet/features/jio-airfiber-vs-airtel-xstream-airf
+ART  ndtv-tech                0 chars  0.1s https://www.gadgets360.com/mobiles/news/oneplus-nord-6-vs-nothing-phone-4a-pro-p
+ART  space                10227 chars  0.1s https://www.space.com/entertainment/space-movies-shows/star-trek-vi-the-undiscov
+ART  space                 2795 chars  0.2s https://www.space.com/space-exploration/on-this-day-in-space-december-6-2026
+ART  sciencedaily         10480 chars  0.7s https://www.sciencedaily.com/releases/2026/12/261203012316.htm
+ART  sciencedaily          5634 chars  0.3s https://www.sciencedaily.com/releases/2026/12/261202080914.htm
+ART  phys                  9475 chars  0.5s https://phys.org/news/2026-12-ai-police-doesnt-errors.html
+ART  phys                  5249 chars  0.4s https://phys.org/news/2026-12-elephant-tracking-birds-bird-flu.html
+ART  livemint-tech         5151 chars  0.1s https://www.livemint.com/technology/china-unveiled-humanoid-robot-soldier-and-wo
+ART  livemint-tech         4731 chars  0.1s https://www.livemint.com/technology/oppo-reno-17-series-to-globally-launch-on-de
+ART  economictimes-tech    1383 chars  0.1s https://economictimes.indiatimes.com/tech/artificial-intelligence/taiwan-working
+ART  economictimes-tech    5330 chars  0.1s https://economictimes.indiatimes.com/tech/artificial-intelligence/us-nsa-weighin
+ART  toi-tech              6899 chars  0.4s https://timesofindia.indiatimes.com/gadgets-news/from-iphone-17-to-voltas-ac-13-
+ART  toi-tech              3361 chars  0.1s https://timesofindia.indiatimes.com/gadgets-news/teen-innovator-soars-to-new-hei
+
+--- google link decoder
+link https://news.google.com/rss/articles/CBMixwFBVV95cUxOSzBkN1pKby1ENVE0R3ZLSjhrZXpIRTNyZGdNMFFyM2RONWF
+decoder -> {'success': True, 'decoded_url': 'https://www.thehindubusinessline.com/info-tech/apple-fans-wish-company-went-further-with-new-productred-line/article71783076.ece'}
