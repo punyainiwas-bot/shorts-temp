@@ -1,2 +1,16 @@
-# shorts-temp
-shorts-temp
+# Daily shorts factory (LearnfromAnshh)
+
+Makes and posts one short a day with no human involved. Everything here is free and open source.
+
+| Part | What it does | Open-source tool |
+|---|---|---|
+| `.github/workflows/daily.yml` | the scheduler: runs every day at 18:15 IST | GitHub Actions (cron) |
+| `pipeline/topic.py` | picks a calm, explainable story from BBC, NPR, TechCrunch, WIRED, Space.com, Phys.org, The Hindu, Google Trends | RSS + trafilatura |
+| `pipeline/write.py` | writes the script from the articles only, then fact-checks every line | Ollama + Qwen2.5 14B |
+| `pipeline/render.py` + `engine/` | Anshhu scenes drawn in code, voice, captions, sound, MP4 | Kokoro, Whisper, headless Chrome, ffmpeg |
+| `pipeline/publish.py` | YouTube + Facebook + Instagram, with titles, tags, playlist, AI label | official APIs |
+| `.github/workflows/check.yml` | "Check my setup": tests every secret and says PASS/FAIL | |
+
+Start with **SETUP.md** (one time, about 25 minutes).
+
+Run one by hand: GitHub > Actions > Daily short > Run workflow (tick *Dry run* to make the video without posting).
