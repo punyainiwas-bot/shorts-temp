@@ -22,6 +22,7 @@ SYSTEM = f"""You write 30-second YouTube Shorts scripts for the channel Learnfro
 HARD RULES
 - Use ONLY facts that are written in the ARTICLES. Never invent or "round up" numbers, names, dates, places or quotes. If you are not sure, leave it out.
 - If something is a claim, a plan, a rumour or not yet confirmed, say so ("says", "claims", "reportedly", "plans to", "might").
+- Do not name politicians or political parties: say "the government" or "officials" instead.
 - Calm and neutral. No opinions, no blame, no insults, no violence or gore, no medical advice.
 - Spoken lines sound like a friend talking: contractions, connecting words, 8 to 18 words per line. Digits are fine (the voice reads them).
 - Structure: line 1 = a hook that makes people curious (what happened, in one punchy sentence), lines 2-6 = the story in order of importance, last line = a thought-provoking closing line or question. 7 lines in total (the channel adds the subscribe line itself).
@@ -108,6 +109,9 @@ def short_headline(tx):
     return ' '.join(ws).rstrip('.!?') or 'Big news'
 
 
+POL = re.compile(r"\b(modi|trump|biden|harris|putin|zelensk\w*|xi jinping|netanyahu|bjp|congress party|democrats?|republicans?|aap|tmc)\b", re.I)
+
+
 def repair(raw):
     """a small model slips on the format: fix what can be fixed instead of throwing the whole script away"""
     if not isinstance(raw, dict):
@@ -136,6 +140,9 @@ def repair(raw):
             sc.pop('icon', None)          # unknown icon: just draw the scene without it
         if sc.get('mood') not in MOODS:
             sc.pop('mood', None)
+        val = str(sc.get('value', ''))
+        if sc.get('icon') == 'rupee' and re.search(r'[$€£]', val):
+            sc['icon'] = 'coin'
         ok = True
         k = sc['type']
         try:
@@ -172,6 +179,20 @@ def validate(raw, topic):
     for i, ln in enumerate(lines, 1):
         if not (4 <= len(ln['text'].split()) <= 30):
             errs.append(f'line {i}: spoken text must be 5-24 words')
+        if POL.search(ln['text']):
+            errs.append(f'line {i}: do not name politicians or parties; say "the government" or "officials"')
+    kinds = [ln['scene']['type'] for ln in lines]
+    for i in range(1, len(kinds)):
+        if kinds[i] == kinds[i - 1]:
+            errs.append(f'lines {i} and {i + 1} use the same scene type ({kinds[i]}); change one of them')
+            break
+    if len(set(kinds)) < 4:
+        errs.append('use at least 4 different scene types')
+    ws = [set(re.findall(r'[a-z]{3,}', ln['text'].lower())) for ln in lines]
+    for i in range(len(ws)):
+        for j in range(i + 1, len(ws)):
+            if ws[i] and ws[j] and len(ws[i] & ws[j]) / min(len(ws[i]), len(ws[j])) >= 0.6:
+                errs.append(f'lines {i + 1} and {j + 1} say almost the same thing; every line must add a new fact')
     # facts: numbers and names must come from the articles
     src = ' '.join(a['text'] for a in topic['articles']).lower()
     srcd = re.sub(r'(?<=\d),(?=\d)', '', src)
@@ -182,7 +203,7 @@ def validate(raw, topic):
             v = float(s)
         except ValueError:
             continue
-        if v < 10 or 1900 <= v <= 2100:
+        if v < 10:
             continue
         words = num2words(int(v)).replace(' and ', ' ') if v == int(v) and v < 10**7 else ''
         if s not in srcd and (not words or words not in srcd):
@@ -216,7 +237,7 @@ def finalize(raw, topic):
     lines = []
     for ln in raw['lines']:
         sc = dict(ln['scene'])
-        lines.append({'text': speak(ln['text']), 'scene': sc})
+        lines.append({'text': speak(ln['text']), 'show': ln['text'], 'scene': sc})
     lines.append({'text': 'Subscribe for more such shorts!', 'scene': {'type': 'cta'}, 'gap': 0.2})
     return {'title': raw['title'].strip(), 'hook_line': str(raw.get('hook_line', '')).strip(), 'keywords': [str(k) for k in raw.get('keywords', [])][:10],
             'voice': 'am_michael', 'speed': 1.1, 'lead': 0.4, 'outro': 0.9, 'gap': 0.28, 'music': 'bed', 'channel': 'LEARNFROMANSHH',

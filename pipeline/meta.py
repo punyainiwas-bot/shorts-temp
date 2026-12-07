@@ -15,7 +15,7 @@ def hashtag(s):
 
 def build(script, source_names):
     title = script['title'].strip()[:95]
-    spoken = [l['text'] for l in script['lines'] if l.get('scene', {}).get('type') != 'cta']
+    spoken = [l.get('show', l['text']) for l in script['lines'] if l.get('scene', {}).get('type') != 'cta']
     bullets = '\n'.join(f'• {t}' for t in spoken[:5])
     kws = [k for k in script.get('keywords', []) if k]
     tags = list(dict.fromkeys([k.lower() for k in kws] + [w.lower() for w in re.findall(r'[A-Za-z]{4,}', script.get('topic', ''))] + ['shorts', 'news explained', 'learnfromanshh']))[:15]
