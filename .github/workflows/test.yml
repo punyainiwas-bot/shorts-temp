@@ -68,6 +68,19 @@ jobs:
           loc = meta.localize(s, m)
           print(json.dumps(loc, ensure_ascii=False, indent=1)[:1800])
           PY
+      - name: D. Hosting test (temporary public link used by Instagram and the YouTube bridge)
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - <<'PY' 2>&1 | tee logs/D_host.log
+          import sys; sys.path.insert(0, 'pipeline')
+          import publish, requests
+          h = publish.Host([('out/short.mp4', 'short.mp4'), ('out/cover.jpg', 'cover.jpg')])
+          u = h.up(); print(u)
+          print('content-type:', requests.head(u['short.mp4'], allow_redirects=True).headers.get('content-type'))
+          h.down()
+          PY
       - name: Publish results to branch ci-out
         if: always()
         env:

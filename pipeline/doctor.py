@@ -13,14 +13,21 @@ def check():
 
     # YouTube
     miss = [k for k in ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN') if not env(k)]
-    if miss:
-        add('YouTube login', False, 'missing secrets: ' + ', '.join(miss))
+    if env('ZAPIER_HOOK_URL'):
+        try:
+            r = requests.post(env('ZAPIER_HOOK_URL'), json={'ping': True}, timeout=30)
+            add('YouTube (Zapier bridge)', r.ok, 'the bridge answered (nothing was posted)' if r.ok else f'HTTP {r.status_code}: {r.text[:200]}')
+        except Exception as e:
+            add('YouTube (Zapier bridge)', False, str(e)[:300])
+    elif miss:
+        add('YouTube login', False, 'add the ZAPIER_HOOK_URL secret (see SETUP.md step 2)')
     else:
         try:
             tok = yt_token(); H = {'Authorization': f'Bearer {tok}'}
             c = requests.get('https://www.googleapis.com/youtube/v3/channels', params={'part': 'snippet', 'mine': 'true'}, headers=H, timeout=30).json()
             items = c.get('items', [])
             add('YouTube login', bool(items), f'channel "{items[0]["snippet"]["title"]}"' if items else f'no channel returned: {json.dumps(c)[:200]}')
+            add('YouTube audit', False, 'WARNING: videos uploaded straight to the YouTube API by an unaudited Google project are locked private. Use the Zapier bridge (ZAPIER_HOOK_URL) instead.')
             pid = yt_playlist_id(tok)
             add('YouTube playlist', bool(pid), f'playlist found ({pid})' if pid else 'no playlist called "News Explained" (videos will upload without one; create it in YouTube Studio or set YT_PLAYLIST_ID)')
         except Exception as e:
@@ -53,7 +60,7 @@ def check():
         add(cmd[0], ok, 'installed' if ok else 'missing')
     STATE.mkdir(exist_ok=True)
     jsave(STATE / 'doctor.json', {'when': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'report': rep})
-    bad = [r for r in rep if not r['ok'] and 'playlist' not in r['check']]
+    bad = [r for r in rep if not r['ok'] and 'playlist' not in r['check'] and 'audit' not in r['check']]
     print('\nALL GOOD: the daily short can post to every platform.' if not bad else f'\n{len(bad)} thing(s) to fix: ' + '; '.join(r['check'] for r in bad))
     return 0 if not bad else 1
 

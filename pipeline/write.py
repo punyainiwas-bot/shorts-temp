@@ -143,6 +143,18 @@ def repair(raw):
         val = str(sc.get('value', ''))
         if sc.get('icon') == 'rupee' and re.search(r'[$€£]', val):
             sc['icon'] = 'coin'
+        FILL = ['bolt', 'star', 'check', 'bulb', 'gear']
+        if sc['type'] == 'flow' and isinstance(sc.get('steps'), list):
+            sc['steps'] = [({'text': s} if isinstance(s, str) else dict(s)) for s in sc['steps'] if isinstance(s, (str, dict))]
+            for n, s in enumerate(sc['steps']):
+                if str(s.get('icon', '')).lower().replace(' ', '_') not in ICONS:
+                    s['icon'] = FILL[n % len(FILL)]
+                else:
+                    s['icon'] = str(s['icon']).lower().replace(' ', '_')
+        if sc['type'] == 'compare':
+            for side, dflt in (('left', 'star'), ('right', 'bolt')):
+                if isinstance(sc.get(side), dict) and str(sc[side].get('icon', '')).lower() not in ICONS:
+                    sc[side]['icon'] = dflt
         ok = True
         k = sc['type']
         try:
@@ -273,6 +285,9 @@ def write(topic, attempts=3):
                     raw['lines'][i] = fixed[0]
                     if validate(raw, topic):
                         raise ValueError('repaired line fails the checks')
+                    again = judge(raw, topic)       # the repaired script is judged again: a line is never aired on the strength of its own rewrite
+                    if again:
+                        raise ValueError(f'still not supported after the repair: {again}')
             except Exception as e:
                 log(f'repair failed ({e}); rewriting everything'); feedback = f'- line {i + 1} is not supported: {un[0].get("why", "")}'; continue
         return finalize(raw, topic)

@@ -28,6 +28,7 @@ jobs:
       OLLAMA_MODELS: /home/runner/.ollama/models
       OLLAMA_MODEL: qwen2.5:14b-instruct
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ZAPIER_HOOK_URL: ${{ secrets.ZAPIER_HOOK_URL }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

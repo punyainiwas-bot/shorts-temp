@@ -1,7 +1,10 @@
 """Upload the finished short to YouTube, Instagram and Facebook with the official APIs (free).
 
 Secrets (GitHub repo > Settings > Secrets and variables > Actions):
-  YT_CLIENT_ID  YT_CLIENT_SECRET  YT_REFRESH_TOKEN      Google OAuth (YouTube Data API v3, scope youtube)
+  ZAPIER_HOOK_URL                                         YouTube through the Zapier bridge (recommended: Zapier's YouTube app is Google-verified,
+                                                          so videos are published public; no Google Cloud project is needed)
+  or YT_CLIENT_ID  YT_CLIENT_SECRET  YT_REFRESH_TOKEN     YouTube Data API v3 directly. NOTE: Google locks videos uploaded by an UNAUDITED
+                                                          personal project as private, so this only makes sense after Google's API audit passed.
   META_PAGE_TOKEN                                         never-expiring Facebook Page access token (also posts to the linked Instagram)
   optional: FB_PAGE_ID  IG_USER_ID (found from the token if absent)  YT_PLAYLIST_ID (found by title if absent)
 A platform whose secrets are missing is skipped with a clear message; the others still upload.
@@ -58,7 +61,19 @@ class Host:
             else:
                 raise RuntimeError(f'hosted file never became reachable (is the repo public?): {url}')
         log('hosted:', ', '.join(self.urls.values()))
+        self.cleanup_old()
         return self.urls
+
+    def cleanup_old(self):
+        """remove upload-* branches left behind by an earlier crashed run"""
+        try:
+            out = self._git('ls-remote', '--heads', 'origin', 'upload-*', check=False).stdout
+            for line in out.splitlines():
+                ref = line.split('\t')[-1].replace('refs/heads/', '')
+                if ref and ref != self.branch:
+                    self._git('push', '-q', 'origin', '--delete', ref, check=False); log('removed old hosting branch', ref)
+        except Exception as e:
+            log('old-branch cleanup skipped:', e)
 
     def down(self):
         try:
@@ -123,6 +138,21 @@ def youtube(video, cover, meta):
     except Exception as e:
         log('playlist failed:', e)
     return out
+
+
+def youtube_zapier(video_url, meta):
+    """hands the finished video to the Zapier workflow "Shorts to YouTube": it uploads as public, sets the AI-generated label,
+    adds translations and puts the video in the News Explained playlist (about 3 Zapier tasks per day, free plan has 100 a month)"""
+    payload = {'video_url': video_url, 'title': meta['yt_title'], 'description': meta['yt_description'], 'tags': ','.join(meta['tags']), 'privacy': 'public'}
+    if meta.get('localizations'):
+        payload['localizations'] = json.dumps(meta['localizations'], ensure_ascii=False)
+    if env('YT_PLAYLIST_ID'):
+        payload['playlist_id'] = env('YT_PLAYLIST_ID')
+    r = requests.post(env('ZAPIER_HOOK_URL'), json=payload, timeout=60)
+    if not r.ok:
+        raise RuntimeError(f'the Zapier bridge refused the video ({r.status_code}): {r.text[:300]}')
+    log('zapier bridge accepted the video:', r.text[:160])
+    return {'via': 'zapier', 'note': 'queued: it appears on the channel within a minute or two', 'url': ''}
 
 
 def youtube_localizations(vid, meta, localizations):
@@ -194,30 +224,54 @@ def instagram(video_url, cover_url, meta):
 # ───────────────────────── all three ─────────────────────────
 def publish(video, cover, meta, dry=False):
     res, errs = {}, {}
+    zap = bool(env('ZAPIER_HOOK_URL'))
     have_yt = all(env(k) for k in ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN'))
     have_meta = bool(env('META_PAGE_TOKEN'))
     if dry:
         log('dry run: nothing is uploaded'); return res, errs
-    if not have_yt:
-        errs['youtube'] = 'not configured (missing YT_ secrets)'
-    else:
-        try:
-            res['youtube'] = youtube(video, cover, meta)
-        except Exception as e:
-            errs['youtube'] = str(e); log('YOUTUBE FAILED:', e)
+    if not (zap or have_yt):
+        errs['youtube'] = 'not configured (add the ZAPIER_HOOK_URL secret)'
     if not have_meta:
         errs['facebook'] = errs['instagram'] = 'not configured (missing META_PAGE_TOKEN)'
-    else:
-        try:
-            res['facebook'] = facebook(video, meta)
-        except Exception as e:
-            errs['facebook'] = str(e); log('FACEBOOK FAILED:', e)
+    # a public link to the files is needed by Instagram and by the Zapier bridge: a throw-away branch of this repo
+    host, urls, t_zap = None, {}, 0
+    if zap or have_meta:
         host = Host([(video, 'short.mp4'), (cover, 'cover.jpg')])
         try:
-            u = host.up()
-            res['instagram'] = instagram(u['short.mp4'], u['cover.jpg'], meta)
+            urls = host.up()
         except Exception as e:
-            errs['instagram'] = str(e); log('INSTAGRAM FAILED:', e)
-        finally:
+            errs['hosting'] = str(e); log('HOSTING FAILED:', e)
+    try:
+        if zap and urls:
+            try:
+                res['youtube'] = youtube_zapier(urls['short.mp4'], meta); t_zap = time.time(); errs.pop('youtube', None)
+            except Exception as e:
+                errs['youtube'] = str(e); log('YOUTUBE (ZAPIER) FAILED:', e)
+        elif have_yt:
+            try:
+                res['youtube'] = youtube(video, cover, meta); errs.pop('youtube', None)
+                if meta.get('localizations'):
+                    try:
+                        youtube_localizations(res['youtube']['id'], meta, meta['localizations'])
+                    except Exception as e:
+                        log('translations skipped:', repr(e)[:160])
+            except Exception as e:
+                errs['youtube'] = str(e); log('YOUTUBE FAILED:', e)
+        if have_meta:
+            try:
+                res['facebook'] = facebook(video, meta); errs.pop('facebook', None)
+            except Exception as e:
+                errs['facebook'] = str(e); log('FACEBOOK FAILED:', e)
+            if urls:
+                try:
+                    res['instagram'] = instagram(urls['short.mp4'], urls['cover.jpg'], meta); errs.pop('instagram', None)
+                except Exception as e:
+                    errs['instagram'] = str(e); log('INSTAGRAM FAILED:', e)
+            else:
+                errs['instagram'] = errs.get('hosting', 'no public link for the video')
+    finally:
+        if host and host.dir:
+            if t_zap:      # Zapier downloads the video from the link a few seconds after the call: keep it up for 2 minutes
+                time.sleep(max(0, 120 - (time.time() - t_zap)))
             host.down()
     return res, errs
