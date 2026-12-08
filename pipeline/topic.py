@@ -18,14 +18,17 @@ FEEDS = [('BBC', 'https://feeds.bbci.co.uk/news/technology/rss.xml'), ('BBC', 'h
          ('Space.com', 'https://www.space.com/feeds/all'), ('ScienceDaily', 'https://www.sciencedaily.com/rss/top/science.xml'),
          ('Phys.org', 'https://phys.org/rss-feed/'), ('The Hindu', 'https://www.thehindu.com/sci-tech/technology/feeder/default.rss'),
          ('The Hindu', 'https://www.thehindu.com/sci-tech/science/feeder/default.rss'), ('Mint', 'https://www.livemint.com/rss/technology'),
-         ('Economic Times', 'https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms'), ('Ars Technica', 'https://feeds.arstechnica.com/arstechnica/index')]
+         ('Economic Times', 'https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms'),
+         ('Economic Times', 'https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms'), ('Mint', 'https://www.livemint.com/rss/economy'),
+         ('Mint', 'https://www.livemint.com/rss/money'), ('The Hindu', 'https://www.thehindu.com/business/Economy/feeder/default.rss'),
+         ('The Hindu', 'https://www.thehindu.com/news/national/feeder/default.rss'), ('BBC', 'https://feeds.bbci.co.uk/news/world/asia/india/rss.xml'), ('Ars Technica', 'https://feeds.arstechnica.com/arstechnica/index')]
 MAX_AGE_H = 40
 NEWS_SECTIONS = ['TECHNOLOGY', 'SCIENCE', 'BUSINESS', 'ENTERTAINMENT', 'HEALTH']
 # anything here is skipped: violence, crime, politics, adult, gambling, death. Calm, informative topics only.
 BLOCK = re.compile(r"\b(murder\w*|kill\w*|dead|death\w*|dies|died|suicide\w*|rape\w*|assault\w*|shoot\w*|stab\w*|terror\w*|attack\w*|bomb\w*|blast\w*|war|wars|"
                    r"election\w*|vote\w*|voting|poll|polls|bjp|congress|trump|modi|biden|harris|netanyahu|putin|zelensk\w*|hamas|israel\w*|gaza|ukrain\w*|"
                    r"riot\w*|protest\w*|arrest\w*|scandal\w*|porn\w*|nude|leak\w*|casino|bet|betting|lottery|horoscope|crash\w*|victim\w*|abuse\w*|"
-                   r"hostage\w*|missile\w*|army|military|police|court|trial|lawsuit|fraud|scam|hate|racis\w*|lgbt\w*|abortion|gun|guns|drug\w*)\b", re.I)
+                   r"hostage\w*|missile\w*|army|military|police|trial|lawsuit|hate|racis\w*|lgbt\w*|abortion|gun|guns|drug\w*)\b", re.I)
 
 
 # match fixtures, standings, odds, lineups: not explainable stories
@@ -226,10 +229,11 @@ def rank_with_llm(cands):
         return list(range(len(cands)))
     lines = '\n'.join(f'{i}: {headline(c)}' + (f'  [trending, {c["traffic"]}+ searches]' if c['traffic'] else '') for i, c in enumerate(cands))
     try:
-        r = llm.chat('You choose topics for a family-friendly, educational 30-second news explainer channel for a young audience in India.',
-                     'Pick the 5 best stories from this list. Best = lots of people would be curious, it can be explained with clear facts in 30 seconds, '
-                     'and it is calm and positive or neutral: new technology and gadgets, space and science discoveries, money and prices, business news, '
-                     'entertainment releases, records, health findings, education. Skip sports scores, gossip about people, politics, crime and tragedies.\n'
+        r = llm.chat('You are the news editor of an educational news explainer channel for audiences in India. You pick by public importance and real-world impact, not by popularity.',
+                     'Pick the 5 best stories from this list. Best = it affects the daily life of ordinary people in India (money, prices, gold and silver, RBI and interest rates, tax, banking, jobs, '
+                     'new government rules and schemes, court rulings that change citizens\' rights, health, education, consumer safety and scams) or is a major technology, AI or science development, '
+                     'and it can be explained with clear facts in 45 seconds. Stories about India come first, world news only if it clearly affects India. '
+                     'Skip sports scores, celebrity gossip, party politics and campaigning, crime and tragedies.\n'
                      f'{lines}\n\nReturn JSON: {{"picks": [numbers, best first]}}', temperature=0.1, num_predict=80)
         order = [int(i) for i in r.get('picks', []) if str(i).isdigit() and 0 <= int(i) < len(cands)]
         return list(dict.fromkeys(order)) + [i for i in range(len(cands)) if i not in order]
