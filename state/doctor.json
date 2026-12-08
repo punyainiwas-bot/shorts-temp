@@ -1,5 +1,5 @@
 {
- "when": "2026-12-08 01:42 UTC",
+ "when": "2026-12-08 09:56 UTC",
  "report": [
   {
    "check": "YouTube (Zapier bridge)",
@@ -7,14 +7,19 @@
    "detail": "the bridge answered (nothing was posted)"
   },
   {
-   "check": "Facebook login",
-   "ok": false,
-   "detail": "missing secret: META_PAGE_TOKEN"
+   "check": "Facebook (Buffer)",
+   "ok": true,
+   "detail": "channel \"Learnfromanshh\" connected"
   },
   {
-   "check": "Instagram login",
+   "check": "Instagram (Buffer)",
+   "ok": true,
+   "detail": "channel \"learnfromanshh\" connected"
+  },
+  {
+   "check": "Buffer test draft",
    "ok": false,
-   "detail": "missing secret: META_PAGE_TOKEN"
+   "detail": "Buffer refused the video link (400): {\"error\":\"Expected \\\"organizationId\\\" in the Upload-Metadata header.\"}"
   },
   {
    "check": "ffmpeg",
