@@ -18,7 +18,9 @@ def build(script, source_names):
     spoken = [l.get('show', l['text']) for l in script['lines'] if l.get('scene', {}).get('type') != 'cta']
     bullets = '\n'.join(f'• {t}' for t in spoken[:5])
     kws = [k for k in script.get('keywords', []) if k]
-    tags = list(dict.fromkeys([k.lower() for k in kws] + [w.lower() for w in re.findall(r'[A-Za-z]{4,}', script.get('topic', ''))] + ['shorts', 'news explained', 'learnfromanshh']))[:15]
+    stop = {'wants', 'what', 'that', 'this', 'with', 'from', 'have', 'will', 'just', 'than', 'their', 'there', 'standing', 'about', 'after', 'before', 'which', 'would', 'could', 'should', 'being', 'into', 'over', 'your', 'when', 'where', 'while', 'here', 'they', 'them', 'been', 'does', 'more', 'most', 'some', 'many', 'much', 'such'}
+    topic_words = [w.lower() for w in re.findall(r'[A-Za-z]{5,}', script.get('topic', '')) if w.lower() not in stop]
+    tags = list(dict.fromkeys([k.lower() for k in kws] + topic_words + ['shorts', 'news explained', 'learnfromanshh']))[:15]
     tags = [t for t in tags if len(t) < 30]
     hts = [h for h in dict.fromkeys(hashtag(k) for k in kws[:5]) if h][:5] + ['#LearnFromAnshh']
     ht_line = ' '.join(hts)
