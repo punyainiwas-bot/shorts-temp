@@ -50,9 +50,9 @@ def pick(chs):
     return got
 
 
-def upload(key, url, tries=6):
+def upload(key, url, org, name='short.mp4'):
     """Buffer downloads the video from a public link and stores it; returns the asset id"""
-    r = requests.post(UPLOAD_URL, json={'url': url}, headers=_headers(key, {'Prefer': 'wait=60'}), timeout=120)
+    r = requests.post(UPLOAD_URL, json={'url': url, 'metadata': {'name': name, 'organizationId': org}}, headers=_headers(key, {'Prefer': 'wait=60'}), timeout=120)
     if r.status_code not in (200, 201, 202):
         raise RuntimeError(f'Buffer refused the video link ({r.status_code}): {r.text[:300]}')
     try:
@@ -110,7 +110,7 @@ def publish(video_url, meta):
     if not chans:
         return res, errs
     try:
-        asset = upload(key, video_url)
+        asset = upload(key, video_url, next(iter(chans.values()))['org'])
     except Exception as e:
         for need in chans:
             errs[need] = str(e)[:300]
