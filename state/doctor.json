@@ -1,10 +1,10 @@
 {
- "when": "2026-12-08 01:39 UTC",
+ "when": "2026-12-08 01:42 UTC",
  "report": [
   {
-   "check": "YouTube login",
-   "ok": false,
-   "detail": "add the ZAPIER_HOOK_URL secret (see SETUP.md step 2)"
+   "check": "YouTube (Zapier bridge)",
+   "ok": true,
+   "detail": "the bridge answered (nothing was posted)"
   },
   {
    "check": "Facebook login",
