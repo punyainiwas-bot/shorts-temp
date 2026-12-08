@@ -32,9 +32,26 @@ def check():
             add('YouTube playlist', bool(pid), f'playlist found ({pid})' if pid else 'no playlist called "News Explained" (videos will upload without one; create it in YouTube Studio or set YT_PLAYLIST_ID)')
         except Exception as e:
             add('YouTube login', False, str(e)[:300])
-    # Meta
-    if not env('META_PAGE_TOKEN'):
-        add('Facebook login', False, 'missing secret: META_PAGE_TOKEN'); add('Instagram login', False, 'missing secret: META_PAGE_TOKEN')
+    # Facebook + Instagram: through Buffer (no Meta developer app needed), or straight through a Meta token
+    if env('BUFFER_API_KEY') and not env('META_PAGE_TOKEN'):
+        import buffer as B
+        try:
+            chans = B.pick(B.channels(env('BUFFER_API_KEY')))
+            for need in ('facebook', 'instagram'):
+                c = chans.get(need)
+                add(f'{need.title()} (Buffer)', bool(c), f'channel "{c.get("name")}" connected' if c else f'no {need.title()} channel in Buffer: connect it at publish.buffer.com')
+            if os.environ.get('DEEP') and chans:       # saves a DRAFT (never published) to prove the upload and the post call work
+                try:
+                    aid = B.upload(env('BUFFER_API_KEY'), 'https://raw.githubusercontent.com/punyainiwas-bot/shorts-temp/main/ci/test.mp4')
+                    for need, c in chans.items():
+                        pid = B.create_post(env('BUFFER_API_KEY'), c['id'], 'Setup test (draft, never published)', aid, reel=(need == 'instagram'), draft=True)
+                        add(f'Buffer test draft ({need})', True, f'draft {pid} saved (you can delete it in Buffer)')
+                except Exception as e:
+                    add('Buffer test draft', False, str(e)[:400])
+        except Exception as e:
+            add('Buffer login', False, str(e)[:300])
+    elif not env('META_PAGE_TOKEN'):
+        add('Facebook login', False, 'add the BUFFER_API_KEY secret (SETUP.md step 3)'); add('Instagram login', False, 'add the BUFFER_API_KEY secret (SETUP.md step 3)')
     else:
         try:
             tok, page, ig, j = meta_ids()

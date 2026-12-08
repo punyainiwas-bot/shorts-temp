@@ -227,15 +227,16 @@ def publish(video, cover, meta, dry=False):
     zap = bool(env('ZAPIER_HOOK_URL'))
     have_yt = all(env(k) for k in ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN'))
     have_meta = bool(env('META_PAGE_TOKEN'))
+    have_buf = bool(env('BUFFER_API_KEY')) and not have_meta
     if dry:
         log('dry run: nothing is uploaded'); return res, errs
     if not (zap or have_yt):
         errs['youtube'] = 'not configured (add the ZAPIER_HOOK_URL secret)'
-    if not have_meta:
-        errs['facebook'] = errs['instagram'] = 'not configured (missing META_PAGE_TOKEN)'
-    # a public link to the files is needed by Instagram and by the Zapier bridge: a throw-away branch of this repo
+    if not (have_meta or have_buf):
+        errs['facebook'] = errs['instagram'] = 'not configured (add the BUFFER_API_KEY secret, see SETUP.md step 3)'
+    # a public link to the files is needed by Instagram, Buffer and the Zapier bridge: a throw-away branch of this repo
     host, urls, t_zap = None, {}, 0
-    if zap or have_meta:
+    if zap or have_meta or have_buf:
         host = Host([(video, 'short.mp4'), (cover, 'cover.jpg')])
         try:
             urls = host.up()
@@ -269,6 +270,17 @@ def publish(video, cover, meta, dry=False):
                     errs['instagram'] = str(e); log('INSTAGRAM FAILED:', e)
             else:
                 errs['instagram'] = errs.get('hosting', 'no public link for the video')
+        if have_buf:
+            if urls:
+                import buffer as buffer_mod
+                bres, berr = buffer_mod.publish(urls['short.mp4'], meta)
+                for k in ('facebook', 'instagram'):
+                    if k in bres:
+                        res[k] = bres[k]; errs.pop(k, None)
+                    elif k in berr:
+                        errs[k] = berr[k]
+            else:
+                errs['facebook'] = errs['instagram'] = errs.get('hosting', 'no public link for the video')
     finally:
         if host and host.dir:
             if t_zap:      # Zapier downloads the video from the link a few seconds after the call: keep it up for 2 minutes

@@ -34,6 +34,7 @@ jobs:
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       YT_PLAYLIST_ID: ${{ secrets.YT_PLAYLIST_ID }}
       META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
       FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
     steps:
