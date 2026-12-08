@@ -73,7 +73,7 @@ def create_post(key, channel_id, text, asset_id, reel=False, draft=False):
     metas = ['metadata: { instagram: { type: reel, shouldShareToFeed: true } }', ''] if reel else ['']
     modes = ['schedulingType: automatic, mode: shareNow', f'schedulingType: automatic, mode: customScheduled, dueAt: "{when}"']
     if draft:
-        modes = ['schedulingType: notification, mode: shareNow, saveToDraft: true']
+        modes = ['schedulingType: automatic, mode: shareNow, saveToDraft: true', 'schedulingType: automatic, mode: addToQueue, saveToDraft: true']
     last = ''
     for meta in metas:
         for mode in modes:
