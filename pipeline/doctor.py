@@ -44,7 +44,7 @@ def check():
                 try:
                     aid = B.upload(env('BUFFER_API_KEY'), 'https://raw.githubusercontent.com/punyainiwas-bot/shorts-temp/main/ci/test.mp4', next(iter(chans.values()))['org'], 'test.mp4')
                     for need, c in chans.items():
-                        pid = B.create_post(env('BUFFER_API_KEY'), c['id'], 'Setup test (draft, never published)', aid, reel=(need == 'instagram'), draft=True)
+                        pid = B.create_post(env('BUFFER_API_KEY'), c['id'], 'Setup test (draft, never published)', aid, service=need, draft=True)
                         add(f'Buffer test draft ({need})', True, f'draft {pid} saved (you can delete it in Buffer)')
                 except Exception as e:
                     add('Buffer test draft', False, str(e)[:400])

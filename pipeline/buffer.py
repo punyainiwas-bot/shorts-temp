@@ -67,10 +67,11 @@ def upload(key, url, org, name='short.mp4'):
     return aid
 
 
-def create_post(key, channel_id, text, asset_id, reel=False, draft=False):
+def create_post(key, channel_id, text, asset_id, service='', draft=False):
     """returns the post id. Tries to publish right away, falls back to 'in 2 minutes', then to a plain post type."""
     when = time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(time.time() + 150))
-    metas = ['metadata: { instagram: { type: reel, shouldShareToFeed: true } }', ''] if reel else ['']
+    metas = {'instagram': ['metadata: { instagram: { type: reel, shouldShareToFeed: true } }', 'metadata: { instagram: { type: reel } }', ''],
+             'facebook': ['metadata: { facebook: { type: reel } }', 'metadata: { facebook: { type: post } }']}.get(service, [''])
     modes = ['schedulingType: automatic, mode: shareNow', f'schedulingType: automatic, mode: customScheduled, dueAt: "{when}"']
     if draft:
         modes = ['schedulingType: automatic, mode: shareNow, saveToDraft: true', 'schedulingType: automatic, mode: addToQueue, saveToDraft: true']
@@ -118,7 +119,7 @@ def publish(video_url, meta):
     texts = {'facebook': meta.get('fb_description') or meta.get('yt_title', ''), 'instagram': meta.get('ig_caption') or meta.get('yt_title', '')}
     for need, ch in chans.items():
         try:
-            pid = create_post(key, ch['id'], texts[need], asset, reel=(need == 'instagram'))
+            pid = create_post(key, ch['id'], texts[need], asset, service=need)
             res[need] = {'id': pid, 'url': ''}
             log(f'buffer: {need} post {pid} created')
         except Exception as e:
