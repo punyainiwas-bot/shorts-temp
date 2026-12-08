@@ -3,6 +3,9 @@ name: Check my setup
 # Tests every login (YouTube, Facebook, Instagram) without posting anything. Run it after adding the secrets.
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'ci/doctor.txt'
 
 permissions:
   contents: write
