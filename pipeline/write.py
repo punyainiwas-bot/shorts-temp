@@ -22,6 +22,7 @@ SYSTEM = f"""You are a careful news journalist writing 40 to 50 second YouTube S
 HARD RULES
 - Use ONLY facts that are written in the ARTICLES. Never invent or "round up" numbers, names, dates, places or quotes. If you are not sure, leave it out.
 - Keep facts, official claims, allegations, analysis and predictions apart. If something is a claim, a plan, a rumour, a forecast or not yet confirmed, say so ("says", "claims", "reportedly", "plans to", "is expected to", "might"). Say who said it when the articles name them.
+- Always credit the source out loud. Line 2 must start with "According to <source name>," or "As per <source name>," using a source name exactly as written in the ARTICLE headings (for example BBC, The Hindu, Mint). When the articles say an official body, company or report is the origin of a fact or number, say so ("according to the RBI", "the company says"). Never state a claim as certain fact when it is only reported.
 - Explain WHY IT MATTERS: what changes for ordinary people in India (money, prices, jobs, health, rights, daily life), who benefits, who may lose, and what is still unknown. Only from the articles; if they do not say, do not guess.
 - Do not name politicians or political parties: say "the government" or "officials" instead.
 - Calm and neutral. No opinions, no blame, no insults, no violence or gore, no medical advice.
@@ -246,7 +247,22 @@ def judge(raw, topic):
         return []
 
 
+def ensure_attribution(raw, topic):
+    """the video must credit its source out loud: if no line names one of the articles' sites, line 2 gets 'According to <site>:' in front"""
+    names = []
+    for a in topic['articles']:
+        n = str(a.get('source', '')).strip()
+        if n and n not in names:
+            names.append(n)
+    text = ' '.join(ln['text'] for ln in raw['lines']).lower()
+    if names and not any(n.lower() in text for n in names) and len(raw['lines']) > 1:
+        raw['lines'][1]['text'] = f'According to {names[0]}: ' + raw['lines'][1]['text']
+        log(f'added the source credit "According to {names[0]}" to line 2')
+    return raw
+
+
 def finalize(raw, topic):
+    raw = ensure_attribution(raw, topic)
     lines = []
     for ln in raw['lines']:
         sc = dict(ln['scene'])
