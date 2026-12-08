@@ -1,5 +1,5 @@
 {
- "when": "2026-12-08 09:57 UTC",
+ "when": "2026-12-08 09:58 UTC",
  "report": [
   {
    "check": "YouTube (Zapier bridge)",
@@ -17,9 +17,14 @@
    "detail": "channel \"learnfromanshh\" connected"
   },
   {
-   "check": "Buffer test draft",
-   "ok": false,
-   "detail": "Buffer would not create the post: Invalid post: Facebook posts require a type (post, story, or reel)."
+   "check": "Buffer test draft (facebook)",
+   "ok": true,
+   "detail": "draft 6b17d4d9bd0c3ba47c0dd9a4 saved (you can delete it in Buffer)"
+  },
+  {
+   "check": "Buffer test draft (instagram)",
+   "ok": true,
+   "detail": "draft 6b17d4d94f35e057210a76c8 saved (you can delete it in Buffer)"
   },
   {
    "check": "ffmpeg",
