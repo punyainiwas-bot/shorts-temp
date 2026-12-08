@@ -77,7 +77,7 @@ def check():
         add(cmd[0], ok, 'installed' if ok else 'missing')
     STATE.mkdir(exist_ok=True)
     jsave(STATE / 'doctor.json', {'when': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'report': rep})
-    bad = [r for r in rep if not r['ok'] and 'playlist' not in r['check'] and 'audit' not in r['check']]
+    bad = [r for r in rep if not r['ok'] and r['check'] not in ('ffmpeg',) and 'playlist' not in r['check'] and 'audit' not in r['check']]   # ffmpeg is installed by the daily job itself
     print('\nALL GOOD: the daily short can post to every platform.' if not bad else f'\n{len(bad)} thing(s) to fix: ' + '; '.join(r['check'] for r in bad))
     return 0 if not bad else 1
 
