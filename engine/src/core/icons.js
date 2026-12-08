@@ -93,10 +93,63 @@ const ICONS = {
   mask() { ctx.beginPath(); ctx.moveTo(-82, -20); ctx.quadraticCurveTo(0, -52, 82, -20); ctx.lineTo(70, 46); ctx.quadraticCurveTo(0, 82, -70, 46); ctx.closePath(); fs(C.cyan, 9); for (let i = 0; i < 3; i++) Ln([[-56, -2 + i * 20], [56, -2 + i * 20]], 5, C.white); Ln([[-82, -20], [-98, 8]], 6); Ln([[82, -20], [98, 8]], 6); },
   flag() { Ln([[-60, -92], [-60, 92]], 12); Po([[-56, -84], [70, -66], [-56, -20]], C.red, 8); },
   medal() { Po([[-26, -92], [-2, -92], [20, -20], [-4, -20]], C.red, 7); Po([[26, -92], [2, -92], [-20, -20], [4, -20]], C.cyan, 7); Ci(0, 34, 44, C.yellow, 9); Po(star(0, 34, 26, 11), C.white, 4); },
+  gold_bar() {
+    const bar = (cx, cy, w, t) => { Po([[cx - w * 0.62, cy - 28], [cx + w * 0.62, cy - 28], [cx + w, cy + 28], [cx - w, cy + 28]], C.yellow, 8); Ln([[cx - w * 0.4, cy - 14], [cx - w * 0.05, cy - 14]], 6, C.white); if (t) txt(t, cx, cy + 6, 22); };
+    bar(-50, 58, 46); bar(50, 58, 46); bar(0, -6, 46, 'GOLD');
+  },
+  bank() {
+    Po([[0, -94], [92, -42], [-92, -42]], C.white, 9); Ci(0, -62, 11, C.yellow, 5);
+    for (let i = 0; i < 4; i++) R(-70 + i * 46, -30, 24, 84, 4, C.white, 7);
+    R(-88, 56, 176, 20, 4, GREY, 8); R(-96, 76, 192, 18, 4, GREY, 8);
+  },
+  document() {
+    Po([[-60, -94], [20, -94], [62, -52], [62, 94], [-60, 94]], C.white, 9); Po([[20, -94], [20, -52], [62, -52]], GREY, 7);
+    Ln([[-38, -26], [40, -26]], 8); Ln([[-38, 0], [40, 0]], 8); Ln([[-38, 26], [8, 26]], 8);
+    Ci(26, 62, 20, C.red, 6); Ln([[16, 62], [24, 70], [38, 52]], 7, C.white);
+  },
+  graduation() {
+    Po([[-52, 0], [-52, 46], [0, 68], [52, 46], [52, 0], [0, 22]], C.cyan, 8);
+    Po([[0, -62], [98, -20], [0, 22], [-98, -20]], INK, 8);
+    Ln([[78, -12], [78, 46]], 6, C.yellow); Ci(78, 56, 10, C.yellow, 5);
+  },
+  hospital() {
+    R(-70, -56, 140, 148, 8, C.white, 9); R(-82, -78, 164, 26, 6, GREY, 8);
+    Po([[-14, -44], [14, -44], [14, -12], [46, -12], [46, 16], [14, 16], [14, 48], [-14, 48], [-14, 16], [-46, 16], [-46, -12], [-14, -12]], C.red, 7);
+    R(-18, 60, 36, 32, 4, C.cyan, 6);
+  },
+  train() {
+    R(-64, -86, 128, 156, 28, C.cyan, 9); R(-48, -68, 96, 52, 10, C.white, 7);
+    Ci(-38, 32, 12, C.yellow, 5); Ci(38, 32, 12, C.yellow, 5); R(-26, 46, 52, 14, 4, GREY, 6);
+    Ln([[-84, 96], [84, 96]], 9); Ln([[-48, 70], [-60, 96]], 7); Ln([[48, 70], [60, 96]], 7);
+  },
+  fuel() {
+    R(-58, -88, 88, 176, 10, C.red, 9); R(-42, -70, 56, 40, 6, C.white, 6);
+    Ln([[30, -44], [72, -44], [72, 26]], 10); R(60, 24, 24, 30, 6, INK, 5); R(-70, 76, 112, 16, 4, GREY, 8);
+  },
+  gavel() {
+    R(-100, 72, 150, 22, 6, GREY, 8);
+    ctx.save(); ctx.translate(10, -6); ctx.rotate(-0.5); R(-14, -4, 28, 118, 8, '#9A6A3A', 8); R(-70, -64, 140, 56, 12, '#B5793E', 9); R(-50, -64, 14, 56, 2, INK, 5); R(36, -64, 14, 56, 2, INK, 5); ctx.restore();
+  },
+  id_card() {
+    R(-92, -58, 184, 116, 14, C.white, 9); R(-74, -36, 52, 62, 6, C.cyan, 6); Ci(-48, -12, 12, C.white, 4); El(-48, 22, 22, 14, C.white, 4);
+    Ln([[-6, -26], [68, -26]], 8); Ln([[-6, -2], [68, -2]], 8); Ln([[-6, 22], [42, 22]], 8);
+  },
+  map_pin() {
+    ctx.beginPath(); ctx.moveTo(0, 96); ctx.bezierCurveTo(-92, -8, -70, -94, 0, -94); ctx.bezierCurveTo(70, -94, 92, -8, 0, 96); ctx.closePath(); fs(C.red, 9); Ci(0, -28, 27, C.white, 7);
+  },
+  water_drop() {
+    ctx.beginPath(); ctx.moveTo(0, -96); ctx.bezierCurveTo(30, -50, 70, -10, 70, 28); ctx.bezierCurveTo(70, 70, 36, 92, 0, 92); ctx.bezierCurveTo(-36, 92, -70, 70, -70, 28); ctx.bezierCurveTo(-70, -10, -30, -50, 0, -96); ctx.closePath(); fs(C.cyan, 9);
+    Ln([[-40, 28], [-32, 54]], 9, C.white);
+  },
+  solar() {
+    Ci(66, -70, 20, C.yellow, 7);
+    Po([[-72, -30], [72, -30], [94, 50], [-94, 50]], C.cyan, 9); Ln([[-24, -30], [-31, 50]], 5, C.white); Ln([[24, -30], [31, 50]], 5, C.white); Ln([[-83, 10], [83, 10]], 5, C.white);
+    Ln([[0, 50], [0, 88]], 10); Ln([[-36, 92], [36, 92]], 10);
+  },
 };
 export const ICON_NAMES = Object.keys(ICONS);
 // words the writer may use instead of an exact icon name
-const ALIAS = { man: 'person', woman: 'person', minister: 'person', ceo: 'person', expert: 'person', scientist: 'person', leader: 'person', player: 'person', money: 'coin', dollar: 'coin', cash: 'coin', price: 'coin', inr: 'rupee', stock: 'chart_up', stocks: 'chart_up', growth: 'chart_up', rise: 'chart_up', up: 'chart_up', fall: 'chart_down', drop: 'chart_down', down: 'chart_down', crash: 'chart_down', mobile: 'phone', smartphone: 'phone', home: 'house', flame: 'fire', hot: 'fire', love: 'heart', health: 'heart', power: 'bolt', energy: 'bolt', electric: 'bolt', time: 'clock', deadline: 'clock', security: 'shield', safety: 'shield', science: 'flask', lab: 'flask', idea: 'bulb', innovation: 'bulb', win: 'star', fan: 'people', crowd: 'people', public: 'people', team: 'people', office: 'building', company: 'building', city: 'building', flight: 'plane', airline: 'plane', travel: 'plane', vehicle: 'car', ev: 'car', football: 'ball', soccer: 'ball', sport: 'ball', sports: 'ball', bat: 'cricket', rain: 'cloud', weather: 'cloud', storm: 'cloud', heat: 'sun', summer: 'sun', temperature: 'thermo', fever: 'thermo', headline: 'news', newspaper: 'news', report: 'news', alert: 'warning', danger: 'warning', risk: 'warning', password: 'lock', privacy: 'lock', ban: 'lock', charge: 'battery', photo: 'camera', video: 'camera', song: 'music', album: 'music', study: 'book', exam: 'book', school: 'book', award: 'trophy', prize: 'trophy', champion: 'trophy', yes: 'check', done: 'check', verified: 'check', why: 'question', mystery: 'question', unknown: 'question', mind: 'brain', ai: 'robot', bot: 'robot', tv: 'screen', movie: 'film', cinema: 'film', ott: 'screen', shopping: 'cart', sale: 'cart', buy: 'cart', medicine: 'capsule', drug: 'capsule', plant: 'leaf', nature: 'leaf', climate: 'leaf', tech: 'gear', settings: 'gear', podcast: 'mic', speech: 'mic', space: 'planet', nasa: 'planet', isro: 'rocket', launch: 'rocket', night: 'moon', processor: 'chip', semiconductor: 'chip', internet: 'wifi', network: 'wifi', mask_: 'mask', country: 'flag', nation: 'flag', rank: 'medal', gold: 'medal' };
+const ALIAS = { man: 'person', woman: 'person', minister: 'person', ceo: 'person', expert: 'person', scientist: 'person', leader: 'person', player: 'person', money: 'coin', dollar: 'coin', cash: 'coin', price: 'coin', inr: 'rupee', stock: 'chart_up', stocks: 'chart_up', growth: 'chart_up', rise: 'chart_up', up: 'chart_up', fall: 'chart_down', drop: 'chart_down', down: 'chart_down', crash: 'chart_down', mobile: 'phone', smartphone: 'phone', home: 'house', flame: 'fire', hot: 'fire', love: 'heart', health: 'heart', power: 'bolt', energy: 'bolt', electric: 'bolt', time: 'clock', deadline: 'clock', security: 'shield', safety: 'shield', science: 'flask', lab: 'flask', idea: 'bulb', innovation: 'bulb', win: 'star', fan: 'people', crowd: 'people', public: 'people', team: 'people', office: 'building', company: 'building', city: 'building', flight: 'plane', airline: 'plane', travel: 'plane', vehicle: 'car', ev: 'car', football: 'ball', soccer: 'ball', sport: 'ball', sports: 'ball', bat: 'cricket', rain: 'cloud', weather: 'cloud', storm: 'cloud', heat: 'sun', summer: 'sun', temperature: 'thermo', fever: 'thermo', headline: 'news', newspaper: 'news', report: 'news', alert: 'warning', danger: 'warning', risk: 'warning', password: 'lock', privacy: 'lock', ban: 'lock', charge: 'battery', photo: 'camera', video: 'camera', song: 'music', album: 'music', study: 'book', exam: 'book', school: 'book', award: 'trophy', prize: 'trophy', champion: 'trophy', yes: 'check', done: 'check', verified: 'check', why: 'question', mystery: 'question', unknown: 'question', mind: 'brain', ai: 'robot', bot: 'robot', tv: 'screen', movie: 'film', cinema: 'film', ott: 'screen', shopping: 'cart', sale: 'cart', buy: 'cart', medicine: 'capsule', drug: 'capsule', plant: 'leaf', nature: 'leaf', climate: 'leaf', tech: 'gear', settings: 'gear', podcast: 'mic', speech: 'mic', space: 'planet', nasa: 'planet', isro: 'rocket', launch: 'rocket', night: 'moon', processor: 'chip', semiconductor: 'chip', internet: 'wifi', network: 'wifi', mask_: 'mask', country: 'flag', nation: 'flag', rank: 'medal', gold: 'gold_bar', silver: 'gold_bar', bullion: 'gold_bar', jewellery: 'gold_bar', bank: 'bank', banking: 'bank', rbi: 'bank', loan: 'bank', interest: 'bank', emi: 'bank', tax: 'document', gst: 'document', policy: 'document', scheme: 'document', rule: 'document', rules: 'document', law_doc: 'document', form: 'document', budget: 'document', law: 'gavel', court: 'gavel', judge: 'gavel', judgment: 'gavel', verdict: 'gavel', college: 'graduation', university: 'graduation', students: 'graduation', education: 'graduation', doctor: 'hospital', clinic: 'hospital', healthcare: 'hospital', railway: 'train', railways: 'train', metro: 'train', petrol: 'fuel', diesel: 'fuel', oil: 'fuel', aadhaar: 'id_card', identity: 'id_card', id: 'id_card', card: 'id_card', location: 'map_pin', map: 'map_pin', place: 'map_pin', water: 'water_drop', renewable: 'solar', panel: 'solar', solar_power: 'solar' };
 export const iconName = (n) => { n = String(n || '').toLowerCase().trim().replace(/[\s-]+/g, '_'); return ICONS[n] ? n : ALIAS[n] || null; };
 
 export function icon(name, x, y, s = 1, a = 1, rot = 0) {
