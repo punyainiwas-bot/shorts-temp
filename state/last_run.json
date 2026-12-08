@@ -1,13 +1,23 @@
 {
- "date": "2026-12-07 14:08 UTC",
- "status": "upload failed",
- "topic": "India wants to be a chip powerhouse. What's standing in its way?",
- "title": "India's Chip Ambitions: What's the Hurdle?",
- "results": {},
- "errors": {
-  "youtube": "not configured (add the ZAPIER_HOOK_URL secret)",
-  "facebook": "not configured (missing META_PAGE_TOKEN)",
-  "instagram": "not configured (missing META_PAGE_TOKEN)"
+ "date": "2026-12-08 13:59 UTC",
+ "status": "published",
+ "topic": "Who is Trishaan Gupta? Meet the 3-year-old Faridabad boy who identified 63 celestial objects in just 60...",
+ "title": "3-Year-Old Trishaan Identifies 63 Celestial Objects",
+ "results": {
+  "youtube": {
+   "via": "zapier",
+   "note": "queued: it appears on the channel within a minute or two",
+   "url": ""
+  },
+  "facebook": {
+   "id": "6b1813e079d666e69a6d0be5",
+   "url": ""
+  },
+  "instagram": {
+   "id": "6b1813ebb560f0d30db83153",
+   "url": ""
+  }
  },
- "duration": 37.0
+ "errors": {},
+ "duration": 30.3
 }
