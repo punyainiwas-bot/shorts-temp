@@ -19,7 +19,7 @@
   {
    "check": "Buffer test draft",
    "ok": false,
-   "detail": "Buffer refused the video link (400): {\"error\":\"Expected \\\"organizationId\\\" in the Upload-Metadata header.\"}"
+   "detail": "Buffer would not create the post: Notification scheduling is not supported for facebook channels. Use automatic scheduling instead."
   },
   {
    "check": "ffmpeg",
