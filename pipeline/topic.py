@@ -224,6 +224,13 @@ def headline(c):
     return (c['news'][0]['title'] if c['news'] else c['title']).rsplit(' - ', 1)[0].strip()
 
 
+def learned():
+    """what our own audience watched lately (from state/stats.json): a hint for the ranking, importance still comes first"""
+    from common import STATE, jload
+    h = (jload(STATE / 'stats.json', {}) or {}).get('lessons', '')
+    return f'What our audience watched lately (only a hint about taste; public importance still comes first): {h}\n\n' if h else ''
+
+
 def rank_with_llm(cands):
     if not llm.up():
         return list(range(len(cands)))
@@ -234,7 +241,7 @@ def rank_with_llm(cands):
                      'new government rules and schemes, court rulings that change citizens\' rights, health, education, consumer safety and scams) or is a major technology, AI or science development, '
                      'and it can be explained with clear facts in 45 seconds. Stories about India come first, world news only if it clearly affects India. '
                      'Skip sports scores, celebrity gossip, party politics and campaigning, crime and tragedies.\n'
-                     f'{lines}\n\nReturn JSON: {{"picks": [numbers, best first]}}', temperature=0.1, num_predict=80)
+                     f'{lines}\n\n{learned()}Return JSON: {{"picks": [numbers, best first]}}', temperature=0.1, num_predict=80)
         order = [int(i) for i in r.get('picks', []) if str(i).isdigit() and 0 <= int(i) < len(cands)]
         return list(dict.fromkeys(order)) + [i for i in range(len(cands)) if i not in order]
     except Exception as e:

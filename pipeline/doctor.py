@@ -67,6 +67,12 @@ def check():
                 add('Facebook token lifetime', exp == 0, 'never expires' if exp == 0 else 'expires ' + time.strftime('%Y-%m-%d', time.gmtime(exp)) + ' (make a never-expiring Page token, see SETUP.md step 6)')
         except Exception as e:
             add('Facebook login', False, str(e)[:300]); add('Instagram login', False, 'could not check')
+    try:
+        import stats as ST
+        st = ST.refresh()
+        add('Learning from YouTube views', True, f'{len(st["videos"])} videos, {sum(v["views"] for v in st["videos"])} views in total')
+    except Exception as e:
+        add('Learning from YouTube views', False, str(e)[:300])
     # tools
     for cmd in (['ffmpeg', '-version'], ['node', '--version']):
         try:
@@ -77,7 +83,7 @@ def check():
         add(cmd[0], ok, 'installed' if ok else 'missing')
     STATE.mkdir(exist_ok=True)
     jsave(STATE / 'doctor.json', {'when': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'report': rep})
-    bad = [r for r in rep if not r['ok'] and r['check'] not in ('ffmpeg',) and 'playlist' not in r['check'] and 'audit' not in r['check']]   # ffmpeg is installed by the daily job itself
+    bad = [r for r in rep if not r['ok'] and r['check'] not in ('ffmpeg', 'Learning from YouTube views') and 'playlist' not in r['check'] and 'audit' not in r['check']]   # ffmpeg is installed by the daily job itself
     print('\nALL GOOD: the daily short can post to every platform.' if not bad else f'\n{len(bad)} thing(s) to fix: ' + '; '.join(r['check'] for r in bad))
     return 0 if not bad else 1
 

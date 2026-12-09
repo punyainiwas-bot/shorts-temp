@@ -78,6 +78,10 @@ jobs:
             echo "OLLAMA_MODEL=qwen2.5:7b-instruct" >> "$GITHUB_ENV"; ollama pull qwen2.5:7b-instruct
           fi
 
+      - name: Learn from the channel's results (views per video)
+        continue-on-error: true
+        run: python pipeline/stats.py
+
       - name: Make and post today's short
         id: run
         run: python pipeline/run.py ${{ inputs.dry && '--dry' || '' }}
