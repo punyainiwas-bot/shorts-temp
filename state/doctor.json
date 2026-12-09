@@ -1,5 +1,5 @@
 {
- "when": "2026-12-08 09:58 UTC",
+ "when": "2026-12-09 02:31 UTC",
  "report": [
   {
    "check": "YouTube (Zapier bridge)",
@@ -19,12 +19,17 @@
   {
    "check": "Buffer test draft (facebook)",
    "ok": true,
-   "detail": "draft 6b17d4d9bd0c3ba47c0dd9a4 saved (you can delete it in Buffer)"
+   "detail": "draft 6b18bd85e1411cd08769a34c saved (you can delete it in Buffer)"
   },
   {
    "check": "Buffer test draft (instagram)",
    "ok": true,
-   "detail": "draft 6b17d4d94f35e057210a76c8 saved (you can delete it in Buffer)"
+   "detail": "draft 6b18bd8694ff621856309e77 saved (you can delete it in Buffer)"
+  },
+  {
+   "check": "Learning from YouTube views",
+   "ok": true,
+   "detail": "15 videos, 4370 views in total"
   },
   {
    "check": "ffmpeg",
