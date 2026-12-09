@@ -1,5 +1,5 @@
 {
- "when": "2026-12-09 03:07 UTC",
+ "when": "2026-12-09 03:09 UTC",
  "report": [
   {
    "check": "YouTube (Zapier bridge)",
@@ -19,12 +19,12 @@
   {
    "check": "Learning from YouTube views",
    "ok": true,
-   "detail": "15 videos, 4371 views in total"
+   "detail": "15 videos, 4370 views in total"
   },
   {
    "check": "YouTube comment replies",
    "ok": true,
-   "detail": "signed in as channel \"LearnWithAnshh\""
+   "detail": "signed in as channel \"LearnWithAnshh\" (UCer0pkVxcRi_fd0il9mrLNQ)"
   },
   {
    "check": "ffmpeg",
