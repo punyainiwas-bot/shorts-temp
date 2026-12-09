@@ -76,7 +76,13 @@ def check():
     if env('YT_COMMENT_TOKEN'):
         try:
             import comments as CM
-            add('YouTube comment replies', True, f'signed in as channel "{CM.check()[1]}"')
+            ccid, cname = CM.check()
+            try:
+                scid, sname = st['channel_id'], st.get('channel_title', '')
+            except Exception:
+                scid, sname = '', ''
+            same = (not scid) or scid == ccid
+            add('YouTube comment replies', same, f'signed in as channel "{cname}" ({ccid})' + ('' if same else f'; BUT the videos are on channel "{sname}" ({scid}): sign in again and pick that channel'))
         except Exception as e:
             add('YouTube comment replies', False, str(e)[:300])
     else:

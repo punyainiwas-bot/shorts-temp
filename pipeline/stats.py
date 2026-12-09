@@ -32,7 +32,8 @@ def refresh():
     if not r.ok:
         raise RuntimeError(f'YouTube feed answered HTTP {r.status_code}')
     now, vids = datetime.now(timezone.utc), []
-    for e in ET.fromstring(r.content).findall('a:entry', NS):
+    root = ET.fromstring(r.content)
+    for e in root.findall('a:entry', NS):
         vid = e.findtext('yt:videoId', '', NS)
         pub = datetime.fromisoformat(e.findtext('a:published', '', NS).replace('Z', '+00:00'))
         st = e.find('m:group/m:community/m:statistics', NS)
@@ -41,7 +42,7 @@ def refresh():
         vids.append({'id': vid, 'title': e.findtext('a:title', '', NS), 'published': pub.strftime('%Y-%m-%d'), 'views': views, 'age_days': round(age, 1), 'views_per_day': round(views / age, 1)})
     snap = old.get('history', [])
     snap.append({'when': now.strftime('%Y-%m-%d %H:%M'), 'videos': len(vids), 'views': sum(v['views'] for v in vids)})
-    out = {'when': now.strftime('%Y-%m-%d %H:%M UTC'), 'channel_id': cid, 'videos': vids, 'history': snap[-60:], 'lessons': lessons(vids)}
+    out = {'when': now.strftime('%Y-%m-%d %H:%M UTC'), 'channel_id': cid, 'channel_title': root.findtext('a:title', '', NS), 'videos': vids, 'history': snap[-60:], 'lessons': lessons(vids)}
     jsave(STATE / 'stats.json', out)
     log(f'stats: {len(vids)} videos, {sum(v["views"] for v in vids)} views in total')
     return out
