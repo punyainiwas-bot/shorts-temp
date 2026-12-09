@@ -1,5 +1,5 @@
 {
- "when": "2026-12-09 02:31 UTC",
+ "when": "2026-12-09 03:07 UTC",
  "report": [
   {
    "check": "YouTube (Zapier bridge)",
@@ -17,19 +17,14 @@
    "detail": "channel \"learnfromanshh\" connected"
   },
   {
-   "check": "Buffer test draft (facebook)",
-   "ok": true,
-   "detail": "draft 6b18bd85e1411cd08769a34c saved (you can delete it in Buffer)"
-  },
-  {
-   "check": "Buffer test draft (instagram)",
-   "ok": true,
-   "detail": "draft 6b18bd8694ff621856309e77 saved (you can delete it in Buffer)"
-  },
-  {
    "check": "Learning from YouTube views",
    "ok": true,
-   "detail": "15 videos, 4370 views in total"
+   "detail": "15 videos, 4371 views in total"
+  },
+  {
+   "check": "YouTube comment replies",
+   "ok": true,
+   "detail": "signed in as channel \"LearnWithAnshh\""
   },
   {
    "check": "ffmpeg",
