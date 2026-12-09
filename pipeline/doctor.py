@@ -73,6 +73,14 @@ def check():
         add('Learning from YouTube views', True, f'{len(st["videos"])} videos, {sum(v["views"] for v in st["videos"])} views in total')
     except Exception as e:
         add('Learning from YouTube views', False, str(e)[:300])
+    if env('YT_COMMENT_TOKEN'):
+        try:
+            import comments as CM
+            add('YouTube comment replies', True, f'signed in as channel "{CM.check()[1]}"')
+        except Exception as e:
+            add('YouTube comment replies', False, str(e)[:300])
+    else:
+        add('YouTube comment replies', False, 'not set up yet (secrets GCP_CLIENT_ID, GCP_CLIENT_SECRET, YT_COMMENT_TOKEN)')
     # tools
     for cmd in (['ffmpeg', '-version'], ['node', '--version']):
         try:
@@ -83,7 +91,7 @@ def check():
         add(cmd[0], ok, 'installed' if ok else 'missing')
     STATE.mkdir(exist_ok=True)
     jsave(STATE / 'doctor.json', {'when': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'report': rep})
-    bad = [r for r in rep if not r['ok'] and r['check'] not in ('ffmpeg', 'Learning from YouTube views') and 'playlist' not in r['check'] and 'audit' not in r['check']]   # ffmpeg is installed by the daily job itself
+    bad = [r for r in rep if not r['ok'] and r['check'] not in ('ffmpeg', 'Learning from YouTube views', 'YouTube comment replies') and 'playlist' not in r['check'] and 'audit' not in r['check']]   # ffmpeg is installed by the daily job itself
     print('\nALL GOOD: the daily short can post to every platform.' if not bad else f'\n{len(bad)} thing(s) to fix: ' + '; '.join(r['check'] for r in bad))
     return 0 if not bad else 1
 
