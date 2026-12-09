@@ -1,0 +1,38 @@
+name: Channel growth setup
+
+# Updates the YouTube channel description and keywords (free). Runs when ci/growth.txt changes, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ci/growth.txt'
+
+permissions:
+  contents: write
+
+jobs:
+  growth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GCP_CLIENT_ID: ${{ secrets.GCP_CLIENT_ID }}
+      GCP_CLIENT_SECRET: ${{ secrets.GCP_CLIENT_SECRET }}
+      YT_COMMENT_TOKEN: ${{ secrets.YT_COMMENT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: Update the channel page
+        run: python pipeline/growth.py
+      - name: Save the report
+        if: always()
+        run: |
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git add state/growth.json
+          git diff --cached --quiet || git commit -m "Channel growth setup"
+          git pull --rebase origin main || true
+          git push origin HEAD:main || true

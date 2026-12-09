@@ -79,6 +79,40 @@ def make_reply(text, vtitle, vdesc, recent):
     return None
 
 
+def seed_questions(tok, cid, done, max_new=2):
+    """the channel itself adds one friendly question as the first comment on each recent video that has none (starts conversations)"""
+    st = jload(STATE / 'stats.json', {}) or {}
+    n = 0
+    for v in st.get('videos', [])[:4]:
+        key = 'seed:' + v['id']
+        if key in done or n >= max_new or v.get('age_days', 99) > 4:
+            continue
+        try:
+            th = get(tok, 'commentThreads', part='snippet', videoId=v['id'], maxResults=50, order='time')
+        except Exception as e:
+            done[key] = {'skipped': str(e)[:80]}; continue
+        if any((t['snippet']['topLevelComment']['snippet'].get('authorChannelId') or {}).get('value') == cid for t in th.get('items', [])):
+            done[key] = {'already': True}; continue
+        try:
+            r = llm.chat('You run the news-explainer channel LearnfromAnshh. You write ONE friendly first comment that starts a conversation under a new video.',
+                         f'VIDEO TITLE: {v["title"]}\n\nWrite a single short question (at most 140 characters, at most one emoji) that invites viewers to share their own view or experience about this topic. '
+                         'Neutral: no politics or parties, no opinions, no new facts, no begging for likes, subscribes or shares. English. Return JSON {"q": "..."}', temperature=0.7, num_predict=120)
+        except Exception:
+            continue
+        q = str(r.get('q', '')).strip().strip('"')
+        if len(q) < 12 or len(q) > 160 or SPAM.search(q) or RUDE.search(q):
+            continue
+        resp = requests.post(f'{API}/commentThreads', params={'part': 'snippet'}, headers={'Authorization': f'Bearer {tok}'}, timeout=30,
+                             json={'snippet': {'videoId': v['id'], 'topLevelComment': {'snippet': {'textOriginal': q}}}})
+        if resp.ok:
+            done[key] = {'question': q, 'when': time.strftime('%Y-%m-%d')}; n += 1
+            log(f'comments: posted a first-comment question on "{v["title"][:50]}": {q}')
+        else:
+            done[key] = {'skipped': f'{resp.status_code}'}
+            log(f'comments: first comment refused ({resp.status_code}): {resp.text[:150]}')
+    return n
+
+
 def run():
     tok = token()
     cid, name = own_channel(tok)
@@ -122,6 +156,10 @@ def run():
         done[cid_] = {'reply': rep, 'when': time.strftime('%Y-%m-%d')}; recent.append(rep); sent += 1
         log(f'comments: replied to "{text[:50]}" -> "{rep}"')
         time.sleep(4)
+    try:
+        seed_questions(tok, cid, done)
+    except Exception as e:
+        log('first-comment step skipped:', repr(e)[:150])
     keep = dict(list(done.items())[-500:])
     jsave(STATE / 'comments.json', {'when': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'replied_last_run': sent, 'skipped_last_run': skipped, 'done': keep, 'recent': recent[-40:]})
     log(f'comments: {sent} replies sent, {skipped} skipped')
