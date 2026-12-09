@@ -40,7 +40,7 @@ def check():
             for need in ('facebook', 'instagram'):
                 c = chans.get(need)
                 add(f'{need.title()} (Buffer)', bool(c), f'channel "{c.get("name")}" connected' if c else f'no {need.title()} channel in Buffer: connect it at publish.buffer.com')
-            if os.environ.get('DEEP') and chans:       # saves a DRAFT (never published) to prove the upload and the post call work
+            if os.environ.get('DEEP') and 'deep' in open('ci/doctor.txt').read().lower() and chans:       # saves a DRAFT (never published) to prove the upload and the post call work
                 try:
                     aid = B.upload(env('BUFFER_API_KEY'), 'https://raw.githubusercontent.com/punyainiwas-bot/shorts-temp/main/ci/test.mp4', next(iter(chans.values()))['org'], 'test.mp4')
                     for need, c in chans.items():
