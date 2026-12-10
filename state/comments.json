@@ -1,5 +1,5 @@
 {
- "when": "2026-12-09 15:08 UTC",
+ "when": "2026-12-10 14:57 UTC",
  "replied_last_run": 0,
  "skipped_last_run": 0,
  "done": {
@@ -10,6 +10,10 @@
   "seed:16uOiEICIrs": {
    "question": "What do you think about using AI to predict heart attacks years in advance? 🤔",
    "when": "2026-12-09"
+  },
+  "seed:DyrFup736UI": {
+   "question": "Have you ever witnessed a meteor shower before? Share your experience! 🌠",
+   "when": "2026-12-10"
   }
  },
  "recent": []

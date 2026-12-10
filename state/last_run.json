@@ -1,7 +1,23 @@
 {
- "date": "2026-12-09 14:39 UTC",
- "status": "render failed",
- "topic": "Gold prices near ₹1.30 lakh, silver at ₹1.58 lakh: Bullion could rally tonight despite US Fed rate hike, expert says",
- "title": "Gold and Silver Prices Update: Near ₹1.30 Lakh and ₹1.58 Lakh",
- "error": "video length 72.4s is outside 18-59 s (Shorts limit)"
+ "date": "2026-12-10 14:44 UTC",
+ "status": "published",
+ "topic": "ChatGPT spots man is having stroke in chat about tech support",
+ "title": "ChatGPT Saves Man from Stroke",
+ "results": {
+  "youtube": {
+   "via": "zapier",
+   "note": "queued: it appears on the channel within a minute or two",
+   "url": ""
+  },
+  "facebook": {
+   "id": "6b1abd642164b5a3660a6237",
+   "url": ""
+  },
+  "instagram": {
+   "id": "6b1abd6f2164b5a3660a6328",
+   "url": ""
+  }
+ },
+ "errors": {},
+ "duration": 46.8
 }
