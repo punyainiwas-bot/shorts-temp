@@ -14,7 +14,7 @@ import argparse, json, re, subprocess
 from difflib import SequenceMatcher
 from pathlib import Path
 
-norm = lambda w: re.sub(r'[^a-z0-9]+', '', w.lower())
+norm = lambda w: re.sub(r'[^a-z0-9\u0900-\u097F]+', '', w.lower())
 
 
 def align(script_words, heard, t0, t1):
@@ -54,6 +54,8 @@ def inline_fallback(P, S):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('project'); ap.add_argument('--audio'); a = ap.parse_args()
     P = Path(a.project); S = json.loads((P / 'script.json').read_text())
+    if S.get('lang') == 'hi' and not a.audio:      # Whisper small.en only knows English: Hindi words are spread inside the exact line times
+        return inline_fallback(P, S)
     try:
         from faster_whisper import WhisperModel
         model = WhisperModel('small.en', device='cpu', compute_type='int8')

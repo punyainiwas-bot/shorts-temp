@@ -10,7 +10,7 @@ import { icon, iconName } from './core/icons.js';
 import { anshhu, pose } from './core/anshhu.js';
 
 const INK = C.ink, GREY = '#C9C2B5';
-const norm = (w) => String(w).toLowerCase().replace(/[^a-z0-9₹$%]+/g, '');
+const norm = (w) => String(w).toLowerCase().replace(/[^\p{L}\p{M}\p{N}₹$%]+/gu, '');
 const up = (s) => String(s ?? '').toUpperCase().replace(/\s+/g, ' ').trim();
 
 // ───────────── drawing helpers ─────────────
@@ -26,7 +26,7 @@ function at(x, y, k, f, rot = 0) { if (k <= 0) return; ctx.save(); ctx.translate
 
 /** greedy word wrap at a font size → lines */
 function wrap(words, size, maxW) {
-  ctx.font = `900 ${size}px Inter`; ctx.letterSpacing = '0px';
+  ctx.font = `900 ${size}px Inter, "Noto Sans Devanagari", sans-serif`; ctx.letterSpacing = '0px';
   const out = []; let cur = '';
   for (const w of words) { const t = cur ? cur + ' ' + w : w; if (cur && ctx.measureText(t).width > maxW) { out.push(cur); cur = w; } else cur = t; }
   if (cur) out.push(cur); return out;
@@ -35,7 +35,7 @@ function wrap(words, size, maxW) {
 function fit(text, maxW, maxH, sizes = [130, 112, 100, 90, 80, 72, 64, 56, 50, 44, 38, 34], maxLines = 3, lh = 1.12) {
   const words = up(text).split(' ').filter(Boolean);
   for (const size of sizes) {
-    const lines = wrap(words, size, maxW); ctx.font = `900 ${size}px Inter`;
+    const lines = wrap(words, size, maxW); ctx.font = `900 ${size}px Inter, "Noto Sans Devanagari", sans-serif`;
     if (lines.length <= maxLines && lines.length * size * lh <= maxH && lines.every((l) => ctx.measureText(l).width <= maxW)) return { lines, size, lh };
   }
   const size = sizes[sizes.length - 1]; return { lines: wrap(words, size, maxW).slice(0, maxLines), size, lh };
@@ -43,7 +43,7 @@ function fit(text, maxW, maxH, sizes = [130, 112, 100, 90, 80, 72, 64, 56, 50, 4
 /** draw fitted lines centred on (cx, cy); words in `hi` are drawn in the highlight colour */
 function drawFit(f, cx, cy, col, hiCol, hi = '', outline = false) {
   const hs = new Set(String(hi || '').split(/\s+/).map(norm).filter(Boolean));
-  ctx.font = `900 ${f.size}px Inter`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.font = `900 ${f.size}px Inter, "Noto Sans Devanagari", sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
   const sp = ctx.measureText(' ').width, h = f.lines.length * f.size * f.lh;
   f.lines.forEach((ln, li) => {
     const ws = ln.split(' '), wid = ws.map((w) => ctx.measureText(w).width), tot = wid.reduce((a, b) => a + b, 0) + sp * (ws.length - 1);
@@ -58,15 +58,15 @@ const boardCard = (x, y, w, h) => { rr(x - w / 2, y - h / 2, w, h, 44); ctx.fill
 const paperCard = (x, y, w, h, fill = C.white) => { rr(x - w / 2, y - h / 2, w, h, 36); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke(); };
 /** a pill sized to fit maxW */
 function fitPill(text, x, y, maxSize, maxW, bg, fg, k) {
-  text = up(text); let size = maxSize; ctx.font = `900 ${size}px Inter`; ctx.letterSpacing = '2px';
-  while (size > 26 && ctx.measureText(text).width + size * 1.1 > maxW) { size -= 2; ctx.font = `900 ${size}px Inter`; }
+  text = up(text); let size = maxSize; ctx.font = `900 ${size}px Inter, "Noto Sans Devanagari", sans-serif`; ctx.letterSpacing = '2px';
+  while (size > 26 && ctx.measureText(text).width + size * 1.1 > maxW) { size -= 2; ctx.font = `900 ${size}px Inter, "Noto Sans Devanagari", sans-serif`; }
   ctx.letterSpacing = '0px'; K.pill(text, x, y, size, bg, fg, k);
 }
 function stamp(text, x, y, size, rot, bg, k) {
   if (k <= 0) return;
   const sc = lerp(2.3, 1, eo(clamp(k * 1.4)));
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc); ctx.globalAlpha = clamp(k * 5);
-  ctx.font = `900 ${size}px Inter`; ctx.letterSpacing = '2px'; const w = ctx.measureText(text).width + size * 0.9, h = size * 1.5;
+  ctx.font = `900 ${size}px Inter, "Noto Sans Devanagari", sans-serif`; ctx.letterSpacing = '2px'; const w = ctx.measureText(text).width + size * 0.9, h = size * 1.5;
   rr(-w / 2, -h / 2, w, h, size * 0.3); ctx.fillStyle = bg; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
   ctx.fillStyle = bg === C.yellow ? INK : C.white; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, size * 0.04); ctx.letterSpacing = '0px'; ctx.restore();
 }
@@ -84,7 +84,7 @@ const SCENES = {
   /** one huge number or word. { value, label, hi, icon } */
   stat(S, o) {
     const k = pop(S.lt, S.key, 0.35); let size = 340; const v = up(o.value);
-    ctx.font = `900 ${size}px Inter`; while (size > 90 && ctx.measureText(v).width > 880) { size -= 10; ctx.font = `900 ${size}px Inter`; }
+    ctx.font = `900 ${size}px Inter, "Noto Sans Devanagari", sans-serif`; while (size > 90 && ctx.measureText(v).width > 880) { size -= 10; ctx.font = `900 ${size}px Inter, "Noto Sans Devanagari", sans-serif`; }
     bigText(v, 540, 455 + Math.sin(S.t * 5) * 4, size, C.yellow, 0, k);
     fitPill(o.label, 540, 665, 76, 960, C.red, C.white, pop(S.lt, S.key + 0.25, 0.3));
     lowIcon(S, o, pop(S.lt, S.key + 0.35, 0.4));
@@ -102,7 +102,7 @@ const SCENES = {
       });
     });
     const vk = pop(S.lt, S.key * 0.4 + 0.25, 0.3);
-    at(540, 507, vk, () => { circle(0, 0, 54, C.red); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke(); ctx.font = '900 46px Inter'; ctx.fillStyle = C.white; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('VS', 0, 3); });
+    at(540, 507, vk, () => { circle(0, 0, 54, C.red); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke(); ctx.font = '900 46px Inter, "Noto Sans Devanagari", sans-serif'; ctx.fillStyle = C.white; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('VS', 0, 3); });
   },
   /** 2-3 stacked points. { items:[..], icon } */
   list(S, o) {
@@ -111,7 +111,7 @@ const SCENES = {
       const kk = pop(S.lt, 0.12 + k * Math.min(0.9, S.d * 0.22), 0.3), y = 366 + k * 142;
       at(540, y, kk, () => {
         paperCard(0, 0, 940, 124); circle(-400, 0, 38, k === n - 1 ? C.red : C.yellow); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke();
-        ctx.font = '900 40px Inter'; ctx.fillStyle = k === n - 1 ? C.white : INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(k + 1), -400, 3);
+        ctx.font = '900 40px Inter, "Noto Sans Devanagari", sans-serif'; ctx.fillStyle = k === n - 1 ? C.white : INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(k + 1), -400, 3);
         const f = fit(it, 780, 108, [64, 58, 52, 46, 42, 38, 34], 2, 1.05); drawFit(f, 50, 0, INK, C.red, '');
       });
     });
@@ -161,7 +161,7 @@ const SCENES = {
       const x = 100 + slot * (k + 0.5), g = eo(seg(S.lt, 0.15 + k * 0.18, 0.15 + k * 0.18 + 0.5)), hgt = Math.max(14, 250 * (+b.value || 0) / mx) * g;
       rr(x - bw / 2, base - hgt, bw, hgt, 14); ctx.fillStyle = k === hiIdx ? C.yellow : C.cyan; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke();
       if (g > 0.6) { const vs = String(b.display ?? (b.value + (o.unit || ''))); fitPill(vs, x, base - hgt - 36, 38, slot * 0.98, k === hiIdx ? C.red : INK, C.white, eob(seg(g, 0.6, 1))); }
-      ctx.font = '900 34px Inter'; const f = fit(b.label, slot - 14, 80, [34, 30, 26], 2, 1.05); drawFit(f, x, base + 34, INK, INK, '');
+      ctx.font = '900 34px Inter, "Noto Sans Devanagari", sans-serif'; const f = fit(b.label, slot - 14, 80, [34, 30, 26], 2, 1.05); drawFit(f, x, base + 34, INK, INK, '');
     });
   },
   /** a big question mark. { q, icon } */

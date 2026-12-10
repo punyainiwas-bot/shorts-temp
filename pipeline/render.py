@@ -26,6 +26,13 @@ def render(script, name='short'):
     jsave(proj / 'script.json', script)
     py = sys.executable
     sh([py, HERE / 'voice.py', '.'], proj)
+    d0 = json.loads((proj / 'data/lines.json').read_text())['duration']
+    sp = float(script.get('speed', 1.0))
+    if d0 > 58.0 and sp < 1.4:
+        script = dict(script); script['speed'] = min(1.4, round(sp * d0 / 56.0, 2))
+        log(f'narration is {d0:.1f}s, too long for a Short: speaking faster (x{sp} -> x{script["speed"]})')
+        jsave(proj / 'script.json', script)
+        sh([py, HERE / 'voice.py', '.'], proj)
     try:
         sh([py, HERE / 'words.py', '.'], proj)
     except Exception as e:    # Whisper is only a nicety: voice.py already knows the exact line times

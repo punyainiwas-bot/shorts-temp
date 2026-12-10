@@ -287,3 +287,19 @@ def publish(video, cover, meta, dry=False):
                 time.sleep(max(0, 120 - (time.time() - t_zap)))
             host.down()
     return res, errs
+
+
+def publish_social(video, cover, meta, delay_s=0):
+    """Facebook Page + Instagram Reel through Buffer only (no YouTube, so no Zapier tasks): used for the Hindi version"""
+    if not env('BUFFER_API_KEY') or env('META_PAGE_TOKEN'):
+        msg = 'Buffer is not configured'; return {}, {'facebook': msg, 'instagram': msg}
+    host = Host([(video, 'short.mp4'), (cover, 'cover.jpg')])
+    try:
+        urls = host.up()
+        import buffer as buffer_mod
+        return buffer_mod.publish(urls['short.mp4'], meta, delay_s=delay_s)
+    except Exception as e:
+        return {}, {'facebook': str(e)[:300], 'instagram': str(e)[:300]}
+    finally:
+        if host.dir:
+            host.down()

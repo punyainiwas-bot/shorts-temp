@@ -57,8 +57,8 @@ export function calendar(x, y, s, big, small, rot = 0) {
   rr(-300, -340, 600, 170, [46, 46, 0, 0]); ctx.fillStyle = C.red; ctx.fill(); ctx.lineWidth = 10; ctx.stroke();
   for (const bx of [-150, 150]) { rr(bx - 18, -390, 36, 100, 18); ctx.fillStyle = C.ink; ctx.fill(); }
   ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-  ctx.font = '900 330px Inter'; ctx.fillText(big, 0, 170);
-  ctx.font = '900 92px Inter'; ctx.letterSpacing = '4px'; ctx.fillText(small, 0, 285); ctx.letterSpacing = '0px';
+  ctx.font = '900 330px Inter, "Noto Sans Devanagari", sans-serif'; ctx.fillText(big, 0, 170);
+  ctx.font = '900 92px Inter, "Noto Sans Devanagari", sans-serif'; ctx.letterSpacing = '4px'; ctx.fillText(small, 0, 285); ctx.letterSpacing = '0px';
   ctx.restore();
 }
 
@@ -67,7 +67,7 @@ export function calendar(x, y, s, big, small, rot = 0) {
 export function pill(text, x, y, size, bg = C.ink, fg = C.white, sc = 1) {
   if (sc <= 0) return;
   ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
-  ctx.font = `900 ${size}px Inter`; ctx.letterSpacing = '2px';
+  ctx.font = `900 ${size}px Inter, "Noto Sans Devanagari", sans-serif`; ctx.letterSpacing = '2px';
   const w = ctx.measureText(text).width + size * 1.1, h = size * 1.6;
   rr(-w / 2, -h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill();
   ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, size * 0.05);

@@ -197,10 +197,13 @@ def validate(raw, topic):
     if not isinstance(raw.get('title'), str) or len(raw['title']) < 12:
         errs.append('title must be 12-95 characters')
     for i, ln in enumerate(lines, 1):
-        if not (4 <= len(ln['text'].split()) <= 30):
-            errs.append(f'line {i}: spoken text must be 5-24 words')
+        if not (4 <= len(ln['text'].split()) <= 20):
+            errs.append(f'line {i}: spoken text must be 5-18 words')
         if POL.search(ln['text']):
             errs.append(f'line {i}: do not name politicians or parties; say "the government" or "officials"')
+    total = sum(len(ln['text'].split()) for ln in lines)
+    if total > 118:
+        errs.append(f'too long: {total} words in total, the video must stay under 60 seconds, so use at most 110 words (8 lines of about 13 words): shorten every line')
     ws = [set(re.findall(r'[a-z]{3,}', ln['text'].lower())) for ln in lines]
     for i in range(len(ws)):
         for j in range(i + 1, len(ws)):

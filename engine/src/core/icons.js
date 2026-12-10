@@ -9,7 +9,7 @@ const Ci = (x, y, r, fill, lw) => { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); f
 const El = (x, y, rx, ry, fill, lw, rot = 0) => { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, rot, 0, TAU); fs(fill, lw); };
 const Po = (pts, fill, lw) => { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); fs(fill, lw); };
 const Ln = (pts, w = 8, col = INK) => line(pts, col, w);
-const txt = (t, x, y, size, col = INK) => { ctx.font = `900 ${size}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = col; ctx.fillText(t, x, y + size * 0.04); };
+const txt = (t, x, y, size, col = INK) => { ctx.font = `900 ${size}px Inter, "Noto Sans Devanagari", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = col; ctx.fillText(t, x, y + size * 0.04); };
 const star = (cx, cy, r, ri, n = 5, rot = -Math.PI / 2) => { const p = []; for (let i = 0; i < n * 2; i++) { const a = rot + (i * Math.PI) / n, rr_ = i % 2 ? ri : r; p.push([cx + Math.cos(a) * rr_, cy + Math.sin(a) * rr_]); } return p; };
 
 const ICONS = {

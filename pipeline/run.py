@@ -19,11 +19,12 @@ def main():
     rec = {'date': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'status': 'started'}
     jsave(STATE / 'last_run.json', rec)
     code = 0
+    rendered = None
     try:
         if a.script:
             script = jload(a.script); topic = {'topic': script.get('topic', script.get('title', 'test')), 'articles': []}
         else:
-            script, topic, tried = None, None, []
+            script, topic, tried, rendered, rerr = None, None, [], None, ''
             for k in range(3):
                 topic = topic_mod.pick(skip=tried)
                 if not topic:
@@ -31,15 +32,23 @@ def main():
                 tried.append(topic['topic']); jsave(WORK / 'topic.json', topic)
                 script = write_mod.write(topic)
                 if script:
-                    break
+                    jsave(WORK / 'script.json', script)
+                    try:
+                        rendered = render_mod.render(script)
+                        break
+                    except Exception as e:
+                        rerr = str(e)[-1500:]; log(f'topic "{topic["topic"]}" could not be rendered ({rerr[-160:]}); trying another'); script = None; continue
                 log(f'topic "{topic["topic"]}" gave no safe script; trying another')
             if code == 0 and not script:
-                rec.update(status='no script passed the fact checks', tried=tried); code = 3
+                if rerr:
+                    rec.update(status='render failed', error=rerr, tried=tried); code = 4
+                else:
+                    rec.update(status='no script passed the fact checks', tried=tried); code = 3
         if code == 0:
             jsave(WORK / 'script.json', script)
             rec.update(topic=topic['topic'], title=script['title'])
             try:
-                video, cover, dur = render_mod.render(script)
+                video, cover, dur = rendered or render_mod.render(script)
             except Exception as e:
                 rec.update(status='render failed', error=str(e)[-1500:]); code = 4; raise
             out = ROOT / 'out'; out.mkdir(exist_ok=True)
