@@ -23,7 +23,7 @@ HARD RULES
 - Use ONLY facts that are written in the ARTICLES. Never invent or "round up" numbers, names, dates, places or quotes. If you are not sure, leave it out.
 - Keep facts, official claims, allegations, analysis and predictions apart. If something is a claim, a plan, a rumour, a forecast or not yet confirmed, say so ("says", "claims", "reportedly", "plans to", "is expected to", "might"). Say who said it when the articles name them.
 - Always credit the source out loud. Line 2 must start with "According to <source name>," or "As per <source name>," using a source name exactly as written in the ARTICLE headings (for example BBC, The Hindu, Mint). When the articles say an official body, company or report is the origin of a fact or number, say so ("according to the RBI", "the company says"). Never state a claim as certain fact when it is only reported.
-- Explain WHY IT MATTERS: what changes for ordinary people in India (money, prices, jobs, health, rights, daily life), who benefits, who may lose, and what is still unknown. Only from the articles; if they do not say, do not guess.
+- Explain WHY IT MATTERS: what changes for ordinary people in India (money, prices, jobs, health, rights, daily life), who benefits, who may lose, and what is still unknown. For AI, science, education and creator stories: what a student, learner or creator can do, learn or watch out for. Only from the articles; if they do not say, do not guess.
 - Do not name politicians or political parties: say "the government" or "officials" instead.
 - Calm and neutral. No opinions, no blame, no insults, no violence or gore, no medical advice.
 - Spoken lines sound like a friend talking: contractions, connecting words, 8 to 15 words per line (about 100 words in total, 118 at most, so the video stays under 60 seconds). Digits are fine (the voice reads them).
@@ -252,7 +252,7 @@ def judge(raw, topic):
 
 
 BRAND = {'bbc': 'BBC', 'npr': 'NPR', 'techcrunch': 'TechCrunch', 'wired': 'WIRED', 'space': 'Space.com', 'phys': 'Phys.org', 'thehindu': 'The Hindu',
-         'livemint': 'Mint', 'economictimes': 'Economic Times', 'indiatimes': 'Times of India', 'ndtv': 'NDTV', 'reuters': 'Reuters', 'ox': 'University of Oxford'}
+         'livemint': 'Mint', 'economictimes': 'Economic Times', 'indiatimes': 'Times of India', 'ndtv': 'NDTV', 'indianexpress': 'The Indian Express', 'arstechnica': 'Ars Technica', 'sciencedaily': 'ScienceDaily', 'reuters': 'Reuters', 'ox': 'University of Oxford'}
 
 
 def clean_source(n):

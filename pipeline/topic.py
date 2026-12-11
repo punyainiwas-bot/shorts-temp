@@ -11,19 +11,26 @@ import llm
 TRENDS = [('IN', 'https://trends.google.com/trending/rss?geo=IN'), ('US', 'https://trends.google.com/trending/rss?geo=US')]
 # publisher feeds with direct article links (all verified reachable + readable from the GitHub runner)
 FEEDS = [('BBC', 'https://feeds.bbci.co.uk/news/technology/rss.xml'), ('BBC', 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml'),
-         ('BBC', 'https://feeds.bbci.co.uk/news/business/rss.xml'), ('BBC', 'https://feeds.bbci.co.uk/news/health/rss.xml'),
-         ('BBC', 'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml'),
-         ('NPR', 'https://feeds.npr.org/1019/rss.xml'), ('NPR', 'https://feeds.npr.org/1007/rss.xml'), ('NPR', 'https://feeds.npr.org/1128/rss.xml'),
+         ('BBC', 'https://feeds.bbci.co.uk/news/education/rss.xml'),
+         ('NPR', 'https://feeds.npr.org/1019/rss.xml'), ('NPR', 'https://feeds.npr.org/1007/rss.xml'),
          ('TechCrunch', 'https://techcrunch.com/feed/'), ('WIRED', 'https://www.wired.com/feed/rss'),
          ('Space.com', 'https://www.space.com/feeds/all'), ('ScienceDaily', 'https://www.sciencedaily.com/rss/top/science.xml'),
          ('Phys.org', 'https://phys.org/rss-feed/'), ('The Hindu', 'https://www.thehindu.com/sci-tech/technology/feeder/default.rss'),
-         ('The Hindu', 'https://www.thehindu.com/sci-tech/science/feeder/default.rss'), ('Mint', 'https://www.livemint.com/rss/technology'),
+         ('The Hindu', 'https://www.thehindu.com/sci-tech/science/feeder/default.rss'), ('The Hindu', 'https://www.thehindu.com/education/feeder/default.rss'),
+         ('Mint', 'https://www.livemint.com/rss/technology'), ('Mint', 'https://www.livemint.com/rss/education'),
          ('Economic Times', 'https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms'),
-         ('Economic Times', 'https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms'), ('Mint', 'https://www.livemint.com/rss/economy'),
-         ('Mint', 'https://www.livemint.com/rss/money'), ('The Hindu', 'https://www.thehindu.com/business/Economy/feeder/default.rss'),
-         ('The Hindu', 'https://www.thehindu.com/news/national/feeder/default.rss'), ('BBC', 'https://feeds.bbci.co.uk/news/world/asia/india/rss.xml'), ('Ars Technica', 'https://feeds.arstechnica.com/arstechnica/index')]
+         ('The Indian Express', 'https://indianexpress.com/section/education/feed/'), ('Ars Technica', 'https://feeds.arstechnica.com/arstechnica/index')]
+# Only the fastest-growing niches (user decision 2026-12-11): AI and machine learning, education and learning, science and space,
+# creator economy and social platforms. Everything else is skipped, whatever the source.
+NICHE = re.compile(r"\b(ai|a\.i\.|artificial intelligence|chatgpt|openai|gpt-?\d*|gemini|claude|anthropic|llms?|chatbots?|copilot|deepseek|machine learning|neural|robot\w*|algorithms?|"
+                   r"science|scientists?|researchers?|study|studies|discover\w*|physics|biology|chemistry|quantum|space|nasa|isro|esa|planets?|moon|mars|telescope|asteroid|comet|galax\w*|brain|"
+                   r"education|students?|exams?|schools?|colleges?|universit\w*|courses?|scholarships?|syllabus|learn\w*|skills?|careers?|teachers?|neet|jee|upsc|cbse|ugc|ncert|"
+                   r"youtube|instagram|creators?|influencers?|shorts|reels|tiktok|social media)\b", re.I)
+NICHE_QUERIES = ['AI tools India students', 'free online courses India', 'exam syllabus education India students', 'YouTube new feature creators',
+                 'Instagram new feature creators', 'science discovery']
+TRUSTED_FEED = re.compile(r'science|education|space\.com|sciencedaily|phys\.org', re.I)
 MAX_AGE_H = 40
-NEWS_SECTIONS = ['TECHNOLOGY', 'SCIENCE', 'BUSINESS', 'ENTERTAINMENT', 'HEALTH']
+NEWS_SECTIONS = ['TECHNOLOGY', 'SCIENCE']
 # anything here is skipped: violence, crime, politics, adult, gambling, death. Calm, informative topics only.
 BLOCK = re.compile(r"\b(murder\w*|kill\w*|dead|death\w*|dies|died|suicide\w*|rape\w*|assault\w*|shoot\w*|stab\w*|terror\w*|attack\w*|bomb\w*|blast\w*|war|wars|"
                    r"election\w*|vote\w*|voting|poll|polls|bjp|congress|trump|modi|biden|harris|netanyahu|putin|zelensk\w*|hamas|israel\w*|gaza|ukrain\w*|"
@@ -101,7 +108,7 @@ def fetch_feeds(per_feed=4):
                     age = 0
                 if age > MAX_AGE_H:
                     continue
-                out.append({'title': title, 'traffic': 0, 'geo': 'feed', 'section': name, 'news': [{'title': title, 'url': link, 'source': name}]})
+                out.append({'title': title, 'traffic': 0, 'geo': 'feed', 'section': name, 'trusted': bool(TRUSTED_FEED.search(url + ' ' + name)), 'news': [{'title': title, 'url': link, 'source': name}]})
                 n += 1
                 if n >= per_feed:
                     break
@@ -134,9 +141,26 @@ def fetch_news_sections():
                     break
                 title = (it.findtext('title') or '').rsplit(' - ', 1)[0].strip()
                 src = (it.findtext('source') or '').strip()
-                out.append({'title': title, 'traffic': 0, 'geo': 'news', 'section': sec, 'news': [{'title': it.findtext('title') or '', 'url': it.findtext('link') or '', 'source': src}]})
+                out.append({'title': title, 'traffic': 0, 'geo': 'news', 'section': sec, 'trusted': sec == 'SCIENCE', 'news': [{'title': it.findtext('title') or '', 'url': it.findtext('link') or '', 'source': src}]})
         except Exception as e:
             log(f'news {sec} failed: {type(e).__name__}: {e}')
+    return out
+
+
+def in_niche(c):
+    blob = c['title'] + ' ' + ' '.join(n['title'] for n in c['news'][:2])
+    return bool(c.get('trusted') or NICHE.search(blob))
+
+
+def fetch_niche_searches(per=2):
+    """education and creator stories have few clean feeds: ask Google News for fresh ones (last 2 days)"""
+    out = []
+    for q in NICHE_QUERIES:
+        for n in search_news(q + ' when:2d', per):
+            t = n['title'].rsplit(' - ', 1)[0].strip()
+            if t and n['url']:
+                out.append({'title': t, 'traffic': 0, 'geo': 'news', 'section': 'SEARCH', 'trusted': True, 'news': [n]})
+    log(f'{len(out)} stories from niche searches')
     return out
 
 
@@ -236,11 +260,10 @@ def rank_with_llm(cands):
         return list(range(len(cands)))
     lines = '\n'.join(f'{i}: {headline(c)}' + (f'  [trending, {c["traffic"]}+ searches]' if c['traffic'] else '') for i, c in enumerate(cands))
     try:
-        r = llm.chat('You are the news editor of an educational news explainer channel for audiences in India. You pick by public importance and real-world impact, not by popularity.',
-                     'Pick the 5 best stories from this list. Best = it affects the daily life of ordinary people in India (money, prices, gold and silver, RBI and interest rates, tax, banking, jobs, '
-                     'new government rules and schemes, court rulings that change citizens\' rights, health, education, consumer safety and scams) or is a major technology, AI or science development, '
-                     'and it can be explained with clear facts in 45 seconds. Stories about India come first, world news only if it clearly affects India. '
-                     'Skip sports scores, celebrity gossip, party politics and campaigning, crime and tragedies.\n'
+        r = llm.chat('You are the editor of an educational explainer channel for audiences in India. Our channel covers only the fastest-growing niches: AI and machine learning, education and learning, science and space, creator economy. You pick by real usefulness and curiosity.',
+                     'Pick the 5 best stories from this list. Every pick must be about AI, education and learning (students, exams, skills, careers, free courses), science or space, or the creator economy (YouTube, Instagram, social platforms). '
+                     'Best = it changes something for learners, students, creators or ordinary people in India, or is a genuinely surprising discovery, and it can be explained with clear facts in 40 seconds. '
+                     'Stories about India come first, world news only if it clearly matters to India. Skip sports scores, celebrity gossip, party politics, crime and tragedies.\n'
                      f'{lines}\n\n{learned()}Return JSON: {{"picks": [numbers, best first]}}', temperature=0.1, num_predict=80)
         order = [int(i) for i in r.get('picks', []) if str(i).isdigit() and 0 <= int(i) < len(cands)]
         return list(dict.fromkeys(order)) + [i for i in range(len(cands)) if i not in order]
@@ -256,19 +279,20 @@ def pick(skip=()):
     trends = sorted(cands, key=lambda c: -c['traffic'])[:8]
     feeds = fetch_feeds()
     sections = fetch_news_sections()
-    cands = interleave([trends, feeds, sections])
+    niche = fetch_niche_searches()
+    cands = interleave([trends, feeds, sections, niche])
     hist = history()[-40:]
     keep = []
     for c in cands:
         blob = c['title'] + ' ' + ' '.join(n['title'] for n in c['news'][:2])
-        if BLOCK.search(blob) or not latin(headline(c)):
+        if BLOCK.search(blob) or not latin(headline(c)) or not in_niche(c):
             continue
         if any(similar(headline(c), h.get('topic', '')) for h in hist) or any(similar(headline(c), s) for s in skip):
             continue
         if any(similar(headline(c), headline(k)) for k in keep):
             continue
         keep.append(c)
-    log(f'{len(keep)} safe + fresh candidates')
+    log(f'{len(keep)} safe + fresh candidates in our niches')
     keep = keep[:24]
     order = rank_with_llm(keep)
     log('ranked: ' + ' | '.join(headline(keep[i])[:70] for i in order[:6]))
