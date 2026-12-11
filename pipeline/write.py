@@ -28,6 +28,7 @@ HARD RULES
 - Calm and neutral. No opinions, no blame, no insults, no violence or gore, no medical advice.
 - Spoken lines sound like a friend talking: contractions, connecting words, 8 to 15 words per line (120 words at most in total, so the video stays under 60 seconds). Digits are fine (the voice reads them).
 - Structure, 8 lines in total (the channel adds the subscribe line itself): line 1 = a hook that makes people curious (the most surprising fact, one punchy sentence); line 2 = what happened; line 3 = the background, why it happened; lines 4-5 = how it works, with the key numbers; line 6 = what it means for ordinary people; line 7 = what happens next or what is still unanswered; line 8 = a thought-provoking closing line or question. Every line must add new information, no filler and no repeating.
+- Retention craft (keeps people watching and coming back, always honest): (1) the hook opens a curiosity gap with a TRUE promise that the video really answers by line 6 or 7, never a bait that is not paid off; (2) each line either answers the question the previous line raised or raises the next one, so stopping feels like missing something; (3) save the most surprising fact for the middle, not the start; (4) the last line echoes two or three key words of the hook, so when the video starts again it feels like one continuous loop; (5) the closing question is easy to answer in one sentence in the comments; (6) no outrage, fear or shame tricks, no exaggeration.
 
 EVERY LINE HAS A PICTURE ("scene"). Use at least 5 different scene types, never the same type twice in a row. Types and their fields:
  hook     {{"type":"hook","headline":"max 6 words","hi":"one word of the headline","icon":""}}
@@ -293,7 +294,7 @@ def finalize(raw, topic):
     for ln in raw['lines']:
         sc = dict(ln['scene'])
         lines.append({'text': speak(ln['text']), 'show': ln['text'], 'scene': sc})
-    lines.append({'text': 'Subscribe for more such shorts!', 'scene': {'type': 'cta'}, 'gap': 0.2})
+    lines.append({'text': 'New short every evening. Subscribe!', 'scene': {'type': 'cta'}, 'gap': 0.2})
     return {'title': raw['title'].strip(), 'hook_line': str(raw.get('hook_line', '')).strip(), 'keywords': [str(k) for k in raw.get('keywords', [])][:10],
             'voice': 'am_michael', 'speed': 1.13, 'lead': 0.4, 'outro': 0.9, 'gap': 0.28, 'music': 'bed', 'channel': 'LEARNFROMANSHH',
             'sources': [f'{a["source"]}: {a["url"]}' for a in topic['articles']], 'source_label': raw.get('source_label', ''), 'topic': topic['topic'], 'lines': lines}
