@@ -250,17 +250,40 @@ def judge(raw, topic):
         return []
 
 
-def ensure_attribution(raw, topic):
-    """the video must credit its source out loud: if no line names one of the articles' sites, line 2 gets 'According to <site>:' in front"""
+BRAND = {'bbc': 'BBC', 'npr': 'NPR', 'techcrunch': 'TechCrunch', 'wired': 'WIRED', 'space': 'Space.com', 'phys': 'Phys.org', 'thehindu': 'The Hindu',
+         'livemint': 'Mint', 'economictimes': 'Economic Times', 'indiatimes': 'Times of India', 'ndtv': 'NDTV', 'reuters': 'Reuters', 'ox': 'University of Oxford'}
+
+
+def clean_source(n):
+    """a site name a viewer recognises: 'www.livemint.com' -> 'Mint'"""
+    n = str(n or '').strip()
+    if re.fullmatch(r'(www\.)?[\w-]+(\.[\w-]+)+', n):
+        key = n.lower().replace('www.', '').split('.')[0]
+        return BRAND.get(key, key.title())
+    return n
+
+
+def source_names(topic):
     names = []
     for a in topic['articles']:
-        n = str(a.get('source', '')).strip()
-        if n and n not in names:
+        n = clean_source(a.get('source'))
+        if n and n.lower() not in [x.lower() for x in names]:
             names.append(n)
-    text = ' '.join(ln['text'] for ln in raw['lines']).lower()
-    if names and not any(n.lower() in text for n in names) and len(raw['lines']) > 1:
-        raw['lines'][1]['text'] = f'According to {names[0]}: ' + raw['lines'][1]['text']
-        log(f'added the source credit "According to {names[0]}" to line 2')
+    return names
+
+
+def ensure_attribution(raw, topic):
+    """the video credits its source out loud AND on screen: if no line says 'according to / as per <site>', line 2 gets 'According to <site>:' in front.
+    raw['source_label'] is the on-screen 'SOURCE: ...' tag."""
+    names = source_names(topic)
+    lines = raw['lines']
+    if names:
+        pat = re.compile(r'\b(?:according to|as per)\b[^.?!]{0,40}?(?:' + '|'.join(re.escape(n) for n in names) + ')', re.I)
+        if not any(pat.search(ln['text']) for ln in lines):
+            i = 1 if len(lines) > 1 else 0
+            lines[i]['text'] = f'According to {names[0]}: ' + lines[i]['text']
+            log(f'added the source credit "According to {names[0]}" to line {i + 1}')
+        raw['source_label'] = ' + '.join(names[:2])[:36]
     return raw
 
 
@@ -273,7 +296,7 @@ def finalize(raw, topic):
     lines.append({'text': 'Subscribe for more such shorts!', 'scene': {'type': 'cta'}, 'gap': 0.2})
     return {'title': raw['title'].strip(), 'hook_line': str(raw.get('hook_line', '')).strip(), 'keywords': [str(k) for k in raw.get('keywords', [])][:10],
             'voice': 'am_michael', 'speed': 1.13, 'lead': 0.4, 'outro': 0.9, 'gap': 0.28, 'music': 'bed', 'channel': 'LEARNFROMANSHH',
-            'sources': [f'{a["source"]}: {a["url"]}' for a in topic['articles']], 'topic': topic['topic'], 'lines': lines}
+            'sources': [f'{a["source"]}: {a["url"]}' for a in topic['articles']], 'source_label': raw.get('source_label', ''), 'topic': topic['topic'], 'lines': lines}
 
 
 def write(topic, attempts=3):

@@ -28,6 +28,22 @@ function draw(t) {
   const fade = Math.min(clamp(t / 0.25), clamp((T.dur - t) / 0.35));
   if (fade < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   drawCaption(t);
+  drawSource(t);
+}
+
+// "SOURCE: BBC" tag at the top for the whole video (below the app's top bar), so viewers always see where the news comes from
+function drawSource(t) {
+  const label = OP.script && OP.script.source_label; if (!label) return;
+  const a = Math.min(clamp(t / 0.5), clamp((T.dur - t) / 0.3)); if (a <= 0) return;
+  const txt = ('SOURCE: ' + label).toUpperCase(), maxW = W - 120;
+  ctx.save(); ctx.globalAlpha = 0.94 * a; ctx.letterSpacing = '1px'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  let size = 42; ctx.font = `800 ${size}px Inter, "Noto Sans Devanagari", sans-serif`;
+  while (ctx.measureText(txt).width > maxW - 70 && size > 24) { size -= 2; ctx.font = `800 ${size}px Inter, "Noto Sans Devanagari", sans-serif`; }
+  const w = Math.min(ctx.measureText(txt).width + 70, maxW), h = size + 38, x = (W - w) / 2, y = 100;
+  ctx.fillStyle = 'rgba(8,10,18,0.78)'; ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.stroke();
+  ctx.fillStyle = '#FFFFFF'; ctx.fillText(txt, W / 2, y + h / 2 + 2);
+  ctx.restore();
 }
 
 (async () => {
