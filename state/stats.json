@@ -1,70 +1,78 @@
 {
- "when": "2026-12-10 14:44 UTC",
+ "when": "2026-12-11 14:33 UTC",
  "channel_id": "UCer0pkVxcRi_fd0il9mrLNQ",
  "channel_title": "LearnWithAnshh",
  "videos": [
   {
+   "id": "4K28S-Js_eg",
+   "title": "ChatGPT Saves Man from Stroke",
+   "published": "2026-12-10",
+   "views": 34,
+   "age_days": 1.0,
+   "views_per_day": 34.5
+  },
+  {
    "id": "anOeZRidPjA",
    "title": "3-Year-Old Trishaan Identifies 63 Celestial Objects",
    "published": "2026-12-08",
-   "views": 367,
-   "age_days": 2.0,
-   "views_per_day": 182.5
+   "views": 376,
+   "age_days": 3.0,
+   "views_per_day": 125.2
   },
   {
    "id": "16uOiEICIrs",
    "title": "NHS Approves AI That Predicts Heart Attacks 10 Years Ahead #shorts",
    "published": "2026-12-08",
    "views": 148,
-   "age_days": 2.6,
-   "views_per_day": 58.0
+   "age_days": 3.5,
+   "views_per_day": 41.8
   },
   {
    "id": "DyrFup736UI",
    "title": "Geminid Meteor Shower 2026: Best Night To Watch (Sun 13 Dec) #shorts",
    "published": "2026-12-07",
-   "views": 1092,
-   "age_days": 3.2,
-   "views_per_day": 336.8
+   "views": 1108,
+   "age_days": 4.2,
+   "views_per_day": 261.6
   },
   {
    "id": "qCRVM30zmHs",
    "title": "Riemann Hypothesis Solved? The AI-Assisted Proof Explained",
    "published": "2026-12-06",
-   "views": 439,
-   "age_days": 4.4,
-   "views_per_day": 100.6
+   "views": 440,
+   "age_days": 5.4,
+   "views_per_day": 82.2
   },
   {
    "id": "OKFJblUn6RY",
    "title": "Strongest El Niño Ever Recorded Just Arrived 🌍 #shorts",
    "published": "2026-12-05",
    "views": 254,
-   "age_days": 5.3,
-   "views_per_day": 47.8
+   "age_days": 6.3,
+   "views_per_day": 40.3
   },
   {
    "id": "NLgWYsDFrq0",
    "title": "Delimitation Bill: 543 से 850 सांसद? 🇮🇳 Lok Sabha Seats Explained #shorts",
    "published": "2026-11-30",
    "views": 9,
-   "age_days": 10.2,
-   "views_per_day": 0.9
+   "age_days": 11.2,
+   "views_per_day": 0.8
   },
   {
    "id": "wOz-TOGDXek",
    "title": "अगर 10 लाख सैटेलाइट आसमान में हों तो? 🛰️ What If 1 Million Satellites #shorts",
    "published": "2026-11-28",
    "views": 23,
-   "age_days": 11.9,
-   "views_per_day": 1.9
+   "age_days": 12.9,
+   "views_per_day": 1.8
   },
   {
    "id": "6Xa1WuEktcw",
    "title": "अगर GRAVITY गायब हो गई तो क्या होगा? 😱 #Shorts #science #aging #hindi #education #whatif #anshhu",
    "published": "2026-11-28",
    "views": 8,
-   "age_days": 12.4,
+   "age_days": 13.4,
    "views_per_day": 0.6
   },
   {
@@ -72,7 +80,7 @@
    "title": "What If Earth STOPPED Spinning? 😱 #Shorts",
    "published": "2026-11-28",
    "views": 1,
-   "age_days": 12.4,
+   "age_days": 13.4,
    "views_per_day": 0.1
   },
   {
@@ -80,7 +88,7 @@
    "title": "Black holes",
    "published": "2026-11-27",
    "views": 8,
-   "age_days": 13.1,
+   "age_days": 14.1,
    "views_per_day": 0.6
   },
   {
@@ -88,23 +96,23 @@
    "title": "Why Do Your Fingers Wrinkle In Water? #shorts",
    "published": "2026-11-27",
    "views": 341,
-   "age_days": 13.5,
-   "views_per_day": 25.3
+   "age_days": 14.5,
+   "views_per_day": 23.6
   },
   {
    "id": "So5F9FwWNo0",
    "title": "पानी में उंगलियाँ झुर्रीदार क्यों हो जाती हैं? #shorts",
    "published": "2026-11-27",
    "views": 691,
-   "age_days": 13.5,
-   "views_per_day": 51.3
+   "age_days": 14.5,
+   "views_per_day": 47.8
   },
   {
    "id": "Px0rrlaTJ2s",
    "title": "वैज्ञानिकों ने कोशिकाएँ 60 साल जवान कर दीं? #shorts",
    "published": "2026-11-26",
    "views": 3,
-   "age_days": 14.3,
+   "age_days": 15.3,
    "views_per_day": 0.2
   },
   {
@@ -112,16 +120,8 @@
    "title": "Scientists Made Cells 60 Years Younger? #shorts",
    "published": "2026-11-26",
    "views": 3,
-   "age_days": 14.3,
+   "age_days": 15.3,
    "views_per_day": 0.2
-  },
-  {
-   "id": "LGBgv5P_49g",
-   "title": "What If Gravity Switched Off For 7 Seconds? #shorts",
-   "published": "2026-11-25",
-   "views": 1117,
-   "age_days": 15.5,
-   "views_per_day": 72.1
   }
  ],
  "history": [
@@ -134,7 +134,12 @@
    "when": "2026-12-10 14:44",
    "videos": 15,
    "views": 4504
+  },
+  {
+   "when": "2026-12-11 14:33",
+   "videos": 15,
+   "views": 3447
   }
  ],
- "lessons": "Recent best performers: \"Geminid Meteor Shower 2026: Best Night To Watch (Sun 13 Dec) #shorts\" (337 views/day); \"3-Year-Old Trishaan Identifies 63 Celestial Objects\" (182 views/day); \"Riemann Hypothesis Solved? The AI-Assisted Proof Explained\" (101 views/day). Recent weakest: \"Scientists Made Cells 60 Years Younger? #shorts\" (0 views/day); \"What If Earth STOPPED Spinning? 😱 #Shorts\" (0 views/day)."
+ "lessons": "Recent best performers: \"Geminid Meteor Shower 2026: Best Night To Watch (Sun 13 Dec) #shorts\" (262 views/day); \"3-Year-Old Trishaan Identifies 63 Celestial Objects\" (125 views/day); \"Riemann Hypothesis Solved? The AI-Assisted Proof Explained\" (82 views/day). Recent weakest: \"Scientists Made Cells 60 Years Younger? #shorts\" (0 views/day); \"What If Earth STOPPED Spinning? 😱 #Shorts\" (0 views/day)."
 }

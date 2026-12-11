@@ -1,5 +1,5 @@
 {
- "when": "2026-12-10 14:57 UTC",
+ "when": "2026-12-11 15:09 UTC",
  "replied_last_run": 0,
  "skipped_last_run": 0,
  "done": {
@@ -14,6 +14,10 @@
   "seed:DyrFup736UI": {
    "question": "Have you ever witnessed a meteor shower before? Share your experience! 🌠",
    "when": "2026-12-10"
+  },
+  "seed:4K28S-Js_eg": {
+   "question": "Have you or someone you know had a similar experience with AI? Share your story! 🌐",
+   "when": "2026-12-11"
   }
  },
  "recent": []
