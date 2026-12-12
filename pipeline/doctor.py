@@ -86,7 +86,7 @@ def check():
         except Exception as e:
             add('YouTube comment replies', False, str(e)[:300])
         try:    # real watch-time data (retention) for the self-learning loop
-            import requests, time as _t
+            import time as _t
             import comments as CM
             r = requests.get('https://youtubeanalytics.googleapis.com/v2/reports', headers={'Authorization': f'Bearer {CM.token()}'}, timeout=30,
                              params={'ids': 'channel==MINE', 'startDate': _t.strftime('%Y-%m-%d', _t.gmtime(_t.time() - 30 * 86400)), 'endDate': _t.strftime('%Y-%m-%d', _t.gmtime()),
