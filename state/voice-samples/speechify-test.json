@@ -3,7 +3,8 @@
  "https://api.speechify.ai": 200,
  "shape": "dict keys=['voices', 'next_cursor', 'has_more'] text={\"voices\":[{\"id\":\"aadhya\",\"type\":\"shared\",\"display_name\":\"Aadhya\",\"models\":[{\"name\":\"simba-3.0\",\"languages\":[{\"locale\":\"te-IN\",\"preview_audio\":\"https://vms.cdn.speechi",
  "base": "https://api.speechify.ai",
- "voice_count": 50,
+ "pages": 15,
+ "voice_count": 800,
  "voices": [
   {
    "id": "aadhya",
@@ -609,13 +610,136 @@
     "simba-3.0",
     "simba-3.5"
    ]
+  },
+  {
+   "id": "anais",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "fr-FR"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "anatoly",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "ru-RU"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "anders",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "sv-SE"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "andra",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "de-DE"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "andre",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "pt-BR"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "andreas",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "sv-SE"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "andrey",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "ru-RU"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "anette",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "sv-SE"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "angel",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "es-MX"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "angele",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "fr-FR"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
   }
  ],
  "samples": {
+  "ankit": "ok model=None chars=181",
+  "arun": "ok model=None chars=181",
   "alec": "ok model=None chars=181",
   "alfonso": "ok model=None chars=181",
   "alton": "ok model=None chars=181",
   "amon": "ok model=None chars=181",
-  "alicia": "ok model=None chars=181"
+  "anthony": "ok model=None chars=181",
+  "archie": "ok model=None chars=181"
  }
 }
