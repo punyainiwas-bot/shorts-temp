@@ -3,7 +3,7 @@ name: Daily short
 # Makes and posts one short a day, by itself. 12:45 UTC = 18:15 IST (it is live about 25 minutes later).
 on:
   schedule:
-    - cron: '45 12 * * *'
+    - cron: '30 22 * * *'   # 22:30 UTC = 04:00 IST
   workflow_dispatch:
     inputs:
       dry:
