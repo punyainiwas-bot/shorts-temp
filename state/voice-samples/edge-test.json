@@ -1,0 +1,14 @@
+{
+ "en_IN_voices": [
+  "en-IN-NeerjaExpressiveNeural",
+  "en-IN-NeerjaNeural",
+  "en-IN-PrabhatNeural"
+ ],
+ "en-IN-PrabhatNeural": "ok 9.2s",
+ "en-IN-NeerjaNeural": "ok 3.2s",
+ "en-IN-NeerjaExpressiveNeural": "ok 3.1s",
+ "en-US-AndrewMultilingualNeural": "ok 13.8s",
+ "en-US-BrianMultilingualNeural": "ok 7.8s",
+ "en-US-AvaMultilingualNeural": "ok 3.3s",
+ "en-GB-RyanNeural": "ok 4.0s"
+}
