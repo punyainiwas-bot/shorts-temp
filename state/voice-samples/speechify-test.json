@@ -9,6 +9,7 @@
   {
    "id": "aadhya",
    "name": "Aadhya",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -22,6 +23,7 @@
   {
    "id": "aadi",
    "name": "Aadi",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -35,6 +37,7 @@
   {
    "id": "aaliya",
    "name": "Aaliya",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -48,6 +51,7 @@
   {
    "id": "aamir",
    "name": "Aamir",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -61,6 +65,7 @@
   {
    "id": "aarav",
    "name": "Aarav",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -74,6 +79,7 @@
   {
    "id": "aatos",
    "name": "Aatos",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -87,6 +93,7 @@
   {
    "id": "abai",
    "name": "Abai",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -100,6 +107,7 @@
   {
    "id": "abhay",
    "name": "Abhay",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -113,6 +121,7 @@
   {
    "id": "abhijit",
    "name": "Abhijit",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -126,6 +135,7 @@
   {
    "id": "abirami",
    "name": "Abirami",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -139,6 +149,7 @@
   {
    "id": "adeline",
    "name": "Adeline",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -152,6 +163,7 @@
   {
    "id": "aditya",
    "name": "Aditya",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -165,6 +177,7 @@
   {
    "id": "adriana",
    "name": "Adriana",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -178,6 +191,7 @@
   {
    "id": "aesha",
    "name": "Aesha",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -191,6 +205,7 @@
   {
    "id": "aftab",
    "name": "Aftab",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -204,6 +219,7 @@
   {
    "id": "agata",
    "name": "Ag\u00e1ta",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -217,6 +233,7 @@
   {
    "id": "agathe",
    "name": "Agathe",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -230,6 +247,7 @@
   {
    "id": "agrippina",
    "name": "Agrippina",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -243,6 +261,7 @@
   {
    "id": "agueda",
    "name": "Agueda",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -256,6 +275,7 @@
   {
    "id": "ah-reum",
    "name": "Ah-reum",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -269,6 +289,7 @@
   {
    "id": "aicha",
    "name": "Aicha",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -282,6 +303,7 @@
   {
    "id": "aishwarya",
    "name": "Aishwarya",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -295,6 +317,7 @@
   {
    "id": "aitana",
    "name": "Aitana",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -308,6 +331,7 @@
   {
    "id": "akari",
    "name": "Akari",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -321,6 +345,7 @@
   {
    "id": "akhila",
    "name": "Akhila",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -334,6 +359,9 @@
   {
    "id": "alec",
    "name": "Alec",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/252e0761-f2bd-40b2-a508-9369cf39ca51.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -348,6 +376,7 @@
   {
    "id": "alejandra",
    "name": "Alejandra",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -361,6 +390,7 @@
   {
    "id": "alejandro",
    "name": "Alejandro",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -374,6 +404,7 @@
   {
    "id": "alessia",
    "name": "Alessia",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -387,6 +418,7 @@
   {
    "id": "alessio-agent",
    "name": "Alessio",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -400,6 +432,7 @@
   {
    "id": "alexa",
    "name": "Alexa",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -413,6 +446,7 @@
   {
    "id": "alexandre",
    "name": "Alexandre",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -426,6 +460,7 @@
   {
    "id": "alexandru",
    "name": "Alexandru",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -439,6 +474,7 @@
   {
    "id": "alexei",
    "name": "Alexei",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -452,6 +488,9 @@
   {
    "id": "alfonso",
    "name": "Alfonso",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/cvl-alfonso/en.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -466,6 +505,9 @@
   {
    "id": "alicia",
    "name": "Alicia",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/cvl-alicia/en.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -480,6 +522,7 @@
   {
    "id": "aline",
    "name": "Aline",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -493,6 +536,7 @@
   {
    "id": "alok",
    "name": "Alok",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -506,6 +550,7 @@
   {
    "id": "alondra",
    "name": "Alondra",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -519,6 +564,7 @@
   {
    "id": "alper",
    "name": "Alper",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -532,6 +578,9 @@
   {
    "id": "alton",
    "name": "Alton",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/7aca349c-3332-43da-9adb-1bb29d7eaabc.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -546,6 +595,7 @@
   {
    "id": "amalia",
    "name": "Amalia",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -559,6 +609,7 @@
   {
    "id": "amelie",
    "name": "Amelie",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -572,6 +623,7 @@
   {
    "id": "amey",
    "name": "Amey",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -585,6 +637,7 @@
   {
    "id": "amihan",
    "name": "Amihan",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -598,6 +651,7 @@
   {
    "id": "amir",
    "name": "Amir",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -611,6 +665,7 @@
   {
    "id": "ammu",
    "name": "Ammu",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -624,6 +679,9 @@
   {
    "id": "amon",
    "name": "Amon",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/cvl-amon/en.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -638,6 +696,7 @@
   {
    "id": "an-nhien",
    "name": "An Nhi\u00ean",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -651,6 +710,7 @@
   {
    "id": "anagha",
    "name": "Anagha",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -664,6 +724,7 @@
   {
    "id": "anais",
    "name": "Anais",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -677,6 +738,7 @@
   {
    "id": "anatoly",
    "name": "Anatoly",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -690,6 +752,7 @@
   {
    "id": "anders",
    "name": "Anders",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -703,6 +766,7 @@
   {
    "id": "andra",
    "name": "Andra",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -716,6 +780,7 @@
   {
    "id": "andre",
    "name": "Andr\u00e9",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -729,6 +794,7 @@
   {
    "id": "andreas",
    "name": "Andreas",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -742,6 +808,7 @@
   {
    "id": "andrey",
    "name": "Andrey",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -755,6 +822,7 @@
   {
    "id": "anette",
    "name": "Anette",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -768,6 +836,7 @@
   {
    "id": "angel",
    "name": "\u00c1ngel",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -781,6 +850,7 @@
   {
    "id": "angele",
    "name": "Angele",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -794,6 +864,7 @@
   {
    "id": "angelique",
    "name": "Angelique",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -807,6 +878,7 @@
   {
    "id": "aniket",
    "name": "Aniket",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -820,6 +892,7 @@
   {
    "id": "anirban",
    "name": "Anirban",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -833,6 +906,9 @@
   {
    "id": "ankit",
    "name": "Ankit",
+   "previews": {
+    "en-IN": "https://vms.cdn.speechify.com/previews/ad05c1ee-a9d1-4317-86fc-ee940d49bfdb.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -847,6 +923,7 @@
   {
    "id": "anneli",
    "name": "Anneli",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -860,6 +937,7 @@
   {
    "id": "anni",
    "name": "Anni",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -873,6 +951,7 @@
   {
    "id": "annika",
    "name": "Annika",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -886,6 +965,7 @@
   {
    "id": "annikens",
    "name": "Anniken",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -899,6 +979,7 @@
   {
    "id": "anouk",
    "name": "Anouk",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -912,6 +993,9 @@
   {
    "id": "anthony",
    "name": "Anthony",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/77f8736e-774f-42ad-85ef-295aee6bd1dd.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -926,6 +1010,7 @@
   {
    "id": "anton",
    "name": "Anton",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -939,6 +1024,7 @@
   {
    "id": "anup",
    "name": "Anup",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -952,6 +1038,7 @@
   {
    "id": "anwesha",
    "name": "Anwesha",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -965,6 +1052,7 @@
   {
    "id": "aparna",
    "name": "Aparna",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -978,6 +1066,7 @@
   {
    "id": "apeksha",
    "name": "Apeksha",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -991,6 +1080,7 @@
   {
    "id": "aravind",
    "name": "Aravind",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1004,6 +1094,9 @@
   {
    "id": "archie",
    "name": "Archie",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/4b3a6f82-a0c6-4c02-b4d5-4ab6497e3e83.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1018,6 +1111,7 @@
   {
    "id": "arda",
    "name": "Arda",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1031,6 +1125,7 @@
   {
    "id": "ariadni",
    "name": "Ariadni",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1044,6 +1139,7 @@
   {
    "id": "arianna",
    "name": "Arianna",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1057,6 +1153,7 @@
   {
    "id": "aritra",
    "name": "Aritra",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1070,6 +1167,7 @@
   {
    "id": "arkady",
    "name": "Arkady",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1083,6 +1181,7 @@
   {
    "id": "arlan",
    "name": "Arlan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1096,6 +1195,7 @@
   {
    "id": "arooj",
    "name": "Arooj",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1109,6 +1209,7 @@
   {
    "id": "artem",
    "name": "Artem",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1122,6 +1223,7 @@
   {
    "id": "arturo",
    "name": "Arturo",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1135,6 +1237,9 @@
   {
    "id": "arun",
    "name": "Arun",
+   "previews": {
+    "en-IN": "https://vms.cdn.speechify.com/previews/cvl-arun/en.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1149,6 +1254,7 @@
   {
    "id": "arvid",
    "name": "Arvid",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1162,6 +1268,7 @@
   {
    "id": "asa",
    "name": "\u00c5sa",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1175,6 +1282,7 @@
   {
    "id": "aseel",
    "name": "Aseel",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1188,6 +1296,7 @@
   {
    "id": "ashwin",
    "name": "Ashwin",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1201,6 +1310,7 @@
   {
    "id": "ashwini",
    "name": "Ashwini",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1214,6 +1324,7 @@
   {
    "id": "asif",
    "name": "Asif",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1227,6 +1338,7 @@
   {
    "id": "asuka",
    "name": "Asuka",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1240,6 +1352,7 @@
   {
    "id": "augustin-agent",
    "name": "Augustin",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1253,6 +1366,7 @@
   {
    "id": "augustine",
    "name": "Augustine",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1266,6 +1380,7 @@
   {
    "id": "aurelie",
    "name": "Aurelie",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1279,6 +1394,7 @@
   {
    "id": "aurora",
    "name": "Aurora",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1292,6 +1408,7 @@
   {
    "id": "avik",
    "name": "Avik",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1305,6 +1422,7 @@
   {
    "id": "axel",
    "name": "Axel",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1318,6 +1436,7 @@
   {
    "id": "ayaka",
    "name": "Ayaka",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1331,6 +1450,7 @@
   {
    "id": "ayden",
    "name": "Ayden",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1344,6 +1464,7 @@
   {
    "id": "aylin",
    "name": "Aylin",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1357,6 +1478,7 @@
   {
    "id": "ayse",
    "name": "Ay\u015fe",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1370,6 +1492,7 @@
   {
    "id": "baptiste-agent",
    "name": "Baptiste",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1383,6 +1506,7 @@
   {
    "id": "baris",
    "name": "Bar\u0131\u015f",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1396,6 +1520,7 @@
   {
    "id": "bart",
    "name": "Bart",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1409,6 +1534,7 @@
   {
    "id": "bartol",
    "name": "Bartol",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1422,6 +1548,7 @@
   {
    "id": "bas",
    "name": "Bas",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1435,6 +1562,7 @@
   {
    "id": "bayani",
    "name": "Bayani",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1448,6 +1576,9 @@
   {
    "id": "beatrice_32",
    "name": "Beatrice",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/1963f460-2df2-44e2-853d-de1b2285fd59.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1462,6 +1593,9 @@
   {
    "id": "belinda",
    "name": "Belinda",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/878c8176-2d25-423f-b49d-0d11ad78d4c5.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1476,6 +1610,7 @@
   {
    "id": "ben",
    "name": "Ben",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1489,6 +1624,7 @@
   {
    "id": "bence",
    "name": "Bence",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1502,6 +1638,7 @@
   {
    "id": "benedetta-agent",
    "name": "Benedetta",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1515,6 +1652,7 @@
   {
    "id": "benedikt-agent",
    "name": "Benedikt",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1528,6 +1666,7 @@
   {
    "id": "bengt",
    "name": "Bengt",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1541,6 +1680,9 @@
   {
    "id": "benjamin",
    "name": "Benjamin",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/fc8a9f73-4620-411e-aaaa-e6a2b1db29e9.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1555,6 +1697,7 @@
   {
    "id": "bente",
    "name": "Bente",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1568,6 +1711,7 @@
   {
    "id": "bernat",
    "name": "Bernat",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1581,6 +1725,9 @@
   {
    "id": "bertha",
    "name": "Bertha",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/cvl-bertha/en.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1595,6 +1742,9 @@
   {
    "id": "beth",
    "name": "Beth",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/b58b07ad-5225-4a8e-ad99-d7c7a5f3f384.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1609,6 +1759,9 @@
   {
    "id": "beverly",
    "name": "Beverly",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/815c9ae4-2612-4f1d-9387-80ad976ecf76.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1623,6 +1776,7 @@
   {
    "id": "bhagyashree",
    "name": "Bhagyashree",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1636,6 +1790,7 @@
   {
    "id": "bhanu",
    "name": "Bhanu",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1649,6 +1804,7 @@
   {
    "id": "bharani",
    "name": "Bharani",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1662,6 +1818,7 @@
   {
    "id": "bharat",
    "name": "Bharat",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1675,6 +1832,7 @@
   {
    "id": "bharath",
    "name": "Bharath",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1688,6 +1846,7 @@
   {
    "id": "bhavani",
    "name": "Bhavani",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1701,6 +1860,7 @@
   {
    "id": "bhavin",
    "name": "Bhavin",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1714,6 +1874,7 @@
   {
    "id": "bhumika",
    "name": "Bhumika",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1727,6 +1888,7 @@
   {
    "id": "bhushan",
    "name": "Bhushan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1740,6 +1902,7 @@
   {
    "id": "bilal",
    "name": "Bilal",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1753,6 +1916,7 @@
   {
    "id": "bima",
    "name": "Bima",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1766,6 +1930,7 @@
   {
    "id": "birgitta",
    "name": "Birgitta",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1779,6 +1944,7 @@
   {
    "id": "birgitte",
    "name": "Birgitte",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1792,6 +1958,7 @@
   {
    "id": "bjorn",
    "name": "Bj\u00f6rn",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1805,6 +1972,7 @@
   {
    "id": "bo",
    "name": "Bo",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1818,6 +1986,7 @@
   {
    "id": "bo-kyung",
    "name": "Bo-kyung",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1831,6 +2000,7 @@
   {
    "id": "boris",
    "name": "Boris",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1844,6 +2014,7 @@
   {
    "id": "bram",
    "name": "Bram",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1857,6 +2028,9 @@
   {
    "id": "brenda",
    "name": "Brenda",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/cvl-brenda/en.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1871,6 +2045,9 @@
   {
    "id": "bridget",
    "name": "Bridget",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/e2d8643a-a9cb-4b8b-aa53-0ef3455ef150.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1885,6 +2062,7 @@
   {
    "id": "brishti",
    "name": "Brishti",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1898,6 +2076,7 @@
   {
    "id": "britt",
    "name": "Britt",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1911,6 +2090,7 @@
   {
    "id": "bruna",
    "name": "Bruna",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1924,6 +2104,7 @@
   {
    "id": "bruno",
    "name": "Bruno",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1937,6 +2118,7 @@
   {
    "id": "burak",
    "name": "Burak",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1950,6 +2132,7 @@
   {
    "id": "bushra",
    "name": "Bushra",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1963,6 +2146,7 @@
   {
    "id": "busra",
    "name": "B\u00fc\u015fra",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -1976,6 +2160,9 @@
   {
    "id": "bwyneth",
    "name": "Erica",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/2b30692d-1a65-49fb-a309-b856551c2f24.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -1990,6 +2177,9 @@
   {
    "id": "byronagent",
    "name": "Byron",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/9c5286d9-a66a-4d76-bb2a-607c487f3757.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2004,6 +2194,7 @@
   {
    "id": "caio",
    "name": "Caio",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2017,6 +2208,7 @@
   {
    "id": "camilla",
    "name": "Camilla",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2030,6 +2222,7 @@
   {
    "id": "camille",
    "name": "Camille",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2043,6 +2236,7 @@
   {
    "id": "can",
    "name": "Can",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2056,6 +2250,7 @@
   {
    "id": "carina",
    "name": "Carina",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2069,6 +2264,7 @@
   {
    "id": "carine",
    "name": "Carine",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2082,6 +2278,7 @@
   {
    "id": "carlos",
    "name": "Diego",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2095,6 +2292,7 @@
   {
    "id": "carlotta",
    "name": "Carlotta",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2108,6 +2306,9 @@
   {
    "id": "carly",
    "name": "Carly",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/59b12e39-dc58-4605-b325-1779d6c3fbd7.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2122,6 +2323,7 @@
   {
    "id": "carmen",
    "name": "Carmen",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2135,6 +2337,9 @@
   {
    "id": "carol",
    "name": "Carol",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/dd6cc57b-3d0c-40ea-9418-548c9eb1b62b.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2149,6 +2354,7 @@
   {
    "id": "carolina",
    "name": "Carolina",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2162,6 +2368,7 @@
   {
    "id": "carsten",
    "name": "Carsten",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2175,6 +2382,9 @@
   {
    "id": "carter",
    "name": "Carter",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/44fdb42c-6e93-40e4-8afa-62a9d6f49441.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2189,6 +2399,7 @@
   {
    "id": "caterina",
    "name": "Caterina",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2202,6 +2413,9 @@
   {
    "id": "catriona",
    "name": "Catriona",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/7938674e-031a-4b87-9706-633119b111ad.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2216,6 +2430,7 @@
   {
    "id": "cecile",
    "name": "Cecile",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2229,6 +2444,7 @@
   {
    "id": "cecilie",
    "name": "Cecilie",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2242,6 +2458,7 @@
   {
    "id": "celia",
    "name": "Celia",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2255,6 +2472,7 @@
   {
    "id": "cem",
    "name": "Cem",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2268,6 +2486,7 @@
   {
    "id": "ceyda",
    "name": "Ceyda",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2281,6 +2500,9 @@
   {
    "id": "chad",
    "name": "Chad",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/1a0f20ac-5288-4d09-b21e-e8427d15d8e3.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2295,6 +2517,7 @@
   {
    "id": "chaitali",
    "name": "Chaitali",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2308,6 +2531,7 @@
   {
    "id": "chaitanya",
    "name": "Chaitanya",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2321,6 +2545,7 @@
   {
    "id": "charan",
    "name": "Charan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2334,6 +2559,9 @@
   {
    "id": "charlotte",
    "name": "Charlotte",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/cvl-charlotte/en.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2348,6 +2576,7 @@
   {
    "id": "charvi",
    "name": "Charvi",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2361,6 +2590,9 @@
   {
    "id": "chase",
    "name": "Chase",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/b1897911-44fd-44f2-abe6-337a785ec73f.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2375,6 +2607,7 @@
   {
    "id": "chetan",
    "name": "Chetan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2388,6 +2621,7 @@
   {
    "id": "chi-wan",
    "name": "Chi-Wai",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2401,6 +2635,7 @@
   {
    "id": "chiara",
    "name": "Chiara",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2414,6 +2649,7 @@
   {
    "id": "chihiro",
    "name": "Chihiro",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2427,6 +2663,7 @@
   {
    "id": "chinmay",
    "name": "Chinmay",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2440,6 +2677,7 @@
   {
    "id": "christelle",
    "name": "Christelle",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2453,6 +2691,7 @@
   {
    "id": "chun-kit",
    "name": "Chun-Kit",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2466,6 +2705,7 @@
   {
    "id": "chun-wah",
    "name": "Chun-Wah",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2479,6 +2719,7 @@
   {
    "id": "chuy-agent",
    "name": "Chuy",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2492,6 +2733,7 @@
   {
    "id": "cihan",
    "name": "Cihan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2505,6 +2747,9 @@
   {
    "id": "clarissa",
    "name": "Clarissa",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/cvl-clarissa/en.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2519,6 +2764,9 @@
   {
    "id": "claudette",
    "name": "Claudette",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/9b666df1-2c93-4a40-bd28-54644a34e5d7.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2533,6 +2781,7 @@
   {
    "id": "claudine",
    "name": "Claudine",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2546,6 +2795,7 @@
   {
    "id": "claus",
    "name": "Claus",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2559,6 +2809,7 @@
   {
    "id": "clement",
    "name": "Cl\u00e9ment",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2572,6 +2823,9 @@
   {
    "id": "cleon",
    "name": "Cleon",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/8e0fc0c7-99b7-4635-bed3-50975e5878f4.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2586,6 +2840,9 @@
   {
    "id": "collin",
    "name": "Collin",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/dc291660-d29d-44fc-9ec0-c81624085c1d.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2600,6 +2857,7 @@
   {
    "id": "cristiane",
    "name": "Cristiane",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2613,6 +2871,7 @@
   {
    "id": "cristiane-agent",
    "name": "Cristiane",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2626,6 +2885,7 @@
   {
    "id": "da-hyun",
    "name": "Da-hyun",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2639,6 +2899,7 @@
   {
    "id": "da-on",
    "name": "Da-on",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2652,6 +2913,7 @@
   {
    "id": "daan",
    "name": "Daan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2665,6 +2927,7 @@
   {
    "id": "dae-hyun",
    "name": "Dae-hyun",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2678,6 +2941,7 @@
   {
    "id": "daiki",
    "name": "Daiki",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2691,6 +2955,9 @@
   {
    "id": "daisy",
    "name": "Daisy",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/cvl-daisy/en.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2705,6 +2972,7 @@
   {
    "id": "damin",
    "name": "Dami\u00e1n",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2718,6 +2986,7 @@
   {
    "id": "daniela",
    "name": "Daniela",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2731,6 +3000,7 @@
   {
    "id": "daniele-agent",
    "name": "Daniele",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2744,6 +3014,7 @@
   {
    "id": "danilo",
    "name": "Danilo",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2757,6 +3028,7 @@
   {
    "id": "danna-sofia",
    "name": "Danna Sof\u00eda",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2770,6 +3042,7 @@
   {
    "id": "daria",
    "name": "Daria",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2783,6 +3056,7 @@
   {
    "id": "darina",
    "name": "Darina",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2796,6 +3070,9 @@
   {
    "id": "darla",
    "name": "Darla",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/cvl-darla/en.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2810,6 +3087,7 @@
   {
    "id": "davi",
    "name": "Davi",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2823,6 +3101,7 @@
   {
    "id": "davide",
    "name": "Davide",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2836,6 +3115,7 @@
   {
    "id": "debashish",
    "name": "Debashish",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2849,6 +3129,7 @@
   {
    "id": "debora",
    "name": "D\u00e9bora",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2862,6 +3143,7 @@
   {
    "id": "deepak",
    "name": "Deepak",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2875,6 +3157,7 @@
   {
    "id": "delphine",
    "name": "Delphine",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2888,6 +3171,9 @@
   {
    "id": "denise",
    "name": "Denise",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/46617b99-8325-4f14-9b3b-c9f0fb03ce0a.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2902,6 +3188,7 @@
   {
    "id": "deniz",
    "name": "Deniz",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2915,6 +3202,7 @@
   {
    "id": "dhaval",
    "name": "Dhaval",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2928,6 +3216,7 @@
   {
    "id": "diksha",
    "name": "Diksha",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2941,6 +3230,7 @@
   {
    "id": "dinesh",
    "name": "Dinesh",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2954,6 +3244,7 @@
   {
    "id": "diogo",
    "name": "Diogo",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -2967,6 +3258,7 @@
   {
    "id": "ditte",
    "name": "Ditte",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2980,6 +3272,7 @@
   {
    "id": "divya",
    "name": "Divya",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -2993,6 +3286,7 @@
   {
    "id": "do-hyun",
    "name": "Do-hyun",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3006,6 +3300,7 @@
   {
    "id": "do-yun",
    "name": "Do-yun",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3019,6 +3314,9 @@
   {
    "id": "dominic",
    "name": "Dominic",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/bfec89ee-f51a-45a2-a75c-8f9f62a79eae.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3033,6 +3331,9 @@
   {
    "id": "dominic_32",
    "name": "Dominic",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/90471e4c-5191-4e79-9fab-da2e0c48e4fe.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3047,6 +3348,7 @@
   {
    "id": "dominika",
    "name": "Dominika",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3060,6 +3362,7 @@
   {
    "id": "dominique",
    "name": "Dominique",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3073,6 +3376,9 @@
   {
    "id": "donald",
    "name": "Donald",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/650ff38b-3e94-4fd0-b4a1-326afe279c71.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3087,6 +3393,9 @@
   {
    "id": "dorian",
    "name": "Dorian",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/3bc834ec-2662-4a58-907e-1fab3582416b.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3101,6 +3410,9 @@
   {
    "id": "douglas",
    "name": "Douglas",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/9ad81527-2098-405a-ae9d-a3fe2cc72fe6.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3115,6 +3427,7 @@
   {
    "id": "duna",
    "name": "Duna",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3128,6 +3441,9 @@
   {
    "id": "earnest",
    "name": "Earnest",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/1b024646-6d09-4f54-b211-5ccce64d26cf.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3142,6 +3458,7 @@
   {
    "id": "ebba",
    "name": "Ebba",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3155,6 +3472,7 @@
   {
    "id": "ebru",
    "name": "Ebru",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3168,6 +3486,7 @@
   {
    "id": "eden",
    "name": "Eden",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3181,6 +3500,9 @@
   {
    "id": "edmund",
    "name": "Edmund",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/b94b4945-acd8-4285-bdaf-517a122ad300.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3195,6 +3517,9 @@
   {
    "id": "edmund_32",
    "name": "Edmund",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/6b42362a-ce23-443b-8eff-2afd2d9f2118.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3209,6 +3534,7 @@
   {
    "id": "edoardo",
    "name": "Edoardo",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3222,6 +3548,7 @@
   {
    "id": "eduarda",
    "name": "Eduarda",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3235,6 +3562,7 @@
   {
    "id": "egil",
    "name": "Egil",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3248,6 +3576,7 @@
   {
    "id": "egor",
    "name": "Egor",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3261,6 +3590,7 @@
   {
    "id": "eino",
    "name": "Eino",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3274,6 +3604,7 @@
   {
    "id": "eirik",
    "name": "Eirik",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3287,6 +3618,7 @@
   {
    "id": "eirin",
    "name": "Eirin",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3300,6 +3632,7 @@
   {
    "id": "ekaterina",
    "name": "Ekaterina",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3313,6 +3646,7 @@
   {
    "id": "elango",
    "name": "Elango",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3326,6 +3660,7 @@
   {
    "id": "eleni",
    "name": "Eleni",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3339,6 +3674,7 @@
   {
    "id": "eleonora",
    "name": "Eleonora",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3352,6 +3688,7 @@
   {
    "id": "elia",
    "name": "Elia",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3365,6 +3702,7 @@
   {
    "id": "eliane",
    "name": "Eliane",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3378,6 +3716,7 @@
   {
    "id": "elif",
    "name": "Elif",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3391,6 +3730,9 @@
   {
    "id": "elijah",
    "name": "Elijah",
+   "previews": {
+    "en-NG": "https://vms.cdn.speechify.com/previews/c9db8612-c4f0-48e2-a7b4-8bbd0ad62587.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3405,6 +3747,7 @@
   {
    "id": "elin",
    "name": "Elin",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3418,6 +3761,7 @@
   {
    "id": "elina",
    "name": "Elina",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3431,6 +3775,7 @@
   {
    "id": "elisabeth",
    "name": "Elisabeth",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3444,6 +3789,7 @@
   {
    "id": "elise",
    "name": "\u00c9lise",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3457,6 +3803,7 @@
   {
    "id": "elizaveta",
    "name": "Elizaveta",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3470,6 +3817,7 @@
   {
    "id": "ella",
    "name": "Ella",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3483,6 +3831,7 @@
   {
    "id": "emanuela",
    "name": "Emanuela",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3496,6 +3845,7 @@
   {
    "id": "emelie",
    "name": "Emelie",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3509,6 +3859,7 @@
   {
    "id": "emiliano",
    "name": "Emiliano",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3522,6 +3873,7 @@
   {
    "id": "emilie",
    "name": "Emilie",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3535,6 +3887,9 @@
   {
    "id": "emily",
    "name": "Emily",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/d3e7fa04-e242-4ad5-9467-0414ef31ff1d.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3549,6 +3904,7 @@
   {
    "id": "emmanuel",
    "name": "Emmanuel",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3562,6 +3918,7 @@
   {
    "id": "emre",
    "name": "Emre",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3575,6 +3932,7 @@
   {
    "id": "enea",
    "name": "Enea",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3588,6 +3946,7 @@
   {
    "id": "enzo",
    "name": "Enzo",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3601,6 +3960,7 @@
   {
    "id": "eren",
    "name": "Eren",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3614,6 +3974,7 @@
   {
    "id": "eri",
    "name": "Eri",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3627,6 +3988,9 @@
   {
    "id": "erin",
    "name": "Erin",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/5ede7190-017e-491c-ace6-32b464dddb4d.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3641,6 +4005,7 @@
   {
    "id": "erkan",
    "name": "Erkan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3654,6 +4019,7 @@
   {
    "id": "esben",
    "name": "Esben",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3667,6 +4033,7 @@
   {
    "id": "esmeralda",
    "name": "Esmeralda",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3680,6 +4047,7 @@
   {
    "id": "espen",
    "name": "Espen",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3693,6 +4061,7 @@
   {
    "id": "esra",
    "name": "Esra",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3706,6 +4075,7 @@
   {
    "id": "estefania",
    "name": "Estefan\u00eda",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3719,6 +4089,7 @@
   {
    "id": "estela",
    "name": "Estela",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3732,6 +4103,7 @@
   {
    "id": "estelle",
    "name": "Estelle",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3745,6 +4117,7 @@
   {
    "id": "eszter",
    "name": "Eszter",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3758,6 +4131,7 @@
   {
    "id": "etienne",
    "name": "\u00c9tienne",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3771,6 +4145,7 @@
   {
    "id": "eugenie",
    "name": "Eugenie",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3784,6 +4159,7 @@
   {
    "id": "eun-ha",
    "name": "Eun-ha",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3797,6 +4173,7 @@
   {
    "id": "eun-ji",
    "name": "Eun-ji",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3810,6 +4187,9 @@
   {
    "id": "evelyn",
    "name": "Evelyn",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/1cb58f48-a45c-4cbd-9a52-3c2b25eb8713.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3824,6 +4204,7 @@
   {
    "id": "evelyne",
    "name": "Evelyne",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3837,6 +4218,7 @@
   {
    "id": "fabian",
    "name": "Fabian",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3850,6 +4232,7 @@
   {
    "id": "fabio-agent",
    "name": "Fa\u0301bio",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3863,6 +4246,7 @@
   {
    "id": "faizan",
    "name": "Faizan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3876,6 +4260,7 @@
   {
    "id": "falak",
    "name": "Falak",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3889,6 +4274,7 @@
   {
    "id": "farhan",
    "name": "Farhan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3902,6 +4288,7 @@
   {
    "id": "farzana",
    "name": "Farzana",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3915,6 +4302,7 @@
   {
    "id": "fatma",
    "name": "Fatma",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3928,6 +4316,7 @@
   {
    "id": "federica",
    "name": "Federica",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3941,6 +4330,7 @@
   {
    "id": "fedor",
    "name": "Fedor",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3954,6 +4344,7 @@
   {
    "id": "femke",
    "name": "Femke",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3967,6 +4358,7 @@
   {
    "id": "fennaa",
    "name": "Fenna",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -3980,6 +4372,7 @@
   {
    "id": "fernando",
    "name": "Fernando",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -3993,6 +4386,7 @@
   {
    "id": "fidel-agent",
    "name": "Fidel",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4006,6 +4400,7 @@
   {
    "id": "filip",
    "name": "Filip",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4019,6 +4414,7 @@
   {
    "id": "filippo",
    "name": "Filippo",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4032,6 +4428,7 @@
   {
    "id": "floris",
    "name": "Floris",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4045,6 +4442,7 @@
   {
    "id": "fotis",
    "name": "Fotis",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4058,6 +4456,7 @@
   {
    "id": "francesca",
    "name": "Francesca",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4071,6 +4470,7 @@
   {
    "id": "francesco",
    "name": "Francesco",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4084,6 +4484,7 @@
   {
    "id": "francisco-agent",
    "name": "Francisco",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4097,6 +4498,9 @@
   {
    "id": "fraser",
    "name": "Fraser",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/7b6928e9-5db5-49fe-bf5e-32dc4dc9fb0d.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4111,6 +4515,7 @@
   {
    "id": "frederick",
    "name": "Frederick",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4124,6 +4529,7 @@
   {
    "id": "frederik",
    "name": "Frederik",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4137,6 +4543,7 @@
   {
    "id": "fredrik",
    "name": "Fredrik",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4150,6 +4557,7 @@
   {
    "id": "freja",
    "name": "Freja",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4163,6 +4571,7 @@
   {
    "id": "frida",
    "name": "Frida",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4176,6 +4585,7 @@
   {
    "id": "friedrich",
    "name": "Friedrich",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4189,6 +4599,7 @@
   {
    "id": "froja",
    "name": "Froja",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4202,6 +4613,7 @@
   {
    "id": "funda",
    "name": "Funda",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4215,6 +4627,7 @@
   {
    "id": "ga-young",
    "name": "Ga-young",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4228,6 +4641,7 @@
   {
    "id": "gabi-agent",
    "name": "Gabi",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4241,6 +4655,7 @@
   {
    "id": "gabin",
    "name": "Gabin",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4254,6 +4669,7 @@
   {
    "id": "gabriel-de",
    "name": "Gabriel",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4267,6 +4683,7 @@
   {
    "id": "gabriele",
    "name": "Gabriele",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4280,6 +4697,7 @@
   {
    "id": "gael",
    "name": "Gael",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4293,6 +4711,7 @@
   {
    "id": "gaia",
    "name": "Gaia",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4306,6 +4725,7 @@
   {
    "id": "galina",
    "name": "Galina",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4319,6 +4739,9 @@
   {
    "id": "garry",
    "name": "Garry",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/b15407dd-dbc2-4960-968a-d69d23b4aebb.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4333,6 +4756,9 @@
   {
    "id": "gary",
    "name": "Gary",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/cvl-gary/en.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4347,6 +4773,7 @@
   {
    "id": "gaspar",
    "name": "Gaspar",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4360,6 +4787,9 @@
   {
    "id": "geffen_32",
    "name": "Geffen",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/963d6dd0-098a-435b-af32-790567829e20.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4374,6 +4804,9 @@
   {
    "id": "geffenv1",
    "name": "Geffen",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/90400997-6356-4de8-9f60-bfa6d4862274.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4388,6 +4821,9 @@
   {
    "id": "george",
    "name": "George",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/76b8f633-b5d7-4c0c-888e-e10c3adb784c.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4402,6 +4838,7 @@
   {
    "id": "gerrit",
    "name": "Gerrit",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4415,6 +4852,7 @@
   {
    "id": "giada",
    "name": "Giada",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4428,6 +4866,7 @@
   {
    "id": "gijs",
    "name": "Gijs",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4441,6 +4880,7 @@
   {
    "id": "gil",
    "name": "Gil",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4454,6 +4894,7 @@
   {
    "id": "ginevra",
    "name": "Ginevra",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4467,6 +4908,7 @@
   {
    "id": "gioele",
    "name": "Gioele",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4480,6 +4922,7 @@
   {
    "id": "giorgia",
    "name": "Giorgia",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4493,6 +4936,7 @@
   {
    "id": "gitte",
    "name": "Gitte",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4506,6 +4950,7 @@
   {
    "id": "giulia",
    "name": "Giulia",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4519,6 +4964,7 @@
   {
    "id": "giulio",
    "name": "Giulio",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4532,6 +4978,7 @@
   {
    "id": "gleb",
    "name": "Gleb",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4545,6 +4992,7 @@
   {
    "id": "gokul",
    "name": "Gokul",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4558,6 +5006,7 @@
   {
    "id": "gozde",
    "name": "G\u00f6zde",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4571,6 +5020,9 @@
   {
    "id": "graham",
    "name": "Graham",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/a4226d51-a18a-4cc1-9836-4d4e150300ea.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4585,6 +5037,7 @@
   {
    "id": "greta",
    "name": "Greta",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4598,6 +5051,7 @@
   {
    "id": "grishma",
    "name": "Grishma",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4611,6 +5065,7 @@
   {
    "id": "gry",
    "name": "Gry",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4624,6 +5079,7 @@
   {
    "id": "guille",
    "name": "Guille",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4637,6 +5093,7 @@
   {
    "id": "gunilla",
    "name": "Gunilla",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4650,6 +5107,7 @@
   {
    "id": "guro",
    "name": "Guro",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4663,6 +5121,7 @@
   {
    "id": "gustavo",
    "name": "Gustavo",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4676,6 +5135,9 @@
   {
    "id": "gwen",
    "name": "Gwen",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/cvl-gwen/en.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4690,6 +5152,7 @@
   {
    "id": "ha-eun",
    "name": "Ha-eun",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4703,6 +5166,7 @@
   {
    "id": "hakan",
    "name": "Hakan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4716,6 +5180,9 @@
   {
    "id": "hamish",
    "name": "Hamish",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/19495175-6691-4de9-b6a3-62ad3419555a.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4730,6 +5197,7 @@
   {
    "id": "han-gyeol",
    "name": "Han-gyeol",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4743,6 +5211,7 @@
   {
    "id": "hande",
    "name": "Hande",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4756,6 +5225,7 @@
   {
    "id": "hanna",
    "name": "Hanna",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4769,6 +5239,7 @@
   {
    "id": "hanne",
    "name": "Hanne",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4782,6 +5253,7 @@
   {
    "id": "hannes",
    "name": "Hannes",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4795,6 +5267,7 @@
   {
    "id": "harald",
    "name": "Harald",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4808,6 +5281,7 @@
   {
    "id": "harini",
    "name": "Harini",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4821,6 +5295,9 @@
   {
    "id": "harper",
    "name": "Harper",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/c0661111-fbb3-44ba-8d06-025d19ff22f8.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4835,6 +5312,9 @@
   {
    "id": "harper_32",
    "name": "Harper",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/6fa42fac-2fb1-4a47-a1cf-415d076d4a18.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4849,6 +5329,7 @@
   {
    "id": "harsha",
    "name": "Harsha",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4862,6 +5343,7 @@
   {
    "id": "harshal",
    "name": "Harshal",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4875,6 +5357,7 @@
   {
    "id": "haru",
    "name": "Haru",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4888,6 +5371,7 @@
   {
    "id": "haruka",
    "name": "Haruka",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4901,6 +5385,7 @@
   {
    "id": "haruto",
    "name": "Haruto",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4914,6 +5399,7 @@
   {
    "id": "hassan",
    "name": "Hassan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4927,6 +5413,7 @@
   {
    "id": "hatice",
    "name": "Hatice",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4940,6 +5427,7 @@
   {
    "id": "havard",
    "name": "H\u00e5vard",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -4953,6 +5441,7 @@
   {
    "id": "hedda",
    "name": "Hedda",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4966,6 +5455,7 @@
   {
    "id": "hee-young",
    "name": "Hee-young",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4979,6 +5469,7 @@
   {
    "id": "heidi-speechify",
    "name": "Heidi",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -4992,6 +5483,9 @@
   {
    "id": "helen",
    "name": "Helen",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/4d66a5e5-0b8a-4890-870c-ea6d8257dd99.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5006,6 +5500,7 @@
   {
    "id": "helena",
    "name": "Helena",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5019,6 +5514,7 @@
   {
    "id": "helene",
    "name": "Helene",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5032,6 +5528,7 @@
   {
    "id": "helle",
    "name": "Helle",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5045,6 +5542,7 @@
   {
    "id": "helmi",
    "name": "Helmi",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5058,6 +5556,7 @@
   {
    "id": "hemant",
    "name": "Hemant",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5071,6 +5570,7 @@
   {
    "id": "hendrik",
    "name": "Hendrik",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5084,6 +5584,7 @@
   {
    "id": "henrik",
    "name": "Henrik",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5097,6 +5598,7 @@
   {
    "id": "henrik-agent",
    "name": "Henrik",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5110,6 +5612,7 @@
   {
    "id": "henrique",
    "name": "Henrique",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5123,6 +5626,9 @@
   {
    "id": "henry",
    "name": "Henry",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/68abaa56-a8fc-4ba8-b92c-bcb9092bb380.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5137,6 +5643,7 @@
   {
    "id": "hetal",
    "name": "Hetal",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5150,6 +5657,7 @@
   {
    "id": "hetvi",
    "name": "Hetvi",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5163,6 +5671,7 @@
   {
    "id": "hikaru",
    "name": "Hikaru",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5176,6 +5685,7 @@
   {
    "id": "himi",
    "name": "Himi",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5189,6 +5699,7 @@
   {
    "id": "hina",
    "name": "Hina",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5202,6 +5713,7 @@
   {
    "id": "hinata",
    "name": "Hinata",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5215,6 +5727,7 @@
   {
    "id": "hiren",
    "name": "Hiren",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5228,6 +5741,7 @@
   {
    "id": "hiu-ching",
    "name": "Hiu-Ching",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5241,6 +5755,9 @@
   {
    "id": "hugh_32",
    "name": "Hugh",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/b6e7d6db-ed5a-4cfa-98f3-38bfe61653a8.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5255,6 +5772,7 @@
   {
    "id": "hye-jin",
    "name": "Hye-jin",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5268,6 +5786,7 @@
   {
    "id": "hye-won",
    "name": "Hye-won",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5281,6 +5800,7 @@
   {
    "id": "hyeon-seok",
    "name": "Hyeon-seok",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5294,6 +5814,7 @@
   {
    "id": "hynek",
    "name": "Hynek",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5307,6 +5828,7 @@
   {
    "id": "hyun-joo",
    "name": "Hyun-joo",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5320,6 +5842,7 @@
   {
    "id": "hyun-woo",
    "name": "Hyun-woo",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5333,6 +5856,7 @@
   {
    "id": "ibrahim",
    "name": "Ibrahim",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5346,6 +5870,7 @@
   {
    "id": "iga",
    "name": "Iga",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5359,6 +5884,7 @@
   {
    "id": "iker-agent",
    "name": "Iker",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5372,6 +5898,7 @@
   {
    "id": "ilango",
    "name": "Ilango",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5385,6 +5912,7 @@
   {
    "id": "ilaria",
    "name": "Ilaria",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5398,6 +5926,7 @@
   {
    "id": "ilham",
    "name": "Ilham",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5411,6 +5940,7 @@
   {
    "id": "ilya",
    "name": "Ilya",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5424,6 +5954,9 @@
   {
    "id": "imogen_32",
    "name": "Imogen",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/88baa0a7-0626-474c-8152-975c8197861a.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5438,6 +5971,7 @@
   {
    "id": "imran",
    "name": "Imran",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5451,6 +5985,7 @@
   {
    "id": "inbar",
    "name": "Inbar",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5464,6 +5999,7 @@
   {
    "id": "indranil",
    "name": "Indranil",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5477,6 +6013,7 @@
   {
    "id": "iness",
    "name": "In\u00e9s",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5490,6 +6027,7 @@
   {
    "id": "inessa",
    "name": "Inessa",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5503,6 +6041,7 @@
   {
    "id": "inger",
    "name": "Inger",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5516,6 +6055,7 @@
   {
    "id": "ioana",
    "name": "Ioana",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5529,6 +6069,7 @@
   {
    "id": "ipsita",
    "name": "Ipsita",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5542,6 +6083,7 @@
   {
    "id": "iravati",
    "name": "Iravati",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5555,6 +6097,7 @@
   {
    "id": "irina",
    "name": "Irina",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5568,6 +6111,7 @@
   {
    "id": "iris",
    "name": "\u00cdris",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5581,6 +6125,7 @@
   {
    "id": "isabela",
    "name": "Isabela",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5594,6 +6139,7 @@
   {
    "id": "isabelle-agent",
    "name": "Isabelle",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5607,6 +6153,7 @@
   {
    "id": "ishaan",
    "name": "Ishaan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5620,6 +6167,7 @@
   {
    "id": "ishita",
    "name": "Ishita",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5633,6 +6181,7 @@
   {
    "id": "ismail",
    "name": "Ismail",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5646,6 +6195,7 @@
   {
    "id": "iswarya",
    "name": "Iswarya",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5659,6 +6209,7 @@
   {
    "id": "itsuki",
    "name": "Itsuki",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5672,6 +6223,7 @@
   {
    "id": "ivanna",
    "name": "Ivanna",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5685,6 +6237,9 @@
   {
    "id": "jack",
    "name": "Jack",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/a2ac58d0-9c22-4d61-8d20-0cb93b398653.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5699,6 +6254,9 @@
   {
    "id": "jacob",
    "name": "Jacob",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/4ff32e65-448d-4294-8c68-86542bcb2f00.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5713,6 +6271,7 @@
   {
    "id": "jad",
    "name": "Jad",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5726,6 +6285,7 @@
   {
    "id": "jagadeesh",
    "name": "Jagadeesh",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5739,6 +6299,7 @@
   {
    "id": "jagna",
    "name": "Jagna",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5752,6 +6313,9 @@
   {
    "id": "jaime",
    "name": "Jaime",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/cvl-jaime/en.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5766,6 +6330,7 @@
   {
    "id": "jakob",
    "name": "Jakob",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5779,6 +6344,9 @@
   {
    "id": "james",
    "name": "James",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/235cbad6-866e-43e0-b9c2-fc260dc8de27.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5793,6 +6361,7 @@
   {
    "id": "janani",
    "name": "Janani",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5806,6 +6375,9 @@
   {
    "id": "janelle",
    "name": "Janelle",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/cvl-janelle/en.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5820,6 +6392,7 @@
   {
    "id": "janez",
    "name": "Janez",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5833,6 +6406,7 @@
   {
    "id": "jannik",
    "name": "Jannik",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5846,6 +6420,7 @@
   {
    "id": "jasmijn",
    "name": "Jasmijn",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5859,6 +6434,7 @@
   {
    "id": "jasper",
    "name": "Jasper",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5872,6 +6448,9 @@
   {
    "id": "jean",
    "name": "Jean",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/cvl-jean/en.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5886,6 +6465,9 @@
   {
    "id": "jennifer",
    "name": "Jennifer",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/24345d7c-f26b-4e01-8829-99b9cdaced2b.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5900,6 +6482,7 @@
   {
    "id": "jens",
    "name": "Jens",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5913,6 +6496,7 @@
   {
    "id": "jeroen",
    "name": "Jeroen",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5926,6 +6510,7 @@
   {
    "id": "jesper",
    "name": "Jesper",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5939,6 +6524,9 @@
   {
    "id": "jesse",
    "name": "Jesse",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/6e4c9c14-f93b-4f68-861b-fd21f12796fe.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5953,6 +6541,7 @@
   {
    "id": "jesus",
    "name": "Jes\u00fas",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5966,6 +6555,7 @@
   {
    "id": "ji-eun",
    "name": "Ji-eun",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -5979,6 +6569,7 @@
   {
    "id": "ji-hoon",
    "name": "Ji-hoon",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -5992,6 +6583,7 @@
   {
    "id": "ji-seok",
    "name": "Ji-seok",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6005,6 +6597,7 @@
   {
    "id": "jignesh",
    "name": "Jignesh",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6018,6 +6611,7 @@
   {
    "id": "jimena",
    "name": "Jimena",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6031,6 +6625,7 @@
   {
    "id": "joao",
    "name": "Jo\u00e3o",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6044,6 +6639,9 @@
   {
    "id": "joe",
    "name": "Joe",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/c2915351-ff68-4c92-a84e-5128e8550c73.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6058,6 +6656,7 @@
   {
    "id": "johan",
    "name": "Johan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6071,6 +6670,7 @@
   {
    "id": "johanne",
    "name": "Johanne",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6084,6 +6684,9 @@
   {
    "id": "john-rhys-davies",
    "name": "John Rhys-Davies",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/8e0ef5d4-5ddb-4505-a32d-a1c6d1f07d3b.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6098,6 +6701,7 @@
   {
    "id": "jonathan-de",
    "name": "Jonathan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6111,6 +6715,7 @@
   {
    "id": "joo-hyun",
    "name": "Joo-hyun",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6124,6 +6729,7 @@
   {
    "id": "joon-ho",
    "name": "Joon-ho",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6137,6 +6743,7 @@
   {
    "id": "joost",
    "name": "Joost",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6150,6 +6757,9 @@
   {
    "id": "jordan",
    "name": "Jordan",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/cvl-jordan/en.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6164,6 +6774,7 @@
   {
    "id": "jose-angel",
    "name": "Jos\u00e9 \u00c1ngel",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6177,6 +6788,7 @@
   {
    "id": "jose-luis",
    "name": "Jos\u00e9 Luis",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6190,6 +6802,7 @@
   {
    "id": "jose-manuel",
    "name": "Jos\u00e9 Manuel",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6203,6 +6816,7 @@
   {
    "id": "josefin",
    "name": "Josefin",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6216,6 +6830,7 @@
   {
    "id": "josefine",
    "name": "Josefine",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6229,6 +6844,7 @@
   {
    "id": "juan-carlos",
    "name": "Juan Carlos",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6242,6 +6858,7 @@
   {
    "id": "juan-pablo",
    "name": "Juan Pablo",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6255,6 +6872,7 @@
   {
    "id": "jules",
    "name": "Jules",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6268,6 +6886,7 @@
   {
    "id": "juliana",
    "name": "Juliana",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6281,6 +6900,9 @@
   {
    "id": "julie",
    "name": "Julie",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/e2337b96-d51a-45a7-8884-edc3ce1efa49.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6295,6 +6917,7 @@
   {
    "id": "julieta",
    "name": "Julieta",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6308,6 +6931,7 @@
   {
    "id": "julija",
    "name": "Julija",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6321,6 +6945,7 @@
   {
    "id": "juna",
    "name": "Juna",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6334,6 +6959,7 @@
   {
    "id": "junaid",
    "name": "Junaid",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6347,6 +6973,7 @@
   {
    "id": "jung-ho",
    "name": "Jung-ho",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6360,6 +6987,7 @@
   {
    "id": "jure",
    "name": "Jure",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6373,6 +7001,7 @@
   {
    "id": "jyoti",
    "name": "Jyoti",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6386,6 +7015,7 @@
   {
    "id": "ka-yan",
    "name": "Ka-Yan",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6399,6 +7029,7 @@
   {
    "id": "kaan",
    "name": "Kaan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6412,6 +7043,7 @@
   {
    "id": "kaede",
    "name": "Kaede",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6425,6 +7057,7 @@
   {
    "id": "kaito",
    "name": "Kaito",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6438,6 +7071,7 @@
   {
    "id": "kajetan",
    "name": "Kajetan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6451,6 +7085,7 @@
   {
    "id": "kakoli",
    "name": "Kakoli",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6464,6 +7099,7 @@
   {
    "id": "kalai",
    "name": "Kalai",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6477,6 +7113,7 @@
   {
    "id": "kalpit",
    "name": "Kalpit",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6490,6 +7127,7 @@
   {
    "id": "kalyani",
    "name": "Kalyani",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6503,6 +7141,7 @@
   {
    "id": "kana",
    "name": "Kana",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6516,6 +7155,7 @@
   {
    "id": "kanya",
    "name": "Kanya",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6529,6 +7169,9 @@
   {
    "id": "kara",
    "name": "Kara",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/cf614aa8-daec-455e-8586-86eacb2ee77d.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6543,6 +7186,9 @@
   {
    "id": "karen",
    "name": "Karen",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/e34ba2b2-d8b3-414e-b530-72872397c0ac.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6557,6 +7203,7 @@
   {
    "id": "karin",
    "name": "Karin",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6570,6 +7217,7 @@
   {
    "id": "karlijn",
    "name": "Karlijn",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6583,6 +7231,7 @@
   {
    "id": "karthik",
    "name": "Karthik",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6596,6 +7245,7 @@
   {
    "id": "karuna",
    "name": "Karuna",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6609,6 +7259,7 @@
   {
    "id": "kashif",
    "name": "Kashif",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6622,6 +7273,7 @@
   {
    "id": "katarina",
    "name": "Katarina",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6635,6 +7287,7 @@
   {
    "id": "kathan",
    "name": "Kathan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6648,6 +7301,7 @@
   {
    "id": "katharina-agent",
    "name": "Katharina",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6661,6 +7315,7 @@
   {
    "id": "kausalya",
    "name": "Kausalya",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6674,6 +7329,7 @@
   {
    "id": "kaviya",
    "name": "Kaviya",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6687,6 +7343,9 @@
   {
    "id": "kayla",
    "name": "Kayla",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/cvl-kayla/en.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6701,6 +7360,7 @@
   {
    "id": "kazuki",
    "name": "Kazuki",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6714,6 +7374,7 @@
   {
    "id": "keisuke",
    "name": "Keisuke",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6727,6 +7388,9 @@
   {
    "id": "ken",
    "name": "Keenan",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/634b4435-39f8-4f9c-9d2e-115eb375fd01.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6741,6 +7405,7 @@
   {
    "id": "kenshin",
    "name": "Kenshin",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6754,6 +7419,7 @@
   {
    "id": "kerstin",
    "name": "Kerstin",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6767,6 +7433,7 @@
   {
    "id": "ketaki",
    "name": "Ketaki",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6780,6 +7447,7 @@
   {
    "id": "keyur",
    "name": "Keyur",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6793,6 +7461,7 @@
   {
    "id": "khusbu",
    "name": "Khusbu",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6806,6 +7475,9 @@
   {
    "id": "kim",
    "name": "Kim",
+   "previews": {
+    "en-AU": "https://vms.cdn.speechify.com/previews/cvl-kim/en.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6820,6 +7492,7 @@
   {
    "id": "kin-fung",
    "name": "Kin-Fung",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6833,6 +7506,7 @@
   {
    "id": "kinjal",
    "name": "Kinjal",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6846,6 +7520,7 @@
   {
    "id": "kiran",
    "name": "Kiran",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6859,6 +7534,7 @@
   {
    "id": "kirana",
    "name": "Kirana",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6872,6 +7548,7 @@
   {
    "id": "kirill",
    "name": "Kirill",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6885,6 +7562,7 @@
   {
    "id": "kittisak",
    "name": "Kittisak",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6898,6 +7576,7 @@
   {
    "id": "kjeld",
    "name": "Kjeld",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6911,6 +7590,7 @@
   {
    "id": "kjetil",
    "name": "Kjetil",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6924,6 +7604,7 @@
   {
    "id": "koel",
    "name": "Koel",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6937,6 +7618,7 @@
   {
    "id": "koen",
    "name": "Koen",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6950,6 +7632,7 @@
   {
    "id": "komal",
    "name": "Komal",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -6963,6 +7646,7 @@
   {
    "id": "konstantin",
    "name": "Konstantin",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6976,6 +7660,7 @@
   {
    "id": "kostas",
    "name": "Kostas",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -6989,6 +7674,7 @@
   {
    "id": "krishna",
    "name": "Krishna",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7002,6 +7688,7 @@
   {
    "id": "kristian",
    "name": "Kristian",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7015,6 +7702,9 @@
   {
    "id": "kristin",
    "name": "Kristin",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/cvl-kristin/en.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7029,6 +7719,9 @@
   {
    "id": "kristy",
    "name": "Kristy",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/6413d62e-7fd7-4530-9644-2b8210e1cd39.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7043,6 +7736,7 @@
   {
    "id": "krunal",
    "name": "Krunal",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7056,6 +7750,7 @@
   {
    "id": "ksenia",
    "name": "Ksenia",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7069,6 +7764,7 @@
   {
    "id": "kshitij",
    "name": "Kshitij",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7082,6 +7778,7 @@
   {
    "id": "kumari",
    "name": "Kumari",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7095,6 +7792,7 @@
   {
    "id": "kylian",
    "name": "Kylian",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7108,6 +7806,7 @@
   {
    "id": "kyung-soo",
    "name": "Kyung-soo",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7121,6 +7820,7 @@
   {
    "id": "laboni",
    "name": "Laboni",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7134,6 +7834,7 @@
   {
    "id": "lada",
    "name": "Lada",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7147,6 +7848,7 @@
   {
    "id": "laerke",
    "name": "L\u00e6rke",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7160,6 +7862,7 @@
   {
    "id": "lakan",
    "name": "Lakan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7173,6 +7876,7 @@
   {
    "id": "lakshmi",
    "name": "Lakshmi",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7186,6 +7890,7 @@
   {
    "id": "lalitha",
    "name": "Lalitha",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7199,6 +7904,7 @@
   {
    "id": "lam",
    "name": "Kh\u00e1nh",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7212,6 +7918,7 @@
   {
    "id": "langit",
    "name": "Langit",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7225,6 +7932,7 @@
   {
    "id": "laras",
    "name": "Laras",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7238,6 +7946,7 @@
   {
    "id": "larisa",
    "name": "Larisa",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7251,6 +7960,7 @@
   {
    "id": "lars",
    "name": "Lars",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7264,6 +7974,7 @@
   {
    "id": "lasha",
    "name": "Lasha",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7277,6 +7988,7 @@
   {
    "id": "lasse",
    "name": "Lasse",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7290,6 +8002,7 @@
   {
    "id": "lazzaro",
    "name": "Lazzaro",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7303,6 +8016,7 @@
   {
    "id": "lea-agent",
    "name": "Le\u0301a",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7316,6 +8030,9 @@
   {
    "id": "leah",
    "name": "Leah",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/b15ddb54-b0af-4f09-ab5b-7154c0ab04b3.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7330,6 +8047,7 @@
   {
    "id": "leif",
    "name": "Leif",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7343,6 +8061,7 @@
   {
    "id": "lenny",
    "name": "Lenny",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7356,6 +8075,9 @@
   {
    "id": "leonard",
    "name": "Leonard",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/4234d89b-e5bd-4f69-9754-d754a08c9ca9.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7370,6 +8092,7 @@
   {
    "id": "leonardo",
    "name": "Leonardo",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7383,6 +8106,7 @@
   {
    "id": "leonid",
    "name": "Leonid",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7396,6 +8120,7 @@
   {
    "id": "lesia",
    "name": "Lesia",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7409,6 +8134,7 @@
   {
    "id": "lesya",
    "name": "Lesya",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7422,6 +8148,7 @@
   {
    "id": "leticia-agent",
    "name": "Leti\u0301cia",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7435,6 +8162,7 @@
   {
    "id": "levente",
    "name": "Levente",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7448,6 +8176,9 @@
   {
    "id": "lexi",
    "name": "Lexi",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/184d96fb-683f-4a32-8a44-e9266a5514e8.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7462,6 +8193,7 @@
   {
    "id": "lieke",
    "name": "Lieke",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7475,6 +8207,7 @@
   {
    "id": "liis",
    "name": "Liis",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7488,6 +8221,9 @@
   {
    "id": "lillian",
    "name": "Lillian",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/ee4c6fcb-bf13-4d14-81e6-61a8e2bb8b9e.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7502,6 +8238,7 @@
   {
    "id": "lina",
    "name": "Lina",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7515,6 +8252,9 @@
   {
    "id": "linda",
    "name": "Linda",
+   "previews": {
+    "en-AU": "https://vms.cdn.speechify.com/previews/24804e6a-04b0-46b0-830c-c9c71db85c47.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7529,6 +8269,9 @@
   {
    "id": "lindy",
    "name": "Lindy",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/d2719d2e-0bea-4bdd-b6fc-8a4152b37c32.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7543,6 +8286,7 @@
   {
    "id": "line",
    "name": "Line",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7556,6 +8300,7 @@
   {
    "id": "linnea",
    "name": "Linn\u00e9a",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7569,6 +8314,7 @@
   {
    "id": "linus",
    "name": "Linus",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7582,6 +8328,9 @@
   {
    "id": "lisa",
    "name": "Lisa",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/cvl-lisa/en.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7596,6 +8345,7 @@
   {
    "id": "lisanne",
    "name": "Lisanne",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7609,6 +8359,7 @@
   {
    "id": "lisbeth",
    "name": "Lisbeth",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7622,6 +8373,7 @@
   {
    "id": "lital",
    "name": "Lital",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7635,6 +8387,7 @@
   {
    "id": "lizbeth",
    "name": "Lizbeth",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7648,6 +8401,7 @@
   {
    "id": "lola",
    "name": "Lola",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7661,6 +8415,9 @@
   {
    "id": "lorne",
    "name": "Lorne",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/d921aed3-c984-4b04-b729-02fe5cdb56dd.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7675,6 +8432,7 @@
   {
    "id": "lotte",
    "name": "Lotte",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7688,6 +8446,7 @@
   {
    "id": "louis",
    "name": "Louis",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7701,6 +8460,7 @@
   {
    "id": "louise",
    "name": "Louise",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7714,6 +8474,9 @@
   {
    "id": "lowell",
    "name": "Lowell",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/4f6130de-412e-420e-95a4-2f4e4cbb68f1.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7728,6 +8491,7 @@
   {
    "id": "luana",
    "name": "Luana",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7741,6 +8505,7 @@
   {
    "id": "lubna",
    "name": "Lubna",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7754,6 +8519,7 @@
   {
    "id": "luca",
    "name": "Luca",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7767,6 +8533,7 @@
   {
    "id": "lucas",
    "name": "Lucas",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7780,6 +8547,7 @@
   {
    "id": "lucia-agent",
    "name": "Luci\u0301a",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7793,6 +8561,7 @@
   {
    "id": "luciana",
    "name": "Luciana",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7806,6 +8575,7 @@
   {
    "id": "ludmila",
    "name": "Ludmila",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7819,6 +8589,7 @@
   {
    "id": "ludovica",
    "name": "Ludovica",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7832,6 +8603,7 @@
   {
    "id": "ludvig",
    "name": "Ludvig",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7845,6 +8617,7 @@
   {
    "id": "luigi",
    "name": "Luigi",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7858,6 +8631,7 @@
   {
    "id": "luis-angel",
    "name": "Luis \u00c1ngel",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7871,6 +8645,7 @@
   {
    "id": "luisa",
    "name": "Luisa",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7884,6 +8659,7 @@
   {
    "id": "luiz",
    "name": "Luiz",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7897,6 +8673,7 @@
   {
    "id": "luiza",
    "name": "Luiza",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7910,6 +8687,9 @@
   {
    "id": "lyla",
    "name": "Lyla",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/ceba318f-ba14-4e86-aee9-0912f9922ef8.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7924,6 +8704,9 @@
   {
    "id": "lyle",
    "name": "Lyle",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/ea13fa9f-f594-4bad-a1d7-002431eab575.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7938,6 +8721,7 @@
   {
    "id": "lyudmila",
    "name": "Lyudmila",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7951,6 +8735,7 @@
   {
    "id": "madalena",
    "name": "Madalena",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -7964,6 +8749,7 @@
   {
    "id": "madhu",
    "name": "Madhu",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7977,6 +8763,7 @@
   {
    "id": "mael",
    "name": "Ma\u00ebl",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -7990,6 +8777,7 @@
   {
    "id": "magnus",
    "name": "Magnus",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8003,6 +8791,7 @@
   {
    "id": "maheshwar",
    "name": "Maheshwar",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8016,6 +8805,7 @@
   {
    "id": "malin",
    "name": "Malin",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8029,6 +8819,7 @@
   {
    "id": "mandar",
    "name": "Mandar",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8042,6 +8833,7 @@
   {
    "id": "manikandan",
    "name": "Manikandan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8055,6 +8847,7 @@
   {
    "id": "manjula",
    "name": "Manjula",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8068,6 +8861,7 @@
   {
    "id": "marcio",
    "name": "M\u00e1rcio",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8081,6 +8875,9 @@
   {
    "id": "marco",
    "name": "Marco",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/3aec96fb-a5e7-4759-a52f-97ee8ec0f0e0.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8095,6 +8892,9 @@
   {
    "id": "marcus",
    "name": "Marcus",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/93812531-6033-4e37-b75d-a5e9acf83113.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8109,6 +8909,7 @@
   {
    "id": "margherita",
    "name": "Margherita",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8122,6 +8923,7 @@
   {
    "id": "mari",
    "name": "Mari",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8135,6 +8937,9 @@
   {
    "id": "marian",
    "name": "Marian",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/2b1893a0-5655-4f4c-835d-60efc7149117.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8149,6 +8954,7 @@
   {
    "id": "mariana",
    "name": "Mariana",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8162,6 +8968,7 @@
   {
    "id": "marianne",
    "name": "Marianne",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8175,6 +8982,7 @@
   {
    "id": "marieke",
    "name": "Marieke",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8188,6 +8996,7 @@
   {
    "id": "mariona",
    "name": "Mariona",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8201,6 +9010,7 @@
   {
    "id": "marit",
    "name": "Marit",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8214,6 +9024,7 @@
   {
    "id": "marius",
    "name": "Marius",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8227,6 +9038,7 @@
   {
    "id": "marjolein",
    "name": "Marjolein",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8240,6 +9052,9 @@
   {
    "id": "mark",
    "name": "Mark",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/4a4ce191-0201-4281-80ac-3868e9cd1330.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8254,6 +9069,7 @@
   {
    "id": "marko",
    "name": "Marko",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8267,6 +9083,7 @@
   {
    "id": "markus",
    "name": "Markus",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8280,6 +9097,9 @@
   {
    "id": "marnie",
    "name": "Marnie",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/c24fb166-5f85-4569-a9c1-a0776a3affe1.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8294,6 +9114,7 @@
   {
    "id": "mart",
    "name": "M\u00e4rt",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8307,6 +9128,7 @@
   {
    "id": "martijn",
    "name": "Martijn",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8320,6 +9142,7 @@
   {
    "id": "martina",
    "name": "Martina",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8333,6 +9156,7 @@
   {
    "id": "martine",
    "name": "Martine",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8346,6 +9170,7 @@
   {
    "id": "masaki",
    "name": "Masaki",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8359,6 +9184,9 @@
   {
    "id": "mason",
    "name": "Mason",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/d8255422-3aa4-4a2e-86e6-daa7dccad336.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8373,6 +9201,7 @@
   {
    "id": "matej",
    "name": "Matej",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8386,6 +9215,7 @@
   {
    "id": "mateus",
    "name": "Mateus",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8399,6 +9229,7 @@
   {
    "id": "mathilda",
    "name": "Mathilda",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8412,6 +9243,7 @@
   {
    "id": "mathilde",
    "name": "Mathilde",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8425,6 +9257,7 @@
   {
    "id": "mathis",
    "name": "Mathis",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8438,6 +9271,7 @@
   {
    "id": "matias",
    "name": "Mat\u00edas",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8451,6 +9285,7 @@
   {
    "id": "matilde",
    "name": "Matilde",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8464,6 +9299,7 @@
   {
    "id": "mats",
    "name": "Mats",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8477,6 +9313,7 @@
   {
    "id": "matteo",
    "name": "Matteo",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8490,6 +9327,7 @@
   {
    "id": "mattia",
    "name": "Mattia",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8503,6 +9341,7 @@
   {
    "id": "maud",
    "name": "Maud",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8516,6 +9355,7 @@
   {
    "id": "maxime",
    "name": "Maxime",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8529,6 +9369,7 @@
   {
    "id": "maximilian",
    "name": "Maximilian",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8542,6 +9383,7 @@
   {
    "id": "maximiliano",
    "name": "Maximiliano",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8555,6 +9397,7 @@
   {
    "id": "mayumi",
    "name": "Mayumi",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8568,6 +9411,7 @@
   {
    "id": "meenal",
    "name": "Meenal",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8581,6 +9425,7 @@
   {
    "id": "meera",
    "name": "Meera",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8594,6 +9439,7 @@
   {
    "id": "mees",
    "name": "Mees",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8607,6 +9453,9 @@
   {
    "id": "megan",
    "name": "Megan",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/1276986b-c6de-41e8-ab49-e27dcb8cd121.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8621,6 +9470,7 @@
   {
    "id": "mehmet",
    "name": "Mehmet",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8634,6 +9484,7 @@
   {
    "id": "mehul",
    "name": "Mehul",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8647,6 +9498,7 @@
   {
    "id": "mei",
    "name": "Mei",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8660,6 +9512,7 @@
   {
    "id": "melek",
    "name": "Melek",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8673,6 +9526,7 @@
   {
    "id": "melina",
    "name": "Melina",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8686,6 +9540,7 @@
   {
    "id": "melisa",
    "name": "Melisa",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8699,6 +9554,7 @@
   {
    "id": "melur",
    "name": "Melur",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8712,6 +9568,7 @@
   {
    "id": "merel",
    "name": "Merel",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8725,6 +9582,7 @@
   {
    "id": "merle",
    "name": "Merle",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8738,6 +9596,7 @@
   {
    "id": "mi-ran",
    "name": "Mi-ran",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8751,6 +9610,9 @@
   {
    "id": "michael",
    "name": "Michael",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/ed961cbc-cf0d-4e7b-b40d-5d4bcc204c94.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8765,6 +9627,7 @@
   {
    "id": "michal",
    "name": "Micha\u0142",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8778,6 +9641,7 @@
   {
    "id": "mieke",
    "name": "Mieke",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8791,6 +9655,7 @@
   {
    "id": "miguel-angel",
    "name": "Miguel \u00c1ngel",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8804,6 +9669,7 @@
   {
    "id": "mihai",
    "name": "Mihai",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8817,6 +9683,7 @@
   {
    "id": "mihika",
    "name": "Mihika",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8830,6 +9697,7 @@
   {
    "id": "mihir",
    "name": "Mihir",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8843,6 +9711,7 @@
   {
    "id": "mikael",
    "name": "Mikael",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8856,6 +9725,7 @@
   {
    "id": "mikhail",
    "name": "Mikhail",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8869,6 +9739,7 @@
   {
    "id": "mikkel",
    "name": "Mikkel",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8882,6 +9753,7 @@
   {
    "id": "mila",
    "name": "Mila",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8895,6 +9767,7 @@
   {
    "id": "milan",
    "name": "Milan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8908,6 +9781,7 @@
   {
    "id": "milana",
    "name": "Milana",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8921,6 +9795,9 @@
   {
    "id": "mildred",
    "name": "Mildred",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/d5ca3b27-ee68-4523-b55c-db6d77e67f5b.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8935,6 +9812,7 @@
   {
    "id": "milind",
    "name": "Milind",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8948,6 +9826,7 @@
   {
    "id": "mille",
    "name": "Mille",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8961,6 +9840,7 @@
   {
    "id": "milyena",
    "name": "Milyena",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -8974,6 +9854,7 @@
   {
    "id": "min-jae",
    "name": "Min-jae",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -8987,6 +9868,7 @@
   {
    "id": "min-seo",
    "name": "Min-seo",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9000,6 +9882,7 @@
   {
    "id": "misaki",
    "name": "Misaki",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9013,6 +9896,7 @@
   {
    "id": "momoka",
    "name": "Momoka",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9026,6 +9910,9 @@
   {
    "id": "monica",
    "name": "Monica",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/7f1b3107-f80d-4356-a4a7-a8184f8dfa66.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9040,6 +9927,7 @@
   {
    "id": "monika",
    "name": "Monika",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9053,6 +9941,7 @@
   {
    "id": "moritz",
    "name": "Moritz",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9066,6 +9955,7 @@
   {
    "id": "moshe",
    "name": "Moshe",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9079,6 +9969,7 @@
   {
    "id": "mousumi",
    "name": "Mousumi",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9092,6 +9983,7 @@
   {
    "id": "mrunal",
    "name": "Mrunal",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9105,6 +9997,7 @@
   {
    "id": "murat",
    "name": "Murat",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9118,6 +10011,7 @@
   {
    "id": "murugan",
    "name": "Murugan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9131,6 +10025,7 @@
   {
    "id": "mustafa",
    "name": "Mustafa",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9144,6 +10039,7 @@
   {
    "id": "myrto",
    "name": "Myrto",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9157,6 +10053,7 @@
   {
    "id": "nadezhda",
    "name": "Nadezhda",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9170,6 +10067,7 @@
   {
    "id": "nael",
    "name": "Na\u00ebl",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9183,6 +10081,7 @@
   {
    "id": "naitik",
    "name": "Naitik",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9196,6 +10095,7 @@
   {
    "id": "najma",
    "name": "Najma",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9209,6 +10109,7 @@
   {
    "id": "nandhini",
    "name": "Nandhini",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9222,6 +10123,7 @@
   {
    "id": "nandita",
    "name": "Nandita",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9235,6 +10137,7 @@
   {
    "id": "nanna",
    "name": "Nanna",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9248,6 +10151,7 @@
   {
    "id": "nanxu",
    "name": "Na\u0301nxu\u0300",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9261,6 +10165,7 @@
   {
    "id": "naresh",
    "name": "Naresh",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9274,6 +10179,7 @@
   {
    "id": "nargis",
    "name": "Nargis",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9287,6 +10193,7 @@
   {
    "id": "natalia",
    "name": "Natalia",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9300,6 +10207,7 @@
   {
    "id": "natia",
    "name": "Natia",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9313,6 +10221,7 @@
   {
    "id": "natlia",
    "name": "Nat\u00e1lia",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9326,6 +10235,7 @@
   {
    "id": "natsuki",
    "name": "Natsuki",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9339,6 +10249,7 @@
   {
    "id": "naureen",
    "name": "Naureen",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9352,6 +10263,7 @@
   {
    "id": "naveed",
    "name": "Naveed",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9365,6 +10277,7 @@
   {
    "id": "naveen",
    "name": "Naveen",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9378,6 +10291,7 @@
   {
    "id": "navid",
    "name": "Navid",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9391,6 +10305,7 @@
   {
    "id": "navit",
    "name": "Navit",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9404,6 +10319,7 @@
   {
    "id": "nazia",
    "name": "Nazia",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9417,6 +10333,7 @@
   {
    "id": "neha",
    "name": "Neha",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9430,6 +10347,7 @@
   {
    "id": "nehir",
    "name": "Nehir",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9443,6 +10361,7 @@
   {
    "id": "nele",
    "name": "Nele",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9456,6 +10375,7 @@
   {
    "id": "ngon",
    "name": "Dung",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9469,6 +10389,7 @@
   {
    "id": "niccolo",
    "name": "Niccolo",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9482,6 +10403,9 @@
   {
    "id": "nick",
    "name": "Nick",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/9f9826d2-d817-4379-ba25-13a410e6d14c.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9496,6 +10420,7 @@
   {
    "id": "nico",
    "name": "Nico",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9509,6 +10434,7 @@
   {
    "id": "nicoline",
    "name": "Nicoline",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9522,6 +10448,7 @@
   {
    "id": "niels",
    "name": "Niels",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9535,6 +10462,7 @@
   {
    "id": "nienke",
    "name": "Nienke",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9548,6 +10476,7 @@
   {
    "id": "nikhil",
    "name": "Nikhil",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9561,6 +10490,9 @@
   {
    "id": "nikki",
    "name": "Nikki",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/7c789966-2408-4112-912d-7ae9e4a4888f.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9575,6 +10507,7 @@
   {
    "id": "niklas",
    "name": "Niklas",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9588,6 +10521,7 @@
   {
    "id": "nikolai",
    "name": "Nikolai",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9601,6 +10535,7 @@
   {
    "id": "nikolaj",
    "name": "Nikolaj",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9614,6 +10549,7 @@
   {
    "id": "nilaa",
    "name": "Nila",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9627,6 +10563,7 @@
   {
    "id": "nilay",
    "name": "Nilay",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9640,6 +10577,7 @@
   {
    "id": "nilesh",
    "name": "Nilesh",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9653,6 +10591,7 @@
   {
    "id": "ninad",
    "name": "Ninad",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9666,6 +10605,7 @@
   {
    "id": "nino",
    "name": "Nino",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9679,6 +10619,7 @@
   {
    "id": "nirali",
    "name": "Nirali",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9692,6 +10633,7 @@
   {
    "id": "nirav",
    "name": "Nirav",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9705,6 +10647,7 @@
   {
    "id": "nivedita",
    "name": "Nivedita",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9718,6 +10661,7 @@
   {
    "id": "noe",
    "name": "No\u00e9",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9731,6 +10675,7 @@
   {
    "id": "noman",
    "name": "Noman",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9744,6 +10689,7 @@
   {
    "id": "nozomi",
    "name": "Nozomi",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9757,6 +10703,7 @@
   {
    "id": "oda",
    "name": "Oda",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9770,6 +10717,7 @@
   {
    "id": "odd",
    "name": "Odd",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9783,6 +10731,7 @@
   {
    "id": "oguz",
    "name": "O\u011fuz",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9796,6 +10745,7 @@
   {
    "id": "oksana",
    "name": "Oksana",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9809,6 +10759,7 @@
   {
    "id": "ole",
    "name": "Ole",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9822,6 +10773,7 @@
   {
    "id": "oleg",
    "name": "Oleg",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9835,6 +10787,7 @@
   {
    "id": "olga",
    "name": "Olga",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9848,6 +10801,9 @@
   {
    "id": "oliver",
    "name": "Oliver",
+   "previews": {
+    "en-US": "https://vms.cdn.speechify.com/previews/b89a17bf-9b32-4408-9426-d6a1851b7cae.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9862,6 +10818,7 @@
   {
    "id": "omer",
    "name": "\u00d6mer",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9875,6 +10832,7 @@
   {
    "id": "omkar",
    "name": "Omkar",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9888,6 +10846,7 @@
   {
    "id": "orestis",
    "name": "Orestis",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9901,6 +10860,7 @@
   {
    "id": "oskar",
    "name": "Oskar",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9914,6 +10874,7 @@
   {
    "id": "ostapp",
    "name": "Ostap",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9927,6 +10888,7 @@
   {
    "id": "otavio",
    "name": "Ot\u00e1vio",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9940,6 +10902,7 @@
   {
    "id": "otso",
    "name": "Otso",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9953,6 +10916,7 @@
   {
    "id": "otto",
    "name": "Otto",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9966,6 +10930,7 @@
   {
    "id": "oxana",
    "name": "Oxana",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -9979,6 +10944,7 @@
   {
    "id": "oystein",
    "name": "\u00d8ystein",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -9992,6 +10958,7 @@
   {
    "id": "ozge",
    "name": "\u00d6zge",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -10005,6 +10972,7 @@
   {
    "id": "padma",
    "name": "Padma",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -10018,6 +10986,7 @@
   {
    "id": "parag",
    "name": "Parag",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10031,6 +11000,7 @@
   {
    "id": "partha",
    "name": "Partha",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10044,6 +11014,7 @@
   {
    "id": "patricia-agent",
    "name": "Patri\u0301cia",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -10057,6 +11028,7 @@
   {
    "id": "patrik",
    "name": "Patrik",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10070,6 +11042,9 @@
   {
    "id": "paulette",
    "name": "Paulette",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/cvl-paulette/en.mp3"
+   },
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -10084,6 +11059,7 @@
   {
    "id": "paulo",
    "name": "Paulo",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10097,6 +11073,7 @@
   {
    "id": "pavel",
    "name": "Pavel",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10110,6 +11087,7 @@
   {
    "id": "pavithra",
    "name": "Pavithra",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -10123,6 +11101,7 @@
   {
    "id": "payel",
    "name": "Payel",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -10136,6 +11115,7 @@
   {
    "id": "pepe",
    "name": "Pepe",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10149,6 +11129,7 @@
   {
    "id": "per",
    "name": "Per",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10162,6 +11143,9 @@
   {
    "id": "phil",
    "name": "Phil",
+   "previews": {
+    "en-GB": "https://vms.cdn.speechify.com/previews/2c87f447-cdc4-439e-8cc2-04b01820fff3.mp3"
+   },
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10176,6 +11160,7 @@
   {
    "id": "philip",
    "name": "Philip",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10189,6 +11174,7 @@
   {
    "id": "philipp",
    "name": "Philipp",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10202,6 +11188,7 @@
   {
    "id": "pia",
    "name": "Pia",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -10215,6 +11202,7 @@
   {
    "id": "pietro",
    "name": "Pietro",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10228,6 +11216,7 @@
   {
    "id": "piyali",
    "name": "Piyali",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -10241,6 +11230,7 @@
   {
    "id": "pooja",
    "name": "Pooja",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -10254,6 +11244,7 @@
   {
    "id": "pornthip",
    "name": "Pornthip",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -10267,6 +11258,7 @@
   {
    "id": "poul",
    "name": "Poul",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10280,6 +11272,7 @@
   {
    "id": "prabhu",
    "name": "Prabhu",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10293,6 +11286,7 @@
   {
    "id": "prajakta",
    "name": "Prajakta",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -10306,6 +11300,7 @@
   {
    "id": "pranav",
    "name": "Pranav",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10319,6 +11314,7 @@
   {
    "id": "prasanna",
    "name": "Prasanna",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -10332,6 +11328,7 @@
   {
    "id": "pratik",
    "name": "Pratik",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10345,6 +11342,7 @@
   {
    "id": "preben",
    "name": "Preben",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10358,6 +11356,7 @@
   {
    "id": "priscila",
    "name": "Priscila",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -10371,6 +11370,7 @@
   {
    "id": "priya",
    "name": "Priya",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -10384,6 +11384,7 @@
   {
    "id": "priyadharshini",
    "name": "Priyadharshini",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -10397,6 +11398,7 @@
   {
    "id": "purva",
    "name": "Purva",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -10410,6 +11412,7 @@
   {
    "id": "quinten",
    "name": "Quinten",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10423,6 +11426,7 @@
   {
    "id": "rachele",
    "name": "Rachele",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -10436,6 +11440,7 @@
   {
    "id": "rafael",
    "name": "Rafael",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10449,6 +11454,7 @@
   {
    "id": "ragavan",
    "name": "Ragavan",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10462,6 +11468,7 @@
   {
    "id": "raghu",
    "name": "Raghu",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
@@ -10475,6 +11482,7 @@
   {
    "id": "ragnhild",
    "name": "Ragnhild",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -10488,6 +11496,7 @@
   {
    "id": "raissa",
    "name": "Raissa",
+   "previews": {},
    "gender": "female",
    "type": "shared",
    "locales": [
@@ -10501,6 +11510,7 @@
   {
    "id": "rajdeep",
    "name": "Rajdeep",
+   "previews": {},
    "gender": "male",
    "type": "shared",
    "locales": [
