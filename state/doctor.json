@@ -1,10 +1,10 @@
 {
- "when": "2026-12-12 16:30 UTC",
+ "when": "2026-12-12 16:32 UTC",
  "report": [
   {
    "check": "YouTube (Zapier bridge)",
-   "ok": false,
-   "detail": "cannot access local variable 'requests' where it is not associated with a value"
+   "ok": true,
+   "detail": "the bridge answered (nothing was posted)"
   },
   {
    "check": "Facebook (Buffer)",
