@@ -26,6 +26,7 @@ jobs:
         run: python pipeline/voice_edge_test.py
       - name: Test the real voice step (Andrew, with Kokoro backup)
         run: |
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg
           pip install -r pipeline/requirements.txt
           mkdir -p /tmp/proj
           python - <<'EOF'
