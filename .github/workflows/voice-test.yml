@@ -23,7 +23,7 @@ jobs:
           python-version: '3.11'
       - name: Install the voice
         run: |
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install git+https://github.com/huggingface/parler-tts.git soundfile huggingface_hub
       - name: Make the samples
         run: python pipeline/voice_test.py
