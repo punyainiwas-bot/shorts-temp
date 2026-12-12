@@ -85,6 +85,15 @@ def check():
             add('YouTube comment replies', same, f'signed in as channel "{cname}" ({ccid})' + ('' if same else f'; BUT the videos are on channel "{sname}" ({scid}): sign in again and pick that channel'))
         except Exception as e:
             add('YouTube comment replies', False, str(e)[:300])
+        try:    # real watch-time data (retention) for the self-learning loop
+            import requests, time as _t
+            import comments as CM
+            r = requests.get('https://youtubeanalytics.googleapis.com/v2/reports', headers={'Authorization': f'Bearer {CM.token()}'}, timeout=30,
+                             params={'ids': 'channel==MINE', 'startDate': _t.strftime('%Y-%m-%d', _t.gmtime(_t.time() - 30 * 86400)), 'endDate': _t.strftime('%Y-%m-%d', _t.gmtime()),
+                                     'metrics': 'views,averageViewPercentage,subscribersGained'})
+            add('YouTube watch-time data', r.ok, 'allowed: the learning loop now reads real retention' if r.ok else f'refused {r.status_code}: {r.text[:200]}')
+        except Exception as e:
+            add('YouTube watch-time data', False, str(e)[:300])
     else:
         add('YouTube comment replies', False, 'not set up yet (secrets GCP_CLIENT_ID, GCP_CLIENT_SECRET, YT_COMMENT_TOKEN)')
     # tools
@@ -97,7 +106,7 @@ def check():
         add(cmd[0], ok, 'installed' if ok else 'missing')
     STATE.mkdir(exist_ok=True)
     jsave(STATE / 'doctor.json', {'when': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'report': rep})
-    bad = [r for r in rep if not r['ok'] and r['check'] not in ('ffmpeg', 'Learning from YouTube views', 'YouTube comment replies') and 'playlist' not in r['check'] and 'audit' not in r['check']]   # ffmpeg is installed by the daily job itself
+    bad = [r for r in rep if not r['ok'] and r['check'] not in ('ffmpeg', 'Learning from YouTube views', 'YouTube comment replies', 'YouTube watch-time data') and 'playlist' not in r['check'] and 'audit' not in r['check']]   # ffmpeg is installed by the daily job itself
     print('\nALL GOOD: the daily short can post to every platform.' if not bad else f'\n{len(bad)} thing(s) to fix: ' + '; '.join(r['check'] for r in bad))
     return 0 if not bad else 1
 
