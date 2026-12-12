@@ -4,11 +4,11 @@
   "en-IN-NeerjaNeural",
   "en-IN-PrabhatNeural"
  ],
- "en-IN-PrabhatNeural": "ok 0.7s",
- "en-IN-NeerjaNeural": "ok 0.7s",
- "en-IN-NeerjaExpressiveNeural": "ok 0.8s",
- "en-US-AndrewMultilingualNeural": "ok 0.8s",
- "en-US-BrianMultilingualNeural": "ok 0.8s",
- "en-US-AvaMultilingualNeural": "ok 0.7s",
- "en-GB-RyanNeural": "ok 0.7s"
+ "en-IN-PrabhatNeural": "ok 0.5s",
+ "en-IN-NeerjaNeural": "ok 0.5s",
+ "en-IN-NeerjaExpressiveNeural": "ok 0.4s",
+ "en-US-AndrewMultilingualNeural": "ok 0.6s",
+ "en-US-BrianMultilingualNeural": "ok 0.5s",
+ "en-US-AvaMultilingualNeural": "ok 0.4s",
+ "en-GB-RyanNeural": "ok 0.4s"
 }
