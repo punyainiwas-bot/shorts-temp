@@ -1,0 +1,36 @@
+name: Voice test (Speechify)
+
+# One-off: tries the Speechify API on the free plan and saves samples in state/voice-samples/.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ci/voice_speechify.txt'
+
+permissions:
+  contents: write
+
+jobs:
+  speechify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: Make the samples
+        env:
+          SPEECHIFY_API_KEY: ${{ secrets.SPEECHIFY_API_KEY }}
+        run: python pipeline/speechify_test.py
+      - name: Save the samples
+        if: always()
+        run: |
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git add state/voice-samples
+          git diff --cached --quiet || git commit -m "Speechify voice samples"
+          git pull --rebase origin main || true
+          git push origin HEAD:main || true
