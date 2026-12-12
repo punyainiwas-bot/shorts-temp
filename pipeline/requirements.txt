@@ -6,3 +6,4 @@ requests
 trafilatura
 googlenewsdecoder
 num2words
+edge-tts

@@ -13,7 +13,7 @@ permissions:
 jobs:
   edge:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,6 +24,18 @@ jobs:
       - run: pip install edge-tts
       - name: Make the samples
         run: python pipeline/voice_edge_test.py
+      - name: Test the real voice step (Andrew, with Kokoro backup)
+        run: |
+          pip install -r pipeline/requirements.txt
+          mkdir -p /tmp/proj
+          python - <<'EOF'
+          import json
+          json.dump({'voice': 'edge:en-US-AndrewMultilingualNeural', 'fallback_voice': 'am_michael', 'speed': 1.08, 'lead': 0.4, 'outro': 0.9, 'gap': 0.28,
+                     'lines': [{'text': 'Four billion dollars vanished from one account in a single night,'}, {'text': 'and nobody can explain how.'},
+                               {'text': 'According to the investigators, the money never actually left.'}]}, open('/tmp/proj/script.json', 'w'))
+          EOF
+          python pipeline/voice.py /tmp/proj
+          python -c "import json; d = json.load(open('/tmp/proj/data/lines.json')); print('VOICE USED:', d['voice'], d['duration'])"
       - name: Save the samples
         if: always()
         run: |

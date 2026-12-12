@@ -12,7 +12,7 @@ spoken in ONE pass, so the intonation flows naturally; then every cut inside a s
 to the nearest pause, else placed by length). "gap" (on a sentence's last line) = the pause after that sentence.
 Write numbers the way they're SAID. Then run words.py for the word timings.
 """
-import argparse, json, os, re, sys, urllib.request
+import argparse, json, os, re, subprocess, sys, time, urllib.request
 from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
@@ -61,6 +61,24 @@ def silences(x, thr=0.012, min_len=0.06):
     return out
 
 
+def edge_say(text, voice, speed, tmp):
+    """one piece of narration through the free edge-tts library (Microsoft neural voice), as float samples at SR"""
+    import asyncio, edge_tts
+    rate = f'{round((speed - 1) * 100):+d}%'
+    last = None
+    for _ in range(3):
+        try:
+            mp3, wav = Path(tmp) / 'edge.mp3', Path(tmp) / 'edge.wav'
+            asyncio.run(edge_tts.Communicate(text, voice, rate=rate).save(str(mp3)))
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(mp3), '-ar', str(SR), '-ac', '1', str(wav)], check=True)
+            x = wavfile.read(wav)[1].astype(np.float64) / 32768.0
+            if len(x) < SR * 0.3: raise RuntimeError('empty audio')
+            return trim(x)
+        except Exception as e:
+            last = e; time.sleep(2)
+    raise RuntimeError(f'edge-tts failed: {last}')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('project', nargs='?'); ap.add_argument('--list', action='store_true'); ap.add_argument('--download', action='store_true')
@@ -72,38 +90,53 @@ def main():
     ensure_models()
     if a.download: return
     if not a.project: ap.error('project folder missing')
-    from kokoro_onnx import Kokoro
     P = Path(a.project); S = json.loads((P / 'script.json').read_text())
     voice = a.voice or S.get('voice', 'am_michael'); speed = a.speed or S.get('speed', 1.0)
-    k = Kokoro(str(KDIR / 'kokoro-v1.0.onnx'), str(KDIR / 'voices-v1.0.bin'))
-    lang = 'hi' if voice[:2] in ('hf', 'hm') else ('en-gb' if voice.startswith('b') else 'en-us')
-    say = lambda text: trim(np.asarray(k.create(text, voice=voice, speed=speed, lang=lang)[0], dtype=np.float64))
+    (P / 'data').mkdir(exist_ok=True)
     # group the lines into whole sentences (a line ending in . ? ! closes one; "break": true forces a close)
     groups, cur = [], []
     for i, ln in enumerate(S['lines']):
         cur.append(i)
         if re.search(r'[.?!]["\')]*$', ln['text'].strip()) or ln.get('break') or i == len(S['lines']) - 1: groups.append(cur); cur = []
-    out = [np.zeros(int(S.get('lead', 0.4) * SR))]; t = len(out[0]) / SR; lines = [None] * len(S['lines'])
-    for g in groups:
-        x = say(' '.join(S['lines'][i]['text'] for i in g))
-        cuts = [0.0]
-        if len(g) > 1:                                    # find each cut inside the sentence
-            lens = np.array([len(say(S['lines'][i]['text'])) for i in g], dtype=float)
-            pauses = silences(x)
-            for c in np.cumsum(lens)[:-1] / lens.sum() * len(x) / SR:
-                near = [p for p in pauses if abs((p[0] + p[1]) / 2 - c) < 0.4]
-                if near: p = min(near, key=lambda p: abs((p[0] + p[1]) / 2 - c)); cuts.append((p[0], p[1]))
-                else: cuts.append((c, c))
-        n = len(x) / SR
-        for j, i in enumerate(g):
-            a = 0.0 if j == 0 else cuts[j][1]; b = n if j == len(g) - 1 else cuts[j + 1][0]
-            lines[i] = {'i': i, 'text': S['lines'][i]['text'], 'start': round(t + a, 3), 'end': round(t + b, 3)}
-            print(f'{i:2d} {lines[i]["start"]:6.2f}-{lines[i]["end"]:6.2f}  {S["lines"][i]["text"]}', flush=True)
-        gap = np.zeros(int(float(S['lines'][g[-1]].get('gap', S.get('gap', 0.3))) * SR))
-        out += [x, gap]; t += (len(x) + len(gap)) / SR
-    outro = np.zeros(int(float(S.get('outro', 0.9)) * SR)); out.append(outro)
+
+    def build(say, by_chars):
+        out = [np.zeros(int(S.get('lead', 0.4) * SR))]; t = len(out[0]) / SR; lines = [None] * len(S['lines'])
+        for g in groups:
+            x = say(' '.join(S['lines'][i]['text'] for i in g))
+            cuts = [0.0]
+            if len(g) > 1:                                    # find each cut inside the sentence
+                lens = np.array([len(S['lines'][i]['text']) if by_chars else len(say(S['lines'][i]['text'])) for i in g], dtype=float)
+                pauses = silences(x)
+                for c in np.cumsum(lens)[:-1] / lens.sum() * len(x) / SR:
+                    near = [p for p in pauses if abs((p[0] + p[1]) / 2 - c) < 0.4]
+                    if near: p = min(near, key=lambda p: abs((p[0] + p[1]) / 2 - c)); cuts.append((p[0], p[1]))
+                    else: cuts.append((c, c))
+            n = len(x) / SR
+            for j, i in enumerate(g):
+                st = 0.0 if j == 0 else cuts[j][1]; en = n if j == len(g) - 1 else cuts[j + 1][0]
+                lines[i] = {'i': i, 'text': S['lines'][i]['text'], 'start': round(t + st, 3), 'end': round(t + en, 3)}
+                print(f'{i:2d} {lines[i]["start"]:6.2f}-{lines[i]["end"]:6.2f}  {S["lines"][i]["text"]}', flush=True)
+            gap = np.zeros(int(float(S['lines'][g[-1]].get('gap', S.get('gap', 0.3))) * SR))
+            out += [x, gap]; t += (len(x) + len(gap)) / SR
+        out.append(np.zeros(int(float(S.get('outro', 0.9)) * SR)))
+        return out, lines
+
+    res = None
+    if voice.startswith('edge:'):                             # free neural voice through edge-tts; any problem -> Kokoro below
+        try:
+            ev = voice[5:]
+            res = build(lambda text: edge_say(text, ev, speed, P / 'data'), True)
+        except Exception as e:
+            print(f'edge voice failed ({type(e).__name__}: {str(e)[:160]}), using Kokoro instead', flush=True)
+            voice = S.get('fallback_voice', 'am_michael')
+    if res is None:
+        from kokoro_onnx import Kokoro
+        k = Kokoro(str(KDIR / 'kokoro-v1.0.onnx'), str(KDIR / 'voices-v1.0.bin'))
+        lang = 'hi' if voice[:2] in ('hf', 'hm') else ('en-gb' if voice.startswith('b') else 'en-us')
+        say = lambda text: trim(np.asarray(k.create(text, voice=voice, speed=speed, lang=lang)[0], dtype=np.float64))
+        res = build(say, False)
+    out, lines = res
     y = np.concatenate(out); y = y / (np.abs(y).max() + 1e-9) * 0.9
-    (P / 'data').mkdir(exist_ok=True)
     wavfile.write(P / 'data/narration.wav', SR, (y * 32767).astype(np.int16))
     dur = len(y) / SR
     (P / 'data/lines.json').write_text(json.dumps({'duration': round(dur, 3), 'voice': voice, 'speed': speed, 'lines': lines}, indent=1))
