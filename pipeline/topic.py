@@ -10,32 +10,37 @@ import llm
 
 TRENDS = [('IN', 'https://trends.google.com/trending/rss?geo=IN'), ('US', 'https://trends.google.com/trending/rss?geo=US')]
 # publisher feeds with direct article links (all verified reachable + readable from the GitHub runner)
-FEEDS = [('BBC', 'https://feeds.bbci.co.uk/news/technology/rss.xml'), ('BBC', 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml'),
-         ('BBC', 'https://feeds.bbci.co.uk/news/education/rss.xml'),
-         ('NPR', 'https://feeds.npr.org/1019/rss.xml'), ('NPR', 'https://feeds.npr.org/1007/rss.xml'),
-         ('TechCrunch', 'https://techcrunch.com/feed/'), ('WIRED', 'https://www.wired.com/feed/rss'),
-         ('Space.com', 'https://www.space.com/feeds/all'), ('ScienceDaily', 'https://www.sciencedaily.com/rss/top/science.xml'),
-         ('Phys.org', 'https://phys.org/rss-feed/'), ('The Hindu', 'https://www.thehindu.com/sci-tech/technology/feeder/default.rss'),
-         ('The Hindu', 'https://www.thehindu.com/sci-tech/science/feeder/default.rss'), ('The Hindu', 'https://www.thehindu.com/education/feeder/default.rss'),
-         ('Mint', 'https://www.livemint.com/rss/technology'), ('Mint', 'https://www.livemint.com/rss/education'),
-         ('Economic Times', 'https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms'),
-         ('The Indian Express', 'https://indianexpress.com/section/education/feed/'), ('Ars Technica', 'https://feeds.arstechnica.com/arstechnica/index')]
-# Only the fastest-growing niches (user decision 2026-12-11): AI and machine learning, education and learning, science and space,
-# creator economy and social platforms. Everything else is skipped, whatever the source.
-NICHE = re.compile(r"\b(ai|a\.i\.|artificial intelligence|chatgpt|openai|gpt-?\d*|gemini|claude|anthropic|llms?|chatbots?|copilot|deepseek|machine learning|neural|robot\w*|algorithms?|"
-                   r"science|scientists?|researchers?|study|studies|discover\w*|physics|biology|chemistry|quantum|space|nasa|isro|esa|planets?|moon|mars|telescope|asteroid|comet|galax\w*|brain|"
-                   r"education|students?|exams?|schools?|colleges?|universit\w*|courses?|scholarships?|syllabus|learn\w*|skills?|careers?|teachers?|neet|jee|upsc|cbse|ugc|ncert|"
-                   r"youtube|instagram|creators?|influencers?|shorts|reels|tiktok|social media)\b", re.I)
-NICHE_QUERIES = ['AI tools India students', 'free online courses India', 'exam syllabus education India students', 'YouTube new feature creators',
-                 'Instagram new feature creators', 'science discovery']
-TRUSTED_FEED = re.compile(r'science|education|space\.com|sciencedaily|phys\.org', re.I)
+FEEDS = [('BBC', 'https://feeds.bbci.co.uk/news/business/rss.xml'), ('BBC', 'https://feeds.bbci.co.uk/news/technology/rss.xml'),
+         ('BBC', 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml'), ('BBC', 'https://feeds.bbci.co.uk/news/world/rss.xml'),
+         ('NPR', 'https://feeds.npr.org/1006/rss.xml'), ('NPR', 'https://feeds.npr.org/1004/rss.xml'), ('NPR', 'https://feeds.npr.org/1019/rss.xml'), ('NPR', 'https://feeds.npr.org/1007/rss.xml'),
+         ('The Guardian', 'https://www.theguardian.com/business/rss'), ('The Guardian', 'https://www.theguardian.com/world/rss'),
+         ('The Guardian', 'https://www.theguardian.com/technology/rss'), ('The Guardian', 'https://www.theguardian.com/science/rss'),
+         ('CNBC', 'https://www.cnbc.com/id/10000664/device/rss/rss.html'), ('CNBC', 'https://www.cnbc.com/id/19854910/device/rss/rss.html'),
+         ('Al Jazeera', 'https://www.aljazeera.com/xml/rss/all.xml'), ('DW', 'https://rss.dw.com/xml/rss-en-all'),
+         ('ProPublica', 'https://feeds.propublica.org/propublica/main'), ('ICIJ', 'https://www.icij.org/feed/'), ('Bellingcat', 'https://www.bellingcat.com/feed/'),
+         ('Quanta Magazine', 'https://api.quantamagazine.org/feed/'),
+         ('TechCrunch', 'https://techcrunch.com/feed/'), ('WIRED', 'https://www.wired.com/feed/rss'), ('Ars Technica', 'https://feeds.arstechnica.com/arstechnica/index'),
+         ('Space.com', 'https://www.space.com/feeds/all'), ('ScienceDaily', 'https://www.sciencedaily.com/rss/top/science.xml'), ('Phys.org', 'https://phys.org/rss-feed/'),
+         ('Economic Times', 'https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms'), ('Economic Times', 'https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms'),
+         ('Mint', 'https://www.livemint.com/rss/economy'), ('The Hindu', 'https://www.thehindu.com/business/Economy/feeder/default.rss'),
+         ('The Hindu', 'https://www.thehindu.com/sci-tech/technology/feeder/default.rss')]
+# Genres (user decision 2026-12-12): Global Finance, Business and Economics, AI and Technology, Geopolitics, Investigative Journalism and Scientific Mysteries.
+# Feeds above are all inside those genres, so feed stories pass; Google Trends and search results must match GENRE.
+NICHE = re.compile(r"\b(ai|artificial intelligence|chatgpt|openai|gpt-?\d*|gemini|anthropic|llms?|chatbots?|robot\w*|chips?|semiconductors?|nvidia|tesla|apple|google|microsoft|amazon|meta|startups?|tech|software|cyber\w*|quantum|"
+                   r"econom\w+|inflation|recession|gdp|tariffs?|trade|sanctions?|debt|banks?|banking|federal reserve|fed|ecb|imf|world bank|rbi|interest rates?|currency|dollar|yuan|rupee|euro|oil|opec|gold|silver|bitcoin|crypto\w*|"
+                   r"stocks?|markets?|shares|investors?|billion|trillion|merger|acquisition|ceo|ipo|earnings|supply chain|bonds?|tax\w*|"
+                   r"geopolit\w*|nato|brics|g7|g20|united nations|summit|treaty|diplomat\w*|embassy|china|russia|taiwan|iran|pakistan|korea|japan|eu|europe\w*|"
+                   r"investigat\w*|exposed|reveals?|secrets?|hidden|mystery|mysteries|unexplained|unsolved|anomal\w*|baffl\w*|puzzl\w*|fraud|scams?|leaked|whistleblower\w*|"
+                   r"science|scientists?|researchers?|discover\w*|space|nasa|isro|planets?|telescope|asteroid|galax\w*|ocean|ancient|archaeolog\w*|fossils?)\b", re.I)
+NICHE_QUERIES = ['global economy explained', 'central bank interest rates markets', 'trade tariffs sanctions supply chain', 'AI chips export controls',
+                 'investigation reveals documents', 'scientists baffled unexplained mystery', 'oil prices OPEC currency']
+TRUSTED_FEED = re.compile(r'.', re.I)
 MAX_AGE_H = 40
-NEWS_SECTIONS = ['TECHNOLOGY', 'SCIENCE']
+NEWS_SECTIONS = ['BUSINESS', 'TECHNOLOGY', 'SCIENCE', 'WORLD']
 # anything here is skipped: violence, crime, politics, adult, gambling, death. Calm, informative topics only.
-BLOCK = re.compile(r"\b(murder\w*|kill\w*|dead|death\w*|dies|died|suicide\w*|rape\w*|assault\w*|shoot\w*|stab\w*|terror\w*|attack\w*|bomb\w*|blast\w*|war|wars|"
-                   r"election\w*|vote\w*|voting|poll|polls|bjp|congress|trump|modi|biden|harris|netanyahu|putin|zelensk\w*|hamas|israel\w*|gaza|ukrain\w*|"
-                   r"riot\w*|protest\w*|arrest\w*|scandal\w*|porn\w*|nude|leak\w*|casino|bet|betting|lottery|horoscope|crash\w*|victim\w*|abuse\w*|"
-                   r"hostage\w*|missile\w*|army|military|police|trial|lawsuit|hate|racis\w*|lgbt\w*|abortion|gun|guns|drug\w*)\b", re.I)
+BLOCK = re.compile(r"\b(murder\w*|kill\w*|dead|death\w*|dies|died|suicide\w*|rape\w*|assault\w*|shoot\w*|stab\w*|terror\w*|attack\w*|bomb\w*|blast\w*|"
+                   r"election\w*|vote\w*|voting|poll|polls|bjp|congress|hamas|gaza|riot\w*|protest\w*|porn\w*|nude|casino|bet|betting|lottery|horoscope|victim\w*|abuse\w*|"
+                   r"hostage\w*|massacre\w*|genocide|hate|racis\w*|lgbt\w*|abortion|gun|guns|drug\w*)\b", re.I)
 
 
 # match fixtures, standings, odds, lineups: not explainable stories
@@ -141,7 +146,7 @@ def fetch_news_sections():
                     break
                 title = (it.findtext('title') or '').rsplit(' - ', 1)[0].strip()
                 src = (it.findtext('source') or '').strip()
-                out.append({'title': title, 'traffic': 0, 'geo': 'news', 'section': sec, 'trusted': sec == 'SCIENCE', 'news': [{'title': it.findtext('title') or '', 'url': it.findtext('link') or '', 'source': src}]})
+                out.append({'title': title, 'traffic': 0, 'geo': 'news', 'section': sec, 'trusted': True, 'news': [{'title': it.findtext('title') or '', 'url': it.findtext('link') or '', 'source': src}]})
         except Exception as e:
             log(f'news {sec} failed: {type(e).__name__}: {e}')
     return out
@@ -260,10 +265,10 @@ def rank_with_llm(cands):
         return list(range(len(cands)))
     lines = '\n'.join(f'{i}: {headline(c)}' + (f'  [trending, {c["traffic"]}+ searches]' if c['traffic'] else '') for i, c in enumerate(cands))
     try:
-        r = llm.chat('You are the editor of an educational explainer channel for audiences in India. Our channel covers only the fastest-growing niches: AI and machine learning, education and learning, science and space, creator economy. You pick by real usefulness and curiosity.',
-                     'Pick the 5 best stories from this list. Every pick must be about AI, education and learning (students, exams, skills, careers, free courses), science or space, or the creator economy (YouTube, Instagram, social platforms). '
-                     'Best = it changes something for learners, students, creators or ordinary people in India, or is a genuinely surprising discovery, and it can be explained with clear facts in 40 seconds. '
-                     'Stories about India come first, world news only if it clearly matters to India. Skip sports scores, celebrity gossip, party politics, crime and tragedies.\n'
+        r = llm.chat('You are the chief editor of an investigative explainer channel. Our genres: global finance, business and economics; AI and technology; geopolitics; investigative journalism and scientific mysteries. You pick stories that work as a true mystery: a surprising confirmed fact, an open question, and a payoff the articles can really support.',
+                     'Pick the 5 best stories from this list. Every pick must fit one of our genres. Best = it has a strong open question or surprising contradiction ("how is this possible?", "who is behind this?", "why did this happen?"), '
+                     'it changes money, jobs, technology or safety for ordinary people, and the articles hold enough verified facts to answer it in 40 seconds. '
+                     'World stories first, with India angle as a bonus. Geopolitics only as facts, decisions and economics, never taking a side. Skip sports scores, celebrity gossip, party politics, casualty reports and tragedies.\n'
                      f'{lines}\n\n{learned()}Return JSON: {{"picks": [numbers, best first]}}', temperature=0.1, num_predict=80)
         order = [int(i) for i in r.get('picks', []) if str(i).isdigit() and 0 <= int(i) < len(cands)]
         return list(dict.fromkeys(order)) + [i for i in range(len(cands)) if i not in order]
