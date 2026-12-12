@@ -1,4 +1,4 @@
-// AUTO SHOTS: one scene per script line. Each line in script.json carries a "scene" object, e.g.
+// AUTO SHOTS (Money Trail look): one scene per script line. Each line in script.json carries a "scene" object, e.g.
 //   { "text": "...", "scene": { "type": "stat", "value": "$1M", "label": "PRIZE MONEY", "icon": "coin", "mood": "surprised" } }
 // Scene types: hook · stat · compare · list · timeline · claim · flow · chart · question · cta   (see SCENES below for fields).
 // Anshhu is the storyteller: always at the bottom, feet on the floor line (y = 1236), the picture he is talking about above him.
@@ -9,16 +9,27 @@ import * as K from './core/kit.js';
 import { icon, iconName } from './core/icons.js';
 import { anshhu, pose } from './core/anshhu.js';
 
-const INK = C.ink, GREY = '#C9C2B5';
+// MONEY TRAIL look: dark green grid, glowing mint cards, one big gold number, line charts and a trail of nodes ending in a red "?".
+const INK = '#041009', MINT = '#3EE8A5', CARD = '#10392E', CARD2 = '#0B2A22', TXT = '#EAF8F1', GOLD = '#FFD54A', RED = '#FF4D4D', MUTED = '#8FB8A8';
 const norm = (w) => String(w).toLowerCase().replace(/[^\p{L}\p{M}\p{N}₹$%]+/gu, '');
 const up = (s) => String(s ?? '').toUpperCase().replace(/\s+/g, ' ').trim();
+const FONT = (size) => `900 ${size}px Inter, "Noto Sans Devanagari", sans-serif`;
 
 // ───────────── drawing helpers ─────────────
-const ground = () => { fillAll(C.bg); ctx.fillStyle = C.floor; ctx.fillRect(-300, 1236, W + 600, 900); };
-function deco(i) {
+const ground = () => {
+  const g = ctx.createLinearGradient(0, 0, 0, 1236); g.addColorStop(0, '#05110D'); g.addColorStop(0.6, '#0A2A21'); g.addColorStop(1, '#07150F');
+  ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, 1536);
+  ctx.strokeStyle = 'rgba(70,200,150,0.075)'; ctx.lineWidth = 2; ctx.beginPath();
+  for (let x = -270; x < W + 300; x += 54) { ctx.moveTo(x, -300); ctx.lineTo(x, 1236); }
+  for (let y = -270; y < 1236; y += 54) { ctx.moveTo(-300, y); ctx.lineTo(W + 300, y); }
+  ctx.stroke();
+  ctx.fillStyle = INK; ctx.fillRect(-300, 1236, W + 600, 900);
+  ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = 24; ctx.strokeStyle = MINT; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-300, 1238); ctx.lineTo(W + 300, 1238); ctx.stroke(); ctx.restore();
+};
+function deco(i) {   // soft mint and gold glows that differ on every shot
   for (let k = 0; k < 2; k++) {
-    const x = 120 + rnd(i * 7 + k * 3) * 840, y = 360 + rnd(i * 5 + k * 11) * 700, r = 150 + rnd(i * 3 + k) * 130;
-    ctx.globalAlpha = 0.2; circle(x, y, r, k ? C.cyan : C.yellow); ctx.globalAlpha = 1;
+    const x = 120 + rnd(i * 7 + k * 3) * 840, y = 360 + rnd(i * 5 + k * 11) * 700, r = 220 + rnd(i * 3 + k) * 160, col = k ? '255,213,74' : '62,232,165';
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},0.16)`); g.addColorStop(1, `rgba(${col},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
   }
 }
 const pop = (lt, a, dd = 0.3) => (lt > a ? eob(seg(lt, a, a + dd)) : 0);
@@ -26,7 +37,7 @@ function at(x, y, k, f, rot = 0) { if (k <= 0) return; ctx.save(); ctx.translate
 
 /** greedy word wrap at a font size → lines */
 function wrap(words, size, maxW) {
-  ctx.font = `900 ${size}px Inter, "Noto Sans Devanagari", sans-serif`; ctx.letterSpacing = '0px';
+  ctx.font = FONT(size); ctx.letterSpacing = '0px';
   const out = []; let cur = '';
   for (const w of words) { const t = cur ? cur + ' ' + w : w; if (cur && ctx.measureText(t).width > maxW) { out.push(cur); cur = w; } else cur = t; }
   if (cur) out.push(cur); return out;
@@ -35,7 +46,7 @@ function wrap(words, size, maxW) {
 function fit(text, maxW, maxH, sizes = [130, 112, 100, 90, 80, 72, 64, 56, 50, 44, 38, 34], maxLines = 3, lh = 1.12) {
   const words = up(text).split(' ').filter(Boolean);
   for (const size of sizes) {
-    const lines = wrap(words, size, maxW); ctx.font = `900 ${size}px Inter, "Noto Sans Devanagari", sans-serif`;
+    const lines = wrap(words, size, maxW); ctx.font = FONT(size);
     if (lines.length <= maxLines && lines.length * size * lh <= maxH && lines.every((l) => ctx.measureText(l).width <= maxW)) return { lines, size, lh };
   }
   const size = sizes[sizes.length - 1]; return { lines: wrap(words, size, maxW).slice(0, maxLines), size, lh };
@@ -43,7 +54,7 @@ function fit(text, maxW, maxH, sizes = [130, 112, 100, 90, 80, 72, 64, 56, 50, 4
 /** draw fitted lines centred on (cx, cy); words in `hi` are drawn in the highlight colour */
 function drawFit(f, cx, cy, col, hiCol, hi = '', outline = false) {
   const hs = new Set(String(hi || '').split(/\s+/).map(norm).filter(Boolean));
-  ctx.font = `900 ${f.size}px Inter, "Noto Sans Devanagari", sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.font = FONT(f.size); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
   const sp = ctx.measureText(' ').width, h = f.lines.length * f.size * f.lh;
   f.lines.forEach((ln, li) => {
     const ws = ln.split(' '), wid = ws.map((w) => ctx.measureText(w).width), tot = wid.reduce((a, b) => a + b, 0) + sp * (ws.length - 1);
@@ -54,39 +65,53 @@ function drawFit(f, cx, cy, col, hiCol, hi = '', outline = false) {
     });
   });
 }
-const boardCard = (x, y, w, h) => { rr(x - w / 2, y - h / 2, w, h, 44); ctx.fillStyle = INK; ctx.fill(); rr(x - w / 2 + 14, y - h / 2 + 14, w - 28, h - 28, 32); ctx.lineWidth = 8; ctx.strokeStyle = C.yellow; ctx.stroke(); };
-const paperCard = (x, y, w, h, fill = C.white) => { rr(x - w / 2, y - h / 2, w, h, 36); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke(); };
-/** a pill sized to fit maxW */
-function fitPill(text, x, y, maxSize, maxW, bg, fg, k) {
-  text = up(text); let size = maxSize; ctx.font = `900 ${size}px Inter, "Noto Sans Devanagari", sans-serif`; ctx.letterSpacing = '2px';
-  while (size > 26 && ctx.measureText(text).width + size * 1.1 > maxW) { size -= 2; ctx.font = `900 ${size}px Inter, "Noto Sans Devanagari", sans-serif`; }
-  ctx.letterSpacing = '0px'; K.pill(text, x, y, size, bg, fg, k);
+/** a glowing dark card */
+function glowCard(x, y, w, h, r, fill, stroke, lw = 5) {
+  ctx.save(); ctx.shadowColor = stroke; ctx.shadowBlur = 26; rr(x - w / 2, y - h / 2, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.shadowBlur = 0; ctx.lineWidth = lw; ctx.strokeStyle = stroke; ctx.stroke(); ctx.restore();
 }
-function stamp(text, x, y, size, rot, bg, k) {
-  if (k <= 0) return;
-  const sc = lerp(2.3, 1, eo(clamp(k * 1.4)));
-  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc); ctx.globalAlpha = clamp(k * 5);
-  ctx.font = `900 ${size}px Inter, "Noto Sans Devanagari", sans-serif`; ctx.letterSpacing = '2px'; const w = ctx.measureText(text).width + size * 0.9, h = size * 1.5;
-  rr(-w / 2, -h / 2, w, h, size * 0.3); ctx.fillStyle = bg; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
-  ctx.fillStyle = bg === C.yellow ? INK : C.white; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, size * 0.04); ctx.letterSpacing = '0px'; ctx.restore();
+const boardCard = (x, y, w, h) => glowCard(x, y, w, h, 40, CARD2, MINT, 6);
+const paperCard = (x, y, w, h, fill = CARD) => glowCard(x, y, w, h, 34, fill, MINT, 5);
+const TONES = { mint: [CARD2, TXT, MINT], red: ['#3A1212', '#FFD6D6', RED], gold: ['#3A3010', GOLD, GOLD] };
+/** a pill sized to fit maxW; tone = mint | red | gold */
+function fitPill(text, x, y, maxSize, maxW, tone, k) {
+  if (k <= 0) return; text = up(text); const [bg, fg, stroke] = TONES[tone] || TONES.mint;
+  ctx.save(); let size = maxSize; ctx.font = FONT(size); ctx.letterSpacing = '2px';
+  while (size > 26 && ctx.measureText(text).width + size * 1.1 > maxW) { size -= 2; ctx.font = FONT(size); }
+  ctx.translate(x, y); ctx.scale(k, k);
+  const w = ctx.measureText(text).width + size * 1.1, h = size * 1.6;
+  ctx.shadowColor = stroke; ctx.shadowBlur = 18; rr(-w / 2, -h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); ctx.shadowBlur = 0; ctx.lineWidth = 3; ctx.strokeStyle = stroke; ctx.stroke();
+  ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, size * 0.05); ctx.restore(); ctx.letterSpacing = '0px';
 }
-const lowIcon = (S, o, k, extra = 0) => { if (o.icon && iconName(o.icon)) { const bob = Math.sin(S.t * 3 + S.i) * 8; icon(o.icon, S.lowX, 960 + bob, 2.1 * k, 1, Math.sin(S.t * 2) * 0.05 + extra); } };
+/** letter-spaced caps line in one colour, fitted to maxW */
+function spaced(text, x, y, maxSize, maxW, col, k) {
+  if (k <= 0 || !text) return; text = up(text);
+  ctx.save(); let size = maxSize; const set = () => { ctx.font = FONT(size); ctx.letterSpacing = Math.round(size * 0.12) + 'px'; };
+  set(); while (size > 26 && ctx.measureText(text).width > maxW) { size -= 2; set(); }
+  ctx.globalAlpha = clamp(k); ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, x, y + (1 - clamp(k)) * 16); ctx.restore(); ctx.letterSpacing = '0px';
+}
+const lowIcon = (S, o, k, extra = 0) => {
+  if (o.icon && iconName(o.icon) && k > 0) {
+    const bob = Math.sin(S.t * 3 + S.i) * 8, g = ctx.createRadialGradient(S.lowX, 960, 0, S.lowX, 960, 190 * k);
+    g.addColorStop(0, 'rgba(62,232,165,0.22)'); g.addColorStop(1, 'rgba(62,232,165,0)'); ctx.fillStyle = g; ctx.fillRect(S.lowX - 200, 760, 400, 400);
+    icon(o.icon, S.lowX, 960 + bob, 2.1 * k, 1, Math.sin(S.t * 2) * 0.05 + extra);
+  }
+};
 
 // ───────────── scenes ─────────────
 // S = { lt, d, t, i, side ('L'|'R' = where Anshhu stands), lowX, key (seconds into the shot of the key word), cue(dt, type, o) }
 const SCENES = {
-  /** big headline on a dark board. { headline, hi, icon } */
+  /** big headline on a glowing board. { headline, hi, icon } */
   hook(S, o) {
     const bs = pop(S.lt, 0, 0.35), f = fit(o.headline, 850, 350, [170, 150, 134, 120, 108, 96, 86, 76, 68]);
-    at(540, 507, bs, () => { boardCard(0, 0, 960, 430); ctx.translate(-540, -507); drawFit(f, 540, 507, C.white, C.yellow, o.hi); });
+    at(540, 507, bs, () => { boardCard(0, 0, 960, 430); ctx.translate(-540, -507); drawFit(f, 540, 507, TXT, GOLD, o.hi); });
     lowIcon(S, o, pop(S.lt, S.key, 0.4));
   },
-  /** one huge number or word. { value, label, hi, icon } */
+  /** one huge glowing number or word. { value, label, hi, icon } */
   stat(S, o) {
     const k = pop(S.lt, S.key, 0.35); let size = 340; const v = up(o.value);
-    ctx.font = `900 ${size}px Inter, "Noto Sans Devanagari", sans-serif`; while (size > 90 && ctx.measureText(v).width > 880) { size -= 10; ctx.font = `900 ${size}px Inter, "Noto Sans Devanagari", sans-serif`; }
-    bigText(v, 540, 455 + Math.sin(S.t * 5) * 4, size, C.yellow, 0, k);
-    fitPill(o.label, 540, 665, 76, 960, C.red, C.white, pop(S.lt, S.key + 0.25, 0.3));
+    ctx.font = FONT(size); while (size > 90 && ctx.measureText(v).width > 880) { size -= 10; ctx.font = FONT(size); }
+    ctx.save(); ctx.shadowColor = 'rgba(255,200,60,0.55)'; ctx.shadowBlur = 50; bigText(v, 540, 455 + Math.sin(S.t * 5) * 4, size, GOLD, 0, k); ctx.restore();
+    spaced(o.label, 540, 665, 62, 960, '#9FE3C8', pop(S.lt, S.key + 0.25, 0.3));
     lowIcon(S, o, pop(S.lt, S.key + 0.35, 0.4));
   },
   /** two cards side by side. { left:{title,sub,icon}, right:{...}, vs } */
@@ -95,14 +120,14 @@ const SCENES = {
     sides.forEach(([c, x, dl], n) => {
       const k = pop(S.lt, S.key * 0.4 + dl, 0.3);
       at(x, 507, k, () => {
-        paperCard(0, 0, 450, 430, C.white);
+        paperCard(0, 0, 450, 430);
         icon(c.icon, 0, -118, 0.9); const f = fit(c.title, 410, 100, [70, 62, 54, 48, 42], 2);
-        drawFit(f, 0, 28, INK, C.red, ''); const g = fit(c.sub || '', 410, 100, [42, 38, 34, 30], 2);
-        if (c.sub) drawFit(g, 0, 138, '#6B6558', C.red, '');
+        drawFit(f, 0, 28, TXT, GOLD, ''); const g = fit(c.sub || '', 410, 100, [42, 38, 34, 30], 2);
+        if (c.sub) drawFit(g, 0, 138, MUTED, GOLD, '');
       });
     });
     const vk = pop(S.lt, S.key * 0.4 + 0.25, 0.3);
-    at(540, 507, vk, () => { circle(0, 0, 54, C.red); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke(); ctx.font = '900 46px Inter, "Noto Sans Devanagari", sans-serif'; ctx.fillStyle = C.white; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('VS', 0, 3); });
+    at(540, 507, vk, () => { ctx.save(); ctx.shadowColor = RED; ctx.shadowBlur = 24; circle(0, 0, 54, '#B3202A'); ctx.restore(); ctx.lineWidth = 6; ctx.strokeStyle = RED; ctx.stroke(); ctx.font = FONT(46); ctx.fillStyle = TXT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('VS', 0, 3); });
   },
   /** 2-3 stacked points. { items:[..], icon } */
   list(S, o) {
@@ -110,9 +135,9 @@ const SCENES = {
     items.forEach((it, k) => {
       const kk = pop(S.lt, 0.12 + k * Math.min(0.9, S.d * 0.22), 0.3), y = 366 + k * 142;
       at(540, y, kk, () => {
-        paperCard(0, 0, 940, 124); circle(-400, 0, 38, k === n - 1 ? C.red : C.yellow); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke();
-        ctx.font = '900 40px Inter, "Noto Sans Devanagari", sans-serif'; ctx.fillStyle = k === n - 1 ? C.white : INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(k + 1), -400, 3);
-        const f = fit(it, 780, 108, [64, 58, 52, 46, 42, 38, 34], 2, 1.05); drawFit(f, 50, 0, INK, C.red, '');
+        paperCard(0, 0, 940, 124); circle(-400, 0, 38, k === n - 1 ? RED : GOLD);
+        ctx.font = FONT(40); ctx.fillStyle = k === n - 1 ? TXT : INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(k + 1), -400, 3);
+        const f = fit(it, 780, 108, [64, 58, 52, 46, 42, 38, 34], 2, 1.05); drawFit(f, 50, 0, TXT, GOLD, '');
       });
     });
     lowIcon(S, o, pop(S.lt, 0.5, 0.4));
@@ -120,54 +145,79 @@ const SCENES = {
   /** two dates / values joined by a progress bar, with a big label. { from, to, label, icon } */
   timeline(S, o) {
     const tl = eio(seg(S.lt, S.key * 0.5, S.key * 0.5 + Math.max(0.6, S.d * 0.4)));
-    line([[130, 450], [950, 450]], '#D9D2C2', 26); if (tl > 0) line([[130, 450], [lerp(130, 950, tl), 450]], C.red, 26);
-    circle(130, 450, 34, C.yellow); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke(); circle(lerp(130, 950, tl), 450, 34, C.red); ctx.stroke();
-    fitPill(o.from, 200, 355, 54, 400, INK, C.white, pop(S.lt, 0.1)); fitPill(o.to, 880, 355, 54, 400, INK, C.white, pop(S.lt, S.key * 0.5 + 0.3));
+    line([[130, 450], [950, 450]], '#1B4A3D', 26); if (tl > 0) { ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = 18; line([[130, 450], [lerp(130, 950, tl), 450]], MINT, 26); ctx.restore(); }
+    circle(130, 450, 34, GOLD); circle(lerp(130, 950, tl), 450, 34, tl >= 0.98 ? RED : MINT);
+    fitPill(o.from, 200, 355, 54, 400, 'mint', pop(S.lt, 0.1)); fitPill(o.to, 880, 355, 54, 400, 'mint', pop(S.lt, S.key * 0.5 + 0.3));
     const f = fit(o.label, 920, 200, [170, 150, 130, 110, 96, 84, 72], 2);
-    const k = pop(S.lt, S.key + 0.1, 0.35); at(540, 610, k, () => { ctx.translate(-540, -610); ctx.save(); drawFit(f, 540, 610, C.yellow, C.yellow, '', true); ctx.restore(); });
+    const k = pop(S.lt, S.key + 0.1, 0.35); at(540, 610, k, () => { ctx.translate(-540, -610); ctx.save(); ctx.shadowColor = 'rgba(255,200,60,0.5)'; ctx.shadowBlur = 30; drawFit(f, 540, 610, GOLD, GOLD, '', true); ctx.restore(); });
     lowIcon(S, o, pop(S.lt, S.key + 0.3, 0.4));
   },
   /** someone says / claims something. { who, says, icon } */
   claim(S, o) {
     const m = S.side === 'R' ? 1 : -1, px = S.side === 'R' ? 195 : 885, bx = S.side === 'R' ? 685 : 395;   // person on the free side, bubble beside them
     at(px, 470, pop(S.lt, 0, 0.35), () => icon('person', 0, 0, 1.3));
-    fitPill(o.who, px, 655, 38, 290, INK, C.white, pop(S.lt, 0.2));
+    fitPill(o.who, px, 655, 38, 290, 'mint', pop(S.lt, 0.2));
     const bk = pop(S.lt, S.key, 0.35);
     at(bx, 490, bk, () => {
-      rr(-320, -200, 640, 400, 44); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
-      const tx = -m * 320; ctx.beginPath(); ctx.moveTo(tx, -20); ctx.lineTo(tx - m * 62, 12); ctx.lineTo(tx, 44); ctx.closePath(); ctx.fillStyle = C.white; ctx.fill(); ctx.stroke(); ctx.fillStyle = C.white; ctx.fillRect(tx - 6, -14, 12, 52);
-      const f = fit(o.says, 560, 330, [68, 62, 56, 50, 46, 42, 38, 34], 4, 1.1); drawFit(f, 0, -5, INK, C.red, o.hi);
+      glowCard(0, 0, 640, 400, 44, CARD, MINT, 5);
+      const tx = -m * 320; ctx.beginPath(); ctx.moveTo(tx, -20); ctx.lineTo(tx - m * 62, 12); ctx.lineTo(tx, 44); ctx.closePath(); ctx.fillStyle = CARD; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = MINT; ctx.stroke(); ctx.fillStyle = CARD; ctx.fillRect(tx - 6 - m * 2, -14, 12, 52);
+      const f = fit(o.says, 560, 330, [68, 62, 56, 50, 46, 42, 38, 34], 4, 1.1); drawFit(f, 0, -5, TXT, GOLD, o.hi);
     });
     lowIcon(S, o, pop(S.lt, S.key + 0.3, 0.4));
   },
-  /** 3 steps joined by arrows. { steps:[{text,icon}..] } */
+  /** the money trail: 2-3 nodes joined by a dashed line; a last step of "?" is the red unknown. { steps:[{text,icon}..] } */
   flow(S, o) {
-    const st = (o.steps || []).slice(0, 3), n = st.length, gap = 940 / n;
+    const st = (o.steps || []).slice(0, 3), n = st.length, gap = 940 / n, cy = 470, R = n === 3 ? 96 : 112, step = Math.min(0.8, S.d * 0.2);
+    for (let k = 0; k < n - 1; k++) {
+      const x1 = 70 + gap * (k + 0.5) + R + 10, x2 = 70 + gap * (k + 1.5) - R - 10, kk = eo(seg(S.lt, 0.25 + k * step, 0.6 + k * step));
+      if (kk > 0) { ctx.save(); ctx.setLineDash([16, 14]); ctx.lineDashOffset = -S.t * 40; ctx.strokeStyle = k === n - 2 && /^\W*\?+\W*$/.test(st[n - 1].text || '') ? RED : MINT; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, cy); ctx.lineTo(lerp(x1, x2, kk), cy); ctx.stroke(); ctx.restore(); }
+    }
     st.forEach((s, k) => {
-      const x = 70 + gap * (k + 0.5), w = gap - 74, kk = pop(S.lt, 0.1 + k * Math.min(0.8, S.d * 0.2), 0.3);
-      at(x, 507, kk, () => {
-        paperCard(0, 0, w, 430); icon(s.icon, 0, -108, Math.min(0.9, w / 280));
-        const f = fit(s.text, w - 36, 150, [54, 48, 44, 40, 36, 32, 28], 3, 1.05); drawFit(f, 0, 100, INK, C.red, '');
+      const x = 70 + gap * (k + 0.5), kk = pop(S.lt, 0.1 + k * step, 0.3), unknown = k === n - 1 && /^\W*\?+\W*$/.test(s.text || ''), col = unknown ? RED : MINT;
+      at(x, cy, kk, () => {
+        ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = unknown ? 40 + Math.sin(S.t * 5) * 12 : 26; circle(0, 0, R, unknown ? '#3A1212' : CARD); ctx.shadowBlur = 0; ctx.lineWidth = 7; ctx.strokeStyle = col; ctx.stroke(); ctx.restore();
+        if (unknown) { ctx.font = FONT(R * 1.25); ctx.fillStyle = '#FFD6D6'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', 0, R * 0.06); }
+        else { icon(s.icon, 0, 0, Math.min(0.62, R / 160)); const f = fit(s.text, gap - 30, 130, [50, 44, 40, 36, 32, 28], 2, 1.05); drawFit(f, 0, R + 70, TXT, GOLD, ''); }
       });
-      if (k < n - 1) at(x + gap / 2, 507, pop(S.lt, 0.25 + k * Math.min(0.8, S.d * 0.2), 0.25), () => { ctx.scale(0.7, 0.7); ctx.beginPath(); ctx.moveTo(-18, -30); ctx.lineTo(8, -30); ctx.lineTo(8, -48); ctx.lineTo(34, 0); ctx.lineTo(8, 48); ctx.lineTo(8, 30); ctx.lineTo(-18, 30); ctx.closePath(); ctx.fillStyle = C.red; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); });
     });
   },
-  /** bars. { title, bars:[{label, value}], unit, hi (index), icon } */
+  /** glowing chart. bars mode: { title, bars:[{label, value}], unit, hi (index), icon }; line mode (a change over time): add "line": true */
   chart(S, o) {
-    const bars = (o.bars || []).slice(0, 5), n = bars.length || 1, mx = Math.max(...bars.map((b) => +b.value || 0), 1e-9);
-    if (o.title) fitPill(o.title, 540, 312, 42, 940, INK, C.white, pop(S.lt, 0));
-    const slot = 880 / n, bw = Math.min(150, slot * 0.62), base = 680, hiIdx = o.hi != null ? +o.hi : n - 1;
+    const bars = (o.bars || []).slice(0, 5), n = bars.length || 1, vals = bars.map((b) => +b.value || 0), mx = Math.max(...vals, 1e-9), base = 680, hiIdx = o.hi != null ? +o.hi : n - 1;
+    if (o.title) fitPill(o.title, 540, 312, 42, 940, 'mint', pop(S.lt, 0));
+    const disp = (b) => String(b.display ?? (b.value + (o.unit || '')));
+    if (o.line && n >= 3) {
+      const X = (k) => 130 + 820 * k / (n - 1), Y = (v) => base - 250 * v / mx, pts = vals.map((v, k) => [X(k), Y(v)]);
+      const p = eo(seg(S.lt, 0.15, 0.15 + Math.min(1.3, S.d * 0.5))), tt = p * (n - 1), full = Math.floor(tt), fr = tt - full;
+      const shown = pts.slice(0, Math.min(n, full + 1)); if (full < n - 1 && fr > 0) shown.push([lerp(pts[full][0], pts[full + 1][0], fr), lerp(pts[full][1], pts[full + 1][1], fr)]);
+      if (shown.length > 1) {
+        const g = ctx.createLinearGradient(0, base - 250, 0, base); g.addColorStop(0, 'rgba(62,232,165,0.38)'); g.addColorStop(1, 'rgba(62,232,165,0)');
+        ctx.beginPath(); ctx.moveTo(shown[0][0], base); shown.forEach((q) => ctx.lineTo(q[0], q[1])); ctx.lineTo(shown[shown.length - 1][0], base); ctx.closePath(); ctx.fillStyle = g; ctx.fill();
+        ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = 20; line(shown, MINT, 10); ctx.restore();
+        const drop = vals[n - 1] < vals[n - 2] * 0.85;
+        if (drop && p >= 1) { ctx.save(); ctx.shadowColor = RED; ctx.shadowBlur = 20; line([pts[n - 2], pts[n - 1]], RED, 12); ctx.restore(); }
+      }
+      pts.forEach((q, k) => {
+        const kk = pop(S.lt, 0.15 + (0.15 + Math.min(1.3, S.d * 0.5)) * k / Math.max(1, n - 1), 0.25), last = k === n - 1, hot = last || k === hiIdx;
+        at(q[0], q[1], kk, () => { ctx.save(); ctx.shadowColor = hot ? (last && vals[n - 1] < vals[n - 2] * 0.85 ? RED : GOLD) : MINT; ctx.shadowBlur = 20; circle(0, 0, hot ? 20 : 13, hot ? (last && vals[n - 1] < vals[n - 2] * 0.85 ? RED : GOLD) : MINT); ctx.restore(); });
+        if (hot) fitPill(disp(bars[k]), Math.min(Math.max(q[0], 150), 930), q[1] - 62, 38, 300, last && vals[n - 1] < vals[n - 2] * 0.85 ? 'red' : 'gold', pop(S.lt, 0.45 + (0.15 + Math.min(1.3, S.d * 0.5)) * k / Math.max(1, n - 1), 0.3));
+        const sl = 820 / Math.max(1, n - 1); const f = fit(bars[k].label, Math.min(sl - 8, 190), 80, [32, 28, 24], 2, 1.05); drawFit(f, Math.min(Math.max(q[0], 100), 980), base + 44, MUTED, MUTED, '');
+      });
+      return;
+    }
+    const slot = 880 / n, bw = Math.min(150, slot * 0.62);
     bars.forEach((b, k) => {
-      const x = 100 + slot * (k + 0.5), g = eo(seg(S.lt, 0.15 + k * 0.18, 0.15 + k * 0.18 + 0.5)), hgt = Math.max(14, 250 * (+b.value || 0) / mx) * g;
-      rr(x - bw / 2, base - hgt, bw, hgt, 14); ctx.fillStyle = k === hiIdx ? C.yellow : C.cyan; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke();
-      if (g > 0.6) { const vs = String(b.display ?? (b.value + (o.unit || ''))); fitPill(vs, x, base - hgt - 36, 38, slot * 0.98, k === hiIdx ? C.red : INK, C.white, eob(seg(g, 0.6, 1))); }
-      ctx.font = '900 34px Inter, "Noto Sans Devanagari", sans-serif'; const f = fit(b.label, slot - 14, 80, [34, 30, 26], 2, 1.05); drawFit(f, x, base + 34, INK, INK, '');
+      const x = 100 + slot * (k + 0.5), g = eo(seg(S.lt, 0.15 + k * 0.18, 0.15 + k * 0.18 + 0.5)), hgt = Math.max(14, 250 * (+b.value || 0) / mx) * g, hot = k === hiIdx;
+      const gr = ctx.createLinearGradient(0, base - hgt, 0, base); gr.addColorStop(0, hot ? GOLD : MINT); gr.addColorStop(1, hot ? '#8A6A10' : '#127A56');
+      ctx.save(); ctx.shadowColor = hot ? GOLD : MINT; ctx.shadowBlur = 22; rr(x - bw / 2, base - hgt, bw, hgt, 14); ctx.fillStyle = gr; ctx.fill(); ctx.restore();
+      if (g > 0.6) fitPill(disp(b), x, base - hgt - 36, 38, slot * 0.98, hot ? 'gold' : 'mint', eob(seg(g, 0.6, 1)));
+      const f = fit(b.label, slot - 14, 80, [34, 30, 26], 2, 1.05); drawFit(f, x, base + 34, TXT, TXT, '');
     });
   },
   /** a big question mark. { q, icon } */
   question(S, o) {
-    at(540, 425, pop(S.lt, 0, 0.4), () => { bigText('?', 0, 0, 330, C.red, -0.08, 1 + Math.sin(S.t * 4) * 0.03); });
-    if (o.q) { const f = fit(o.q, 860, 150, [64, 58, 52, 46, 40], 2); at(540, 655, pop(S.lt, S.key, 0.3), () => { rr(-450, -80, 900, 160, 40); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke(); drawFit(f, 0, 0, INK, C.red, o.hi); }); }
+    ctx.save(); ctx.shadowColor = RED; ctx.shadowBlur = 50; at(540, 425, pop(S.lt, 0, 0.4), () => { bigText('?', 0, 0, 330, RED, -0.08, 1 + Math.sin(S.t * 4) * 0.03); }); ctx.restore();
+    if (o.q) { const f = fit(o.q, 860, 150, [64, 58, 52, 46, 40], 2); at(540, 655, pop(S.lt, S.key, 0.3), () => { glowCard(0, 0, 900, 160, 40, CARD, MINT, 5); drawFit(f, 0, 0, TXT, GOLD, o.hi); }); }
     lowIcon(S, o, pop(S.lt, S.key + 0.3, 0.4));
   },
 };
@@ -188,7 +238,7 @@ function clean(o, text) {
     case 'timeline': o.from = s(o.from, 22); o.to = s(o.to, 22); o.label = s(o.label || '', 30); break;
     case 'claim': o.who = s(o.who, 26); o.says = s(o.says || text, 110); o.hi = s(o.hi, 30); break;
     case 'flow': o.steps = (Array.isArray(o.steps) ? o.steps : []).map((x) => ({ text: s(typeof x === 'string' ? x : x?.text, 26), icon: typeof x === 'object' ? x?.icon : undefined })).slice(0, 3); if (o.steps.length < 2) { o.type = 'hook'; o.headline = s(text, 70); } break;
-    case 'chart': o.bars = (Array.isArray(o.bars) ? o.bars : []).map((b) => ({ label: s(b?.label, 18), value: +b?.value, display: b?.display != null ? s(b.display, 12) : undefined })).filter((b) => isFinite(b.value) && b.value >= 0).slice(0, 5); if (o.bars.length < 2) { o.type = 'hook'; o.headline = s(text, 70); } o.title = s(o.title, 40); o.unit = s(o.unit, 4); break;
+    case 'chart': o.bars = (Array.isArray(o.bars) ? o.bars : []).map((b) => ({ label: s(b?.label, 18), value: +b?.value, display: b?.display != null ? s(b.display, 12) : undefined })).filter((b) => isFinite(b.value) && b.value >= 0).slice(0, 5); if (o.bars.length < 2) { o.type = 'hook'; o.headline = s(text, 70); } o.title = s(o.title, 40); o.unit = s(o.unit, 4); o.line = !!o.line; break;
     case 'question': o.q = s(o.q, 70); o.hi = s(o.hi, 30); break;
   }
   return o;
@@ -222,7 +272,7 @@ function build(script, S, CUES, cue) {
             ctx.beginPath(); ctx.moveTo(-76, 44); ctx.quadraticCurveTo(-76, -76, 0, -84); ctx.quadraticCurveTo(76, -76, 76, 44); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
             rr(-92, 38, 184, 28, 14); ctx.fillStyle = C.yellow; ctx.fill(); ctx.stroke(); circle(0, 86, 16, INK); circle(0, -92, 10, INK);
           });
-          K.pill(script.channel || 'LEARNFROMANSHH', 540, 420, 40, INK, C.white, pop(lt, more));
+          fitPill(script.channel || 'LEARNFROMANSHH', 540, 420, 40, 900, 'mint', pop(lt, more));
           for (const [x, y, r, q] of [[170, 520, 40, 0], [930, 560, 34, 0.3], [250, 780, 26, 0.6], [880, 800, 30, 0.9]]) { ctx.save(); ctx.translate(x, y); ctx.globalAlpha = clamp(seg(lt, 0.2 + q * 0.2, 0.5 + q * 0.2)); const rr_ = r * (0.7 + 0.3 * Math.sin(t * 6 + q * 6)); ctx.beginPath(); ctx.moveTo(0, -rr_); ctx.quadraticCurveTo(0, 0, rr_, 0); ctx.quadraticCurveTo(0, 0, 0, rr_); ctx.quadraticCurveTo(0, 0, -rr_, 0); ctx.quadraticCurveTo(0, 0, 0, -rr_); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore(); }
           anshhu({ x: 540, y: 1236, s: 0.8, ...pose('cheer', t, { talking: true }) });
         } });

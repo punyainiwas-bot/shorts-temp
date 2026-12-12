@@ -11,32 +11,27 @@ import llm
 TRENDS = [('IN', 'https://trends.google.com/trending/rss?geo=IN'), ('US', 'https://trends.google.com/trending/rss?geo=US')]
 # publisher feeds with direct article links (all verified reachable + readable from the GitHub runner)
 FEEDS = [('BBC', 'https://feeds.bbci.co.uk/news/business/rss.xml'), ('BBC', 'https://feeds.bbci.co.uk/news/technology/rss.xml'),
-         ('BBC', 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml'), ('BBC', 'https://feeds.bbci.co.uk/news/world/rss.xml'),
-         ('NPR', 'https://feeds.npr.org/1006/rss.xml'), ('NPR', 'https://feeds.npr.org/1004/rss.xml'), ('NPR', 'https://feeds.npr.org/1019/rss.xml'), ('NPR', 'https://feeds.npr.org/1007/rss.xml'),
-         ('The Guardian', 'https://www.theguardian.com/business/rss'), ('The Guardian', 'https://www.theguardian.com/world/rss'),
-         ('The Guardian', 'https://www.theguardian.com/technology/rss'), ('The Guardian', 'https://www.theguardian.com/science/rss'),
-         ('CNBC', 'https://www.cnbc.com/id/10000664/device/rss/rss.html'), ('CNBC', 'https://www.cnbc.com/id/19854910/device/rss/rss.html'),
-         ('Al Jazeera', 'https://www.aljazeera.com/xml/rss/all.xml'), ('DW', 'https://rss.dw.com/xml/rss-en-all'),
-         ('ProPublica', 'https://feeds.propublica.org/propublica/main'), ('ICIJ', 'https://www.icij.org/feed/'), ('Bellingcat', 'https://www.bellingcat.com/feed/'),
-         ('Quanta Magazine', 'https://api.quantamagazine.org/feed/'),
+         ('NPR', 'https://feeds.npr.org/1006/rss.xml'), ('NPR', 'https://feeds.npr.org/1019/rss.xml'),
+         ('The Guardian', 'https://www.theguardian.com/business/rss'), ('The Guardian', 'https://www.theguardian.com/technology/rss'),
+         ('The Guardian', 'https://www.theguardian.com/money/rss'),
+         ('CNBC', 'https://www.cnbc.com/id/21324812/device/rss/rss.html'), ('CNBC', 'https://www.cnbc.com/id/15839069/device/rss/rss.html'),
+         ('CNBC', 'https://www.cnbc.com/id/20910258/device/rss/rss.html'), ('CNBC', 'https://www.cnbc.com/id/10001147/device/rss/rss.html'),
+         ('CNBC', 'https://www.cnbc.com/id/19854910/device/rss/rss.html'),
          ('TechCrunch', 'https://techcrunch.com/feed/'), ('WIRED', 'https://www.wired.com/feed/rss'), ('Ars Technica', 'https://feeds.arstechnica.com/arstechnica/index'),
-         ('Space.com', 'https://www.space.com/feeds/all'), ('ScienceDaily', 'https://www.sciencedaily.com/rss/top/science.xml'), ('Phys.org', 'https://phys.org/rss-feed/'),
          ('Economic Times', 'https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms'), ('Economic Times', 'https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms'),
-         ('Mint', 'https://www.livemint.com/rss/economy'), ('The Hindu', 'https://www.thehindu.com/business/Economy/feeder/default.rss'),
+         ('Mint', 'https://www.livemint.com/rss/money'), ('Mint', 'https://www.livemint.com/rss/economy'), ('Mint', 'https://www.livemint.com/rss/technology'),
+         ('Mint', 'https://www.livemint.com/rss/markets'), ('The Hindu', 'https://www.thehindu.com/business/Economy/feeder/default.rss'),
          ('The Hindu', 'https://www.thehindu.com/sci-tech/technology/feeder/default.rss')]
-# Genres (user decision 2026-12-12): Global Finance, Business and Economics, AI and Technology, Geopolitics, Investigative Journalism and Scientific Mysteries.
-# Feeds above are all inside those genres, so feed stories pass; Google Trends and search results must match GENRE.
-NICHE = re.compile(r"\b(ai|artificial intelligence|chatgpt|openai|gpt-?\d*|gemini|anthropic|llms?|chatbots?|robot\w*|chips?|semiconductors?|nvidia|tesla|apple|google|microsoft|amazon|meta|startups?|tech|software|cyber\w*|quantum|"
-                   r"econom\w+|inflation|recession|gdp|tariffs?|trade|sanctions?|debt|banks?|banking|federal reserve|fed|ecb|imf|world bank|rbi|interest rates?|currency|dollar|yuan|rupee|euro|oil|opec|gold|silver|bitcoin|crypto\w*|"
-                   r"stocks?|markets?|shares|investors?|billion|trillion|merger|acquisition|ceo|ipo|earnings|supply chain|bonds?|tax\w*|"
-                   r"geopolit\w*|nato|brics|g7|g20|united nations|summit|treaty|diplomat\w*|embassy|china|russia|taiwan|iran|pakistan|korea|japan|eu|europe\w*|"
-                   r"investigat\w*|exposed|reveals?|secrets?|hidden|mystery|mysteries|unexplained|unsolved|anomal\w*|baffl\w*|puzzl\w*|fraud|scams?|leaked|whistleblower\w*|"
-                   r"science|scientists?|researchers?|discover\w*|space|nasa|isro|planets?|telescope|asteroid|galax\w*|ocean|ancient|archaeolog\w*|fossils?)\b", re.I)
-NICHE_QUERIES = ['global economy explained', 'central bank interest rates markets', 'trade tariffs sanctions supply chain', 'AI chips export controls',
-                 'investigation reveals documents', 'scientists baffled unexplained mystery', 'oil prices OPEC currency']
+# Genres (user decision 2026-12-12): personal finance and investing; business and global economics; technology and AI. Nothing else.
+# Feeds above are all inside those genres, so feed stories pass; Google Trends and search results must match NICHE.
+NICHE = re.compile(r"\b(savings?|invest\w*|mutual funds?|sip|etfs?|stocks?|shares?|retire\w*|pensions?|credit cards?|loans?|mortgages?|insurance|tax\w*|income|salary|salaries|budget\w*|debts?|emi|fixed deposits?|gold|silver|bitcoin|crypto\w*|nps|epf|ppf|demat|ipo|dividends?|wealth|"
+                   r"econom\w+|inflation|recession|gdp|tariffs?|trade|exports?|imports?|supply chain|central banks?|federal reserve|fed|rbi|ecb|imf|world bank|interest rates?|currency|dollar|rupee|euro|yuan|oil|opec|markets?|compan\w+|ceo|mergers?|acquisitions?|earnings|profits?|revenue|startups?|billion|trillion|banks?|banking|layoffs?|jobs?|unemployment|prices?|"
+                   r"ai|artificial intelligence|chatgpt|openai|gpt-?\d*|gemini|anthropic|llms?|chatbots?|copilot|deepseek|nvidia|chips?|semiconductors?|robot\w*|software|apps?|cyber\w*|data|cloud|apple|google|microsoft|amazon|meta|tesla|smartphones?|tech|technology)\b", re.I)
+NICHE_QUERIES = ['personal finance savings investing', 'mutual funds SIP India investors', 'stock market investors explained', 'global economy inflation interest rates',
+                 'central bank rate decision', 'company layoffs earnings billion', 'new AI tool launch', 'AI chips tech giants']
 TRUSTED_FEED = re.compile(r'.', re.I)
 MAX_AGE_H = 40
-NEWS_SECTIONS = ['BUSINESS', 'TECHNOLOGY', 'SCIENCE', 'WORLD']
+NEWS_SECTIONS = ['BUSINESS', 'TECHNOLOGY']
 # anything here is skipped: violence, crime, politics, adult, gambling, death. Calm, informative topics only.
 BLOCK = re.compile(r"\b(murder\w*|kill\w*|dead|death\w*|dies|died|suicide\w*|rape\w*|assault\w*|shoot\w*|stab\w*|terror\w*|attack\w*|bomb\w*|blast\w*|"
                    r"election\w*|vote\w*|voting|poll|polls|bjp|congress|hamas|gaza|riot\w*|protest\w*|porn\w*|nude|casino|bet|betting|lottery|horoscope|victim\w*|abuse\w*|"
@@ -265,10 +260,9 @@ def rank_with_llm(cands):
         return list(range(len(cands)))
     lines = '\n'.join(f'{i}: {headline(c)}' + (f'  [trending, {c["traffic"]}+ searches]' if c['traffic'] else '') for i, c in enumerate(cands))
     try:
-        r = llm.chat('You are the chief editor of an investigative explainer channel. Our genres: global finance, business and economics; AI and technology; geopolitics; investigative journalism and scientific mysteries. You pick stories that work as a true mystery: a surprising confirmed fact, an open question, and a payoff the articles can really support.',
-                     'Pick the 5 best stories from this list. Every pick must fit one of our genres. Best = it has a strong open question or surprising contradiction ("how is this possible?", "who is behind this?", "why did this happen?"), '
-                     'it changes money, jobs, technology or safety for ordinary people, and the articles hold enough verified facts to answer it in 40 seconds. '
-                     'World stories first, with India angle as a bonus. Geopolitics only as facts, decisions and economics, never taking a side. Skip sports scores, celebrity gossip, party politics, casualty reports and tragedies.\n'
+        r = llm.chat('You are the chief editor of a money-and-technology explainer channel. Our only genres: personal finance and investing; business and global economics; technology and artificial intelligence. You pick stories that work as a money trail: one big surprising number, a path it followed, and an open question the articles can answer.',
+                     'Pick the 5 best stories from this list. Every pick must fit one of our three genres. Best = it has a big number or a surprising contradiction, it changes money, prices, jobs or technology for ordinary people, '
+                     'and the articles hold enough verified facts to explain it in 40 seconds. World stories first, with an India angle as a bonus. Skip sports, celebrity gossip, party politics, wars, crime and tragedies.\n'
                      f'{lines}\n\n{learned()}Return JSON: {{"picks": [numbers, best first]}}', temperature=0.1, num_predict=80)
         order = [int(i) for i in r.get('picks', []) if str(i).isdigit() and 0 <= int(i) < len(cands)]
         return list(dict.fromkeys(order)) + [i for i in range(len(cands)) if i not in order]

@@ -4,7 +4,7 @@ from urllib.parse import urlparse
 import llm
 from common import log
 
-DISCLOSURE = '🤖 Made with AI tools (AI voice and animation). Facts come from news reports; always check the sources.'
+DISCLOSURE = '🤖 Made with AI tools (AI voice and animation). Facts come from news reports; always check the sources. For education only, not financial advice.'
 LANGS = {'hi': 'Hindi', 'es': 'Spanish', 'pt': 'Portuguese', 'fr': 'French', 'id': 'Indonesian', 'ar': 'Arabic'}
 
 
@@ -20,9 +20,9 @@ def build(script, source_names):
     kws = [k for k in script.get('keywords', []) if k]
     stop = {'wants', 'what', 'that', 'this', 'with', 'from', 'have', 'will', 'just', 'than', 'their', 'there', 'standing', 'about', 'after', 'before', 'which', 'would', 'could', 'should', 'being', 'into', 'over', 'your', 'when', 'where', 'while', 'here', 'they', 'them', 'been', 'does', 'more', 'most', 'some', 'many', 'much', 'such'}
     topic_words = [w.lower() for w in re.findall(r'[A-Za-z]{5,}', script.get('topic', '')) if w.lower() not in stop]
-    tags = list(dict.fromkeys([k.lower() for k in kws] + topic_words + ['shorts', 'news explained', 'learnfromanshh']))[:15]
+    tags = list(dict.fromkeys([k.lower() for k in kws] + topic_words + ['shorts', 'money trail', 'personal finance', 'learnfromanshh']))[:15]
     tags = [t for t in tags if len(t) < 30]
-    hts = [h for h in dict.fromkeys(hashtag(k) for k in kws[:5]) if h][:5] + ['#LearnFromAnshh']
+    hts = [h for h in dict.fromkeys(hashtag(k) for k in kws[:5]) if h][:5] + ['#MoneyTrail', '#LearnFromAnshh']
     ht_line = ' '.join(hts)
     src = ('Sources: ' + ', '.join(dict.fromkeys(source_names))) if source_names else ''
     hook = script.get('hook_line') or title
