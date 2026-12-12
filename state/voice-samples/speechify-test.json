@@ -1,8 +1,621 @@
 {
  "key_present": true,
  "https://api.speechify.ai": 200,
+ "shape": "dict keys=['voices', 'next_cursor', 'has_more'] text={\"voices\":[{\"id\":\"aadhya\",\"type\":\"shared\",\"display_name\":\"Aadhya\",\"models\":[{\"name\":\"simba-3.0\",\"languages\":[{\"locale\":\"te-IN\",\"preview_audio\":\"https://vms.cdn.speechi",
  "base": "https://api.speechify.ai",
- "voice_count": 0,
- "voices": [],
- "samples": {}
+ "voice_count": 50,
+ "voices": [
+  {
+   "id": "aadhya",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "te-IN"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "aadi",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "hi-IN"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "aaliya",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "ur-IN"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "aamir",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "ur-IN"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "aarav",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "te-IN"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "aatos",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "fi-FI"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "abai",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "kk-KZ"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "abhay",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "hi-IN"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "abhijit",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "bn-IN"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "abirami",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "ta-IN"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "adeline",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "fr-FR"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "aditya",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "hi-IN"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "adriana",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "pt-BR"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "aesha",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "gu-IN"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "aftab",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "ur-IN"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "agata",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "cs-CZ"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "agathe",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "fr-FR"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "agrippina",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "ru-RU"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "agueda",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "pt-PT"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "ah-reum",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "ko-KR"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "aicha",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "ar-AE"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "aishwarya",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "mr-IN"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "aitana",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "es-MX"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "akari",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "ja-JP"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "akhila",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "te-IN"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "alec",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "en-GB"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.2",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "alejandra",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "es-MX"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "alejandro",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "es-MX"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "alessia",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "it-IT"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "alessio-agent",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "it-IT"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "alexa",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "es-MX"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "alexandre",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "fr-FR"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "alexandru",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "ro-RO"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "alexei",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "ru-RU"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "alfonso",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "en-US"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.2",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "alicia",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "en-US"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.2",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "aline",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "fr-FR"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "alok",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "hi-IN"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "alondra",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "es-MX"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "alper",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "tr-TR"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "alton",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "en-US"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.2",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "amalia",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "de-DE"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "amelie",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "de-DE"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "amey",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "mr-IN"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "amihan",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "fil-PH"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "amir",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "fr-FR"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "ammu",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "ta-IN"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "amon",
+   "gender": "male",
+   "type": "shared",
+   "locales": [
+    "en-US"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.2",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "an-nhien",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "vi-VN"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  },
+  {
+   "id": "anagha",
+   "gender": "female",
+   "type": "shared",
+   "locales": [
+    "mr-IN"
+   ],
+   "models": [
+    "simba-3.0",
+    "simba-3.5"
+   ]
+  }
+ ],
+ "samples": {
+  "alec": "ok model=None chars=181",
+  "alfonso": "ok model=None chars=181",
+  "alton": "ok model=None chars=181",
+  "amon": "ok model=None chars=181",
+  "alicia": "ok model=None chars=181"
+ }
 }
