@@ -26,6 +26,8 @@ jobs:
           pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install git+https://github.com/huggingface/parler-tts.git soundfile huggingface_hub
       - name: Make the samples
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python pipeline/voice_test.py
       - name: Save the samples
         if: always()
