@@ -61,6 +61,59 @@ def silences(x, thr=0.012, min_len=0.06):
     return out
 
 
+def _usage_file():
+    return Path(__file__).resolve().parent.parent / 'state' / 'speechify_usage.json'
+
+
+def _usage_get():
+    """characters sent to Speechify this month (kept well under the free 500,000 so the plan never runs out unexpectedly)"""
+    try:
+        d = json.loads(_usage_file().read_text())
+        return int(d['chars']) if d.get('month') == time.strftime('%Y-%m', time.gmtime()) else 0
+    except Exception:
+        return 0
+
+
+def _usage_add(n):
+    try:
+        _usage_file().parent.mkdir(exist_ok=True)
+        _usage_file().write_text(json.dumps({'month': time.strftime('%Y-%m', time.gmtime()), 'chars': _usage_get() + n}))
+    except Exception:
+        pass
+
+
+class Refused(Exception):
+    pass
+
+
+def speechify_say(text, voice, speed, tmp):
+    """one piece of narration from the Speechify API (free plan, 500,000 characters a month), as float samples at SR"""
+    import base64, requests
+    key = os.environ.get('SPEECHIFY_API_KEY', '').strip()
+    if not key: raise Refused('no SPEECHIFY_API_KEY')
+    if _usage_get() + len(text) > 400000: raise Refused('Speechify budget for this month is used (kept under the free limit)')
+    last = None
+    for _ in range(2):
+        try:
+            r = requests.post('https://api.speechify.ai/v1/audio/speech', timeout=90, json={'input': text, 'voice_id': voice, 'audio_format': 'mp3'},
+                              headers={'Authorization': f'Bearer {key}', 'Content-Type': 'application/json'})
+            if r.status_code in (401, 402, 403, 429): raise Refused(f'Speechify said HTTP {r.status_code}')
+            r.raise_for_status()
+            mp3, wav = Path(tmp) / 'speechify.mp3', Path(tmp) / 'speechify.wav'
+            mp3.write_bytes(base64.b64decode(r.json()['audio_data']))
+            cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-i', str(mp3)] + (['-filter:a', f'atempo={speed:.3f}'] if abs(speed - 1) > 0.01 else []) + ['-ar', str(SR), '-ac', '1', str(wav)]
+            subprocess.run(cmd, check=True)
+            x = wavfile.read(wav)[1].astype(np.float64) / 32768.0
+            if len(x) < SR * 0.3: raise RuntimeError('empty audio')
+            _usage_add(len(text))
+            return trim(x)
+        except Refused:
+            raise
+        except Exception as e:
+            last = e; time.sleep(2)
+    raise RuntimeError(f'speechify failed: {last}')
+
+
 def edge_say(text, voice, speed, tmp):
     """one piece of narration through the free edge-tts library (Microsoft neural voice), as float samples at SR"""
     import asyncio, edge_tts
@@ -122,19 +175,23 @@ def main():
         return out, lines
 
     res = None
-    if voice.startswith('edge:'):                             # free neural voice through edge-tts; any problem -> Kokoro below
+    chain = [voice] + list(S.get('fallbacks', [S.get('fallback_voice', 'am_michael')]))
+    for cand in chain:                                        # first voice that works for the WHOLE video is used (one voice per video)
         try:
-            ev = voice[5:]
-            res = build(lambda text: edge_say(text, ev, speed, P / 'data'), True)
+            if cand.startswith('speechify:'):
+                res = build(lambda text: speechify_say(text, cand[10:], speed, P / 'data'), True)
+            elif cand.startswith('edge:'):
+                res = build(lambda text: edge_say(text, cand[5:], speed, P / 'data'), True)
+            else:
+                from kokoro_onnx import Kokoro
+                k = Kokoro(str(KDIR / 'kokoro-v1.0.onnx'), str(KDIR / 'voices-v1.0.bin'))
+                lang = 'hi' if cand[:2] in ('hf', 'hm') else ('en-gb' if cand.startswith('b') else 'en-us')
+                res = build(lambda text: trim(np.asarray(k.create(text, voice=cand, speed=speed, lang=lang)[0], dtype=np.float64)), False)
+            voice = cand
+            break
         except Exception as e:
-            print(f'edge voice failed ({type(e).__name__}: {str(e)[:160]}), using Kokoro instead', flush=True)
-            voice = S.get('fallback_voice', 'am_michael')
-    if res is None:
-        from kokoro_onnx import Kokoro
-        k = Kokoro(str(KDIR / 'kokoro-v1.0.onnx'), str(KDIR / 'voices-v1.0.bin'))
-        lang = 'hi' if voice[:2] in ('hf', 'hm') else ('en-gb' if voice.startswith('b') else 'en-us')
-        say = lambda text: trim(np.asarray(k.create(text, voice=voice, speed=speed, lang=lang)[0], dtype=np.float64))
-        res = build(say, False)
+            print(f'voice {cand} failed ({type(e).__name__}: {str(e)[:160]}), trying the next one', flush=True)
+    if res is None: raise SystemExit('no voice worked')
     out, lines = res
     y = np.concatenate(out); y = y / (np.abs(y).max() + 1e-9) * 0.9
     wavfile.write(P / 'data/narration.wav', SR, (y * 32767).astype(np.int16))

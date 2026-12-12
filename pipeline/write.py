@@ -296,7 +296,7 @@ def finalize(raw, topic):
         lines.append({'text': speak(ln['text']), 'show': ln['text'], 'scene': sc})
     lines.append({'text': 'New short every evening. Subscribe!', 'scene': {'type': 'cta'}, 'gap': 0.2})
     return {'title': raw['title'].strip(), 'hook_line': str(raw.get('hook_line', '')).strip(), 'keywords': [str(k) for k in raw.get('keywords', [])][:10],
-            'voice': 'edge:en-US-AndrewMultilingualNeural', 'fallback_voice': 'am_michael', 'speed': 1.08, 'lead': 0.4, 'outro': 0.9, 'gap': 0.28, 'music': 'bed', 'channel': 'LEARNFROMANSHH',
+            'voice': 'speechify:alec', 'fallbacks': ['edge:en-US-AndrewMultilingualNeural', 'am_michael'], 'speed': 1.08, 'lead': 0.4, 'outro': 0.9, 'gap': 0.28, 'music': 'bed', 'channel': 'LEARNFROMANSHH',
             'sources': [f'{a["source"]}: {a["url"]}' for a in topic['articles']], 'source_label': raw.get('source_label', ''), 'topic': topic['topic'], 'lines': lines}
 
 

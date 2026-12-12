@@ -35,6 +35,7 @@ jobs:
       YT_PLAYLIST_ID: ${{ secrets.YT_PLAYLIST_ID }}
       META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      SPEECHIFY_API_KEY: ${{ secrets.SPEECHIFY_API_KEY }}
       GCP_CLIENT_ID: ${{ secrets.GCP_CLIENT_ID }}
       GCP_CLIENT_SECRET: ${{ secrets.GCP_CLIENT_SECRET }}
       YT_COMMENT_TOKEN: ${{ secrets.YT_COMMENT_TOKEN }}

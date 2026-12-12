@@ -24,14 +24,16 @@ jobs:
       - run: pip install edge-tts
       - name: Make the samples
         run: python pipeline/voice_edge_test.py
-      - name: Test the real voice step (Andrew, with Kokoro backup)
+      - name: Test the real voice step (Alec, then Andrew, then Kokoro)
+        env:
+          SPEECHIFY_API_KEY: ${{ secrets.SPEECHIFY_API_KEY }}
         run: |
           sudo apt-get update -y && sudo apt-get install -y ffmpeg
           pip install -r pipeline/requirements.txt
           mkdir -p /tmp/proj
           python - <<'EOF'
           import json
-          json.dump({'voice': 'edge:en-US-AndrewMultilingualNeural', 'fallback_voice': 'am_michael', 'speed': 1.08, 'lead': 0.4, 'outro': 0.9, 'gap': 0.28,
+          json.dump({'voice': 'speechify:alec', 'fallbacks': ['edge:en-US-AndrewMultilingualNeural', 'am_michael'], 'speed': 1.08, 'lead': 0.4, 'outro': 0.9, 'gap': 0.28,
                      'lines': [{'text': 'Four billion dollars vanished from one account in a single night,'}, {'text': 'and nobody can explain how.'},
                                {'text': 'According to the investigators, the money never actually left.'}]}, open('/tmp/proj/script.json', 'w'))
           EOF
