@@ -49,7 +49,8 @@ summary, pick = [], []
 for v in voices if isinstance(voices, list) else []:
     locs = sorted({l.get('locale', '') for m in v.get('models', []) for l in m.get('languages', [])})
     models = sorted({m.get('name', '') for m in v.get('models', [])})
-    summary.append({'id': v.get('id'), 'name': v.get('display_name'), 'gender': v.get('gender'), 'type': v.get('type'), 'locales': locs[:6], 'models': models})
+    prev = {l.get('locale'): l.get('preview_audio') for m in v.get('models', []) for l in m.get('languages', []) if str(l.get('locale', '')).startswith('en') and l.get('preview_audio')}
+    summary.append({'id': v.get('id'), 'name': v.get('display_name'), 'previews': prev, 'gender': v.get('gender'), 'type': v.get('type'), 'locales': locs[:6], 'models': models})
     if any(x.startswith('en') for x in locs):
         pick.append(v)
 rep['voice_count'] = len(summary)
