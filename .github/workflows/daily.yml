@@ -86,6 +86,10 @@ jobs:
         continue-on-error: true
         run: python pipeline/stats.py
 
+      - name: Self-learning (study results and comments, choose today's plan)
+        continue-on-error: true
+        run: python pipeline/learn.py
+
       - name: Make and post today's short
         id: run
         run: python pipeline/run.py ${{ inputs.dry && '--dry' || '' }}

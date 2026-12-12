@@ -7,16 +7,14 @@ import requests
 from common import STATE, jload, jsave, log
 import comments as CM
 
-DESC = """Daily 45-second explainers on the news that touches your life: money and prices, RBI and tax, gold, new rules and schemes, tech, AI and science.
+DESC = """Money Trail: a new 40-second short every morning that follows the money behind personal finance and investing, business and the global economy, and technology and AI.
 
-Every video names its sources, keeps facts apart from claims, and explains why it matters to you. No gossip, no party politics.
+One big number, where it came from, where it went, and the one question nobody has answered yet. Every video names its sources and keeps facts apart from claims. Educational only, not financial advice.
 
-हर दिन एक ज़रूरी ख़बर, आसान भाषा में। सब्सक्राइब करें और रोज़ कुछ नया सीखें।
+Follow for a new Money Trail every morning. Hosted by Anshhu, a cartoon host. Videos are made with AI tools.
 
-A new short every evening. Hosted by Anshhu, a cartoon host. Videos are made with AI tools.
-
-#NewsExplained #IndiaNews #Shorts"""
-KEYWORDS = '"news explained" "India news" "daily news" "explained simply" economy RBI "gold price" "new rules" technology "AI news" science Shorts "Hindi English"'
+#MoneyTrail #PersonalFinance #AI #Economy #Shorts"""
+KEYWORDS = '"money trail" "personal finance" investing "global economy" business economics "AI news" technology "explained simply" finance Shorts'
 
 
 def main():

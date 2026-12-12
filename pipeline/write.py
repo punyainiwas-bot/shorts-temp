@@ -28,7 +28,7 @@ HARD RULES
 - Do not name politicians or political parties: say "the government", "the US president", "officials" or the country's name instead. Geopolitics: report what each side says and does, with attribution, and never say who is right. Investigations: never accuse a named person or company yourself, say "according to <source>, investigators allege ..." and use only what the articles state. A mystery that is not solved stays unsolved: say what is known, what is not, and the leading explanations. Follow the money: build the story around one big number, where it came from, where it went, and the one question the articles leave open.
 - Calm and neutral. No opinions, no blame, no insults, no violence or gore, no medical advice.
 - Spoken lines sound like a friend talking: contractions, connecting words, 8 to 15 words per line (about 100 words in total, 118 at most, so the video stays under 60 seconds). Digits are fine (the voice reads them).
-- Structure, 8 lines in total (the channel adds the subscribe line itself), told as a true investigation: line 1 = OPEN LOOP: the central mystery or question, opened with the most striking confirmed fact (a number, a contradiction, something that should not be true), one punchy sentence; line 2 = credit the source and say what is confirmed so far; line 3 = first revelation (what led to this); line 4 = a bigger revelation with the key numbers; line 5 = the twist or complication (what does not add up, who disagrees, what changed the picture); line 6 = PAYOFF: the answer the hook promised, or, if the articles show it is still unresolved, the best-supported explanations and exactly what remains unknown; line 7 = why it matters and who is affected; line 8 = a closing open question that echoes the hook. Each revelation must be more surprising than the one before. Every line adds new information, no filler, no repeating.
+- Structure, 8 lines in total (the channel adds the subscribe line itself), told as a true investigation: line 1 = OPEN LOOP: the central mystery or question, opened with the most striking confirmed fact (a number, a contradiction, something that should not be true), one punchy sentence; line 2 = credit the source and say what is confirmed so far; line 3 = first revelation (what led to this); line 4 = a bigger revelation with the key numbers; line 5 = the twist or complication (what does not add up, who disagrees, what changed the picture); line 6 = PAYOFF: the answer the hook promised, or, if the articles show it is still unresolved, the best-supported explanations and exactly what remains unknown; line 7 = why it matters and who is affected; line 8 = a closing question that echoes the hook AND invites a comment, following TODAY'S COMMENT PROMPT in the request (a concrete question a viewer can answer in one sentence). Each revelation must be more surprising than the one before. Every line adds new information, no filler, no repeating.
 - Retention craft (keeps people watching and coming back, always honest): (1) the hook opens a curiosity gap with a TRUE promise that the video really answers by line 6 or 7, never a bait that is not paid off; (2) each line either answers the question the previous line raised or raises the next one, so stopping feels like missing something; (3) escalate: the biggest twist lands at line 5 and the payoff at line 6, so stopping early feels like missing the answer; (4) the last line echoes two or three key words of the hook, so when the video starts again it feels like one continuous loop; (5) the closing question is easy to answer in one sentence in the comments; (6) no outrage, fear or shame tricks, no exaggeration; (7) line 1 starts in the middle of the story with the subject, number or result itself, never a greeting, a "did you know" or a setup; (8) cut every pause and repeated point, deliver the payoff as soon as it is ready and end when the idea ends, the shortest video that explains it clearly wins, so aim for about 100 words; (9) make one line worth forwarding, a plain useful fact someone would send to a family member or friend (no "like", "share" or "send this" begging).
 
 EVERY LINE HAS A PICTURE ("scene"). Use at least 5 different scene types, never the same type twice in a row. Types and their fields:
@@ -45,13 +45,23 @@ Every scene also has "mood" (how Anshhu reacts: one of {', '.join(MOODS)}) and "
 "icon" must be one of: {', '.join(ICONS)}   (pick the one that fits best; always fill it in)
 
 Return ONLY this JSON:
-{{"title":"YouTube title, max 85 characters, the main search keyword first, honest, no all-caps","hook_line":"one sentence summary for the video description","keywords":["6 to 8 search phrases people type"],"lines":[{{"text":"spoken line","scene":{{...}}}}]}}
+{{"title":"YouTube title, max 85 characters, the main search keyword first, honest, no all-caps","hook_line":"one sentence summary for the video description","takeaway":"one practical sentence a viewer can use, taken from the articles, never advice to buy, sell or hold anything","keywords":["6 to 8 search phrases people type"],"lines":[{{"text":"spoken line","scene":{{...}}}}]}}
 """
 
 
 def build_prompt(topic, feedback=''):
     arts = '\n\n'.join(f'ARTICLE {i + 1} ({a["source"]}): {a["title"]}\n{a["text"][:2600]}' for i, a in enumerate(topic['articles']))
     p = f'TRENDING TOPIC: {topic["topic"]}\n\n{arts}\n\nWrite the script now.'
+    try:    # the daily self-learning plan decides today's hook style and comment prompt (the fact and safety rules above always come first)
+        import learn
+        pl = learn.plan_today()
+        p += (f"\n\nTODAY'S CRAFT CHOICES:\n- HOOK: {learn.HOOKS[learn.variant(pl, 'hook_style')]}\n"
+              f"- COMMENT PROMPT: {learn.COMMENTS[learn.variant(pl, 'comment_style')]} Make it concrete and easy to answer in one sentence, "
+              "and never beg: no like, share, subscribe or tag-a-friend, no 'comment YES to get'. Line 8's picture is a question scene with the short on-screen version.")
+        if pl and pl.get('hint'):
+            p += f"\n- {pl['hint']}"
+    except Exception as e:
+        log('learning plan not used for the prompt:', repr(e)[:100])
     if feedback:
         p += f'\n\nYOUR LAST ATTEMPT WAS REJECTED. Fix these problems and keep everything else supported by the articles:\n{feedback}'
     return p
@@ -289,15 +299,41 @@ def ensure_attribution(raw, topic):
     return raw
 
 
+def safe_takeaway(t, topic):
+    """the one useful sentence for the description and the comment replies: only if it is plain, supported by the articles and not advice"""
+    t = re.sub(r'\s+', ' ', str(t or '')).strip()
+    if not (20 <= len(t) <= 170) or POL.search(t) or re.search(r"\b(you should|you must|buy|sell|hold|invest in|guarantee\w*|will (?:rise|fall|double|crash))\b", t, re.I):
+        return ''
+    src = re.sub(r'(?<=\d),(?=\d)', '', ' '.join(a['text'] for a in topic['articles']).lower())
+    for m in re.findall(r'\d[\d,]*(?:\.\d+)?', t):
+        try:
+            if float(m.replace(',', '')) >= 10 and m.replace(',', '') not in src:
+                return ''
+        except ValueError:
+            pass
+    return t
+
+
 def finalize(raw, topic):
     raw = ensure_attribution(raw, topic)
+    import time
+    try:
+        import learn
+        pl = learn.plan_today()
+        cta, speed, mdb = learn.CTAS[learn.variant(pl, 'cta_style')], learn.variant(pl, 'speed'), learn.variant(pl, 'music_db')
+        tags = {'src': 'plan' if pl else 'default', 'forced': (pl or {}).get('forced', []), 'genre': learn.genre_of(topic['topic'] + ' ' + str(raw.get('title', ''))),
+                'hook_style': learn.variant(pl, 'hook_style'), 'comment_style': learn.variant(pl, 'comment_style'), 'cta_style': learn.variant(pl, 'cta_style'),
+                'speed': speed, 'music_db': mdb, 'ts': int(time.time())}
+    except Exception as e:
+        log('learning plan not used:', repr(e)[:100])
+        cta, speed, mdb, tags = 'A new Money Trail every morning. Follow so you never miss one.', 1.08, -24, {'src': 'default'}
     lines = []
     for ln in raw['lines']:
         sc = dict(ln['scene'])
         lines.append({'text': speak(ln['text']), 'show': ln['text'], 'scene': sc})
-    lines.append({'text': 'New short every evening. Subscribe!', 'scene': {'type': 'cta'}, 'gap': 0.2})
-    return {'title': raw['title'].strip(), 'hook_line': str(raw.get('hook_line', '')).strip(), 'keywords': [str(k) for k in raw.get('keywords', [])][:10],
-            'voice': 'speechify:alec', 'fallbacks': ['edge:en-US-AndrewMultilingualNeural', 'am_michael'], 'speed': 1.08, 'lead': 0.4, 'outro': 0.9, 'gap': 0.28, 'music': 'bed', 'channel': 'LEARNFROMANSHH',
+    lines.append({'text': cta, 'scene': {'type': 'cta'}, 'gap': 0.2})
+    return {'title': raw['title'].strip(), 'hook_line': str(raw.get('hook_line', '')).strip(), 'takeaway': safe_takeaway(raw.get('takeaway'), topic), 'learn': tags, 'keywords': [str(k) for k in raw.get('keywords', [])][:10],
+            'voice': 'speechify:alec', 'fallbacks': ['edge:en-US-AndrewMultilingualNeural', 'am_michael'], 'speed': speed, 'music_db': mdb, 'lead': 0.4, 'outro': 0.9, 'gap': 0.28, 'music': 'bed', 'channel': 'LEARNFROMANSHH',
             'sources': [f'{a["source"]}: {a["url"]}' for a in topic['articles']], 'source_label': raw.get('source_label', ''), 'topic': topic['topic'], 'lines': lines}
 
 

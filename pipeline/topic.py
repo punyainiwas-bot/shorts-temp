@@ -160,6 +160,18 @@ def fetch_niche_searches(per=2):
             t = n['title'].rsplit(' - ', 1)[0].strip()
             if t and n['url']:
                 out.append({'title': t, 'traffic': 0, 'geo': 'news', 'section': 'SEARCH', 'trusted': True, 'news': [n]})
+    try:    # on request days one topic the viewers asked for (from their comments) gets a fair shot
+        import learn
+        pl = learn.plan_today()
+        req = []
+        for q in (pl or {}).get('requests', []) if (pl or {}).get('use_request') else []:
+            for n in search_news(q + ' when:7d', 2):
+                t = n['title'].rsplit(' - ', 1)[0].strip()
+                if t and n['url']:
+                    req.append({'title': t, 'traffic': 0, 'geo': 'news', 'section': 'REQUEST', 'trusted': False, 'request': True, 'news': [n]})
+        out = req + out
+    except Exception as e:
+        log('viewer requests skipped:', repr(e)[:100])
     log(f'{len(out)} stories from niche searches')
     return out
 
@@ -252,6 +264,12 @@ def learned():
     """what our own audience watched lately (from state/stats.json): a hint for the ranking, importance still comes first"""
     from common import STATE, jload
     h = (jload(STATE / 'stats.json', {}) or {}).get('lessons', '')
+    try:
+        import learn
+        pl = learn.plan_today()
+        h = (h + ' ' + pl['hint']).strip() if pl and pl.get('hint') else h
+    except Exception:
+        pass
     return f'What our audience watched lately (only a hint about taste; public importance still comes first): {h}\n\n' if h else ''
 
 
@@ -269,6 +287,25 @@ def rank_with_llm(cands):
     except Exception as e:
         log(f'ranking failed ({e}); using list order')
         return list(range(len(cands)))
+
+
+def steer(keep, order):
+    """today's learning plan nudges the editor's ranking: a viewer-requested story on request days, otherwise the genre we are testing or that works best"""
+    try:
+        import learn
+        pl = learn.plan_today()
+        if not pl or not order:
+            return order
+        rq = [i for i in order if keep[i].get('request')]
+        if pl.get('use_request') and rq:
+            log('plan: a story viewers asked for goes first:', headline(keep[rq[0]])[:70]); return [rq[0]] + [i for i in order if i != rq[0]]
+        tg = pl.get('genre')
+        pref = [i for i in order[:6] if learn.genre_of(headline(keep[i])) == tg]
+        if tg and pref:
+            log(f'plan: genre {tg} first:', headline(keep[pref[0]])[:70]); return [pref[0]] + [i for i in order if i != pref[0]]
+    except Exception as e:
+        log('plan not applied to the ranking:', repr(e)[:100])
+    return order
 
 
 def pick(skip=()):
@@ -293,7 +330,7 @@ def pick(skip=()):
         keep.append(c)
     log(f'{len(keep)} safe + fresh candidates in our niches')
     keep = keep[:24]
-    order = rank_with_llm(keep)
+    order = steer(keep, rank_with_llm(keep))
     log('ranked: ' + ' | '.join(headline(keep[i])[:70] for i in order[:6]))
     for i in order[:6]:
         c = keep[i]

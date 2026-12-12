@@ -26,9 +26,10 @@ def build(script, source_names):
     ht_line = ' '.join(hts)
     src = ('Sources: ' + ', '.join(dict.fromkeys(source_names))) if source_names else ''
     hook = script.get('hook_line') or title
-    yt_desc = f'{hook}\n\n{bullets}\n\n{src}\n\n🔔 Subscribe to LearnfromAnshh for more such shorts!\n\n{DISCLOSURE}\n\n{ht_line} #shorts'
-    ig = f'{hook}\n\n{bullets}\n\n{src}\n\n🔔 Follow @learnfromanshh for more such shorts!\n\n{DISCLOSURE}\n\n{ht_line} #reels #shorts'
-    fb = f'{hook}\n\n{bullets}\n\n{src}\n\n🔔 Follow LearnfromAnshh for more such shorts!\n\n{DISCLOSURE}\n\n{ht_line}'
+    take = f"💡 {script['takeaway']}\n\n" if script.get('takeaway') else ''
+    yt_desc = f'{hook}\n\n{take}{bullets}\n\n{src}\n\n🔔 Subscribe to LearnfromAnshh: a new Money Trail every morning!\n\n{DISCLOSURE}\n\n{ht_line} #shorts'
+    ig = f'{hook}\n\n{take}{bullets}\n\n{src}\n\n🔔 Follow @learnfromanshh: a new Money Trail every morning!\n\n{DISCLOSURE}\n\n{ht_line} #reels #shorts'
+    fb = f'{hook}\n\n{take}{bullets}\n\n{src}\n\n🔔 Follow LearnfromAnshh: a new Money Trail every morning!\n\n{DISCLOSURE}\n\n{ht_line}'
     return {'yt_title': title, 'yt_description': yt_desc[:4900], 'tags': tags, 'ig_caption': ig[:2150], 'fb_title': title, 'fb_description': fb[:4900], 'hashtags': hts}
 
 
