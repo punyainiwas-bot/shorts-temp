@@ -20,7 +20,7 @@ def clean(s):
     return str(s).replace(KEY, '***')[:220] if KEY else str(s)[:220]
 
 
-base, voices = None, []
+base, voices, first = None, [], None
 for h in HOSTS:
     try:
         r = requests.get(h + '/v1/voices', headers=H, timeout=30)
@@ -28,13 +28,22 @@ for h in HOSTS:
         if r.ok:
             base, voices = h, r.json()
             rep['shape'] = clean(f'{type(voices).__name__} keys={list(voices)[:8] if isinstance(voices, dict) else len(voices)} text={r.text[:300]}')
+            first = voices
             if isinstance(voices, dict):
-                voices = next((x for x in voices.values() if isinstance(x, list)), [])
+                voices = list(voices.get('voices', []))
             break
         rep[h + ' body'] = clean(r.text)
     except Exception as e:
         rep[h] = f'error {type(e).__name__}'
 rep['base'] = base
+pages = 0
+while isinstance(first, dict) and first.get('has_more') and first.get('next_cursor') and pages < 15:
+    r = requests.get(base + '/v1/voices', headers=H, params={'cursor': first['next_cursor']}, timeout=30)
+    if not r.ok:
+        rep['page_error'] = r.status_code
+        break
+    first = r.json(); voices += first.get('voices', []); pages += 1
+rep['pages'] = pages
 
 summary, pick = [], []
 for v in voices if isinstance(voices, list) else []:
@@ -46,9 +55,9 @@ for v in voices if isinstance(voices, list) else []:
 rep['voice_count'] = len(summary)
 rep['voices'] = summary[:60]
 # Indian English first, then male voices, up to 6 samples
-pick.sort(key=lambda v: (not any('en-IN' in str(m) for m in v.get('models', [])), v.get('gender') != 'male'))
+pick.sort(key=lambda v: (not any('en-IN' in str(m) for m in v.get('models', [])), v.get('gender') != 'male', v['id']))
 rep['samples'] = {}
-for v in pick[:6]:
+for v in pick[:8]:
     vid = v['id']
     for model in ('simba-english', None):
         body = {'input': TEXT, 'voice_id': vid, 'audio_format': 'mp3'}
