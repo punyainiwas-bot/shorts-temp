@@ -1,0 +1,8 @@
+{
+ "key_present": true,
+ "https://api.speechify.ai": 200,
+ "base": "https://api.speechify.ai",
+ "voice_count": 0,
+ "voices": [],
+ "samples": {}
+}
