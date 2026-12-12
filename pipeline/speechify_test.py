@@ -27,6 +27,9 @@ for h in HOSTS:
         rep[h] = r.status_code
         if r.ok:
             base, voices = h, r.json()
+            rep['shape'] = clean(f'{type(voices).__name__} keys={list(voices)[:8] if isinstance(voices, dict) else len(voices)} text={r.text[:300]}')
+            if isinstance(voices, dict):
+                voices = next((x for x in voices.values() if isinstance(x, list)), [])
             break
         rep[h + ' body'] = clean(r.text)
     except Exception as e:
