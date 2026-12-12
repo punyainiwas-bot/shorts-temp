@@ -25,6 +25,7 @@ jobs:
       - name: Make the samples
         env:
           SPEECHIFY_API_KEY: ${{ secrets.SPEECHIFY_API_KEY }}
+          LIST_ONLY: '1'
         run: python pipeline/speechify_test.py
       - name: Save the samples
         if: always()

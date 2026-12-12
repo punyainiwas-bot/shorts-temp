@@ -49,15 +49,17 @@ summary, pick = [], []
 for v in voices if isinstance(voices, list) else []:
     locs = sorted({l.get('locale', '') for m in v.get('models', []) for l in m.get('languages', [])})
     models = sorted({m.get('name', '') for m in v.get('models', [])})
-    summary.append({'id': v.get('id'), 'gender': v.get('gender'), 'type': v.get('type'), 'locales': locs[:6], 'models': models})
+    summary.append({'id': v.get('id'), 'name': v.get('display_name'), 'gender': v.get('gender'), 'type': v.get('type'), 'locales': locs[:6], 'models': models})
     if any(x.startswith('en') for x in locs):
         pick.append(v)
 rep['voice_count'] = len(summary)
-rep['voices'] = summary[:60]
+rep['voices'] = summary
+import re as _re
+rep['matches'] = [x for x in summary if _re.search(r'nas\b|nuseir|daily', f"{x['id']} {x['name']}", _re.I)]
 # Indian English first, then male voices, up to 6 samples
 pick.sort(key=lambda v: (not any('en-IN' in str(m) for m in v.get('models', [])), v.get('gender') != 'male', v['id']))
 rep['samples'] = {}
-for v in pick[:8]:
+for v in ([] if os.environ.get('LIST_ONLY') else pick[:8]):
     vid = v['id']
     for model in ('simba-english', None):
         body = {'input': TEXT, 'voice_id': vid, 'audio_format': 'mp3'}
