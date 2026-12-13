@@ -111,7 +111,7 @@ def music_bed():
         t = tt(bar); e = np.minimum(1, t / 0.4) * np.minimum(1, (bar - t) / 0.4)
         pad = sum(np.sin(2 * np.pi * f / 2 * t) + 0.25 * np.sin(2 * np.pi * f * t) for f in ch) * e * 0.10
         x[st:st + n] += pad[:max(0, min(n, N - st))]
-        for k in range(8):                                                       # eighth-note pluck arpeggio
+        for k in (range(8) if script.get('pluck', True) else []):               # eighth-note pluck arpeggio (off in the Money Trail shorts: no beeps)
             f = ch[[0, 1, 2, 1, 2, 0, 1, 2][k]] * (2 if k % 4 == 2 else 1); ps = st + int(k * beat / 2 * SR); pn = int(0.5 * SR)
             if ps + pn >= N: continue
             pt = tt(0.5); pl = (np.sin(2 * np.pi * f * pt) + 0.35 * np.sin(4 * np.pi * f * pt)) * env(pn, 0.003, 7) * 0.12
@@ -158,7 +158,7 @@ if mus and mus != 'none':
         m *= (1 - 0.55 * np.clip(lev * 3, 0, 1))[:, None]
     mix += m
 # effects
-for c in cj['cues']:
+for c in (cj['cues'] if script.get('sfx', True) else []):      # sound effects (pops, whooshes, ticks) are off in the Money Trail shorts
     fn = FX.get(c['type'])
     if not fn: print('unknown cue type, skipped:', c['type']); continue
     x = fn(**({'d': c['dur']} if c.get('dur') else {}))

@@ -38,10 +38,10 @@ CTAS = {
 DIMS = {   # dimension -> options (audio options stay inside these safe limits no matter what)
     'genre': ['personal_finance', 'business_economics', 'tech_ai'],
     'hook_style': list(HOOKS), 'comment_style': list(COMMENTS), 'cta_style': list(CTAS),
-    'speed': [1.0, 1.08, 1.16], 'music_db': [-28, -24, -20],
+    'speed': [1.0, 1.05, 1.1], 'music_db': [-32, -28, -24],
 }
 METRIC = {'genre': 'total', 'hook_style': 'total', 'speed': 'aud', 'music_db': 'aud', 'comment_style': 'cr', 'cta_style': 'sg'}
-DEFAULT = {'genre': None, 'hook_style': 'number_shock', 'comment_style': 'ask_me', 'cta_style': 'daily_promise', 'speed': 1.08, 'music_db': -24}
+DEFAULT = {'genre': None, 'hook_style': 'number_shock', 'comment_style': 'ask_me', 'cta_style': 'daily_promise', 'speed': 1.05, 'music_db': -28}
 PRIOR_K, EXPLORE, MIN_N = 2, 0.3, 2
 
 TECH = re.compile(r"\b(ai|artificial intelligence|chatgpt|openai|gemini|anthropic|claude|llms?|chatbots?|copilot|deepseek|nvidia|chips?|semiconductors?|robot\w*|software|apps?|cyber\w*|cloud|apple|google|microsoft|amazon|meta|tesla|smartphones?|iphone|android|tech\w*|startups?)\b", re.I)
@@ -272,11 +272,11 @@ def make_plan(L, A):
     S = audience_summary(A)
     c = S['complaints']
     if c.get('music', 0) >= 2:
-        plan['music_db'], plan['why']['music_db'] = -28, f'{c["music"]} viewers found the music too loud: quieter'; plan['forced'].append('music_db')
+        plan['music_db'], plan['why']['music_db'] = -32, f'{c["music"]} viewers found the music too loud: quieter'; plan['forced'].append('music_db')
     if c.get('fast', 0) >= 2 and c.get('fast', 0) > c.get('slow', 0):
         plan['speed'], plan['why']['speed'] = 1.0, f'{c["fast"]} viewers said the voice is too fast: slower'; plan['forced'].append('speed')
     elif c.get('slow', 0) >= 2 and c.get('slow', 0) > c.get('fast', 0):
-        plan['speed'], plan['why']['speed'] = 1.16, f'{c["slow"]} viewers said it drags: faster'; plan['forced'].append('speed')
+        plan['speed'], plan['why']['speed'] = 1.1, f'{c["slow"]} viewers said it drags: faster'; plan['forced'].append('speed')
     ordinal = time.gmtime().tm_yday
     plan['use_request'] = bool(S['requests']) and ordinal % 3 == 0     # every third day one viewer-requested topic gets a fair shot
     plan['requests'] = S['requests'][:2]

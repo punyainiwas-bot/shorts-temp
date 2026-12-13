@@ -27,9 +27,10 @@ HARD RULES
 - This is education, never advice: do not tell viewers to buy, sell or hold any stock, fund, coin or product, do not promise or imply returns, and do not say what an individual should do with their money. Explain how things work, what the numbers show, who gains and who loses, and what to check before any money decision.
 - Do not name politicians or political parties: say "the government", "the US president", "officials" or the country's name instead. Geopolitics: report what each side says and does, with attribution, and never say who is right. Investigations: never accuse a named person or company yourself, say "according to <source>, investigators allege ..." and use only what the articles state. A mystery that is not solved stays unsolved: say what is known, what is not, and the leading explanations. Follow the money: build the story around one big number, where it came from, where it went, and the one question the articles leave open.
 - Calm and neutral. No opinions, no blame, no insults, no violence or gore, no medical advice.
-- Spoken lines sound like a friend talking: contractions, connecting words, 8 to 15 words per line (about 100 words in total, 118 at most, so the video stays under 60 seconds). Digits are fine (the voice reads them).
+- Spoken lines sound like a friend talking: contractions, connecting words, 10 to 16 words per line (about 115 words in total, 125 at most, so the video stays under 60 seconds). Digits are fine (the voice reads them).
+- EASY TO UNDERSTAND AND DETAILED: write for a smart 15-year-old. The first time a technical word appears, explain it in plain words right after it (for example "inflation, which just means prices going up"). Explain HOW and WHY, not only WHAT, and use one everyday comparison (a shop, a phone plan, a household budget) when it helps. Every number is spoken together with what it means in plain terms (a comparison, a share like "about 3 in every 100", or before and after). Use at most 4 different numbers in the whole video and never two numbers in one line. A stat, chart or timeline picture appears ONLY on a line that says that number out loud, and its label says in plain words what the number is ("growth in one month", not "GDP m/m").
 - Structure, 8 lines in total (the channel adds the subscribe line itself), told as a true investigation: line 1 = OPEN LOOP: the central mystery or question, opened with the most striking confirmed fact (a number, a contradiction, something that should not be true), one punchy sentence; line 2 = credit the source and say what is confirmed so far; line 3 = first revelation (what led to this); line 4 = a bigger revelation with the key numbers; line 5 = the twist or complication (what does not add up, who disagrees, what changed the picture); line 6 = PAYOFF: the answer the hook promised, or, if the articles show it is still unresolved, the best-supported explanations and exactly what remains unknown; line 7 = why it matters and who is affected; line 8 = a closing question that echoes the hook AND invites a comment, following TODAY'S COMMENT PROMPT in the request (a concrete question a viewer can answer in one sentence). Each revelation must be more surprising than the one before. Every line adds new information, no filler, no repeating.
-- Retention craft (keeps people watching and coming back, always honest): (1) the hook opens a curiosity gap with a TRUE promise that the video really answers by line 6 or 7, never a bait that is not paid off; (2) each line either answers the question the previous line raised or raises the next one, so stopping feels like missing something; (3) escalate: the biggest twist lands at line 5 and the payoff at line 6, so stopping early feels like missing the answer; (4) the last line echoes two or three key words of the hook, so when the video starts again it feels like one continuous loop; (5) the closing question is easy to answer in one sentence in the comments; (6) no outrage, fear or shame tricks, no exaggeration; (7) line 1 starts in the middle of the story with the subject, number or result itself, never a greeting, a "did you know" or a setup; (8) cut every pause and repeated point, deliver the payoff as soon as it is ready and end when the idea ends, the shortest video that explains it clearly wins, so aim for about 100 words; (9) make one line worth forwarding, a plain useful fact someone would send to a family member or friend (no "like", "share" or "send this" begging).
+- Retention craft (keeps people watching and coming back, always honest): (1) the hook opens a curiosity gap with a TRUE promise that the video really answers by line 6 or 7, never a bait that is not paid off; (2) each line either answers the question the previous line raised or raises the next one, so stopping feels like missing something; (3) escalate: the biggest twist lands at line 5 and the payoff at line 6, so stopping early feels like missing the answer; (4) the last line echoes two or three key words of the hook, so when the video starts again it feels like one continuous loop; (5) the closing question is easy to answer in one sentence in the comments; (6) no outrage, fear or shame tricks, no exaggeration; (7) line 1 starts in the middle of the story with the subject, number or result itself, never a greeting, a "did you know" or a setup; (8) cut every pause and repeated point, deliver the payoff as soon as it is ready and end when the idea ends, the shortest video that explains it clearly wins, so aim for about 115 words; (9) make one line worth forwarding, a plain useful fact someone would send to a family member or friend (no "like", "share" or "send this" begging).
 
 EVERY LINE HAS A PICTURE ("scene"). Use at least 5 different scene types, never the same type twice in a row. Types and their fields:
  hook     {{"type":"hook","headline":"max 6 words","hi":"one word of the headline","icon":""}}
@@ -209,13 +210,13 @@ def validate(raw, topic):
     if not isinstance(raw.get('title'), str) or len(raw['title']) < 12:
         errs.append('title must be 12-95 characters')
     for i, ln in enumerate(lines, 1):
-        if not (4 <= len(ln['text'].split()) <= 20):
-            errs.append(f'line {i}: spoken text must be 5-18 words')
+        if not (6 <= len(ln['text'].split()) <= 22):
+            errs.append(f'line {i}: spoken text must be 8-20 words')
         if POL.search(ln['text']):
             errs.append(f'line {i}: do not name politicians or parties; say "the government" or "officials"')
     total = sum(len(ln['text'].split()) for ln in lines)
-    if total > 118:
-        errs.append(f'too long: {total} words in total, the video must stay under 60 seconds, so use at most 110 words (8 lines of about 13 words): shorten every line')
+    if total > 125:
+        errs.append(f'too long: {total} words in total, the video must stay under 60 seconds, so use at most 120 words (8 lines of about 15 words): shorten every line')
     ws = [set(re.findall(r'[a-z]{3,}', ln['text'].lower())) for ln in lines]
     for i in range(len(ws)):
         for j in range(i + 1, len(ws)):
@@ -326,14 +327,14 @@ def finalize(raw, topic):
                 'speed': speed, 'music_db': mdb, 'ts': int(time.time())}
     except Exception as e:
         log('learning plan not used:', repr(e)[:100])
-        cta, speed, mdb, tags = 'A new Money Trail every morning. Follow so you never miss one.', 1.08, -24, {'src': 'default'}
+        cta, speed, mdb, tags = 'A new Money Trail every morning. Follow so you never miss one.', 1.05, -28, {'src': 'default'}
     lines = []
     for ln in raw['lines']:
         sc = dict(ln['scene'])
         lines.append({'text': speak(ln['text']), 'show': ln['text'], 'scene': sc})
     lines.append({'text': cta, 'scene': {'type': 'cta'}, 'gap': 0.2})
     return {'title': raw['title'].strip(), 'hook_line': str(raw.get('hook_line', '')).strip(), 'takeaway': safe_takeaway(raw.get('takeaway'), topic), 'learn': tags, 'keywords': [str(k) for k in raw.get('keywords', [])][:10],
-            'voice': 'speechify:alec', 'fallbacks': ['edge:en-US-AndrewMultilingualNeural', 'am_michael'], 'speed': speed, 'music_db': mdb, 'lead': 0.4, 'outro': 0.9, 'gap': 0.28, 'music': 'bed', 'channel': 'LEARNFROMANSHH',
+            'voice': 'speechify:alec', 'fallbacks': ['edge:en-US-AndrewMultilingualNeural', 'am_michael'], 'speed': speed, 'music_db': mdb, 'sfx': False, 'pluck': False, 'lead': 0.4, 'outro': 0.9, 'gap': 0.28, 'music': 'bed', 'channel': 'LEARNFROMANSHH',
             'sources': [f'{a["source"]}: {a["url"]}' for a in topic['articles']], 'source_label': raw.get('source_label', ''), 'topic': topic['topic'], 'lines': lines}
 
 
