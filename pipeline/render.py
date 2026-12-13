@@ -33,9 +33,9 @@ def render(script, name='short'):
     sh([py, HERE / 'voice.py', '.'], proj)
     d0 = json.loads((proj / 'data/lines.json').read_text())['duration']
     sp = float(script.get('speed', 1.0))
-    if d0 > 58.0 and sp < 1.4:
-        script = dict(script); script['speed'] = min(1.4, round(sp * d0 / 56.0, 2))
-        log(f'narration is {d0:.1f}s, too long for a Short: speaking faster (x{sp} -> x{script["speed"]})')
+    if d0 > 174.0 and sp < 1.4:
+        script = dict(script); script['speed'] = min(1.4, round(sp * d0 / 168.0, 2))
+        log(f'narration is {d0:.1f}s, too long for a 3 minute Short: speaking faster (x{sp} -> x{script["speed"]})')
         jsave(proj / 'script.json', script)
         sh([py, HERE / 'voice.py', '.'], proj)
     try:
@@ -56,8 +56,8 @@ def render(script, name='short'):
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(out)], capture_output=True, text=True).stdout.strip() or 0)
     size = out.stat().st_size
     log(f'rendered {out.name}: {dur:.1f}s, {size / 1e6:.1f} MB')
-    if not (18 <= dur <= 59):
-        raise RuntimeError(f'video length {dur:.1f}s is outside 18-59 s (Shorts limit)')
+    if not (60 <= dur <= 178):
+        raise RuntimeError(f'video length {dur:.1f}s is outside 60-178 s (Shorts limit is 3 minutes)')
     if size > 90e6:
         raise RuntimeError('video is too large')
     # cover: the hook scene once its picture has landed

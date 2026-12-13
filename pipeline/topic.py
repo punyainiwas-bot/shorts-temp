@@ -225,7 +225,7 @@ def article_text(url):
         return ''
 
 
-def gather(c, want=3):
+def gather(c, want=5):
     """collect readable articles for a candidate: its own story first (needs real text), then other sites on the same story (best effort)"""
     arts, seen = [], set()
 
@@ -240,8 +240,8 @@ def gather(c, want=3):
         txt = article_text(url)
         log(f'  article {dom}: {len(txt)} chars')
         if len(txt) >= minlen:
-            arts.append({'title': n['title'], 'source': n['source'] or dom, 'url': url, 'text': txt[:3200]})
-    for n in c['news'][:3]:
+            arts.append({'title': n['title'], 'source': n['source'] or dom, 'url': url, 'text': txt[:5000]})
+    for n in c['news'][:5]:
         add(n, 1200 if not arts else 600)
         if len(arts) >= want:
             break
@@ -294,7 +294,7 @@ def richness(arts):
     txt = ' '.join(a['text'] for a in arts)
     nums = {m.replace(',', '') for m in re.findall(r'\d[\d,]*(?:\.\d+)?', txt)}
     nums = {n for n in nums if not re.fullmatch(r'(19|20)\d\d', n)}
-    return len(nums) + min(6.0, len(txt) / 1000)
+    return len(nums) + min(12.0, len(txt) / 1000)
 
 
 def steer(keep, order):
@@ -347,8 +347,8 @@ def pick(skip=()):
         arts = gather(c)
         if arts:
             cand, sc = {'topic': headline(c), 'geo': c['geo'], 'traffic': c['traffic'], 'articles': arts}, richness(arts)
-            log(f'  richness {sc:.1f} (numbers + text; 10 or more makes a detailed video)')
-            if sc >= 10:
+            log(f'  richness {sc:.1f} (numbers + text; 20 or more makes a detailed 3 minute video)')
+            if sc >= 20:
                 return cand
             if sc > best_sc:
                 best, best_sc = cand, sc
