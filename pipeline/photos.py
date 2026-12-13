@@ -44,12 +44,13 @@ def _tokens(t):
 
 
 def queries_for(ln, genre):
+    """the writer's own search for THIS line (the most specific real thing it is about); only a line without one falls back to its icon's subject. No generic stand-in photos."""
     sc = ln.get('scene') or {}
-    qs = [clean_q(sc.get('photo'))]
+    q = clean_q(sc.get('photo'))
+    if q:
+        return [q]
     icons = [sc.get('icon')] + [(s or {}).get('icon') for s in (sc.get('steps') or []) if isinstance(s, dict)]
-    qs += [ICON_QUERY.get(i, '') for i in icons if i]
-    qs += GENERIC.get(genre, GENERIC['business_economics'])[:1]
-    return [q for q in dict.fromkeys(qs) if q][:4]
+    return [q for q in dict.fromkeys(ICON_QUERY.get(i, '') for i in icons if i) if q][:2]
 
 
 def subject_of(ln):
