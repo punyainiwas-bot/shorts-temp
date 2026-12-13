@@ -13,7 +13,9 @@ from pathlib import Path
 from common import ROOT, WORK, jload, jsave, log
 import llm
 
+import icon_pick
 ICONS = re.findall(r'^  (\w+)\(\) \{', (ROOT / 'engine/src/core/icons.js').read_text(encoding='utf-8'), re.M)
+ICON_GUIDE = '; '.join(f'{k} = {v}' for k, v in icon_pick.guide().items())
 TYPES = ['hook', 'stat', 'compare', 'list', 'timeline', 'claim', 'flow', 'chart', 'question']
 MOODS = ['surprised', 'explain', 'think', 'shrug', 'point', 'cheer', 'sad', 'thumbs_up', 'hips', 'please', 'laugh', 'scared']
 
@@ -44,7 +46,9 @@ EVERY LINE HAS A PICTURE ("scene"). Use at least 5 different scene types, never 
  chart    {{"type":"chart","title":"max 5 words","bars":[{{"label":"max 3 words","value":number,"display":"12K"}}],"line":false,"icon":""}}   (3 to 5 bars, ONLY real numbers from the articles; set "line":true for a change over time, oldest first, which draws a glowing line chart)
  question {{"type":"question","q":"max 8 words","hi":"one key word","icon":""}}
 Every scene also has "mood" (how Anshhu reacts: one of {', '.join(MOODS)}) and "at" (one word that is SPOKEN in that line; the picture's big reveal lands on it).
-"icon" must be one of: {', '.join(ICONS)}   (pick the one that fits best; always fill it in)
+"icon" is the picture the viewer sees next to the facts, so it must show THE THING THAT SCENE IS ABOUT, not a generic symbol. It must be one of: {', '.join(ICONS)}.
+ICON GUIDE (use the most specific one): {ICON_GUIDE}
+Never use bolt, star, check, bulb or gear as filler. Use each icon at most ONCE in the whole video. Oil story: oil_barrel. Shipping or trade: ship. Banks: bank. Chips: chip. Chatbots: chat_bubble. Savings: piggy_bank. Cards and payments: credit_card. Always fill it in.
 
 Return ONLY this JSON:
 {{"title":"YouTube title, max 85 characters, the main search keyword first, honest, no all-caps","hook_line":"one sentence summary for the video description","takeaway":"one practical sentence a viewer can use, taken from the articles, never advice to buy, sell or hold anything","keywords":["6 to 8 search phrases people type"],"lines":[{{"text":"spoken line","scene":{{...}}}}]}}
@@ -159,18 +163,14 @@ def repair(raw):
         val = str(sc.get('value', ''))
         if sc.get('icon') == 'rupee' and re.search(r'[$€£]', val):
             sc['icon'] = 'coin'
-        FILL = ['bolt', 'star', 'check', 'bulb', 'gear']
         if sc['type'] == 'flow' and isinstance(sc.get('steps'), list):
             sc['steps'] = [({'text': s} if isinstance(s, str) else dict(s)) for s in sc['steps'] if isinstance(s, (str, dict))]
             for n, s in enumerate(sc['steps']):
-                if str(s.get('icon', '')).lower().replace(' ', '_') not in ICONS:
-                    s['icon'] = FILL[n % len(FILL)]
-                else:
-                    s['icon'] = str(s['icon']).lower().replace(' ', '_')
+                s['icon'] = str(s.get('icon', '')).lower().replace(' ', '_')      # unknown or empty ones are picked from the words in finalize()
         if sc['type'] == 'compare':
-            for side, dflt in (('left', 'star'), ('right', 'bolt')):
-                if isinstance(sc.get(side), dict) and str(sc[side].get('icon', '')).lower() not in ICONS:
-                    sc[side]['icon'] = dflt
+            for side in ('left', 'right'):
+                if isinstance(sc.get(side), dict):
+                    sc[side]['icon'] = str(sc[side].get('icon', '')).lower().replace(' ', '_')
         ok = True
         k = sc['type']
         try:
@@ -341,8 +341,14 @@ def finalize(raw, topic):
     for ln in raw['lines']:
         sc = dict(ln['scene'])
         lines.append({'text': speak(ln['text']), 'show': ln['text'], 'scene': sc})
+    try:        # pictures that match what each scene is about, never twice in one video, not the same ones as the last videos
+        icons_used = icon_pick.diversify([{'text': l['show'], 'scene': l['scene']} for l in lines], tags.get('genre') or 'business_economics',
+                                         f"{topic['topic']} {raw.get('title', '')}")
+        log('icons:', ', '.join(icons_used))
+    except Exception as e:
+        log('icon picking skipped:', repr(e)[:120]); icons_used = []
     lines.append({'text': cta, 'scene': {'type': 'cta'}, 'gap': 0.2})
-    return {'title': raw['title'].strip(), 'hook_line': str(raw.get('hook_line', '')).strip(), 'takeaway': safe_takeaway(raw.get('takeaway'), topic), 'learn': tags, 'keywords': [str(k) for k in raw.get('keywords', [])][:10],
+    return {'title': raw['title'].strip(), 'hook_line': str(raw.get('hook_line', '')).strip(), 'takeaway': safe_takeaway(raw.get('takeaway'), topic), 'learn': tags, 'icons': icons_used, 'keywords': [str(k) for k in raw.get('keywords', [])][:10],
             'voice': 'speechify:alec', 'fallbacks': ['edge:en-US-AndrewMultilingualNeural', 'am_michael'], 'speed': speed, 'music_db': mdb, 'sfx': False, 'pluck': False, 'lead': 0.4, 'outro': 0.9, 'gap': 0.28, 'music': 'bed', 'channel': 'LEARNFROMANSHH',
             'sources': [f'{a["source"]}: {a["url"]}' for a in topic['articles']], 'source_label': raw.get('source_label', ''), 'topic': topic['topic'], 'lines': lines}
 

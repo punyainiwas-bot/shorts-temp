@@ -64,7 +64,7 @@ def main():
             rec.update(status='dry run ok' if a.dry else ('published' if res else 'upload failed'), results=res, errors=errs, duration=round(dur, 1))
             if not a.dry:
                 if res:
-                    h = history(); h.append({'date': rec['date'][:10], 'topic': topic['topic'], 'title': script['title'], 'tags': script.get('learn'), **{k: v.get('url') for k, v in res.items()}})
+                    h = history(); h.append({'date': rec['date'][:10], 'topic': topic['topic'], 'title': script['title'], 'tags': script.get('learn'), 'icons': script.get('icons'), **{k: v.get('url') for k, v in res.items()}})
                     jsave(STATE / 'published.json', h[-120:])
                 else:
                     code = 5
