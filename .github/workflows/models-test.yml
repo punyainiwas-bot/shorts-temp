@@ -1,0 +1,23 @@
+name: Test models
+
+# Checks that GitHub's free hosted language models answer from a workflow (no posting).
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ci/models.txt'
+
+permissions:
+  contents: read
+  models: read
+
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python ci/models_test.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
