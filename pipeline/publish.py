@@ -251,15 +251,17 @@ def publish(video, cover, meta, dry=False):
                 log('YouTube goes through Buffer (no Zapier tasks used)')
         except Exception as e:
             log('Buffer YouTube check failed, YouTube stays on Zapier:', repr(e)[:150])
+    zap_off = buf_yt and _zapier_off()     # Zapier stopped posting (task limit reached?): YouTube goes through Buffer until it works again
+    zap_tried = False
     try:
-        if buf_yt:
-            pass            # posted below together with Facebook and Instagram
-        elif zap and urls:
+        if zap and urls and not zap_off:
+            zap_tried = True
             try:
                 res['youtube'] = youtube_zapier(urls['short.mp4'], meta); t_zap = time.time(); errs.pop('youtube', None)
+                _remember_youtube(meta, 'zapier')      # yt_followup.py checks that it really appeared; if not, Buffer posts it
             except Exception as e:
                 errs['youtube'] = str(e); log('YOUTUBE (ZAPIER) FAILED:', e)
-        elif have_yt:
+        elif have_yt and not buf_yt:
             try:
                 res['youtube'] = youtube(video, cover, meta); errs.pop('youtube', None)
                 if meta.get('localizations'):
@@ -284,15 +286,16 @@ def publish(video, cover, meta, dry=False):
         if have_buf:
             if urls:
                 import buffer as buffer_mod
-                bres, berr = buffer_mod.publish(urls['short.mp4'], meta, youtube=buf_yt)
-                for k in ('facebook', 'instagram') + (('youtube',) if buf_yt else ()):
+                want_yt = buf_yt and 'youtube' not in res       # Buffer posts YouTube only when Zapier is off or did not take it
+                bres, berr = buffer_mod.publish(urls['short.mp4'], meta, youtube=want_yt)
+                for k in ('facebook', 'instagram') + (('youtube',) if want_yt else ()):
                     if k in bres:
                         res[k] = bres[k]; errs.pop(k, None)
                     elif k in berr:
                         errs[k] = berr[k]
-                if buf_yt and 'youtube' in res:
-                    _remember_youtube(meta)         # playlist + translations are added by yt_followup.py once the video is live
-                elif buf_yt and zap:                # Buffer could not post it: the Zapier bridge is the safety net
+                if want_yt and 'youtube' in bres:
+                    _remember_youtube(meta, 'buffer')   # playlist + translations are added by yt_followup.py once the video is live
+                elif want_yt and zap and not zap_tried:  # Buffer could not post it: the Zapier bridge is the last safety net
                     log('YOUTUBE (BUFFER) FAILED, using Zapier instead:', errs.get('youtube'))
                     try:
                         res['youtube'] = youtube_zapier(urls['short.mp4'], meta); t_zap = time.time(); errs.pop('youtube', None)
@@ -308,12 +311,17 @@ def publish(video, cover, meta, dry=False):
     return res, errs
 
 
-def _remember_youtube(meta):
-    """the video was posted through Buffer: remember what yt_followup.py has to add later (playlist, translations)"""
+def _remember_youtube(meta, via):
+    """remember the YouTube post for yt_followup.py: it waits for the video to appear, adds playlist + translations (Buffer posts) and, if a Zapier post never appears, posts it through Buffer"""
     from common import STATE, jload, jsave
     pend = [p for p in (jload(STATE / 'pending_yt.json', []) or []) if time.time() - p.get('ts', 0) < 7 * 86400]
-    pend.append({'title': meta['yt_title'], 'ts': int(time.time()), 'done': False, 'loc': meta.get('localizations') or {}, 'desc': meta.get('yt_description', ''), 'tags': meta.get('tags', [])})
+    pend.append({'title': meta['yt_title'], 'via': via, 'ts': int(time.time()), 'done': False, 'loc': meta.get('localizations') or {}, 'desc': meta.get('yt_description', ''), 'tags': meta.get('tags', [])})
     jsave(STATE / 'pending_yt.json', pend[-10:])
+
+
+def _zapier_off():
+    from common import STATE, jload
+    return time.time() < (jload(STATE / 'zapier_state.json', {}) or {}).get('off_until', 0)
 
 
 def publish_social(video, cover, meta, delay_s=0):
