@@ -145,7 +145,7 @@ def _vision_ok(q, path):
     """True: the picture clearly shows q and no flag / logo / text / map / chart is its main point. False: it does not. None: no vision model, the word checks decide."""
     try:
         import llm
-        a1 = llm.vision(f'Is this a clear photograph of: {q}? Answer only yes or no.', path).lower()
+        a1 = llm.vision(f'Is the main subject of this photograph clearly and obviously: {q}? Answer only yes or no.', path).lower()
         if not a1.startswith('yes'):
             log(f'  vision says it does not show "{q}" ({a1[:14]})'); return False
         a2 = llm.vision('Is this image a map, chart, diagram, drawing, painting or screenshot, or is a flag, a company logo or large written text its main subject? Answer only yes or no.', path).lower()

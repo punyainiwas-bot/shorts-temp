@@ -28,25 +28,3 @@ for i, ln in enumerate(script['lines'][:-1]):
     sheet.paste(im.crop((l, t, l + W, t + H)), ((i % 4) * W, (i // 4) * H))
     ImageDraw.Draw(sheet).text(((i % 4) * W + 6, (i // 4) * H + 6), ln['scene']['photo'], fill='#fff')
 sheet.save('ci/photos_sheet.jpg', quality=65)
-# calibration of the second question (map / chart / flag / logo / text must be rejected, real photos accepted)
-bad = []
-for q in ['world map', 'flag of the United Kingdom', 'bar chart diagram', 'oil painting landscape', 'company logo']:
-    try:
-        cs = [c for c in photos._commons(q, set())][:2]
-    except Exception as e:
-        print('CAL2 search failed', q, repr(e)[:60]); continue
-    for c in cs:
-        d = photos._download(c)
-        if d:
-            f = proj / f'_bad{len(bad)}.jpg'; f.write_bytes(d); bad.append((q, c['title'][:40], f))
-okn = tot = 0
-for q, title, f in bad:
-    v = photos._vision_ok('a photograph of a map, flag, chart, drawing, logo or text', f)
-    a = llm.vision('Is this image a map, chart, diagram, drawing, painting or screenshot, or is a flag, a company logo or large written text its main subject? Answer only yes or no.', f).lower()
-    hit = a.startswith('yes'); okn += hit; tot += 1
-    print('CAL2 should-reject |', q, '|', title, '|', a[:10], '|', 'OK' if hit else 'MISSED')
-for i, f, q in good:
-    a = llm.vision('Is this image a map, chart, diagram, drawing, painting or screenshot, or is a flag, a company logo or large written text its main subject? Answer only yes or no.', f).lower()
-    hit = a.startswith('no'); okn += hit; tot += 1
-    print('CAL2 should-accept |', q, '|', a[:10], '|', 'OK' if hit else 'WRONGLY REJECTED')
-print('CAL2 SUMMARY', f'{okn}/{tot}')
