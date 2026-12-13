@@ -242,8 +242,19 @@ def publish(video, cover, meta, dry=False):
             urls = host.up()
         except Exception as e:
             errs['hosting'] = str(e); log('HOSTING FAILED:', e)
+    buf_yt = False
+    if have_buf and urls:       # a YouTube channel connected in Buffer means YouTube goes through Buffer: no Zapier tasks used
+        try:
+            import buffer as buffer_mod
+            buf_yt = buffer_mod.has_youtube(env('BUFFER_API_KEY'))
+            if buf_yt:
+                log('YouTube goes through Buffer (no Zapier tasks used)')
+        except Exception as e:
+            log('Buffer YouTube check failed, YouTube stays on Zapier:', repr(e)[:150])
     try:
-        if zap and urls:
+        if buf_yt:
+            pass            # posted below together with Facebook and Instagram
+        elif zap and urls:
             try:
                 res['youtube'] = youtube_zapier(urls['short.mp4'], meta); t_zap = time.time(); errs.pop('youtube', None)
             except Exception as e:
@@ -273,12 +284,20 @@ def publish(video, cover, meta, dry=False):
         if have_buf:
             if urls:
                 import buffer as buffer_mod
-                bres, berr = buffer_mod.publish(urls['short.mp4'], meta)
-                for k in ('facebook', 'instagram'):
+                bres, berr = buffer_mod.publish(urls['short.mp4'], meta, youtube=buf_yt)
+                for k in ('facebook', 'instagram') + (('youtube',) if buf_yt else ()):
                     if k in bres:
                         res[k] = bres[k]; errs.pop(k, None)
                     elif k in berr:
                         errs[k] = berr[k]
+                if buf_yt and 'youtube' in res:
+                    _remember_youtube(meta)         # playlist + translations are added by yt_followup.py once the video is live
+                elif buf_yt and zap:                # Buffer could not post it: the Zapier bridge is the safety net
+                    log('YOUTUBE (BUFFER) FAILED, using Zapier instead:', errs.get('youtube'))
+                    try:
+                        res['youtube'] = youtube_zapier(urls['short.mp4'], meta); t_zap = time.time(); errs.pop('youtube', None)
+                    except Exception as e:
+                        errs['youtube'] = str(e); log('YOUTUBE (ZAPIER) FAILED:', e)
             else:
                 errs['facebook'] = errs['instagram'] = errs.get('hosting', 'no public link for the video')
     finally:
@@ -287,6 +306,14 @@ def publish(video, cover, meta, dry=False):
                 time.sleep(max(0, 120 - (time.time() - t_zap)))
             host.down()
     return res, errs
+
+
+def _remember_youtube(meta):
+    """the video was posted through Buffer: remember what yt_followup.py has to add later (playlist, translations)"""
+    from common import STATE, jload, jsave
+    pend = [p for p in (jload(STATE / 'pending_yt.json', []) or []) if time.time() - p.get('ts', 0) < 7 * 86400]
+    pend.append({'title': meta['yt_title'], 'ts': int(time.time()), 'done': False, 'loc': meta.get('localizations') or {}, 'desc': meta.get('yt_description', ''), 'tags': meta.get('tags', [])})
+    jsave(STATE / 'pending_yt.json', pend[-10:])
 
 
 def publish_social(video, cover, meta, delay_s=0):

@@ -47,6 +47,8 @@ def pick(chs):
             got['instagram'] = c
         elif 'facebook' in s and 'facebook' not in got:
             got['facebook'] = c
+        elif 'youtube' in s and 'youtube' not in got:
+            got['youtube'] = c
     return got
 
 
@@ -67,11 +69,18 @@ def upload(key, url, org, name='short.mp4'):
     return aid
 
 
-def create_post(key, channel_id, text, asset_id, service='', draft=False, delay_s=0):
+def has_youtube(key):
+    """True when a YouTube channel is connected in Buffer (then YouTube goes through Buffer and uses no Zapier tasks)"""
+    return 'youtube' in pick(channels(key))
+
+
+def create_post(key, channel_id, text, asset_id, service='', draft=False, delay_s=0, yt_title=''):
     """returns the post id. Tries to publish right away, falls back to 'in 2 minutes', then to a plain post type."""
     when = time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(time.time() + (delay_s or 150)))
     metas = {'instagram': ['metadata: { instagram: { type: reel, shouldShareToFeed: true } }', 'metadata: { instagram: { type: reel } }', ''],
-             'facebook': ['metadata: { facebook: { type: reel } }', 'metadata: { facebook: { type: post } }']}.get(service, [''])
+             'facebook': ['metadata: { facebook: { type: reel } }', 'metadata: { facebook: { type: post } }'],
+             'youtube': [('metadata: { youtube: { title: %s, privacy: public, categoryId: "27", madeForKids: false, notifySubscribers: true, license: youtube, '
+                          'embeddable: true, isAiGenerated: true%s } }') % (lit(yt_title[:95]), t) for t in (', type: short', '')]}.get(service, [''])
     modes = ['schedulingType: automatic, mode: shareNow', f'schedulingType: automatic, mode: customScheduled, dueAt: "{when}"']
     if delay_s:
         modes = [modes[1]]          # scheduled for later (the Hindi version goes out a few hours after the English one)
@@ -97,8 +106,8 @@ def create_post(key, channel_id, text, asset_id, service='', draft=False, delay_
     raise RuntimeError('Buffer would not create the post: ' + last[:300])
 
 
-def publish(video_url, meta, delay_s=0):
-    """posts the video to the Facebook Page and as an Instagram Reel. returns (results, errors)"""
+def publish(video_url, meta, delay_s=0, youtube=False):
+    """posts the video to the Facebook Page and as an Instagram Reel (and as a YouTube Short when youtube=True). returns (results, errors)"""
     from publish import env
     key = env('BUFFER_API_KEY')
     res, errs = {}, {}
@@ -107,7 +116,9 @@ def publish(video_url, meta, delay_s=0):
     except Exception as e:
         msg = 'could not read the Buffer channels: ' + str(e)[:250]
         return res, {'facebook': msg, 'instagram': msg}
-    for need in ('facebook', 'instagram'):
+    if not youtube:
+        chans.pop('youtube', None)
+    for need in ('facebook', 'instagram') + (('youtube',) if youtube else ()):
         if need not in chans:
             errs[need] = f'no {need.title()} channel is connected in Buffer'
     if not chans:
@@ -118,10 +129,10 @@ def publish(video_url, meta, delay_s=0):
         for need in chans:
             errs[need] = str(e)[:300]
         return res, errs
-    texts = {'facebook': meta.get('fb_description') or meta.get('yt_title', ''), 'instagram': meta.get('ig_caption') or meta.get('yt_title', '')}
+    texts = {'facebook': meta.get('fb_description') or meta.get('yt_title', ''), 'instagram': meta.get('ig_caption') or meta.get('yt_title', ''), 'youtube': meta.get('yt_description') or meta.get('yt_title', '')}
     for need, ch in chans.items():
         try:
-            pid = create_post(key, ch['id'], texts[need], asset, service=need, delay_s=delay_s)
+            pid = create_post(key, ch['id'], texts[need], asset, service=need, delay_s=delay_s, yt_title=meta.get('yt_title', ''))
             res[need] = {'id': pid, 'url': ''}
             log(f'buffer: {need} post {pid} created')
         except Exception as e:

@@ -99,6 +99,12 @@ jobs:
         continue-on-error: true
         run: python pipeline/comments.py
 
+      - name: Add the playlist and translations to the YouTube Short (when it went through Buffer)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python pipeline/yt_followup.py
+
       - name: Save what happened (history and last-run report)
         if: always()
         run: |
