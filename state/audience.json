@@ -1,0 +1,32 @@
+{
+ "events": [
+  {
+   "d": "2026-12-12",
+   "kind": "other",
+   "aspect": "none",
+   "wants": ""
+  },
+  {
+   "d": "2026-12-12",
+   "kind": "praise",
+   "aspect": "none",
+   "wants": ""
+  },
+  {
+   "d": "2026-12-12",
+   "kind": "complaint",
+   "aspect": "visuals",
+   "wants": ""
+  }
+ ],
+ "when": "2026-12-12 23:28 UTC",
+ "summary": {
+  "days": 14,
+  "comments": 3,
+  "praise": 1,
+  "complaints": {
+   "visuals": 1
+  },
+  "requests": []
+ }
+}

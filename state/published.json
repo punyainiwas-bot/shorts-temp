@@ -30,5 +30,24 @@
   "youtube": "",
   "facebook": "",
   "instagram": ""
+ },
+ {
+  "date": "2026-12-12",
+  "topic": "UK economy stalls in October but overall growth robust",
+  "title": "UK Economy Growth Slows in October",
+  "tags": {
+   "src": "plan",
+   "forced": [],
+   "genre": "business_economics",
+   "hook_style": "number_shock",
+   "comment_style": "pick_one",
+   "cta_style": "series",
+   "speed": 1.16,
+   "music_db": -20,
+   "ts": 1797119837
+  },
+  "youtube": "",
+  "facebook": "",
+  "instagram": ""
  }
 ]

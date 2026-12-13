@@ -1,5 +1,5 @@
 {
- "when": "2026-12-12 14:41 UTC",
+ "when": "2026-12-13 00:04 UTC",
  "replied_last_run": 0,
  "skipped_last_run": 0,
  "done": {
@@ -22,6 +22,10 @@
   "seed:YSamwoNkMUw": {
    "question": "How do you think the predicted heat levels will affect your daily life? 🌞",
    "when": "2026-12-12"
+  },
+  "seed:cavPXxCFsSA": {
+   "question": "What do you think is behind the controversy over Jensen Huang's security clearance? 🤔",
+   "when": "2026-12-13"
   }
  },
  "recent": []
