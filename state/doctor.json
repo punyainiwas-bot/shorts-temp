@@ -1,5 +1,5 @@
 {
- "when": "2026-12-12 16:32 UTC",
+ "when": "2026-12-13 02:15 UTC",
  "report": [
   {
    "check": "YouTube (Zapier bridge)",
@@ -17,9 +17,14 @@
    "detail": "channel \"learnfromanshh\" connected"
   },
   {
+   "check": "YouTube (Buffer, optional)",
+   "ok": true,
+   "detail": "not connected yet: YouTube keeps using Zapier"
+  },
+  {
    "check": "Learning from YouTube views",
    "ok": true,
-   "detail": "15 videos, 3536 views in total"
+   "detail": "15 videos, 2935 views in total"
   },
   {
    "check": "YouTube comment replies",
