@@ -1,23 +1,9 @@
 {
- "date": "2026-12-12 23:28 UTC",
- "status": "published",
- "topic": "UK economy stalls in October but overall growth robust",
- "title": "UK Economy Growth Slows in October",
- "results": {
-  "youtube": {
-   "via": "zapier",
-   "note": "queued: it appears on the channel within a minute or two",
-   "url": ""
-  },
-  "facebook": {
-   "id": "6b1de0734e5641fbcc8e9f1f",
-   "url": ""
-  },
-  "instagram": {
-   "id": "6b1de07ecc218f1d9773d9e3",
-   "url": ""
-  }
- },
- "errors": {},
- "duration": 24.3
+ "date": "2026-12-13 17:41 UTC",
+ "status": "no script passed the fact checks",
+ "tried": [
+  "Budget 2027: CII flags over Rs 60,000 crore that could be freed up by reviewing schemes that underspend",
+  "India secures Canada investment pledge bigger than EFTA's $100 billion commitment",
+  "Charting the global economy: Fed signals more rate hikes in 2027"
+ ]
 }

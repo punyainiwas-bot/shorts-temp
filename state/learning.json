@@ -1,12 +1,16 @@
 {
  "channel": {
   "subs": 10,
-  "views": 5886,
-  "videos": 19
+  "views": 6066,
+  "videos": 20
  },
  "subs_history": [
   {
    "t": 1797118037,
+   "subs": 10
+  },
+  {
+   "t": 1797183689,
    "subs": 10
   }
  ],
@@ -14,28 +18,32 @@
   "cavPXxCFsSA": {
    "title": "Jensen Huang's Security Clearance Mystery",
    "pub": 1797086382,
-   "views": 61,
+   "views": 117,
    "likes": 0,
-   "comments": 0
+   "comments": 1
   },
   "YSamwoNkMUw": {
    "title": "Met Office's 2027 Heat Forecast: Why Scientists Are Shocked",
    "pub": 1797001666,
-   "views": 89,
+   "views": 103,
    "likes": 2,
-   "comments": 1
+   "comments": 1,
+   "age": 2.1067593548088164,
+   "vpd": 48.89025401258846,
+   "total": 1.824,
+   "aud": 1.824
   },
   "4K28S-Js_eg": {
    "title": "ChatGPT Saves Man from Stroke",
    "pub": 1796914562,
-   "views": 51,
+   "views": 53,
    "likes": 1,
    "comments": 1,
    "ret_pct": 47.55,
    "subs_a": 0,
-   "age": 2.355562815776578,
-   "vpd": 21.650876664559,
-   "total": 0.966,
+   "age": 3.114907502984559,
+   "vpd": 17.014951471020527,
+   "total": 0.602,
    "aud": 0.865,
    "sg": 0
   },
@@ -47,9 +55,9 @@
    "comments": 1,
    "ret_pct": 51.13999999999999,
    "subs_a": 0,
-   "age": 4.374879945436562,
-   "vpd": 85.71663786823741,
-   "total": 0.883,
+   "age": 5.134224632627986,
+   "vpd": 73.0392662636683,
+   "total": 1.071,
    "aud": 0.93,
    "sg": 0
   },
@@ -61,25 +69,25 @@
    "comments": 1,
    "ret_pct": 33.72,
    "subs_a": 0,
-   "age": 4.914162352852247,
-   "vpd": 30.117035086172677,
-   "total": 0.392,
+   "age": 5.673507040040913,
+   "vpd": 26.086157813057504,
+   "total": 0.463,
    "aud": 0.613,
    "sg": 0
   },
   "DyrFup736UI": {
    "title": "Geminid Meteor Shower 2026: Best Night To Watch (Sun 13 Dec) #shorts",
    "pub": 1796633713,
-   "views": 1110,
+   "views": 1116,
    "likes": 9,
    "comments": 1,
    "ret_pct": 51.53,
    "subs_a": 1,
-   "age": 5.606129945453119,
-   "vpd": 197.99755103790832,
-   "total": 1.757,
+   "age": 6.365474632639024,
+   "vpd": 175.3207835088527,
+   "total": 2.264,
    "aud": 0.937,
-   "sg": 0.14
+   "sg": 0.139
   },
   "qCRVM30zmHs": {
    "title": "Riemann Hypothesis Solved? The AI-Assisted Proof Explained",
@@ -89,9 +97,9 @@
    "comments": 0,
    "ret_pct": 58.040000000000006,
    "subs_a": 0,
-   "age": 6.726859112125304,
-   "vpd": 65.55808478359363,
-   "total": 0.787,
+   "age": 7.486203799313969,
+   "vpd": 58.90836154372567,
+   "total": 3.061,
    "aud": 1.056,
    "sg": 0
   },
@@ -103,9 +111,9 @@
    "comments": 0,
    "ret_pct": 54.98,
    "subs_a": 0,
-   "age": 7.67557438991136,
-   "vpd": 33.09198596705064,
-   "total": 3.04,
+   "age": 8.434919077094506,
+   "vpd": 30.11291485768384,
+   "total": 3.041,
    "aud": 1.0,
    "sg": 0
   },
@@ -117,9 +125,9 @@
    "comments": 0,
    "ret_pct": 62.63000000000001,
    "subs_a": 0,
-   "age": 12.572970223247452,
-   "vpd": 0.7158213087436553,
-   "total": 1.021,
+   "age": 13.332314910458194,
+   "vpd": 0.6750515615964171,
+   "total": 0.935,
    "aud": 1.139,
    "sg": 0
   },
@@ -132,9 +140,9 @@
    "ret_pct": 71.48,
    "subs_a": 2,
    "vcomments": 1,
-   "age": 14.241801241815642,
-   "vpd": 1.6851800971307698,
-   "total": 2.097,
+   "age": 15.00114592899051,
+   "vpd": 1.5998777769116108,
+   "total": 1.875,
    "aud": 1.3,
    "cr": 1.864,
    "sg": 5
@@ -147,9 +155,9 @@
    "comments": 0,
    "ret_pct": 103.68000000000002,
    "subs_a": 0,
-   "age": 14.754058186273884,
-   "vpd": 0.5422236986595745,
-   "total": 1.128,
+   "age": 15.513402873440473,
+   "vpd": 0.5156831202840931,
+   "total": 1.067,
    "aud": 1.886,
    "sg": 0
   },
@@ -161,9 +169,9 @@
    "comments": 0,
    "ret_pct": 32.86,
    "subs_a": 0,
-   "age": 14.80652346405994,
-   "vpd": 0.06753779862148684,
-   "total": 0.612,
+   "age": 15.56586815122101,
+   "vpd": 0.06424312414091458,
+   "total": 0.622,
    "aud": 0.598,
    "sg": 0
   },
@@ -175,9 +183,9 @@
    "comments": 0,
    "ret_pct": 107.05,
    "subs_a": 0,
-   "age": 15.506754945546941,
-   "vpd": 0.515904199691848,
-   "total": 1.131,
+   "age": 16.26609963270801,
+   "vpd": 0.4918204228820493,
+   "total": 1.074,
    "aud": 1.947,
    "sg": 0
   },
@@ -190,9 +198,9 @@
    "ret_pct": 98.99,
    "subs_a": 1,
    "vcomments": 1,
-   "age": 15.822229482586737,
-   "vpd": 21.615158620748765,
-   "total": 3.528,
+   "age": 16.581574169750567,
+   "vpd": 20.62530351454229,
+   "total": 3.536,
    "aud": 1.8,
    "cr": 0.136,
    "sg": 0.453
@@ -205,11 +213,30 @@
    "comments": 0,
    "ret_pct": 37.85,
    "subs_a": 0,
-   "age": 15.824393834444107,
-   "vpd": 43.666759512515256,
-   "total": 3.011,
+   "age": 16.583738521605177,
+   "vpd": 41.66732363150626,
+   "total": 3.013,
    "aud": 0.688,
    "sg": 0
+  },
+  "mL1DvN9C8MU": {
+   "title": "UK Economy Growth Slows in October",
+   "pub": 1797120163,
+   "views": 29,
+   "likes": 0,
+   "comments": 0,
+   "tags": {
+    "src": "plan",
+    "forced": [],
+    "genre": "business_economics",
+    "hook_style": "number_shock",
+    "comment_style": "pick_one",
+    "cta_style": "series",
+    "speed": 1.16,
+    "music_db": -20,
+    "ts": 1797119837
+   },
+   "subs_d": 0
   }
  },
  "analytics": true,
@@ -221,11 +248,12 @@
   "UgzIdJfHHWvDhHANBL54AaABAg",
   "Ugx7N7fnqCHRcaGmaIR4AaABAg",
   "UgyRnyd7QdxnlC7z7Fp4AaABAg",
-  "UgxpYOnQyZe-L-9fWxp4AaABAg"
+  "UgxpYOnQyZe-L-9fWxp4AaABAg",
+  "Ugy805IgF54tV695o814AaABAg"
  ],
  "plan": {
-  "built": 1797118082,
-  "date": "2026-12-12",
+  "built": 1797183690,
+  "date": "2026-12-13",
   "src": "plan",
   "why": {
    "genre": "testing",
@@ -236,15 +264,15 @@
    "music_db": "testing"
   },
   "forced": [],
-  "genre": "tech_ai",
-  "hook_style": "number_shock",
-  "comment_style": "pick_one",
-  "cta_style": "series",
-  "speed": 1.16,
-  "music_db": -20,
+  "genre": "personal_finance",
+  "hook_style": "contradiction",
+  "comment_style": "your_number",
+  "cta_style": "value",
+  "speed": 1.1,
+  "music_db": -28,
   "use_request": false,
   "requests": [],
   "hint": "Audience data: still collecting (each genre and style is being tested)."
  },
- "when": "2026-12-12 23:28 UTC"
+ "when": "2026-12-13 17:41 UTC"
 }
