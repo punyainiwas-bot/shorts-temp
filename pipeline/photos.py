@@ -91,7 +91,7 @@ def _pexels(q, key, skip):
 def _commons(q, skip):
     r = requests.get('https://commons.wikimedia.org/w/api.php', headers=UA, timeout=25, params={
         'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': f'{q} filetype:bitmap', 'gsrnamespace': 6, 'gsrlimit': 12,
-        'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': 1600})
+        'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': 1280})
     r.raise_for_status()
     pages = sorted((r.json().get('query') or {}).get('pages', {}).values(), key=lambda p: p.get('index', 99))
     out = []
@@ -181,10 +181,12 @@ def _best(i, ln, genre, intent, key, skip, state):
                         cands.append(c)
                 if found:
                     break
-        cands = sorted(cands, key=lambda c: -c['hit'] / max(1, c['of']))[:8]
+        cands = sorted(cands, key=lambda c: -c['hit'] / max(1, c['of']))[:6]
         log(f'line {i + 1}: {len(cands)} candidates for "{subject[:48]}" (searched: {", ".join(qs)[:80]})')
-        for c in cands:
-            data = _download(c)
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=6) as ex:           # download them side by side, then look at them in order
+            datas = list(ex.map(_download, cands))
+        for c, data in zip(cands, datas):
             if not data:
                 continue
             if state['vision']:
@@ -222,7 +224,7 @@ def attach(script, proj):
         for i, ln in enumerate(lines):
             if (ln.get('scene') or {}).get('type') == 'cta':
                 continue
-            if time.time() - t0 > 900:
+            if time.time() - t0 > 1500:
                 log('photo time budget used up: the remaining lines keep the plain background'); break
             hit = _best(i, ln, genre, intent, key, skip, state)
             if not hit:
