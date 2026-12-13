@@ -3,7 +3,7 @@
 import { W, H, setCtx, ctx, clamp, eo, eio } from './core/lib.js';
 import { T, loadTiming } from './core/timing.js';
 import { buildCaptions, drawCaption, captionList } from './core/captions.js';
-import { buildShots } from './auto.js';
+import { buildShots, loadPhotos } from './auto.js';
 
 const cv = document.getElementById('cv');
 setCtx(cv.getContext('2d'));
@@ -51,6 +51,7 @@ function drawSource(t) {
     await document.fonts.load('900 100px Inter, "Noto Sans Devanagari", sans-serif');
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
     await loadTiming();
+    await loadPhotos(script);
     buildCaptions(script);
     const { shots, cues } = buildShots(script);
     shots.sort((a, b) => a.at - b.at);

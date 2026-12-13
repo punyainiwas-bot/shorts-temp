@@ -1,13 +1,12 @@
 // AUTO SHOTS (Money Trail look): one scene per script line. Each line in script.json carries a "scene" object, e.g.
 //   { "text": "...", "scene": { "type": "stat", "value": "$1M", "label": "PRIZE MONEY", "icon": "coin", "mood": "surprised" } }
 // Scene types: hook · stat · compare · list · timeline · claim · flow · chart · question · cta   (see SCENES below for fields).
-// Anshhu is the storyteller: always at the bottom, feet on the floor line (y = 1236), the picture he is talking about above him.
-// Layout rule: content lives in TOP (y 290-725, full width) and in one LOW column (y 720-1190) on the side away from Anshhu.
+// No character on screen: every scene sits on a REAL PHOTO of its topic (line.img, fetched by pipeline/photos.py), darkened so the numbers and cards read well.
+// Layout rule: content lives in TOP (y 290-725, full width) and in one LOW column (y 720-1190); the photo shows through in between and under the captions.
 import { ctx, C, W, clamp, lerp, seg, eo, eio, eob, rr, line, circle, fillAll, bigText, rnd, TAU } from './core/lib.js';
 import { L, Wd, T } from './core/timing.js';
 import * as K from './core/kit.js';
 import { icon, iconName } from './core/icons.js';
-import { anshhu, pose } from './core/anshhu.js';
 
 // MONEY TRAIL look: dark green grid, glowing mint cards, one big gold number, line charts and a trail of nodes ending in a red "?".
 const INK = '#041009', MINT = '#3EE8A5', CARD = '#10392E', CARD2 = '#0B2A22', TXT = '#EAF8F1', GOLD = '#FFD54A', RED = '#FF4D4D', MUTED = '#8FB8A8';
@@ -31,6 +30,28 @@ function deco(i) {   // soft mint and gold glows that differ on every shot
     const x = 120 + rnd(i * 7 + k * 3) * 840, y = 360 + rnd(i * 5 + k * 11) * 700, r = 220 + rnd(i * 3 + k) * 160, col = k ? '255,213,74' : '62,232,165';
     const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},0.16)`); g.addColorStop(1, `rgba(${col},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
   }
+}
+// ───────────── real photos behind every scene ─────────────
+const PH = new Map();
+/** loads script.lines[i].img (a path like data/img/03.jpg) for every line that has one; a photo that fails to load is simply skipped */
+export async function loadPhotos(script) {
+  await Promise.all((script.lines || []).map(async (ln, i) => {
+    if (!ln.img) return;
+    try { const im = new Image(); im.src = ln.img; await im.decode(); PH.set(i, im); } catch (e) { console.warn('photo not loaded:', ln.img); }
+  }));
+}
+/** the photo of shot i (slow push + sideways drift), darkened: top cards and caption zone darkest, the middle lets the picture breathe. No photo: the plain Money Trail ground. */
+function backdrop(i, lt, d) {
+  const im = PH.get(i); if (!im) { ground(); deco(i); return; }
+  const k = clamp(lt / Math.max(d, 0.1)), sc = 1.04 + 0.12 * eio(k), dir = i % 2 ? 1 : -1;
+  const cw = W + 480, ch = 1920 + 480, cover = Math.max(cw / im.naturalWidth, ch / im.naturalHeight) * sc, w = im.naturalWidth * cover, h = im.naturalHeight * cover;
+  ctx.drawImage(im, 540 - w / 2 + dir * 46 * (k - 0.5), 960 - h / 2, w, h);
+  const g = ctx.createLinearGradient(0, -240, 0, 2160), st = (y) => (y + 240) / 2400;
+  for (const [y, a] of [[-240, 0.82], [180, 0.74], [760, 0.62], [900, 0.4], [1180, 0.36], [1236, 0.84], [1900, 0.92], [2160, 0.95]]) g.addColorStop(st(y), `rgba(3,18,12,${a})`);
+  ctx.fillStyle = g; ctx.fillRect(-240, -240, W + 480, 2400);
+  ctx.fillStyle = 'rgba(8,70,50,0.12)'; ctx.fillRect(-240, -240, W + 480, 2400);                       // a hint of Money Trail green over every photo
+  deco(i);
+  ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = 24; ctx.strokeStyle = MINT; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-300, 1238); ctx.lineTo(W + 300, 1238); ctx.stroke(); ctx.restore();
 }
 const pop = (lt, a, dd = 0.3) => (lt > a ? eob(seg(lt, a, a + dd)) : 0);
 function at(x, y, k, f, rot = 0) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); if (rot) ctx.rotate(rot); ctx.scale(k, k); f(); ctx.restore(); }
@@ -295,37 +316,34 @@ function build(script, S, CUES, cue) {
     const keyWord = o.at || o.key_word || o.hi || ''; let keyAbs = null;
     for (const w of String(keyWord).split(/\s+/).filter(Boolean)) { try { keyAbs = Wd(w, i); break; } catch (e) { /* word not in this line: use the default */ } }
     const key = Math.max(0.2, (keyAbs ?? (L(i) + 0.4)) - st);
-    const side = i % 2 === 0 ? 'R' : 'L', ax = side === 'R' ? 870 : 210, lowX = side === 'R' ? 330 : 750;
-    const mood = MOOD[o.mood] || MOOD[DEFAULT_MOOD[o.type]] || 'explain';
+    const side = i % 2 === 0 ? 'R' : 'L', lowX = side === 'R' ? 330 : 750;
     const onScene = new Set([o.value, ...(o.bars || []).map((b) => b.display ?? b.value)].filter((v) => v != null).map((v) => String(v).replace(/[^\d.]/g, '')).filter(Boolean));
     const chips = isCta ? [] : numbersOf(ln.show || '').filter((c) => !onScene.has(c.digits));      // numbers already drawn by a stat or chart are not shown twice
     if (isCta) {
       const sub = L(i) - st, more = Math.min(1.0, Math.max(0.3, (T.dur - L(i)) * 0.5));
       S.push({ id: `S${i}`, at: st, cam: [540, 800], zoom: 0.05, note: 'cta',
         draw(lt, d, t) {
-          ground(); deco(i);
-          K.pill('SUBSCRIBE', 480, 300, 70, C.red, C.white, pop(lt, sub));
+          backdrop(i, lt, d);
+          K.pill('SUBSCRIBE', 450, 560, 84, C.red, C.white, pop(lt, sub));
           // the bell
-          at(850, 300, 0.7 * pop(lt, sub + 0.1), () => {
+          at(870, 560, 0.85 * pop(lt, sub + 0.1), () => {
             ctx.rotate(Math.sin(t * 14) * 0.2 * Math.max(0, 1 - (lt - sub - 0.1) * 0.6));
             ctx.beginPath(); ctx.moveTo(-76, 44); ctx.quadraticCurveTo(-76, -76, 0, -84); ctx.quadraticCurveTo(76, -76, 76, 44); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
             rr(-92, 38, 184, 28, 14); ctx.fillStyle = C.yellow; ctx.fill(); ctx.stroke(); circle(0, 86, 16, INK); circle(0, -92, 10, INK);
           });
-          fitPill(script.channel || 'LEARNFROMANSHH', 540, 420, 40, 900, 'mint', pop(lt, more));
-          for (const [x, y, r, q] of [[170, 520, 40, 0], [930, 560, 34, 0.3], [250, 780, 26, 0.6], [880, 800, 30, 0.9]]) { ctx.save(); ctx.translate(x, y); ctx.globalAlpha = clamp(seg(lt, 0.2 + q * 0.2, 0.5 + q * 0.2)); const rr_ = r * (0.7 + 0.3 * Math.sin(t * 6 + q * 6)); ctx.beginPath(); ctx.moveTo(0, -rr_); ctx.quadraticCurveTo(0, 0, rr_, 0); ctx.quadraticCurveTo(0, 0, 0, rr_); ctx.quadraticCurveTo(0, 0, -rr_, 0); ctx.quadraticCurveTo(0, 0, 0, -rr_); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore(); }
-          anshhu({ x: 540, y: 1236, s: 0.8, ...pose('cheer', t, { talking: true }) });
+          fitPill(script.channel || 'LEARNFROMANSHH', 540, 790, 46, 920, 'mint', pop(lt, more));
+          fitPill('A NEW MONEY TRAIL EVERY MORNING', 540, 960, 34, 960, 'gold', pop(lt, more + 0.2));
+          for (const [x, y, r, q] of [[130, 380, 40, 0], [950, 400, 34, 0.3], [170, 1100, 26, 0.6], [920, 1120, 30, 0.9]]) { ctx.save(); ctx.translate(x, y); ctx.globalAlpha = clamp(seg(lt, 0.2 + q * 0.2, 0.5 + q * 0.2)); const rr_ = r * (0.7 + 0.3 * Math.sin(t * 6 + q * 6)); ctx.beginPath(); ctx.moveTo(0, -rr_); ctx.quadraticCurveTo(0, 0, rr_, 0); ctx.quadraticCurveTo(0, 0, 0, rr_); ctx.quadraticCurveTo(0, 0, -rr_, 0); ctx.quadraticCurveTo(0, 0, 0, -rr_); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore(); }
         } });
       cue(st, 'whoosh'); cue(st + sub, 'pop', { gain: 0.7 }); cue(st + sub + 0.1, 'sparkle', { gain: 0.5 }); cue(st + more, 'pop', { gain: 0.6 });
       return;
     }
     S.push({ id: `S${i}`, at: st, cam: [540, 760], zoom: 0.05, note: `${o.type}: ${String(ln.text).slice(0, 60)}`,
       draw(lt, d, t) {
-        ground(); deco(i);
+        backdrop(i, lt, d);
         const ctxo = { lt, d, t, i, side, lowX, key };
         ctx.save(); ctx.translate(0, chips.length ? 30 : 0); SCENES[o.type](ctxo, o); ctx.restore();     // the picture moves down a little to make room for the numbers rail
         drawChips(chips, lt);
-        const flip = side === 'R'; let nm = mood;
-        anshhu({ x: ax, y: 1236, s: 0.54, ...pose(nm, t, { talking: true, flip }) });
       } });
     cue(st, 'whoosh'); cue(st + 0.12, 'pop', { gain: 0.5 });
     const big = { stat: 'slam', hook: 'pop', compare: 'pop', chart: 'pop', timeline: 'slide', claim: 'pop', question: 'boing', list: 'tock', flow: 'tock' }[o.type] || 'pop';

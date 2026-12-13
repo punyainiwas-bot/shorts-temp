@@ -4,7 +4,7 @@ from urllib.parse import urlparse
 import llm
 from common import log
 
-DISCLOSURE = '🤖 Made with AI tools (AI voice and animation). Facts come from news reports; always check the sources. For education only, not financial advice.'
+DISCLOSURE = '🤖 Made with AI tools (AI voice and motion graphics). Facts come from news reports; always check the sources. For education only, not financial advice.'
 LANGS = {'hi': 'Hindi', 'es': 'Spanish', 'pt': 'Portuguese', 'fr': 'French', 'id': 'Indonesian', 'ar': 'Arabic'}
 
 
@@ -25,6 +25,8 @@ def build(script, source_names):
     hts = [h for h in dict.fromkeys(hashtag(k) for k in kws[:5]) if h][:5] + ['#MoneyTrail', '#LearnFromAnshh']
     ht_line = ' '.join(hts)
     src = ('Sources: ' + ', '.join(dict.fromkeys(source_names))) if source_names else ''
+    if script.get('photo_credit'):
+        src = (src + '\n' if src else '') + script['photo_credit'] + ('. ' + '; '.join(script['photo_credits']) if script.get('photo_credits') else '')
     hook = script.get('hook_line') or title
     take = f"💡 {script['takeaway']}\n\n" if script.get('takeaway') else ''
     yt_desc = f'{hook}\n\n{take}{bullets}\n\n{src}\n\n🔔 Subscribe to LearnfromAnshh: a new Money Trail every morning!\n\n{DISCLOSURE}\n\n{ht_line} #shorts'

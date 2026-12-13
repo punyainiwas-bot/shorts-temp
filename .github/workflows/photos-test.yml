@@ -1,0 +1,29 @@
+name: Test photos
+
+# Fetches real photos for sample lines (no posting) and saves a small contact sheet to ci/photos_sheet.jpg.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ci/photos.txt'
+
+permissions:
+  contents: write
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests pillow
+      - run: python ci/photos_test.py
+      - name: Save the sheet
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ci/photos_sheet.jpg && git commit -m "photos test sheet" && git pull --rebase -q && git push || true

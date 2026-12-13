@@ -19,7 +19,7 @@ ICON_GUIDE = '; '.join(f'{k} = {v}' for k, v in icon_pick.guide().items())
 TYPES = ['hook', 'stat', 'compare', 'list', 'timeline', 'claim', 'flow', 'chart', 'question']
 MOODS = ['surprised', 'explain', 'think', 'shrug', 'point', 'cheer', 'sad', 'thumbs_up', 'hips', 'please', 'laugh', 'scared']
 
-SYSTEM = f"""You are a careful investigative journalist writing 40 second YouTube Shorts scripts for the channel LearnfromAnshh, in the style of cinematic, mystery-driven investigative storytelling: an open question, escalating revelations, and a payoff. The channel covers only three genres: personal finance and investing; business and global economics; technology and artificial intelligence. The visual style is Money Trail: follow the money, one big number, a chart that moves, and a trail of steps that ends in the one thing nobody can explain yet. The narrator is Anshhu, a curious kid who walks friends through the story in simple, friendly spoken English. Goal: viewers anywhere (many in India) understand what happened, why, and how it affects ordinary people. Truth comes first, drama is only the way the verified facts are ordered.
+SYSTEM = f"""You are a careful investigative journalist writing 40 second YouTube Shorts scripts for the channel LearnfromAnshh, in the style of cinematic, mystery-driven investigative storytelling: an open question, escalating revelations, and a payoff. The channel covers only three genres: personal finance and investing; business and global economics; technology and artificial intelligence. The visual style is Money Trail: follow the money, one big number, a chart that moves, and a trail of steps that ends in the one thing nobody can explain yet. The narration is a curious, friendly storyteller who walks viewers through the story in simple spoken English. There is no character on screen: every scene shows a REAL PHOTO of its topic with the numbers and charts on top. Goal: viewers anywhere (many in India) understand what happened, why, and how it affects ordinary people. Truth comes first, drama is only the way the verified facts are ordered.
 
 HARD RULES
 - Use ONLY facts that are written in the ARTICLES. Never invent or "round up" numbers, names, dates, places or quotes. If you are not sure, leave it out.
@@ -45,7 +45,7 @@ EVERY LINE HAS A PICTURE ("scene"). Use at least 5 different scene types, never 
  flow     {{"type":"flow","steps":[{{"text":"max 3 words","icon":""}},{{"text":"","icon":""}},{{"text":"","icon":""}}]}}   (exactly 3 steps, the money trail: where it started, where it went, and as the LAST step the text "?" when the articles do not say where it ended up; otherwise a real place)
  chart    {{"type":"chart","title":"max 5 words","bars":[{{"label":"max 3 words","value":number,"display":"12K"}}],"line":false,"icon":""}}   (3 to 5 bars, ONLY real numbers from the articles; set "line":true for a change over time, oldest first, which draws a glowing line chart)
  question {{"type":"question","q":"max 8 words","hi":"one key word","icon":""}}
-Every scene also has "mood" (how Anshhu reacts: one of {', '.join(MOODS)}) and "at" (one word that is SPOKEN in that line; the picture's big reveal lands on it).
+Every scene also has "at" (one word that is SPOKEN in that line; the picture's big reveal lands on it) and "photo": 2 to 4 plain English words for a stock-photo search that finds a REAL photograph of what THAT line is about (a place, machine, product or everyday scene, for example "oil refinery", "container ship port", "computer chip close up", "family counting money", "bank building"). Different on every line, never a person's name, a politician, a brand logo, a flag or any text. Prefer things that exist in a photo, not ideas.
 "icon" is the picture the viewer sees next to the facts, so it must show THE THING THAT SCENE IS ABOUT, not a generic symbol. It must be one of: {', '.join(ICONS)}.
 ICON GUIDE (use the most specific one): {ICON_GUIDE}
 Never use bolt, star, check, bulb or gear as filler. Use each icon at most ONCE in the whole video. Oil story: oil_barrel. Shipping or trade: ship. Banks: bank. Chips: chip. Chatbots: chat_bubble. Savings: piggy_bank. Cards and payments: credit_card. Always fill it in.
@@ -158,8 +158,10 @@ def repair(raw):
             sc['icon'] = ic
         else:
             sc.pop('icon', None)          # unknown icon: just draw the scene without it
-        if sc.get('mood') not in MOODS:
-            sc.pop('mood', None)
+        sc.pop('mood', None)
+        ph = re.sub(r'[^a-z ]+', ' ', str(sc.get('photo', '')).lower()); ph = ' '.join(ph.split()[:5])
+        if ph: sc['photo'] = ph
+        else: sc.pop('photo', None)
         val = str(sc.get('value', ''))
         if sc.get('icon') == 'rupee' and re.search(r'[$€£]', val):
             sc['icon'] = 'coin'
@@ -186,15 +188,15 @@ def repair(raw):
         except Exception:
             ok = False
         if not ok:                         # fall back to a plain headline picture built from the spoken line
-            icon = sc.get('icon'); mood = sc.get('mood')
+            icon = sc.get('icon'); photo = sc.get('photo')
             sc = {'type': 'hook', 'headline': short_headline(tx)}
             if icon: sc['icon'] = icon
-            if mood: sc['mood'] = mood
+            if photo: sc['photo'] = photo
         fixed.append({'text': tx, 'scene': sc})
     for i in range(1, len(fixed)):          # the same picture type twice in a row looks repetitive: make the second one a headline card
         if fixed[i]['scene']['type'] == fixed[i - 1]['scene']['type'] and fixed[i]['scene']['type'] != 'hook':
             sc = fixed[i]['scene']; new = {'type': 'hook', 'headline': short_headline(fixed[i]['text'])}
-            for k in ('icon', 'mood'):
+            for k in ('icon', 'photo'):
                 if sc.get(k): new[k] = sc[k]
             fixed[i]['scene'] = new
     raw['lines'] = fixed

@@ -11,7 +11,7 @@ DESC = """Money Trail: a new 40-second short every morning that follows the mone
 
 One big number, where it came from, where it went, and the one question nobody has answered yet. Every video names its sources and keeps facts apart from claims. Educational only, not financial advice.
 
-Follow for a new Money Trail every morning. Hosted by Anshhu, a cartoon host. Videos are made with AI tools.
+Follow for a new Money Trail every morning. Real photos, numbers and charts. Videos are made with AI tools.
 
 #MoneyTrail #PersonalFinance #AI #Economy #Shorts"""
 KEYWORDS = '"money trail" "personal finance" investing "global economy" business economics "AI news" technology "explained simply" finance Shorts'

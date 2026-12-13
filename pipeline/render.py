@@ -23,6 +23,11 @@ def render(script, name='short'):
         shutil.rmtree(proj)
     shutil.copytree(ROOT / 'engine', proj)
     (proj / 'data').mkdir(); (proj / 'renders').mkdir(); (proj / 'review').mkdir()
+    try:
+        import photos
+        photos.attach(script, proj)       # real photos for every scene (never fails the video)
+    except Exception as e:
+        log('photos skipped:', repr(e)[:150])
     jsave(proj / 'script.json', script)
     py = sys.executable
     sh([py, HERE / 'voice.py', '.'], proj)
