@@ -32,7 +32,6 @@ jobs:
           df -h / | tail -1
           ollama pull qwen2.5:7b-instruct
           ollama pull qwen2.5vl:3b || echo "qwen2.5vl pull failed"
-          ollama pull moondream || echo "moondream pull failed"
           df -h / | tail -1
       - run: python ci/photos_test.py
       - name: Save the sheet

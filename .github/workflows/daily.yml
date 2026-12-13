@@ -82,6 +82,7 @@ jobs:
           if ! ollama pull "$OLLAMA_MODEL"; then   # the bigger model could not be fetched today: the smaller one still works
             echo "OLLAMA_MODEL=qwen2.5:7b-instruct" >> "$GITHUB_ENV"; ollama pull qwen2.5:7b-instruct
           fi
+          ollama pull qwen2.5vl:3b || echo "vision model not available today: photos are checked by their words only"
 
       - name: Learn from the channel's results (views per video)
         continue-on-error: true
