@@ -365,11 +365,48 @@ def finalize(raw, topic):
             'sources': [f'{a["source"]}: {a["url"]}' for a in topic['articles']], 'source_label': raw.get('source_label', ''), 'topic': topic['topic'], 'lines': lines}
 
 
+def salvage(raw, topic, errs):
+    """a long script rarely passes every check at once, and a retry costs about an hour on the free runner: leave out the few lines that broke a rule
+    (a repeat, a number said twice, a figure that is not in the articles, a line that is too long) when enough of the script remains. None if it cannot be saved."""
+    cur = raw
+    for _ in range(5):
+        n = len(cur['lines'])
+        drop, words_over = set(), False
+        for e in errs:
+            m = re.match(r'line (\d+):', e)
+            if m: drop.add(int(m.group(1)) - 1)
+            m = re.match(r'lines (\d+) and (\d+) repeat', e)
+            if m: drop.add(int(m.group(2)) - 1)
+            m = re.search(r'is said in lines (\d+) and (\d+)', e)
+            if m: drop.add(int(m.group(2)) - 1)
+            m = re.match(r'the number (\S+) does not appear', e)
+            if m:
+                drop |= {i for i, ln in enumerate(cur['lines']) if m.group(1) in ln['text']}
+            if e.startswith('too long'):
+                words_over = True
+            elif e.startswith(('too short', 'need about', 'title')):
+                return None
+        if words_over:
+            total = sum(len(ln['text'].split()) for ln in cur['lines'])
+            for i in sorted(range(3, n - 3), key=lambda i: -len(cur['lines'][i]['text'].split())):
+                if total <= 465: break
+                drop.add(i); total -= len(cur['lines'][i]['text'].split())
+        if not drop:
+            return None
+        if 0 in drop or (n - 1) in drop or n - len(drop) < 18:
+            return None
+        cur = dict(cur, lines=repair({'lines': [ln for i, ln in enumerate(cur['lines']) if i not in drop]})['lines'])
+        errs = validate(cur, topic)
+        if not errs:
+            return cur
+    return None
+
+
 def write(topic, attempts=3):
     feedback, fallback = '', None
     import time as _t; t_start = _t.time()
     for k in range(attempts):
-        if k and _t.time() - t_start > 7800:        # the model on the free runner is slow: after 130 minutes stop retrying
+        if k and _t.time() - t_start > 5400:        # the model on the free runner is slow: after 90 minutes stop retrying
             log('writing took too long; no more attempts'); break
         log(f'writing script, attempt {k + 1}/{attempts}')
         try:
@@ -380,7 +417,11 @@ def write(topic, attempts=3):
         errs = validate(raw, topic)
         if errs:
             log('rejected (shape/facts): ' + ' | '.join(errs[:6]))
-            feedback = '\n'.join('- ' + e for e in errs[:8]); continue
+            saved = salvage(raw, topic, errs)
+            if saved is None:
+                feedback = '\n'.join('- ' + e for e in errs[:8]); continue
+            log(f'saved the script by leaving out the lines that broke a rule: {len(saved["lines"])} lines remain')
+            raw = saved
         un = judge(raw, topic)
         if un:
             bad = sorted({int(u['line']) - 1 for u in un if 0 <= int(u['line']) - 1 < len(raw['lines'])})
