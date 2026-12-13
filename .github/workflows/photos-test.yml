@@ -13,15 +13,27 @@ permissions:
 jobs:
   photos:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 45
     env:
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      OLLAMA_MODEL: qwen2.5:7b-instruct
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install requests pillow
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg && pip install requests pillow
+      - name: Start Ollama and the models
+        run: |
+          command -v ollama >/dev/null || curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama 2>/dev/null || true
+          nohup ollama serve > ollama.log 2>&1 &
+          for i in $(seq 1 40); do curl -s localhost:11434/api/tags >/dev/null && break; sleep 2; done
+          df -h / | tail -1
+          ollama pull qwen2.5:7b-instruct
+          ollama pull qwen2.5vl:3b || echo "qwen2.5vl pull failed"
+          ollama pull moondream || echo "moondream pull failed"
+          df -h / | tail -1
       - run: python ci/photos_test.py
       - name: Save the sheet
         run: |

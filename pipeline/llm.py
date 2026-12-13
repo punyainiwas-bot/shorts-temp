@@ -37,3 +37,32 @@ def chat(system, user, json_mode=True, temperature=0.3, num_ctx=8192, num_predic
             log(f'llm attempt {k + 1} failed: {type(e).__name__}: {str(e)[:160]}')
             time.sleep(3)
     raise RuntimeError(f'LLM failed: {err}')
+
+
+VISION = os.environ.get('OLLAMA_VISION_MODEL', 'qwen2.5vl:3b')
+
+
+def has_model(name):
+    try:
+        return any(m.get('name', '').split(':')[0] == name.split(':')[0] and (':' not in name or m.get('name') == name) for m in requests.get(HOST + '/api/tags', timeout=5).json().get('models', []))
+    except Exception:
+        return False
+
+
+def vision(prompt, path, model=None, num_predict=10, timeout=240):
+    """ask a small open-source vision model about one picture file -> its short text answer (the picture is shrunk first so it stays fast)"""
+    import base64, subprocess, tempfile, os as _os
+    small = tempfile.mktemp(suffix='.jpg')
+    try:
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(path), '-vf', 'scale=640:640:force_original_aspect_ratio=decrease', '-frames:v', '1', small], check=True, timeout=60)
+        data = open(small, 'rb').read()
+    except Exception:
+        data = open(path, 'rb').read()
+    finally:
+        if _os.path.exists(small):
+            _os.remove(small)
+    body = {'model': model or VISION, 'stream': False, 'messages': [{'role': 'user', 'content': prompt, 'images': [base64.b64encode(data).decode()]}],
+            'options': {'temperature': 0, 'num_predict': num_predict, 'num_ctx': 4096}}
+    r = requests.post(HOST + '/api/chat', json=body, timeout=timeout)
+    r.raise_for_status()
+    return r.json()['message']['content'].strip()
