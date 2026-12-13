@@ -26,7 +26,7 @@ HOOKS = {
 COMMENTS = {
     'ask_me': 'Line 8 invites viewers to ask their own question about this topic in the comments; the channel replies, and the most asked question becomes a future short.',
     'your_number': "Line 8 asks viewers to share one number or answer from their own life that relates to the story (what they pay, use or expect); the channel replies with one useful fact.",
-    'pick_one': "Line 8 poses a two-way choice about how the story ends and asks viewers to answer A or B in the comments; the result shapes the follow-up.",
+    'pick_one': "Line 8 poses a two-way choice that names BOTH options inside the line (for example 'Will it rise (A) or fall (B)?') and asks viewers to answer A or B in the comments; the result shapes the follow-up.",
     'prediction': 'Line 8 asks viewers for their prediction of what happens next; the channel checks back on it in a later short.',
 }
 CTAS = {

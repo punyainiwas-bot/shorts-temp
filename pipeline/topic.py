@@ -289,6 +289,14 @@ def rank_with_llm(cands):
         return list(range(len(cands)))
 
 
+def richness(arts):
+    """how much a detailed, number-rich explainer can be built from the articles: distinct figures plus text length"""
+    txt = ' '.join(a['text'] for a in arts)
+    nums = {m.replace(',', '') for m in re.findall(r'\d[\d,]*(?:\.\d+)?', txt)}
+    nums = {n for n in nums if not re.fullmatch(r'(19|20)\d\d', n)}
+    return len(nums) + min(6.0, len(txt) / 1000)
+
+
 def steer(keep, order):
     """today's learning plan nudges the editor's ranking: a viewer-requested story on request days, otherwise the genre we are testing or that works best"""
     try:
@@ -332,13 +340,19 @@ def pick(skip=()):
     keep = keep[:24]
     order = steer(keep, rank_with_llm(keep))
     log('ranked: ' + ' | '.join(headline(keep[i])[:70] for i in order[:6]))
+    best, best_sc = None, -1
     for i in order[:6]:
         c = keep[i]
         log(f'trying: {headline(c)[:90]} ({c["geo"]}, {c["traffic"]})')
         arts = gather(c)
         if arts:
-            return {'topic': headline(c), 'geo': c['geo'], 'traffic': c['traffic'], 'articles': arts}
-    return None
+            cand, sc = {'topic': headline(c), 'geo': c['geo'], 'traffic': c['traffic'], 'articles': arts}, richness(arts)
+            log(f'  richness {sc:.1f} (numbers + text; 10 or more makes a detailed video)')
+            if sc >= 10:
+                return cand
+            if sc > best_sc:
+                best, best_sc = cand, sc
+    return best
 
 
 if __name__ == '__main__':

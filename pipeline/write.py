@@ -28,9 +28,10 @@ HARD RULES
 - Do not name politicians or political parties: say "the government", "the US president", "officials" or the country's name instead. Geopolitics: report what each side says and does, with attribution, and never say who is right. Investigations: never accuse a named person or company yourself, say "according to <source>, investigators allege ..." and use only what the articles state. A mystery that is not solved stays unsolved: say what is known, what is not, and the leading explanations. Follow the money: build the story around one big number, where it came from, where it went, and the one question the articles leave open.
 - Calm and neutral. No opinions, no blame, no insults, no violence or gore, no medical advice.
 - Spoken lines sound like a friend talking: contractions, connecting words, 10 to 16 words per line (about 115 words in total, 125 at most, so the video stays under 60 seconds). Digits are fine (the voice reads them).
-- EASY TO UNDERSTAND AND DETAILED: write for a smart 15-year-old. The first time a technical word appears, explain it in plain words right after it (for example "inflation, which just means prices going up"). Explain HOW and WHY, not only WHAT, and use one everyday comparison (a shop, a phone plan, a household budget) when it helps. Every number is spoken together with what it means in plain terms (a comparison, a share like "about 3 in every 100", or before and after). Use at most 4 different numbers in the whole video and never two numbers in one line. A stat, chart or timeline picture appears ONLY on a line that says that number out loud, and its label says in plain words what the number is ("growth in one month", not "GDP m/m").
-- Structure, 8 lines in total (the channel adds the subscribe line itself), told as a true investigation: line 1 = OPEN LOOP: the central mystery or question, opened with the most striking confirmed fact (a number, a contradiction, something that should not be true), one punchy sentence; line 2 = credit the source and say what is confirmed so far; line 3 = first revelation (what led to this); line 4 = a bigger revelation with the key numbers; line 5 = the twist or complication (what does not add up, who disagrees, what changed the picture); line 6 = PAYOFF: the answer the hook promised, or, if the articles show it is still unresolved, the best-supported explanations and exactly what remains unknown; line 7 = why it matters and who is affected; line 8 = a closing question that echoes the hook AND invites a comment, following TODAY'S COMMENT PROMPT in the request (a concrete question a viewer can answer in one sentence). Each revelation must be more surprising than the one before. Every line adds new information, no filler, no repeating.
-- Retention craft (keeps people watching and coming back, always honest): (1) the hook opens a curiosity gap with a TRUE promise that the video really answers by line 6 or 7, never a bait that is not paid off; (2) each line either answers the question the previous line raised or raises the next one, so stopping feels like missing something; (3) escalate: the biggest twist lands at line 5 and the payoff at line 6, so stopping early feels like missing the answer; (4) the last line echoes two or three key words of the hook, so when the video starts again it feels like one continuous loop; (5) the closing question is easy to answer in one sentence in the comments; (6) no outrage, fear or shame tricks, no exaggeration; (7) line 1 starts in the middle of the story with the subject, number or result itself, never a greeting, a "did you know" or a setup; (8) cut every pause and repeated point, deliver the payoff as soon as it is ready and end when the idea ends, the shortest video that explains it clearly wins, so aim for about 115 words; (9) make one line worth forwarding, a plain useful fact someone would send to a family member or friend (no "like", "share" or "send this" begging).
+- EASY TO UNDERSTAND AND DETAILED: write for a smart 15-year-old. The first time a technical word appears, explain it in plain words right after it (for example "inflation, which just means prices going up"). Explain HOW and WHY, not only WHAT, and use one everyday comparison (a shop, a phone plan, a household budget) when it helps. BE RICH IN NUMBERS: use every important figure the articles give (amounts, percentages, dates, before and after, comparisons), about 6 to 10 different numbers in the video, written as digits ("4.2%", "£2.1 billion") and each said together with what it means in plain terms (a comparison, a share like "about 3 in every 100", or before and after). Every number is shown on screen automatically while it is said, so say each number once. A stat, chart or timeline picture appears ONLY on a line that says that number out loud, and its label says in plain words what the number is ("growth in one month", not "GDP m/m").
+- NEVER REPEAT YOURSELF: every line must carry information that no earlier line carries. Do not restate, summarise or echo an earlier line, not even in other words, and do not end by repeating the opening. If the articles have little left to say, end the video there.
+- Structure, 8 lines in total (the channel adds the subscribe line itself), told as a true investigation: line 1 = OPEN LOOP: the central mystery or question, opened with the most striking confirmed fact (a number, a contradiction, something that should not be true), one punchy sentence; line 2 = credit the source and say what is confirmed so far; line 3 = first revelation (what led to this); line 4 = a bigger revelation with the key numbers; line 5 = the twist or complication (what does not add up, who disagrees, what changed the picture); line 6 = PAYOFF: the answer the hook promised, or, if the articles show it is still unresolved, the best-supported explanations and exactly what remains unknown; line 7 = why it matters and who is affected; line 8 = a closing question that invites a comment (new words, never a repeat of the hook), following TODAY'S COMMENT PROMPT in the request (a concrete question a viewer can answer in one sentence). Each revelation must be more surprising than the one before. Every line adds new information, no filler, no repeating.
+- Retention craft (keeps people watching and coming back, always honest): (1) the hook opens a curiosity gap with a TRUE promise that the video really answers by line 6 or 7, never a bait that is not paid off; (2) each line either answers the question the previous line raised or raises the next one, so stopping feels like missing something; (3) escalate: the biggest twist lands at line 5 and the payoff at line 6, so stopping early feels like missing the answer; (4) the last line adds something new (the answer, the open question or what to watch next) and never repeats the opening; (5) the closing question is easy to answer in one sentence in the comments; (6) no outrage, fear or shame tricks, no exaggeration; (7) line 1 starts in the middle of the story with the subject, number or result itself, never a greeting, a "did you know" or a setup; (8) cut every pause and repeated point, deliver the payoff as soon as it is ready and end when the idea ends, the shortest video that explains it clearly wins, so aim for about 115 words; (9) make one line worth forwarding, a plain useful fact someone would send to a family member or friend (no "like", "share" or "send this" begging).
 
 EVERY LINE HAS A PICTURE ("scene"). Use at least 5 different scene types, never the same type twice in a row. Types and their fields:
  hook     {{"type":"hook","headline":"max 6 words","hi":"one word of the headline","icon":""}}
@@ -217,11 +218,19 @@ def validate(raw, topic):
     total = sum(len(ln['text'].split()) for ln in lines)
     if total > 125:
         errs.append(f'too long: {total} words in total, the video must stay under 60 seconds, so use at most 120 words (8 lines of about 15 words): shorten every line')
-    ws = [set(re.findall(r'[a-z]{3,}', ln['text'].lower())) for ln in lines]
+    stop = set('this that with from have will been were they their there which about after before while would could should than then them into over also more most some such what when where who whom whose here just only very much many each other both being does didn said says'.split())
+    ws = [set(re.findall(r'[a-z]{4,}', ln['text'].lower())) - stop for ln in lines]
     for i in range(len(ws)):
         for j in range(i + 1, len(ws)):
-            if ws[i] and ws[j] and len(ws[i] & ws[j]) / min(len(ws[i]), len(ws[j])) >= 0.8:
-                errs.append(f'lines {i + 1} and {j + 1} say almost the same thing; every line must add a new fact')
+            sh = ws[i] & ws[j]
+            if ws[i] and ws[j] and (len(sh) / min(len(ws[i]), len(ws[j])) >= 0.8 or (len(sh) >= 3 and len(sh) / min(len(ws[i]), len(ws[j])) >= 0.45)):
+                errs.append(f'lines {i + 1} and {j + 1} repeat each other ("{" ".join(sorted(sh))[:50]}"); every line must add a new fact, never restate an earlier line')
+    seen_n = {}
+    for i, ln in enumerate(lines, 1):
+        for m in set(re.findall(r'\d[\d,]*(?:\.\d+)?%?', ln.get('text', ''))):
+            if (m.replace(',', '').replace('%', '') and (float(m.replace(',', '').replace('%', '').rstrip('.') or 0) >= 10 or '.' in m or '%' in m)) and m in seen_n and seen_n[m] != i:
+                errs.append(f'the number {m} is said in lines {seen_n[m]} and {i}: say every number only once'); break
+            seen_n.setdefault(m, i)
     # facts: numbers and names must come from the articles
     src = ' '.join(a['text'] for a in topic['articles']).lower()
     srcd = re.sub(r'(?<=\d),(?=\d)', '', src)
@@ -339,7 +348,7 @@ def finalize(raw, topic):
 
 
 def write(topic, attempts=3):
-    feedback = ''
+    feedback, fallback = '', None
     for k in range(attempts):
         log(f'writing script, attempt {k + 1}/{attempts}')
         try:
@@ -357,13 +366,18 @@ def write(topic, attempts=3):
             keep = [ln for i, ln in enumerate(raw['lines']) if i not in bad]
             log(f'fact judge flagged lines {[i + 1 for i in bad]}: {un}')
             # safest repair: leave the unsupported lines out (the hook must stay; at least 5 lines must remain)
-            if 0 not in bad and len(keep) >= 5:
+            if 0 not in bad and len(keep) >= 7:
                 log(f'dropped {len(bad)} unsupported line(s); {len(keep)} remain')
                 raw['lines'] = repair({'lines': keep})['lines']
-            else:
+            else:       # too much would be cut (a thin video): rewrite with the problems pointed out; the shortened version is only the last resort
+                if 0 not in bad and len(keep) >= 5 and (fallback is None or len(keep) > len(fallback['lines'])):
+                    fallback = dict(raw, lines=repair({'lines': keep})['lines'])
                 feedback = '\n'.join(f'- line {u["line"]} is not supported by the articles ({u.get("why", "")}); use only facts the articles state' for u in un)
                 continue
         return finalize(raw, topic)
+    if fallback:
+        log(f'using the shortened script ({len(fallback["lines"])} lines) as the last resort')
+        return finalize(fallback, topic)
     return None
 
 

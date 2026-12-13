@@ -97,6 +97,43 @@ const lowIcon = (S, o, k, extra = 0) => {
   }
 };
 
+
+// ───────────── every number that is spoken is also shown ─────────────
+const NSTOP = new Set('the a an of by to at in on is are was were will could would may might has have had and or but for with from over under above below about around nearly almost than that this it its up down rose fell hit reached jumped dropped grew rise fall now just only still also not no new more most less'.split(' '));
+/** the numbers of a spoken line (written with digits in line.show): [{n: '4.2%', label: 'INFLATION'}] */
+function numbersOf(show) {
+  const s = String(show || ''), ms = [];
+  const re = /(?<![A-Za-z\-\d.])([$€£₹]\s?)?(\d[\d,]*(?:\.\d+)?)(\s?(?:%|percent|per cent|billion|million|trillion|thousand|crore|lakh|bn|k)\b|%)?/gi;
+  let m;
+  while ((m = re.exec(s))) {
+    const cur = (m[1] || '').trim(), num = m[2].replace(/,$/, ''), unit = (m[3] || '').trim();
+    if (!cur && !unit && /^(19|20)\d\d$/.test(num)) continue;                              // a bare year is not a figure
+    ms.push({ i: m.index, e: m.index + m[0].length, shown: (cur + num + (unit ? (unit === '%' || /^per ?cent|percent$/i.test(unit) ? '%' : ' ' + unit.replace(/^bn$/i, 'billion')) : '')).trim(), digits: num.replace(/[^\d.]/g, '') });
+  }
+  const UNITW = new Set(['billion', 'million', 'trillion', 'thousand', 'percent', 'cent', 'crore', 'lakh', 'dollars', 'rupees', 'pounds', 'euros']);
+  const words = (a) => a.split(/[^A-Za-z']+/).filter((w) => w.length > 2 && !NSTOP.has(w.toLowerCase()) && !UNITW.has(w.toLowerCase()));
+  const out = ms.map((x, k) => {
+    let lab = words(s.slice(k ? ms[k - 1].e : 0, x.i)).slice(-2);                         // the words between the previous number and this one
+    if (!lab.length) lab = words(s.slice(x.e, k + 1 < ms.length ? ms[k + 1].i : s.length)).slice(0, 2);
+    return { n: x.shown.slice(0, 16), label: lab.join(' ').slice(0, 20), digits: x.digits };
+  });
+  const seen = new Set();
+  return out.filter((x) => (seen.has(x.n) ? false : seen.add(x.n))).slice(0, 4);
+}
+/** the numbers rail at the top: one glowing card per number, popping in one after another while the line is spoken */
+function drawChips(chips, lt) {
+  const k = chips.length; if (!k) return;
+  const gap = 16, w = Math.min(500, (1010 - gap * (k - 1)) / k), h = 96, y = 234, x0 = 540 - ((w * k + gap * (k - 1)) / 2) + w / 2;
+  chips.forEach((c, j) => {
+    const p = pop(lt, 0.25 + j * 0.22); if (p <= 0) return;
+    const x = x0 + j * (w + gap);
+    ctx.save(); ctx.translate(x, y); ctx.scale(p, p); glowCard(0, 0, w, h, 30, CARD2, GOLD, 5);
+    let size = k > 2 ? 52 : 58; ctx.font = FONT(size); while (size > 28 && ctx.measureText(c.n).width > w - 46) { size -= 2; ctx.font = FONT(size); }
+    ctx.fillStyle = GOLD; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(c.n, 0, c.label ? -16 : 0);
+    ctx.restore(); if (c.label) { ctx.save(); ctx.translate(x, y); ctx.scale(p, p); ctx.font = FONT(k > 2 ? 21 : 24); ctx.letterSpacing = '2px'; ctx.fillStyle = MINT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(up(c.label), 0, 31); ctx.restore(); ctx.letterSpacing = '0px'; }
+  });
+}
+
 // ───────────── scenes ─────────────
 // S = { lt, d, t, i, side ('L'|'R' = where Anshhu stands), lowX, key (seconds into the shot of the key word), cue(dt, type, o) }
 const SCENES = {
@@ -260,6 +297,8 @@ function build(script, S, CUES, cue) {
     const key = Math.max(0.2, (keyAbs ?? (L(i) + 0.4)) - st);
     const side = i % 2 === 0 ? 'R' : 'L', ax = side === 'R' ? 870 : 210, lowX = side === 'R' ? 330 : 750;
     const mood = MOOD[o.mood] || MOOD[DEFAULT_MOOD[o.type]] || 'explain';
+    const onScene = new Set([o.value, ...(o.bars || []).map((b) => b.display ?? b.value)].filter((v) => v != null).map((v) => String(v).replace(/[^\d.]/g, '')).filter(Boolean));
+    const chips = isCta ? [] : numbersOf(ln.show || '').filter((c) => !onScene.has(c.digits));      // numbers already drawn by a stat or chart are not shown twice
     if (isCta) {
       const sub = L(i) - st, more = Math.min(1.0, Math.max(0.3, (T.dur - L(i)) * 0.5));
       S.push({ id: `S${i}`, at: st, cam: [540, 800], zoom: 0.05, note: 'cta',
@@ -283,7 +322,8 @@ function build(script, S, CUES, cue) {
       draw(lt, d, t) {
         ground(); deco(i);
         const ctxo = { lt, d, t, i, side, lowX, key };
-        SCENES[o.type](ctxo, o);
+        ctx.save(); ctx.translate(0, chips.length ? 30 : 0); SCENES[o.type](ctxo, o); ctx.restore();     // the picture moves down a little to make room for the numbers rail
+        drawChips(chips, lt);
         const flip = side === 'R'; let nm = mood;
         anshhu({ x: ax, y: 1236, s: 0.54, ...pose(nm, t, { talking: true, flip }) });
       } });
