@@ -33,8 +33,8 @@ jobs:
           ollama pull qwen2.5:7b-instruct
           ollama pull qwen2.5vl:3b || echo "qwen2.5vl pull failed"
           df -h / | tail -1
-      - run: python ci/photos_test.py
+      - run: python ci/photos_script_test.py
       - name: Save the sheet
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ci/photos_sheet.jpg && git commit -m "photos test sheet" && git pull --rebase -q && git push || true
+          git add ci/photos_sheet.jpg ci/photos_report.txt && git commit -m "photos test sheet" && git pull --rebase -q && git push || true

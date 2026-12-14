@@ -31,9 +31,54 @@ GENERIC = {
 GOOD_LICENSE = re.compile(r'^(cc0|public domain|pd\b|cc[ -]by(-sa)?[ -]\d)', re.I)      # CC BY / CC BY-SA only: NonCommercial and NoDerivs never match
 
 
+ABSTRACT = set('''calendar date question mark error message report comment comments statement analysis expert experts idea concept data
+information news update updates issue problem problems cause reason result results answer answers explanation summary timeline clock time number numbers
+percent percentage growth risk risks impact effect effects trend trends complaints complaint users user outage outages repair fix solution plan
+announcement official officials claim claims says said warning alert notification notifications reaction response review analysis opinion'''.split())
+
+
 def clean_q(q):
+    """the photo search of a line, or '' when it is an abstract idea (a photo of "calendar" or "error message" never shows what the line is about)"""
     q = re.sub(r'[^a-z ]+', ' ', str(q or '').lower())
-    return ' '.join(q.split()[:5])
+    ws = q.split()[:5]
+    if not ws or all(w in ABSTRACT or w in STOP for w in ws) or ws[-1] in ABSTRACT:
+        return ''
+    return ' '.join(ws)
+
+
+def plan(script, topic_title):
+    """ONE short LLM call that gives every line a concrete, photographable search (a named place, building, company site, product, vehicle, device or crowd),
+    or '' when the line is an idea that no photo can show. Overrides the writer's own vague searches."""
+    try:
+        import llm
+        lines = [(i, ln) for i, ln in enumerate(script['lines']) if (ln.get('scene') or {}).get('type') != 'cta']
+        listing = '\n'.join(f'{i + 1}. {ln["text"]}' for i, ln in lines)
+        sysm = 'You pick stock photographs for a news video. Reply with JSON only.'
+        user = (f'VIDEO TOPIC: {topic_title}\n\nSPOKEN LINES:\n{listing}\n\n'
+                'For EVERY line give "q": a search of 2 to 5 plain words that finds a REAL photograph of the most specific, concrete thing that line is about: '
+                'a named company headquarters or building, a place, an airport terminal, a data center, a smartphone in a hand, a stock exchange floor, an oil refinery, a bank branch, a factory. '
+                'Use the named organisation or place from the line when there is one. '
+                'NEVER an abstract idea (calendar, error message, report, question mark, comment, statement, analysis, complaints, clock), never a person, flag, map, chart, logo or text. '
+                'If no concrete, photographable thing fits the line, give "" (an empty search is better than a wrong photo). Different on every line.\n'
+                'JSON: {"lines":[{"n":1,"q":"..."}]}')
+        out = llm.chat(sysm, user, temperature=0.2, num_predict=700, num_ctx=6144)
+        got = {}
+        for x in (out or {}).get('lines') or []:
+            try:
+                got[int(x['n']) - 1] = clean_q(x.get('q'))
+            except Exception:
+                continue
+        n = 0
+        for i, ln in lines:
+            if i in got:
+                sc = ln.setdefault('scene', {})
+                if got[i]:
+                    sc['photo'] = got[i]; n += 1
+                else:
+                    sc.pop('photo', None); sc['photo_none'] = True
+        log(f'photo planner: {n} of {len(lines)} lines got a concrete search')
+    except Exception as e:
+        log('photo planner failed, the writer searches stay (abstract ones are dropped):', repr(e)[:150])
 
 
 STOP = set('that this with from have will than they them their there about after before over under into while which would could should being been were what when where more most some many much such only also just very still then these those'.split())
@@ -49,6 +94,8 @@ def queries_for(ln, genre):
     q = clean_q(sc.get('photo'))
     if q:
         return [q]
+    if sc.get('photo_none'):
+        return []
     icons = [sc.get('icon')] + [(s or {}).get('icon') for s in (sc.get('steps') or []) if isinstance(s, dict)]
     return [q for q in dict.fromkeys(ICON_QUERY.get(i, '') for i in icons if i) if q][:2]
 
@@ -212,6 +259,7 @@ def attach(script, proj):
         used_old = jload(USED, []) or []
         skip, got, credits, new_ids = set(used_old), 0, [], []
         out = proj / 'data' / 'img'; out.mkdir(parents=True, exist_ok=True)
+        plan(script, str(script.get('title') or ''))
         llm_ok = vis = False
         try:
             import llm
