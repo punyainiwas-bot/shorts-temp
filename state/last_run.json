@@ -1,8 +1,8 @@
 {
- "date": "2026-12-14 03:08 UTC",
+ "date": "2026-12-14 06:10 UTC",
  "status": "published",
- "topic": "Microsoft Azure outage disrupts cloud services across six continents",
- "title": "Microsoft Azure Outage Disrupts Cloud Services Worldwide",
+ "topic": "WhatsApp, Facebook, Instagram, and Threads down amidst global Meta outage",
+ "title": "Meta Outage Affects WhatsApp, Facebook, Instagram, Threads",
  "results": {
   "youtube": {
    "via": "zapier",
@@ -10,14 +10,14 @@
    "url": ""
   },
   "facebook": {
-   "id": "6b1f6cb15764005428bb0198",
+   "id": "6b1fa52b5764005428cb3fdd",
    "url": ""
   },
   "instagram": {
-   "id": "6b1f6cbc5f81751efe496cfe",
+   "id": "6b1fa5354e5641fbcc12c686",
    "url": ""
   }
  },
  "errors": {},
- "duration": 51.8
+ "duration": 84.8
 }

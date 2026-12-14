@@ -79,5 +79,40 @@
   "youtube": "",
   "facebook": "",
   "instagram": ""
+ },
+ {
+  "date": "2026-12-14",
+  "topic": "WhatsApp, Facebook, Instagram, and Threads down amidst global Meta outage",
+  "title": "Meta Outage Affects WhatsApp, Facebook, Instagram, Threads",
+  "tags": {
+   "src": "plan",
+   "forced": [],
+   "genre": "tech_ai",
+   "hook_style": "stakes_to_you",
+   "comment_style": "your_number",
+   "cta_style": "value",
+   "speed": 1.0,
+   "music_db": -28,
+   "ts": 1797233832
+  },
+  "icons": [
+   "chat_bubble",
+   "calendar",
+   "globe",
+   "chip",
+   "warning",
+   "database",
+   "code",
+   "plane",
+   "server",
+   "news",
+   "laptop",
+   "clock",
+   "phone",
+   "robot"
+  ],
+  "youtube": "",
+  "facebook": "",
+  "instagram": ""
  }
 ]

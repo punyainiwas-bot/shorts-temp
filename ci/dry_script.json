@@ -1,0 +1,244 @@
+{
+ "title": "Meta Outage Affects WhatsApp, Facebook, Instagram, Threads",
+ "hook_line": "WhatsApp, Facebook, Instagram, and Threads down, leaving users and businesses in the dark.",
+ "takeaway": "During outages, normal calls or SMS are safer options for urgent communication.",
+ "learn": {
+  "src": "plan",
+  "forced": [],
+  "genre": "tech_ai",
+  "hook_style": "stakes_to_you",
+  "comment_style": "your_number",
+  "cta_style": "value",
+  "speed": 1.0,
+  "music_db": -28,
+  "ts": 1797233832
+ },
+ "icons": [
+  "chat_bubble",
+  "calendar",
+  "globe",
+  "chip",
+  "warning",
+  "database",
+  "code",
+  "plane",
+  "server",
+  "news",
+  "laptop",
+  "clock",
+  "phone",
+  "robot"
+ ],
+ "keywords": [
+  "Meta outage",
+  "WhatsApp down",
+  "Facebook down",
+  "Instagram down",
+  "Threads down",
+  "Microsoft Azure",
+  "IndiGo flights",
+  "user complaints"
+ ],
+ "voice": "speechify:alec",
+ "fallbacks": [
+  "edge:en-US-AndrewMultilingualNeural",
+  "am_michael"
+ ],
+ "speed": 1.0,
+ "music_db": -28,
+ "sfx": false,
+ "pluck": false,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.28,
+ "music": "bed",
+ "channel": "LEARNFROMANSHH",
+ "sources": [
+  "The Hindu: https://www.thehindu.com/sci-tech/technology/whatsapp-facebook-instagram-and-threads-down-amidst-global-meta-outage/article71812868.ece",
+  "Newsband: https://www.newsband.in/article_detail/meta-apps-down-across-india-whatsapp-instagram-and-facebook-hit-by-global-outage",
+  "India Today: https://www.indiatoday.in/technology/video/meta-platforms-face-global-outage-due-to-technical-disruption-on-december-14-ytvd-3060749-2026-12-14"
+ ],
+ "source_label": "The Hindu + Newsband",
+ "topic": "WhatsApp, Facebook, Instagram, and Threads down amidst global Meta outage",
+ "lines": [
+  {
+   "text": "WhatsApp, Facebook, Instagram, and Threads are down, leaving users unable to send messages or view feeds.",
+   "show": "WhatsApp, Facebook, Instagram, and Threads are down, leaving users unable to send messages or view feeds.",
+   "scene": {
+    "type": "hook",
+    "headline": "Apps Down",
+    "hi": "apps",
+    "icon": "chat_bubble",
+    "at": "apps",
+    "photo": "whatsapp facebook instagram threads"
+   }
+  },
+  {
+   "text": "According to The Hindu, the outages began on December fourteen, twenty twenty-six, affecting millions globally.",
+   "show": "According to The Hindu, the outages began on December 14, 2026, affecting millions globally.",
+   "scene": {
+    "type": "stat",
+    "value": "14-Dec-2026",
+    "label": "Outage Date",
+    "icon": "calendar",
+    "at": "date",
+    "photo": "calendar"
+   },
+   "img": "data/img/01.jpg"
+  },
+  {
+   "text": "What caused this global outage and how long will it last?",
+   "show": "What caused this global outage and how long will it last?",
+   "scene": {
+    "type": "question",
+    "q": "What caused the outage?",
+    "hi": "cause",
+    "icon": "globe",
+    "at": "cause",
+    "photo": "question mark"
+   },
+   "img": "data/img/02.jpg"
+  },
+  {
+   "text": "WhatsApp users can't send messages or upload media; text messages are stuck with a clock symbol.",
+   "show": "WhatsApp users can't send messages or upload media; text messages are stuck with a clock symbol.",
+   "scene": {
+    "type": "stat",
+    "value": "clock symbol",
+    "label": "Undelivered",
+    "icon": "chip",
+    "at": "clock",
+    "photo": "undelivered message"
+   }
+  },
+  {
+   "text": "Instagram users see a 'something went wrong' error, and Facebook logins are failing.",
+   "show": "Instagram users see a 'something went wrong' error, and Facebook logins are failing.",
+   "scene": {
+    "type": "hook",
+    "headline": "Instagram users see",
+    "icon": "warning",
+    "photo": "error message"
+   },
+   "img": "data/img/04.jpg"
+  },
+  {
+   "text": "The outage tracker Downdetector recorded thousands of complaints for Instagram and WhatsApp.",
+   "show": "The outage tracker Downdetector recorded thousands of complaints for Instagram and WhatsApp.",
+   "scene": {
+    "type": "stat",
+    "value": "thousands",
+    "label": "Complaints",
+    "icon": "database",
+    "at": "complaints",
+    "photo": "user complaints"
+   },
+   "img": "data/img/05.jpg"
+  },
+  {
+   "text": "In the US alone, Instagram logged over thirty-two thousand nine hundred problem reports, far above normal levels.",
+   "show": "In the US alone, Instagram logged over 32,900 problem reports, far above normal levels.",
+   "scene": {
+    "type": "hook",
+    "headline": "US alone Instagram logged",
+    "icon": "code",
+    "photo": "report"
+   },
+   "img": "data/img/06.jpg"
+  },
+  {
+   "text": "The outages are causing major disruptions for businesses and travelers, especially in India.",
+   "show": "The outages are causing major disruptions for businesses and travelers, especially in India.",
+   "scene": {
+    "type": "stat",
+    "value": "250",
+    "label": "Flights",
+    "icon": "plane",
+    "at": "flights",
+    "photo": "cancelled flights"
+   }
+  },
+  {
+   "text": "IndiGo cancelled over two hundred fifty flights due to a separate Microsoft Azure outage, leaving passengers stranded.",
+   "show": "IndiGo cancelled over 250 flights due to a separate Microsoft Azure outage, leaving passengers stranded.",
+   "scene": {
+    "type": "hook",
+    "headline": "IndiGo cancelled over 250",
+    "icon": "server",
+    "photo": "stranded passengers"
+   }
+  },
+  {
+   "text": "Meta has not addressed the cause or timeline for recovery, leaving users and businesses in the dark.",
+   "show": "Meta has not addressed the cause or timeline for recovery, leaving users and businesses in the dark.",
+   "scene": {
+    "type": "claim",
+    "who": "Meta",
+    "says": "No update on cause or recovery timeline",
+    "hi": "update",
+    "icon": "news",
+    "at": "update",
+    "photo": "meta statement"
+   }
+  },
+  {
+   "text": "Experts say the outages are likely due to backend software updates, unrelated to the Microsoft Azure issue.",
+   "show": "Experts say the outages are likely due to backend software updates, unrelated to the Microsoft Azure issue.",
+   "scene": {
+    "type": "hook",
+    "headline": "Experts say the outages",
+    "icon": "laptop",
+    "photo": "expert analysis"
+   }
+  },
+  {
+   "text": "Past outages have taken two to seven hours to fix, but this one is still ongoing and affecting millions.",
+   "show": "Past outages have taken 2 to 7 hours to fix, but this one is still ongoing and affecting millions.",
+   "scene": {
+    "type": "stat",
+    "value": "2-7 hours",
+    "label": "Fix Time",
+    "icon": "clock",
+    "at": "fix",
+    "photo": "clock repair"
+   }
+  },
+  {
+   "text": "For ordinary users, normal calls or SMS are the safest options for urgent communication during outages.",
+   "show": "For ordinary users, normal calls or SMS are the safest options for urgent communication during outages.",
+   "scene": {
+    "type": "hook",
+    "headline": "ordinary users normal calls",
+    "icon": "phone",
+    "photo": "phone call"
+   }
+  },
+  {
+   "text": "Share one number or answer from your own life that relates to this story in the comments below.",
+   "show": "Share one number or answer from your own life that relates to this story in the comments below.",
+   "scene": {
+    "type": "question",
+    "q": "Share your number",
+    "hi": "share",
+    "icon": "robot",
+    "at": "share",
+    "photo": "comment"
+   }
+  },
+  {
+   "text": "Follow for one money fact a day that is worth knowing.",
+   "scene": {
+    "type": "cta"
+   },
+   "gap": 0.2
+  }
+ ],
+ "photo_credit": "Photos: Wikimedia Commons (illustrative images, not footage of the events)",
+ "photo_credits": [
+  "Berthold Werner (CC BY-SA 4.0, Wikimedia Commons)",
+  "Rhododendrites (CC BY-SA 4.0, Wikimedia Commons)",
+  "Ahsanriaz6157 (CC BY-SA 4.0, Wikimedia Commons)",
+  "Nan Palmero from San Antonio, TX, USA (CC BY 2.0, Wikimedia Commons)",
+  "Columbus City Clerk Office (Public domain, Wikimedia Commons)"
+ ]
+}
