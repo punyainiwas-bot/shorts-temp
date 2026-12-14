@@ -1,15 +1,15 @@
-6 of 14 lines got a photo
+3 of 14 lines got a photo
 1 | writer: whatsapp facebook instagram threads | planner: whatsapp logo | PHOTO | WhatsApp, Facebook, Instagram, and Threads are down, leaving users una
 2 | writer: calendar | planner: the hindu newspaper | plain | According to The Hindu, the outages began on December fourteen, twenty
 3 | writer: question mark | planner: None | plain | What caused this global outage and how long will it last?
 4 | writer: undelivered message | planner: whatsapp logo | PHOTO | WhatsApp users can't send messages or upload media; text messages are 
 5 | writer: error message | planner: instagram logo | PHOTO | Instagram users see a 'something went wrong' error, and Facebook login
 6 | writer: user complaints | planner: downdetector website | plain | The outage tracker Downdetector recorded thousands of complaints for I
-7 | writer: report | planner: us map | plain | In the US alone, Instagram logged over thirty-two thousand nine hundre
-8 | writer: cancelled flights | planner: indigo aircraft | PHOTO | The outages are causing major disruptions for businesses and travelers
-9 | writer: stranded passengers | planner: None | plain | IndiGo cancelled over two hundred fifty flights due to a separate Micr
-10 | writer: meta statement | planner: meta headquarters | PHOTO | Meta has not addressed the cause or timeline for recovery, leaving use
+7 | writer: report | planner: united states map | plain | In the US alone, Instagram logged over thirty-two thousand nine hundre
+8 | writer: cancelled flights | planner: indigo airplane | plain | The outages are causing major disruptions for businesses and travelers
+9 | writer: stranded passengers | planner: microsoft azure logo | plain | IndiGo cancelled over two hundred fifty flights due to a separate Micr
+10 | writer: meta statement | planner: None | plain | Meta has not addressed the cause or timeline for recovery, leaving use
 11 | writer: expert analysis | planner: None | plain | Experts say the outages are likely due to backend software updates, un
 12 | writer: clock repair | planner: None | plain | Past outages have taken two to seven hours to fix, but this one is sti
-13 | writer: phone call | planner: smartphone in hand | PHOTO | For ordinary users, normal calls or SMS are the safest options for urg
+13 | writer: phone call | planner: smartphone in hand | plain | For ordinary users, normal calls or SMS are the safest options for urg
 14 | writer: comment | planner: None | plain | Share one number or answer from your own life that relates to this sto
