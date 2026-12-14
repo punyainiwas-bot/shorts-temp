@@ -213,6 +213,16 @@ def repair(raw):
     return raw
 
 
+def _closer_errs(lines):
+    """the last line is the comment question: a yes-or-no prediction about the next step of THIS story (never a generic request)"""
+    t = str(lines[-1].get('text', '')) if lines else ''
+    if re.search(r"from your own life|share one number|what do you think|share your thoughts|let us know|comments? below|your own answer", t, re.I):
+        return ["the last line is a generic comment request: replace it with a yes-or-no prediction question about the next step of THIS story, naming its subject"]
+    if not (re.search(r'\?', t) and re.search(r'\byes\b', t, re.I) and re.search(r'\bno\b', t, re.I)):
+        return ["the last line must be a yes-or-no prediction question about the next step of this story, naming its subject, for example \"Will Meta fix this outage within a day, yes or no, and why?\""]
+    return []
+
+
 def validate(raw, topic, partial=False):
     errs = []
     lines = raw.get('lines')
@@ -226,8 +236,8 @@ def validate(raw, topic, partial=False):
         if POL.search(ln['text']):
             errs.append(f'line {i}: do not name politicians or parties; say "the government" or "officials"')
     total = sum(len(ln['text'].split()) for ln in lines)
-    if not partial and lines and re.search(r"from your own life|share one number|what do you think|share your thoughts|let us know|comments? below|your own answer", str(lines[-1].get('text', '')), re.I):
-        errs.append("the last line is a generic comment request: replace it with ONE specific question about this story's own subject that a viewer can answer in a sentence (for example whether it affected them, a choice between two options from the story, or a yes/no prediction with a reason)")
+    if not partial:
+        errs += _closer_errs(lines)
     if total > 215 and not partial:
         errs.append(f'too long: {total} words in total, the video must stay under 90 seconds, so use at most 205 words (16 lines of about 12 words): shorten the longest lines')
     if total < 150 and not partial:
@@ -409,7 +419,7 @@ def salvage(raw, topic, errs, protect=0, need=12, partial=False):
 
 ACTS = [('FIRST PART', 1, 6, 'steps 1, 2 and 3 (PATTERN-BREAKING HOOK, CREATE CURIOSITY, FIRST REVELATION): lines 1-2 hook (line 2 credits the source), lines 3-4 curiosity, lines 5-6 first revelation, ending on the next question'),
         ('MIDDLE PART', 7, 12, 'steps 4 and 5 (ESCALATION, UNEXPECTED TWIST): lines 7-10 raise the stakes with evidence, numbers and consequences, lines 11-12 the unexpected twist'),
-        ('LAST PART', 13, 16, 'steps 6 and 7 (BIG PAYOFF, LOOP ENDING): lines 13-14 answer the question the hook promised, lines 15-16 why it matters and a closing thought that connects back to the opening in NEW words, the very last line being a question that invites a comment')]
+        ('LAST PART', 13, 16, 'steps 6 and 7 (BIG PAYOFF, LOOP ENDING): lines 13-14 answer the question the hook promised, lines 15-16 why it matters and a closing thought that connects back to the opening in NEW words, the very last line being a yes-or-no PREDICTION question about the next step of this story that names its subject (for example "Will Meta fix this outage within a day, yes or no, and why?")')]
 
 
 def write_acts(topic, attempts=3):
@@ -438,10 +448,14 @@ def write_acts(topic, attempts=3):
             errs = [e for e in validate(cand, topic, partial=True)]
             if len(new) < n - 2 or len(new) > n + 1:
                 errs.append(f'write exactly {n} lines (lines {a} to {b}), got {len(new)}')
+            if name == 'LAST PART':
+                errs += _closer_errs(cand['lines'])
             if errs:
                 log('rejected (shape/facts): ' + ' | '.join(errs[:5]))
                 sv = None if len(new) < n - 2 else salvage(cand, topic, errs, protect=len(lines), need=len(lines) + max(3, n - 3), partial=True)
                 if sv is None:
+                    feedback = '\n'.join('- ' + e for e in errs[:6]); continue
+                if name == 'LAST PART' and _closer_errs(sv['lines']):
                     feedback = '\n'.join('- ' + e for e in errs[:6]); continue
                 log(f'saved the part by leaving out the lines that broke a rule ({len(sv["lines"]) - len(lines)} of {n} lines remain)')
                 cand = sv
@@ -468,7 +482,7 @@ def write_acts(topic, attempts=3):
         bad = sorted({int(u['line']) - 1 for u in un if 0 <= int(u['line']) - 1 < len(raw['lines'])})
         keep = [ln for i, ln in enumerate(raw['lines']) if i not in bad]
         log(f'fact judge flagged lines {[i + 1 for i in bad]}: {un}')
-        if 0 in bad or len(keep) < 16 or (len(raw['lines']) - 1) in bad:
+        if 0 in bad or len(keep) < 11 or (len(raw['lines']) - 1) in bad:
             return None
         raw['lines'] = repair({'lines': keep})['lines']
     return finalize(raw, topic)

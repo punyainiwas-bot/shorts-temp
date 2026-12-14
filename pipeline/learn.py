@@ -23,11 +23,8 @@ HOOKS = {
     'mystery_gap': 'Line 1 opens with the unanswered question at the centre of the story, using the most striking confirmed fact.',
     'question': 'Line 1 is one direct, specific question that the video answers, built on a confirmed fact.',
 }
-COMMENTS = {
-    'ask_me': "The very last story line is ONE specific question to the viewer about THIS story's own subject that the story leaves open (for example 'Which part of the outage still makes no sense to you?'); the channel answers the most asked one in a later short.",
-    'your_case': "The very last story line asks viewers whether and how this story touched THEM, in plain words that name the story's own subject (for example 'Did the outage stop you from paying or messaging today, and what did you do instead?'). Never ask for a number, a statistic or 'something from your life'.",
-    'pick_one': "The very last story line poses a two-way choice that is the real decision behind this story and names BOTH options inside the line (for example 'Would you keep your savings in gold (A) or in shares (B)?') and asks viewers to answer A or B; the result shapes the follow-up.",
-    'prediction': "The very last story line asks for a clear yes-or-no prediction about the next step of THIS story, with one reason (for example 'Will the bank cut rates before June, yes or no, and why?'); the channel checks back on it in a later short.",
+COMMENTS = {      # the user chose this one style: a yes-or-no prediction about the story's next step
+    'prediction': "The very last story line is a yes-or-no PREDICTION question about the next step of THIS story: it names the story's own subject and one concrete outcome that is still open, and asks for yes or no plus one reason (for example 'Will Meta fix this outage within a day, yes or no, and why?' or 'Will the RBI cut rates this year, yes or no?'). It must be a real open question about the future, never about a fact the story already states.",
 }
 CTAS = {
     'daily_promise': 'A new Money Trail every morning. Follow so you never miss one.',
@@ -41,7 +38,7 @@ DIMS = {   # dimension -> options (audio options stay inside these safe limits n
     'speed': [1.0, 1.05, 1.1], 'music_db': [-32, -28, -24],
 }
 METRIC = {'genre': 'total', 'hook_style': 'total', 'speed': 'aud', 'music_db': 'aud', 'comment_style': 'cr', 'cta_style': 'sg'}
-DEFAULT = {'genre': None, 'hook_style': 'number_shock', 'comment_style': 'ask_me', 'cta_style': 'daily_promise', 'speed': 1.05, 'music_db': -28}
+DEFAULT = {'genre': None, 'hook_style': 'number_shock', 'comment_style': 'prediction', 'cta_style': 'daily_promise', 'speed': 1.05, 'music_db': -28}
 PRIOR_K, EXPLORE, MIN_N = 2, 0.3, 2
 
 TECH = re.compile(r"\b(ai|artificial intelligence|chatgpt|openai|gemini|anthropic|claude|llms?|chatbots?|copilot|deepseek|nvidia|chips?|semiconductors?|robot\w*|software|apps?|cyber\w*|cloud|apple|google|microsoft|amazon|meta|tesla|smartphones?|iphone|android|tech\w*|startups?)\b", re.I)
