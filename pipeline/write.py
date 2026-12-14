@@ -70,8 +70,8 @@ def build_prompt(topic, feedback=''):
         import learn
         pl = learn.plan_today()
         p += (f"\n\nTODAY'S CRAFT CHOICES:\n- HOOK: {learn.HOOKS[learn.variant(pl, 'hook_style')]}\n"
-              f"- COMMENT PROMPT: {learn.COMMENTS[learn.variant(pl, 'comment_style')]} Make it concrete and easy to answer in one sentence, "
-              "and never beg: no like, share, subscribe or tag-a-friend, no 'comment YES to get'. The last line's picture is a question scene with the short on-screen version.")
+              f"- COMMENT PROMPT: {learn.COMMENTS[learn.variant(pl, 'comment_style')]} Write it the way a curious friend would ask, about THIS story's own subject (its people, product, place or money), easy to answer in one short sentence and not obvious. "
+              "NEVER generic ('what do you think', 'share your thoughts', 'share a number or answer from your life', 'let us know below'), and never beg: no like, share, subscribe or tag-a-friend, no 'comment YES to get'. The last line's picture is a question scene with the short on-screen version.")
         if pl and pl.get('hint'):
             p += f"\n- {pl['hint']}"
     except Exception as e:
@@ -226,6 +226,8 @@ def validate(raw, topic, partial=False):
         if POL.search(ln['text']):
             errs.append(f'line {i}: do not name politicians or parties; say "the government" or "officials"')
     total = sum(len(ln['text'].split()) for ln in lines)
+    if not partial and lines and re.search(r"from your own life|share one number|what do you think|share your thoughts|let us know|comments? below|your own answer", str(lines[-1].get('text', '')), re.I):
+        errs.append("the last line is a generic comment request: replace it with ONE specific question about this story's own subject that a viewer can answer in a sentence (for example whether it affected them, a choice between two options from the story, or a yes/no prediction with a reason)")
     if total > 215 and not partial:
         errs.append(f'too long: {total} words in total, the video must stay under 90 seconds, so use at most 205 words (16 lines of about 12 words): shorten the longest lines')
     if total < 150 and not partial:

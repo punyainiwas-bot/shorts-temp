@@ -24,10 +24,10 @@ HOOKS = {
     'question': 'Line 1 is one direct, specific question that the video answers, built on a confirmed fact.',
 }
 COMMENTS = {
-    'ask_me': 'Line 8 invites viewers to ask their own question about this topic in the comments; the channel replies, and the most asked question becomes a future short.',
-    'your_number': "Line 8 asks viewers to share one number or answer from their own life that relates to the story (what they pay, use or expect); the channel replies with one useful fact.",
-    'pick_one': "Line 8 poses a two-way choice that names BOTH options inside the line (for example 'Will it rise (A) or fall (B)?') and asks viewers to answer A or B in the comments; the result shapes the follow-up.",
-    'prediction': 'Line 8 asks viewers for their prediction of what happens next; the channel checks back on it in a later short.',
+    'ask_me': "The very last story line is ONE specific question to the viewer about THIS story's own subject that the story leaves open (for example 'Which part of the outage still makes no sense to you?'); the channel answers the most asked one in a later short.",
+    'your_case': "The very last story line asks viewers whether and how this story touched THEM, in plain words that name the story's own subject (for example 'Did the outage stop you from paying or messaging today, and what did you do instead?'). Never ask for a number, a statistic or 'something from your life'.",
+    'pick_one': "The very last story line poses a two-way choice that is the real decision behind this story and names BOTH options inside the line (for example 'Would you keep your savings in gold (A) or in shares (B)?') and asks viewers to answer A or B; the result shapes the follow-up.",
+    'prediction': "The very last story line asks for a clear yes-or-no prediction about the next step of THIS story, with one reason (for example 'Will the bank cut rates before June, yes or no, and why?'); the channel checks back on it in a later short.",
 }
 CTAS = {
     'daily_promise': 'A new Money Trail every morning. Follow so you never miss one.',
@@ -298,7 +298,8 @@ def plan_today():
 
 
 def variant(plan, dim):
-    return (plan or {}).get(dim) or DEFAULT[dim]
+    v, opts = (plan or {}).get(dim), DIMS.get(dim)
+    return v if v and (not isinstance(opts, list) or v in opts) else DEFAULT[dim]       # an option that no longer exists falls back to the default
 
 
 # ───────────────────────── 5. diary ─────────────────────────
