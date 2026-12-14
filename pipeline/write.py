@@ -213,12 +213,12 @@ def repair(raw):
     return raw
 
 
-def validate(raw, topic):
+def validate(raw, topic, partial=False):
     errs = []
     lines = raw.get('lines')
-    if not isinstance(lines, list) or not (18 <= len(lines) <= 30):
+    if not isinstance(lines, list) or not (partial or 18 <= len(lines) <= 30):
         return [f'need about 24 lines (at least 18, at most 30), got {len(lines) if isinstance(lines, list) else 0}']
-    if not isinstance(raw.get('title'), str) or len(raw['title']) < 12:
+    if not partial and (not isinstance(raw.get('title'), str) or len(raw['title']) < 12):
         errs.append('title must be 12-95 characters')
     for i, ln in enumerate(lines, 1):
         if not (8 <= len(ln['text'].split()) <= 28):
@@ -226,9 +226,9 @@ def validate(raw, topic):
         if POL.search(ln['text']):
             errs.append(f'line {i}: do not name politicians or parties; say "the government" or "officials"')
     total = sum(len(ln['text'].split()) for ln in lines)
-    if total > 480:
+    if total > 480 and not partial:
         errs.append(f'too long: {total} words in total, the video must stay under 3 minutes, so use at most 470 words (24 lines of about 18 words): shorten the longest lines')
-    if total < 260:
+    if total < 260 and not partial:
         errs.append(f'too short: {total} words in total, a 3 minute video needs about 430 words (24 lines of about 18 words): add more detail, numbers and consequences from the articles')
     stop = set('this that with from have will been were they their there which about after before while would could should than then them into over also more most some such what when where who whom whose here just only very much many each other both being does didn said says'.split())
     ws = [set(re.findall(r'[a-z]{4,}', ln['text'].lower())) - stop for ln in lines]
@@ -365,7 +365,7 @@ def finalize(raw, topic):
             'sources': [f'{a["source"]}: {a["url"]}' for a in topic['articles']], 'source_label': raw.get('source_label', ''), 'topic': topic['topic'], 'lines': lines}
 
 
-def salvage(raw, topic, errs):
+def salvage(raw, topic, errs, protect=0, need=18, partial=False):
     """a long script rarely passes every check at once, and a retry costs about an hour on the free runner: leave out the few lines that broke a rule
     (a repeat, a number said twice, a figure that is not in the articles, a line that is too long) when enough of the script remains. None if it cannot be saved."""
     cur = raw
@@ -386,6 +386,8 @@ def salvage(raw, topic, errs):
                 words_over = True
             elif e.startswith(('too short', 'need about', 'title')):
                 return None
+            if re.match(r'line (\d+):', e) and int(re.match(r'line (\d+):', e).group(1)) <= protect:
+                return None
         if words_over:
             total = sum(len(ln['text'].split()) for ln in cur['lines'])
             for i in sorted(range(3, n - 3), key=lambda i: -len(cur['lines'][i]['text'].split())):
@@ -393,13 +395,81 @@ def salvage(raw, topic, errs):
                 drop.add(i); total -= len(cur['lines'][i]['text'].split())
         if not drop:
             return None
-        if 0 in drop or (n - 1) in drop or n - len(drop) < 18:
+        drop = {i for i in drop if i >= protect}
+        if not drop or (n - 1) in drop and not partial or n - len(drop) < need:
             return None
         cur = dict(cur, lines=repair({'lines': [ln for i, ln in enumerate(cur['lines']) if i not in drop]})['lines'])
-        errs = validate(cur, topic)
+        errs = validate(cur, topic, partial)
         if not errs:
             return cur
     return None
+
+
+ACTS = [('FIRST PART', 1, 9, 'steps 1, 2 and 3 (PATTERN-BREAKING HOOK, CREATE CURIOSITY, FIRST REVELATION): lines 1-2 hook (line 2 credits the source), lines 3-5 curiosity, lines 6-9 first revelation, ending on the next question'),
+        ('MIDDLE PART', 10, 18, 'steps 4 and 5 (ESCALATION, UNEXPECTED TWIST): lines 10-15 raise the stakes with evidence, numbers and consequences, lines 16-18 the unexpected twist'),
+        ('LAST PART', 19, 24, 'steps 6 and 7 (BIG PAYOFF, LOOP ENDING): lines 19-21 answer the question the hook promised, lines 22-24 why it matters, a closing thought that connects back to the opening in NEW words, and as the very last line a question that invites a comment')]
+
+
+def write_acts(topic, attempts=3):
+    """the long script is written in three parts (about 9, 9 and 6 lines): a small model on the free runner follows the line count and the no-repeat rule much better
+    on a short task, a retry costs ten minutes instead of an hour, and every part is checked together with what was already written."""
+    import time as _t
+    t_start = _t.time()
+    meta, lines = {}, []
+    for name, a, b, what in ACTS:
+        n = b - a + 1
+        got, feedback = None, ''
+        for k in range(attempts):
+            if _t.time() - t_start > 6000:
+                log('writing took too long'); return None
+            so_far = '\n'.join(f'{i}. {ln["text"]}' for i, ln in enumerate(lines, 1))
+            p = build_prompt(topic, feedback) + (f"\n\nTHE LINES ALREADY WRITTEN (continue straight after them; never repeat, restate or reuse the facts and numbers of these):\n{so_far}" if so_far else '')
+            p += (f"\n\nWRITE ONLY THE {name} NOW: exactly {n} lines, numbered {a} to {b}, covering {what}. 12 to 20 words per line. "
+                  + ('Fill in title, hook_line, takeaway and keywords too.' if a == 1 else 'Leave title, hook_line, takeaway and keywords empty.') + ' Return the JSON with only these lines.')
+            log(f'writing the {name.lower()} (lines {a}-{b}), attempt {k + 1}/{attempts}')
+            try:
+                out = repair(llm.chat(SYSTEM, p, temperature=0.35 if k == 0 else 0.5, num_predict=2400, num_ctx=8192))
+            except Exception as e:
+                feedback = f'(the last output was not valid JSON: {e})'; continue
+            new = out.get('lines') or []
+            cand = dict(meta or out, lines=lines + new)
+            errs = [e for e in validate(cand, topic, partial=True)]
+            if len(new) < n - 2 or len(new) > n + 1:
+                errs.append(f'write exactly {n} lines (lines {a} to {b}), got {len(new)}')
+            if errs:
+                log('rejected (shape/facts): ' + ' | '.join(errs[:5]))
+                sv = None if len(new) < n - 2 else salvage(cand, topic, errs, protect=len(lines), need=len(lines) + max(3, n - 3), partial=True)
+                if sv is None:
+                    feedback = '\n'.join('- ' + e for e in errs[:6]); continue
+                log(f'saved the part by leaving out the lines that broke a rule ({len(sv["lines"]) - len(lines)} of {n} lines remain)')
+                cand = sv
+            got = cand
+            break
+        if not got:
+            return None
+        lines = got['lines']
+        if a == 1:
+            meta = {k2: got.get(k2) for k2 in ('title', 'hook_line', 'takeaway', 'keywords')}
+    meta = {k2: v for k2, v in meta.items() if v}
+    if not isinstance(meta.get('title'), str) or len(meta['title']) < 12:
+        meta['title'] = str(topic['topic'])[:90]
+    meta.setdefault('hook_line', lines[0]['text']); meta.setdefault('takeaway', ''); meta.setdefault('keywords', [])
+    raw = dict(meta, lines=lines)
+    errs = validate(raw, topic)
+    if errs:
+        log('rejected after joining the parts: ' + ' | '.join(errs[:5]))
+        raw = salvage(raw, topic, errs, protect=1)
+        if raw is None:
+            return None
+    un = judge(raw, topic)
+    if un:
+        bad = sorted({int(u['line']) - 1 for u in un if 0 <= int(u['line']) - 1 < len(raw['lines'])})
+        keep = [ln for i, ln in enumerate(raw['lines']) if i not in bad]
+        log(f'fact judge flagged lines {[i + 1 for i in bad]}: {un}')
+        if 0 in bad or len(keep) < 16 or (len(raw['lines']) - 1) in bad:
+            return None
+        raw['lines'] = repair({'lines': keep})['lines']
+    return finalize(raw, topic)
 
 
 def write(topic, attempts=3):
@@ -447,7 +517,7 @@ if __name__ == '__main__':
     topic = jload(WORK / 'topic.json')
     if not topic:
         sys.exit('work/topic.json is missing: run topic.py first')
-    s = write(topic)
+    s = write_acts(topic) or write(topic, attempts=1)
     if not s:
         log('NO SCRIPT PASSED THE CHECKS'); sys.exit(3)
     jsave(WORK / 'script.json', s)
