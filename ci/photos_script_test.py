@@ -18,6 +18,9 @@ for i, ln in enumerate(L):
     rep.append(f"{i + 1} | writer: {before.get(i)} | planner: {sc.get('photo')} | {'PHOTO' if ln.get('img') else 'plain'} | {ln['text'][:70]}")
     if not ln.get('img'):
         continue
+    if ln.get('logo') and str(ln['img']).endswith('.svg'):
+        tile = Image.new('RGB', (W, H), '#0a2a20'); ImageDraw.Draw(tile).rectangle((15, H - 200, W - 15, H - 80), fill='white'); ImageDraw.Draw(tile).text((25, H - 150), 'SVG brand mark', fill='black')
+        sheet.paste(tile, ((i % 5) * W, (i // 5) * H)); ImageDraw.Draw(sheet).text(((i % 5) * W + 6, (i // 5) * H + 6), f"{i + 1}: {sc.get('photo')} [SVG LOGO]", fill='#fff'); continue
     if ln.get('logo'):
         lg = Image.open(proj / ln['img']).convert('RGBA'); k = min((W - 20) / lg.width, 160 / lg.height); lg = lg.resize((max(1, int(lg.width * k)), max(1, int(lg.height * k))))
         tile = Image.new('RGB', (W, H), '#0a2a20'); card = Image.new('RGB', (lg.width + 30, lg.height + 30), 'white'); card.paste(lg, (15, 15), lg); tile.paste(card, ((W - card.width) // 2, H - 200))

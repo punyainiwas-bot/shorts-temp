@@ -248,6 +248,51 @@ def _wiki_images(q, skip, want_logo):
     return sorted(out, key=lambda c: (not c['lead'], -c['year'], -c['w']))[:3]
 
 
+def _openverse(q, skip):
+    """Openverse (openly licensed photos gathered from Flickr, Wikimedia and museums; no key; anonymous limit about 200 searches a day): only CC0, public-domain, CC BY and CC BY-SA files"""
+    r = requests.get('https://api.openverse.org/v1/images/', headers=UA, timeout=25, params={
+        'q': q, 'license': 'cc0,pdm,by,by-sa', 'category': 'photograph', 'extension': 'jpg', 'page_size': 12, 'mature': 'false'})
+    r.raise_for_status()
+    out = []
+    for x in (r.json().get('results') or []):
+        pid = f"ov:{x.get('id')}"
+        w, h = x.get('width') or 0, x.get('height') or 0
+        if pid in skip or not x.get('url') or w < 1100 or h < 700 or w > 9000:
+            continue
+        lic = str(x.get('license') or '').upper() + (' ' + str(x.get('license_version')) if x.get('license_version') else '')
+        who = str(x.get('creator') or 'unknown author')[:60]
+        tags = ', '.join(str(t.get('name', '')) for t in (x.get('tags') or [])[:10] if isinstance(t, dict))[:160]
+        out.append({'id': pid, 'urls': [x['url']], 'title': str(x.get('title') or '')[:120], 'desc': tags, 'cats': str(x.get('source') or ''),
+                    'credit': f'{who} ({lic}, {x.get("source") or "Openverse"})', 'q': q})
+    return out
+
+
+_SI = {}
+
+
+def _simple_icon(q):
+    """a tech/social/finance brand's mark from Simple Icons (CC0 files of brand glyphs; the brand itself stays a trademark of its owner): tinted with its brand colour, as an SVG"""
+    name = re.sub(r'\blogo$', '', q or '').strip().lower()
+    cands = list(dict.fromkeys([re.sub(r'[^a-z0-9]+', '', name)] + [re.sub(r'[^a-z0-9]+', '', w) for w in name.split()]))
+    base = 'https://cdn.jsdelivr.net/npm/simple-icons@13'
+    if not _SI:
+        try:
+            d = requests.get(base + '/_data/simple-icons.json', headers=UA, timeout=30).json()
+            for ic in (d.get('icons') if isinstance(d, dict) else d) or []:
+                _SI[re.sub(r'[^a-z0-9]+', '', str(ic.get('title', '')).lower())] = (ic.get('title'), ic.get('hex') or '111111')
+        except Exception:
+            _SI['_'] = None
+    for slug in cands:
+        if len(slug) < 3 or slug in GENERIC_Q or slug not in _SI:
+            continue
+        title, hexc = _SI[slug]
+        r = requests.get(f'{base}/icons/{slug}.svg', headers=UA, timeout=25)
+        if r.ok and '<svg' in r.text:
+            svg = r.text.replace('<svg ', f'<svg width="512" height="512" fill="#{hexc}" ', 1)
+            return {'id': f'si:{slug}', 'logo': True, 'ext': 'svg', 'title': title, 'credit': f'{title} mark from Simple Icons (CC0); a trademark of its owner, used to identify it in news', 'q': q}, svg.encode('utf-8')
+    return None
+
+
 def _download(c):
     for url in c['urls']:
         try:
@@ -323,6 +368,12 @@ def _best(i, ln, genre, intent, key, skip, state):
                     log(f'line {i + 1}: logo from the Wikipedia article: {c["title"][:70]}'); return c, data
         except Exception as e:
             log(f'wikipedia logo search "{lq}" failed:', repr(e)[:90])
+        try:
+            si = _simple_icon(lq)
+            if si:
+                log(f'line {i + 1}: brand mark from Simple Icons: {si[0]["title"]}'); return si
+        except Exception as e:
+            log(f'simple icons lookup "{lq}" failed:', repr(e)[:90])
         log(f'line {i + 1}: no usable logo for "{lq}", stays plain'); return None
     tried = []
     for rnd in range(2):
@@ -346,6 +397,16 @@ def _best(i, ln, genre, intent, key, skip, state):
                         cands.append(c)
                 if found:
                     break
+            if len(cands) < 2:         # few usable files on Commons: add the openly licensed photos of Openverse
+                try:
+                    for c in _openverse(q, skip):
+                        if c['id'] in seen or BAD_TITLE.search(c['title']):
+                            continue
+                        seen.add(c['id']); c['hit'], c['of'] = _overlap(c)
+                        if c['hit'] >= min(2, c['of']):
+                            cands.append(c)
+                except Exception as e:
+                    log(f'openverse search "{q}" failed:', repr(e)[:90])
         cands = sorted(cands, key=lambda c: -c['hit'] / max(1, c['of']))[:6]
         log(f'line {i + 1}: {len(cands)} candidates for "{subject[:48]}" (searched: {", ".join(qs)[:80]})')
         from concurrent.futures import ThreadPoolExecutor
@@ -423,7 +484,7 @@ def attach(script, proj):
             if not hit:
                 continue
             c, data = hit
-            fn = f'data/img/{i:02d}.' + ('png' if c.get('logo') else 'jpg')
+            fn = f'data/img/{i:02d}.' + (c.get('ext') or ('png' if c.get('logo') else 'jpg'))
             (proj / fn).write_bytes(data)
             ln['img'] = fn
             if c.get('logo'):
