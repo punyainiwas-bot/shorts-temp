@@ -196,6 +196,58 @@ def _commons_logo(q, skip):
     return sorted(out, key=lambda c: -c['year'])[:4]
 
 
+GENERIC_Q = set('''headquarters headquarter hq building buildings office offices campus airport terminal aircraft airplane plane planes jet jets airline airlines
+data center centre servers server factory plant store stores shop branch logo exterior city skyline station stock exchange floor refinery port ship ships'''.split())
+
+BAD_WIKI = re.compile(r'(commons-logo|wikimedia|wikipedia|wiktionary|wikidata|edit-|question[ _]book|ambox|padlock|symbol|flag[ _]of|\bmap\b|icon|disambig|folder|portal|stub|pictogram|nuvola|crystal|increase|decrease|steady|\.gif|\.webm|\.ogg|signature|autograph)', re.I)
+
+
+def _wiki_images(q, skip, want_logo):
+    """the images of the Wikipedia article about the named thing in the search (a company, an airline, an airport, a product): its lead image first. Only free-licence files."""
+    name = ' '.join(w for w in re.sub(r'[^a-z0-9 ]+', ' ', q.lower()).split() if w not in GENERIC_Q)
+    toks = [t for t in name.split() if len(t) > 1]
+    if not toks:
+        return []
+    api = 'https://en.wikipedia.org/w/api.php'
+    r = requests.get(api, headers=UA, timeout=25, params={'action': 'query', 'format': 'json', 'list': 'search', 'srsearch': name, 'srlimit': 4})
+    r.raise_for_status()
+    hits = [h['title'] for h in (r.json().get('query') or {}).get('search', [])]
+    title = next((h for h in hits if all(t in re.sub(r'[^a-z0-9]+', '', h.lower()) for t in toks)), None)
+    if not title:
+        return []
+    r = requests.get(api, headers=UA, timeout=25, params={'action': 'query', 'format': 'json', 'titles': title, 'prop': 'pageimages', 'piprop': 'name'})
+    r.raise_for_status()
+    lead = next(iter(((r.json().get('query') or {}).get('pages') or {}).values()), {}).get('pageimage', '') or ''
+    r = requests.get(api, headers=UA, timeout=25, params={'action': 'query', 'format': 'json', 'titles': title, 'generator': 'images', 'gimlimit': 40,
+                                                         'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': 1280})
+    r.raise_for_status()
+    out = []
+    for p in ((r.json().get('query') or {}).get('pages') or {}).values():
+        pid = f"wm:{p.get('pageid')}"
+        ii = (p.get('imageinfo') or [{}])[0]
+        md = ii.get('extmetadata') or {}
+        lic = (md.get('LicenseShortName') or {}).get('value', '').strip()
+        fname = re.sub(r'^File:', '', p.get('title', ''))
+        ttl = re.sub(r'\.(svg|png|jpe?g)$', '', fname, flags=re.I).replace('_', ' ')
+        if pid in skip or BAD_WIKI.search(fname) or not (GOOD_LICENSE.match(lic) or re.match(r'^(pd|public domain|no restrictions|attribution)', lic, re.I)):
+            continue
+        mime, w = ii.get('mime'), ii.get('width') or 0
+        is_logo = 'logo' in ttl.lower()
+        if want_logo:
+            if not is_logo or mime not in ('image/svg+xml', 'image/png') or BAD_LOGO.search(ttl):
+                continue
+        else:
+            if is_logo or mime != 'image/jpeg' or w < 900 or (ii.get('height') or 0) < 600:
+                continue
+        who = _strip((md.get('Artist') or {}).get('value', ''))[:60] or 'unknown author'
+        is_lead = fname.replace('_', ' ') == lead.replace('_', ' ')
+        year = max([int(y) for y in re.findall(r'\b(20[0-3]\d)\b', ttl)] or [0])
+        credit = (f'{title} logo, a trademark of its owner, used to identify it in news ({lic}, Wikimedia Commons)' if want_logo else f'{who} ({lic}, Wikimedia Commons)')
+        out.append({'id': pid, 'urls': [u for u in (ii.get('thumburl'), ii.get('url')) if u], 'title': f'{title}: {ttl}', 'desc': '', 'cats': '', 'q': q, 'logo': want_logo,
+                    'credit': credit, 'lead': is_lead, 'year': year, 'w': w})
+    return sorted(out, key=lambda c: (not c['lead'], -c['year'], -c['w']))[:3]
+
+
 def _download(c):
     for url in c['urls']:
         try:
@@ -264,6 +316,13 @@ def _best(i, ln, genre, intent, key, skip, state):
                     log(f'line {i + 1}: logo chosen: {c["title"][:70]}'); return c, data
         except Exception as e:
             log(f'logo search "{lq}" failed:', repr(e)[:90])
+        try:
+            for c in _wiki_images(lq, skip, True):
+                data = _download(c)
+                if data:
+                    log(f'line {i + 1}: logo from the Wikipedia article: {c["title"][:70]}'); return c, data
+        except Exception as e:
+            log(f'wikipedia logo search "{lq}" failed:', repr(e)[:90])
         log(f'line {i + 1}: no usable logo for "{lq}", stays plain'); return None
     tried = []
     for rnd in range(2):
@@ -304,7 +363,32 @@ def _best(i, ln, genre, intent, key, skip, state):
                 continue                                  # no vision model today: only photos whose own words cover the whole search
             log(f'  chosen: {c["title"][:70]}  [{c["q"]}]')
             return c, data
+    # nothing passed: the named thing's own Wikipedia article (its lead image first: the company's building, aircraft or product)
+    lq0 = clean_q((ln.get('scene') or {}).get('photo'))
+    if lq0 and not PEOPLE.search(lq0):
+        try:
+            for c in _wiki_images(lq0, skip, False)[:2]:
+                data = _download(c)
+                if not data:
+                    continue
+                if state['vision'] and not _not_person(state['dir'] / f'_check{i}.jpg', data):
+                    skip.add(c['id']); continue
+                log(f'line {i + 1}: image from the Wikipedia article: {c["title"][:70]}'); return c, data
+        except Exception as e:
+            log(f'wikipedia image search "{lq0}" failed:', repr(e)[:90])
     return None
+
+
+def _not_person(tmp, data):
+    """False when the picture's main subject is a person, animal, plant or food (never wanted behind a news line about a thing or a place)"""
+    try:
+        import llm
+        tmp.write_bytes(data)
+        a = llm.vision('Is the main subject of this photo a person, a portrait, a costume, an animal, an insect, a plant or food? Answer only yes or no.', tmp).lower()
+        tmp.unlink(missing_ok=True)
+        return not a.startswith('yes')
+    except Exception:
+        return True
 
 
 def attach(script, proj):
