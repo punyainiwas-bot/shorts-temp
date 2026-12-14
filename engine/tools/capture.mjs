@@ -24,7 +24,7 @@ const args = process.argv.slice(2), flags = new Set(args.filter((a) => a.startsW
 const [mode, ...rest] = args.filter((a) => !a.startsWith('--'));
 
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.otf': 'font/otf',
-  '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.png': 'image/png', '.jpg': 'image/jpeg' };
+  '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
 function serve(port = 0) {
   return new Promise((res) => {
     const srv = http.createServer((req, r) => {
