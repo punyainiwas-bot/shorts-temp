@@ -342,6 +342,9 @@ def _vision_ok(q, path):
         a1 = llm.vision(f'Is the main subject of this photograph clearly and obviously: {q}? Answer only yes or no.', path).lower()
         if not a1.startswith('yes'):
             log(f'  vision says it does not show "{q}" ({a1[:14]})'); return False
+        a1b = llm.vision(f'Would a viewer looking at this photo say it shows {q}? Answer only yes or no.', path).lower()
+        if not a1b.startswith('yes'):
+            log(f'  vision (second look) does not see "{q}" ({a1b[:14]})'); return False
         a2 = llm.vision('Is this image a map, chart, diagram, drawing, painting or screenshot, or is a flag, a company logo or large written text its main subject? Answer only yes or no.', path).lower()
         if a2.startswith('yes'):
             log('  vision says it is a map/chart/flag/logo/text picture'); return False
