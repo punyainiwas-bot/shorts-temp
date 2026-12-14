@@ -32,17 +32,18 @@ function deco(i) {   // soft mint and gold glows that differ on every shot
   }
 }
 // ───────────── real photos behind every scene ─────────────
-const PH = new Map();
+const PH = new Map(), LOGO = new Set();
 /** loads script.lines[i].img (a path like data/img/03.jpg) for every line that has one; a photo that fails to load is simply skipped */
 export async function loadPhotos(script) {
   await Promise.all((script.lines || []).map(async (ln, i) => {
     if (!ln.img) return;
-    try { const im = new Image(); im.src = ln.img; await im.decode(); PH.set(i, im); } catch (e) { console.warn('photo not loaded:', ln.img); }
+    try { const im = new Image(); im.src = ln.img; await im.decode(); PH.set(i, im); if (ln.logo) LOGO.add(i); } catch (e) { console.warn('photo not loaded:', ln.img); }
   }));
 }
 /** the photo of shot i (slow push + sideways drift), darkened: top cards and caption zone darkest, the middle lets the picture breathe. No photo: the plain Money Trail ground. */
 function backdrop(i, lt, d) {
   const im = PH.get(i); if (!im) { ground(); deco(i); return; }
+  if (LOGO.has(i)) { logoBackdrop(i, im, lt, d); return; }
   const k = clamp(lt / Math.max(d, 0.1)), sc = 1.04 + 0.12 * eio(k), dir = i % 2 ? 1 : -1;
   const cw = W + 480, ch = 1920 + 480, cover = Math.max(cw / im.naturalWidth, ch / im.naturalHeight) * sc, w = im.naturalWidth * cover, h = im.naturalHeight * cover;
   ctx.drawImage(im, 540 - w / 2 + dir * 46 * (k - 0.5), 960 - h / 2, w, h);
@@ -51,6 +52,15 @@ function backdrop(i, lt, d) {
   ctx.fillStyle = g; ctx.fillRect(-240, -240, W + 480, 2400);
   ctx.fillStyle = 'rgba(8,70,50,0.12)'; ctx.fillRect(-240, -240, W + 480, 2400);                       // a hint of Money Trail green over every photo
   deco(i);
+  ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = 24; ctx.strokeStyle = MINT; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-300, 1238); ctx.lineTo(W + 300, 1238); ctx.stroke(); ctx.restore();
+}
+/** a brand's logo (the line is about that company or app): on a light card just above the caption zone (the middle stays free for the scene's own picture), never cropped, with a slow push; the Money Trail ground around it */
+function logoBackdrop(i, im, lt, d) {
+  ground(); deco(i);
+  const k = clamp(lt / Math.max(d, 0.1)), sc = 1 + 0.05 * eio(k);
+  const r = Math.min(560 / im.naturalWidth, 150 / im.naturalHeight), w = im.naturalWidth * r * sc, h = im.naturalHeight * r * sc, cx = 540, cy = 1122, pw = w + 90, ph = h + 70;
+  ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = 46; ctx.fillStyle = 'rgba(255,255,255,0.95)'; rr(cx - pw / 2, cy - ph / 2, pw, ph, 52); ctx.fill(); ctx.restore();
+  ctx.drawImage(im, cx - w / 2, cy - h / 2, w, h);
   ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = 24; ctx.strokeStyle = MINT; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-300, 1238); ctx.lineTo(W + 300, 1238); ctx.stroke(); ctx.restore();
 }
 const pop = (lt, a, dd = 0.3) => (lt > a ? eob(seg(lt, a, a + dd)) : 0);

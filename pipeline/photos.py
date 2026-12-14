@@ -58,7 +58,9 @@ def plan(script, topic_title):
                 'For EVERY line give "q": a search of 2 to 5 plain words that finds a REAL photograph of the most specific, concrete thing that line is about: '
                 'a named company headquarters or building, a place, an airport terminal, a data center, a smartphone in a hand, a stock exchange floor, an oil refinery, a bank branch, a factory. '
                 'Use the named organisation or place from the line when there is one. '
-                'NEVER an abstract idea (calendar, error message, report, question mark, comment, statement, analysis, complaints, clock), never a person, flag, map, chart, logo or text, and never a newspaper, news website, tracker, app, social network or brand name (they have nothing to photograph; the real place of a company, such as its headquarters, airport, aircraft, store or data center, is fine). '
+                'When the line is mainly about a NAMED company, app, social network, airline, bank or product (Instagram, Facebook, WhatsApp, IndiGo, Microsoft Azure, Nvidia), the search is its logo: the name followed by the word logo, for example "Instagram logo" or "IndiGo logo" (use only the brand name from the line). '
+                'Otherwise a real photograph of a concrete place or thing (an airport, a data center, a headquarters building, an aircraft). '
+                'NEVER an abstract idea (calendar, error message, report, question mark, comment, statement, analysis, complaints, clock), never a person, flag, map, chart or text, and never a newspaper or news website. '
                 'If no concrete, photographable thing fits the line, give "" (an empty search is better than a wrong photo). Different on every line.\n'
                 'JSON: {"lines":[{"n":1,"q":"..."}]}')
         out = llm.chat(sysm, user, temperature=0.2, num_predict=700, num_ctx=6144)
@@ -113,8 +115,8 @@ def subject_of(ln):
     return ' | '.join(p for p in parts if p)[:420]
 
 
-def _is_image(b):
-    return len(b) > 20000 and (b[:3] == b'\xff\xd8\xff' or b[:8] == b'\x89PNG\r\n\x1a\n')
+def _is_image(b, min_len=20000):
+    return len(b) > min_len and (b[:3] == b'\xff\xd8\xff' or b[:8] == b'\x89PNG\r\n\x1a\n')
 
 
 def _strip(h):
@@ -156,11 +158,49 @@ def _commons(q, skip):
     return out
 
 
+def is_logo_q(q):
+    return bool(re.search(r'\blogo$', q or ''))
+
+
+BAD_LOGO = re.compile(r'\b(old|former|previous|parody|fake|concept|proposal|proposed|protest|banner|map|stamp|sticker|cake|building|sign|store|shop|office|icon|wordmark only|black and white|monochrome|mono)\b', re.I)
+
+
+def _commons_logo(q, skip):
+    """the logo file of a named brand from Wikimedia Commons (SVG or PNG, public-domain or free licence); the search is '<brand> logo'"""
+    name = re.sub(r'\blogo$', '', q).strip()
+    toks = [t for t in re.findall(r'[a-z0-9]+', name.lower()) if len(t) > 1]
+    if not toks:
+        return []
+    r = requests.get('https://commons.wikimedia.org/w/api.php', headers=UA, timeout=25, params={
+        'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': f'{name} logo', 'gsrnamespace': 6, 'gsrlimit': 15,
+        'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': 1000})
+    r.raise_for_status()
+    pages = sorted((r.json().get('query') or {}).get('pages', {}).values(), key=lambda p: p.get('index', 99))
+    out = []
+    for p in pages:
+        pid = f"wm:{p.get('pageid')}"
+        ii = (p.get('imageinfo') or [{}])[0]
+        md = ii.get('extmetadata') or {}
+        lic = (md.get('LicenseShortName') or {}).get('value', '').strip()
+        title = re.sub(r'\.(svg|png|jpe?g)$', '', re.sub(r'^File:', '', p.get('title', '')), flags=re.I).replace('_', ' ')
+        flat = re.sub(r'[^a-z0-9]+', '', title.lower())
+        if pid in skip or ii.get('mime') not in ('image/svg+xml', 'image/png') or not (GOOD_LICENSE.match(lic) or re.match(r'^(pd|public domain|no restrictions|attribution)', lic, re.I)):
+            continue
+        if 'logo' not in title.lower() or not all(t in flat for t in toks) or BAD_LOGO.search(title):
+            continue
+        year = max([int(y) for y in re.findall(r'\b(20[0-3]\d)\b', title)] or [0])
+        who = _strip((md.get('Artist') or {}).get('value', ''))[:60] or 'unknown author'
+        out.append({'id': pid, 'urls': [u for u in (ii.get('thumburl'), ii.get('url')) if u], 'title': title, 'desc': '', 'cats': '', 'q': q, 'logo': True, 'year': year,
+                    'credit': f'{name} logo, a trademark of its owner, used to identify it in news ({lic}, Wikimedia Commons)', 'w': ii.get('width') or 0, 'h': ii.get('height') or 0})
+    # newest version of the logo first, then search order
+    return sorted(out, key=lambda c: -c['year'])[:4]
+
+
 def _download(c):
     for url in c['urls']:
         try:
             d = requests.get(url, headers=UA, timeout=40)
-            if d.ok and _is_image(d.content):
+            if d.ok and _is_image(d.content, 1500 if c.get('logo') else 20000):
                 return d.content
         except Exception:
             pass
@@ -215,6 +255,16 @@ def _best(i, ln, genre, intent, key, skip, state):
     if (ln.get('scene') or {}).get('photo_none'):
         log(f'line {i + 1}: nothing concrete to photograph, stays plain'); return None
     subject = subject_of(ln)
+    lq = clean_q((ln.get('scene') or {}).get('photo'))
+    if is_logo_q(lq):
+        try:
+            for c in _commons_logo(lq, skip):
+                data = _download(c)
+                if data:
+                    log(f'line {i + 1}: logo chosen: {c["title"][:70]}'); return c, data
+        except Exception as e:
+            log(f'logo search "{lq}" failed:', repr(e)[:90])
+        log(f'line {i + 1}: no usable logo for "{lq}", stays plain'); return None
     tried = []
     for rnd in range(2):
         qs = queries_for(ln, genre) if rnd == 0 else _alt_queries(subject, intent, tried)
@@ -278,22 +328,29 @@ def attach(script, proj):
             pass
         log(f'photo checks: text judge {"on" if llm_ok else "OFF (word matching)"}, vision check {"on" if vis else "OFF"}')
         state = {'px': bool(key), 'llm': llm_ok, 'vision': vis, 'dir': out}
-        for i, ln in enumerate(lines):
+        order = sorted(range(len(lines)), key=lambda j: (0 if is_logo_q(clean_q((lines[j].get('scene') or {}).get('photo'))) else 1, j))     # quick logos first, then the photos in story order
+        for i in order:
+            ln = lines[i]
             if (ln.get('scene') or {}).get('type') == 'cta':
                 continue
-            if time.time() - t0 > 1500:
+            if time.time() - t0 > 2400:
                 log('photo time budget used up: the remaining lines keep the plain background'); break
             hit = _best(i, ln, genre, intent, key, skip, state)
             if not hit:
                 continue
             c, data = hit
-            fn = f'data/img/{i:02d}.jpg'
+            fn = f'data/img/{i:02d}.' + ('png' if c.get('logo') else 'jpg')
             (proj / fn).write_bytes(data)
-            ln['img'] = fn; skip.add(c['id']); new_ids.append(c['id']); got += 1
+            ln['img'] = fn
+            if c.get('logo'):
+                ln['logo'] = True
+            else:
+                ln.pop('logo', None)
+            skip.add(c['id']); new_ids.append(c['id']); got += 1
             if c['credit']:
                 credits.append(c['credit'])
         # the subscribe card reuses the opening photo
-        if lines and lines[0].get('img') and (lines[-1].get('scene') or {}).get('type') == 'cta':
+        if lines and lines[0].get('img') and not lines[0].get('logo') and (lines[-1].get('scene') or {}).get('type') == 'cta':
             lines[-1]['img'] = lines[0]['img']
         srcs = (['Pexels'] if key and got > len(credits) else []) + (['Wikimedia Commons'] if credits else [])
         script['photo_credit'] = ('Photos: ' + ' and '.join(srcs or ['Pexels']) + ' (illustrative images, not footage of the events)') if got else ''
