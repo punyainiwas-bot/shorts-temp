@@ -58,7 +58,7 @@ def plan(script, topic_title):
                 'For EVERY line give "q": a search of 2 to 5 plain words that finds a REAL photograph of the most specific, concrete thing that line is about: '
                 'a named company headquarters or building, a place, an airport terminal, a data center, a smartphone in a hand, a stock exchange floor, an oil refinery, a bank branch, a factory. '
                 'Use the named organisation or place from the line when there is one. '
-                'NEVER an abstract idea (calendar, error message, report, question mark, comment, statement, analysis, complaints, clock), never a person, flag, map, chart, logo or text. '
+                'NEVER an abstract idea (calendar, error message, report, question mark, comment, statement, analysis, complaints, clock), never a person, flag, map, chart, logo or text, and never a newspaper, news website, tracker, app, social network or brand name (they have nothing to photograph; the real place of a company, such as its headquarters, airport, aircraft, store or data center, is fine). '
                 'If no concrete, photographable thing fits the line, give "" (an empty search is better than a wrong photo). Different on every line.\n'
                 'JSON: {"lines":[{"n":1,"q":"..."}]}')
         out = llm.chat(sysm, user, temperature=0.2, num_predict=700, num_ctx=6144)
@@ -188,6 +188,9 @@ def _alt_queries(subject, intent, tried):
         return []
 
 
+PEOPLE = re.compile(r'\b(people|person|crowd|passengers?|shoppers?|workers?|traders?|customers?|famil(y|ies)|commuters?|travell?ers?|drivers?|students?|farmers?|protesters?|employees?|staff|workforce|patients?|doctors?|hands?|animals?|cows?|horses?|birds?|fish|crops?|wheat|rice|grain|vegetables?|fruits?|food|plants?|flowers?)\b', re.I)
+
+
 def _vision_ok(q, path):
     """True: the picture clearly shows q and no flag / logo / text / map / chart is its main point. False: it does not. None: no vision model, the word checks decide."""
     try:
@@ -198,6 +201,10 @@ def _vision_ok(q, path):
         a2 = llm.vision('Is this image a map, chart, diagram, drawing, painting or screenshot, or is a flag, a company logo or large written text its main subject? Answer only yes or no.', path).lower()
         if a2.startswith('yes'):
             log('  vision says it is a map/chart/flag/logo/text picture'); return False
+        if not PEOPLE.search(q):        # a news short about a place or a thing never needs a portrait, an animal, an insect, a plant or food
+            a3 = llm.vision('Is the main subject of this photo a person, a portrait, a costume, an animal, an insect, a plant or food? Answer only yes or no.', path).lower()
+            if a3.startswith('yes'):
+                log('  vision says a person/animal/plant/food is the main subject'); return False
         return True
     except Exception as e:
         log('  vision check unavailable:', repr(e)[:80])
@@ -205,6 +212,8 @@ def _vision_ok(q, path):
 
 
 def _best(i, ln, genre, intent, key, skip, state):
+    if (ln.get('scene') or {}).get('photo_none'):
+        log(f'line {i + 1}: nothing concrete to photograph, stays plain'); return None
     subject = subject_of(ln)
     tried = []
     for rnd in range(2):
