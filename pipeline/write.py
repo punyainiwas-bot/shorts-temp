@@ -3,7 +3,7 @@
   python write.py            work/topic.json -> work/script.json        (returns exit code 3 if no script passes the checks)
 
 The checks (a script that fails is rewritten with the problems pointed out, up to 3 times):
-  1. shape: about 24 lines (18-30) + subscribe line, spoken lines, valid scene types
+  1. shape: 6-8 lines + subscribe line, short spoken lines, valid scene types, >= 4 different scene types
   2. every number of 10 or more in the script, and every person/organisation named in a scene, must appear in the articles
   3. a second model pass judges each line against the articles and flags anything they do not support
 Anything uncertain has to be worded as a claim ("says", "reportedly"). If nothing passes, the day is skipped, never faked.
@@ -19,7 +19,7 @@ ICON_GUIDE = '; '.join(f'{k} = {v}' for k, v in icon_pick.guide().items())
 TYPES = ['hook', 'stat', 'compare', 'list', 'timeline', 'claim', 'flow', 'chart', 'question']
 MOODS = ['surprised', 'explain', 'think', 'shrug', 'point', 'cheer', 'sad', 'thumbs_up', 'hips', 'please', 'laugh', 'scared']
 
-SYSTEM = f"""You are a careful investigative journalist writing 3 minute YouTube Shorts scripts (about 2 minutes 40 seconds) for the channel LearnfromAnshh, in the style of cinematic, mystery-driven investigative storytelling: an open question, escalating revelations, and a payoff. The channel covers only three genres: personal finance and investing; business and global economics; technology and artificial intelligence. The visual style is Money Trail: follow the money, one big number, a chart that moves, and a trail of steps that ends in the one thing nobody can explain yet. The narration is a curious, friendly storyteller who walks viewers through the story in simple spoken English. There is no character on screen: every scene shows a REAL PHOTO of its topic with the numbers and charts on top. Goal: viewers anywhere (many in India) understand what happened, why, and how it affects ordinary people. Truth comes first, drama is only the way the verified facts are ordered.
+SYSTEM = f"""You are a careful investigative journalist writing 40 second YouTube Shorts scripts for the channel LearnfromAnshh, in the style of cinematic, mystery-driven investigative storytelling: an open question, escalating revelations, and a payoff. The channel covers only three genres: personal finance and investing; business and global economics; technology and artificial intelligence. The visual style is Money Trail: follow the money, one big number, a chart that moves, and a trail of steps that ends in the one thing nobody can explain yet. The narration is a curious, friendly storyteller who walks viewers through the story in simple spoken English. There is no character on screen: every scene shows a REAL PHOTO of its topic with the numbers and charts on top. Goal: viewers anywhere (many in India) understand what happened, why, and how it affects ordinary people. Truth comes first, drama is only the way the verified facts are ordered.
 
 HARD RULES
 - Use ONLY facts that are written in the ARTICLES. Never invent or "round up" numbers, names, dates, places or quotes. If you are not sure, leave it out.
@@ -29,19 +29,11 @@ HARD RULES
 - This is education, never advice: do not tell viewers to buy, sell or hold any stock, fund, coin or product, do not promise or imply returns, and do not say what an individual should do with their money. Explain how things work, what the numbers show, who gains and who loses, and what to check before any money decision.
 - Do not name politicians or political parties: say "the government", "the US president", "officials" or the country's name instead. Geopolitics: report what each side says and does, with attribution, and never say who is right. Investigations: never accuse a named person or company yourself, say "according to <source>, investigators allege ..." and use only what the articles state. A mystery that is not solved stays unsolved: say what is known, what is not, and the leading explanations. Follow the money: build the story around one big number, where it came from, where it went, and the one question the articles leave open.
 - Calm and neutral. No opinions, no blame, no insults, no violence or gore, no medical advice.
-- Spoken lines sound like a friend talking: contractions, connecting words, 12 to 20 words per line, about 24 lines, about 430 words in total and 470 at most, so the video runs about 2 minutes 40 seconds and always stays under 3 minutes. Digits are fine (the voice reads them).
-- EASY TO UNDERSTAND AND DETAILED: write for a smart 15-year-old. The first time a technical word appears, explain it in plain words right after it (for example "inflation, which just means prices going up"). Explain HOW and WHY, not only WHAT, and use one everyday comparison (a shop, a phone plan, a household budget) when it helps. BE RICH IN NUMBERS: use every important figure the articles give (amounts, percentages, dates, before and after, comparisons), about 20 to 30 different numbers in the video (every figure the articles give), written as digits ("4.2%", "£2.1 billion") and each said together with what it means in plain terms (a comparison, a share like "about 3 in every 100", or before and after). Every number is shown on screen automatically while it is said, so say each number once. A stat, chart or timeline picture appears ONLY on a line that says that number out loud, and its label says in plain words what the number is ("growth in one month", not "GDP m/m").
-- NEVER REPEAT YOURSELF: every line must carry information that no earlier line carries. Do not restate, summarise or echo an earlier line, not even in other words, and do not end by repeating the opening. Use the whole length for NEW information: more detail, more numbers, more consequences, never padding.
-- Structure: about 24 lines in total (the channel adds the subscribe line itself), told as a true investigation in SEVEN STEPS, in this order:
-  1. PATTERN-BREAKING HOOK (lines 1-2): start with something shocking, unusual or important, a confirmed number, a contradiction, something that should not be true. No introduction, no greeting, no setup. Line 2 must credit the source ("According to <source>, ...").
-  2. CREATE CURIOSITY (lines 3-5): introduce the mystery or the unanswered question the video will answer, and say what is confirmed so far.
-  3. FIRST REVELATION (lines 6-9): reveal the first important fact, explain it simply, and end it by raising the next question.
-  4. ESCALATION (lines 10-15): raise the stakes with evidence, numbers and consequences, each line more serious than the one before; most of the numbers, stat, chart and timeline pictures belong here.
-  5. UNEXPECTED TWIST (lines 16-18): a hidden connection or surprising fact that changes the picture (what does not add up, who disagrees, what changed).
-  6. BIG PAYOFF (lines 19-21): answer the question the hook promised, or, if the articles show it is still unresolved, the best-supported explanations and exactly what remains unknown.
-  7. LOOP ENDING (lines 22-24): why it matters and who is affected, then a closing thought that connects back to the opening fact or question in NEW words (a callback, never a repeat), and as the very last line a question that invites a comment (a concrete question a viewer can answer in one sentence, following TODAY'S COMMENT PROMPT in the request).
-  Every line adds new information, no filler, no repeating. Use ALL picture types across the video, with a stat, chart or timeline on most of the Escalation lines.
-- Retention craft (keeps people watching and coming back, always honest): (1) the hook opens a curiosity gap with a TRUE promise that the video really answers in the BIG PAYOFF, never a bait that is not paid off; (2) each line either answers the question the previous line raised or raises the next one, so stopping feels like missing something; (3) escalate step by step, with the Unexpected Twist as the biggest surprise and the Big Payoff right after it, so stopping early feels like missing the answer; (4) the ending closes the loop: it connects back to the opening in new words so the end leads naturally back into the start, never a copy of the opening; (5) the closing question is easy to answer in one sentence in the comments; (6) no outrage, fear or shame tricks, no exaggeration; (7) line 1 starts in the middle of the story with the subject, number or result itself, never a greeting, a "did you know" or a setup; (8) cut every pause and repeated point, every line must earn its place, so aim for about 430 words; (9) make one line worth forwarding, a plain useful fact someone would send to a family member or friend (no "like", "share" or "send this" begging).
+- Spoken lines sound like a friend talking: contractions, connecting words, 10 to 16 words per line (about 115 words in total, 125 at most, so the video stays under 60 seconds). Digits are fine (the voice reads them).
+- EASY TO UNDERSTAND AND DETAILED: write for a smart 15-year-old. The first time a technical word appears, explain it in plain words right after it (for example "inflation, which just means prices going up"). Explain HOW and WHY, not only WHAT, and use one everyday comparison (a shop, a phone plan, a household budget) when it helps. BE RICH IN NUMBERS: use every important figure the articles give (amounts, percentages, dates, before and after, comparisons), about 6 to 10 different numbers in the video, written as digits ("4.2%", "£2.1 billion") and each said together with what it means in plain terms (a comparison, a share like "about 3 in every 100", or before and after). Every number is shown on screen automatically while it is said, so say each number once. A stat, chart or timeline picture appears ONLY on a line that says that number out loud, and its label says in plain words what the number is ("growth in one month", not "GDP m/m").
+- NEVER REPEAT YOURSELF: every line must carry information that no earlier line carries. Do not restate, summarise or echo an earlier line, not even in other words, and do not end by repeating the opening. If the articles have little left to say, end the video there.
+- Structure, 8 lines in total (the channel adds the subscribe line itself), told as a true investigation: line 1 = OPEN LOOP: the central mystery or question, opened with the most striking confirmed fact (a number, a contradiction, something that should not be true), one punchy sentence; line 2 = credit the source and say what is confirmed so far; line 3 = first revelation (what led to this); line 4 = a bigger revelation with the key numbers; line 5 = the twist or complication (what does not add up, who disagrees, what changed the picture); line 6 = PAYOFF: the answer the hook promised, or, if the articles show it is still unresolved, the best-supported explanations and exactly what remains unknown; line 7 = why it matters and who is affected; line 8 = a closing question that invites a comment (new words, never a repeat of the hook), following TODAY'S COMMENT PROMPT in the request (a concrete question a viewer can answer in one sentence). Each revelation must be more surprising than the one before. Every line adds new information, no filler, no repeating.
+- Retention craft (keeps people watching and coming back, always honest): (1) the hook opens a curiosity gap with a TRUE promise that the video really answers by line 6 or 7, never a bait that is not paid off; (2) each line either answers the question the previous line raised or raises the next one, so stopping feels like missing something; (3) escalate: the biggest twist lands at line 5 and the payoff at line 6, so stopping early feels like missing the answer; (4) the last line adds something new (the answer, the open question or what to watch next) and never repeats the opening; (5) the closing question is easy to answer in one sentence in the comments; (6) no outrage, fear or shame tricks, no exaggeration; (7) line 1 starts in the middle of the story with the subject, number or result itself, never a greeting, a "did you know" or a setup; (8) cut every pause and repeated point, deliver the payoff as soon as it is ready and end when the idea ends, the shortest video that explains it clearly wins, so aim for about 115 words; (9) make one line worth forwarding, a plain useful fact someone would send to a family member or friend (no "like", "share" or "send this" begging).
 
 EVERY LINE HAS A PICTURE ("scene"). Use at least 5 different scene types, never the same type twice in a row. Types and their fields:
  hook     {{"type":"hook","headline":"max 6 words","hi":"one word of the headline","icon":""}}
@@ -64,14 +56,14 @@ Return ONLY this JSON:
 
 
 def build_prompt(topic, feedback=''):
-    arts = '\n\n'.join(f'ARTICLE {i + 1} ({a["source"]}): {a["title"]}\n{a["text"][:4200]}' for i, a in enumerate(topic['articles']))
+    arts = '\n\n'.join(f'ARTICLE {i + 1} ({a["source"]}): {a["title"]}\n{a["text"][:2600]}' for i, a in enumerate(topic['articles']))
     p = f'TRENDING TOPIC: {topic["topic"]}\n\n{arts}\n\nWrite the script now.'
     try:    # the daily self-learning plan decides today's hook style and comment prompt (the fact and safety rules above always come first)
         import learn
         pl = learn.plan_today()
         p += (f"\n\nTODAY'S CRAFT CHOICES:\n- HOOK: {learn.HOOKS[learn.variant(pl, 'hook_style')]}\n"
               f"- COMMENT PROMPT: {learn.COMMENTS[learn.variant(pl, 'comment_style')]} Make it concrete and easy to answer in one sentence, "
-              "and never beg: no like, share, subscribe or tag-a-friend, no 'comment YES to get'. The last line's picture is a question scene with the short on-screen version.")
+              "and never beg: no like, share, subscribe or tag-a-friend, no 'comment YES to get'. Line 8's picture is a question scene with the short on-screen version.")
         if pl and pl.get('hint'):
             p += f"\n- {pl['hint']}"
     except Exception as e:
@@ -216,20 +208,18 @@ def repair(raw):
 def validate(raw, topic):
     errs = []
     lines = raw.get('lines')
-    if not isinstance(lines, list) or not (18 <= len(lines) <= 30):
-        return [f'need about 24 lines (at least 18, at most 30), got {len(lines) if isinstance(lines, list) else 0}']
+    if not isinstance(lines, list) or not (5 <= len(lines) <= 9):
+        return [f'need 6 to 8 lines, got {len(lines) if isinstance(lines, list) else 0}']
     if not isinstance(raw.get('title'), str) or len(raw['title']) < 12:
         errs.append('title must be 12-95 characters')
     for i, ln in enumerate(lines, 1):
-        if not (8 <= len(ln['text'].split()) <= 28):
-            errs.append(f'line {i}: spoken text must be 12-20 words')
+        if not (6 <= len(ln['text'].split()) <= 22):
+            errs.append(f'line {i}: spoken text must be 8-20 words')
         if POL.search(ln['text']):
             errs.append(f'line {i}: do not name politicians or parties; say "the government" or "officials"')
     total = sum(len(ln['text'].split()) for ln in lines)
-    if total > 480:
-        errs.append(f'too long: {total} words in total, the video must stay under 3 minutes, so use at most 470 words (24 lines of about 18 words): shorten the longest lines')
-    if total < 260:
-        errs.append(f'too short: {total} words in total, a 3 minute video needs about 430 words (24 lines of about 18 words): add more detail, numbers and consequences from the articles')
+    if total > 125:
+        errs.append(f'too long: {total} words in total, the video must stay under 60 seconds, so use at most 120 words (8 lines of about 15 words): shorten every line')
     stop = set('this that with from have will been were they their there which about after before while would could should than then them into over also more most some such what when where who whom whose here just only very much many each other both being does didn said says'.split())
     ws = [set(re.findall(r'[a-z]{4,}', ln['text'].lower())) - stop for ln in lines]
     for i in range(len(ws)):
@@ -269,14 +259,14 @@ def validate(raw, topic):
 
 def judge(raw, topic):
     """second pass: which lines are NOT supported by the articles?"""
-    arts = '\n\n'.join(f'ARTICLE {i + 1}: {a["text"][:3000]}' for i, a in enumerate(topic['articles']))
+    arts = '\n\n'.join(f'ARTICLE {i + 1}: {a["text"][:2400]}' for i, a in enumerate(topic['articles']))
     lines = '\n'.join(f'{i}. {ln["text"]}' for i, ln in enumerate(raw['lines'], 1))
     try:
         r = llm.chat('You are a fact-checker for a news explainer. You only trust the ARTICLES.',
                      f'{arts}\n\nSCRIPT LINES:\n{lines}\n\nFlag a line ONLY if it states a SPECIFIC fact that is missing from the articles or contradicts them: '
                      'a number, date, name, place, event, forecast, quote or cause. '
                      'Do NOT flag greetings, questions, general framing, summaries, rephrasing, or common-sense connections between facts in the articles.\n'
-                     'Return JSON: {"unsupported":[{"line":1,"why":"short reason"}]}  (empty list if nothing must be flagged)', temperature=0.0, num_predict=400)
+                     'Return JSON: {"unsupported":[{"line":1,"why":"short reason"}]}  (empty list if nothing must be flagged)', temperature=0.0, num_predict=300)
         un = [u for u in r.get('unsupported', []) if isinstance(u, dict) and str(u.get('line', '')).isdigit()]
         return un
     except Exception as e:
@@ -365,74 +355,30 @@ def finalize(raw, topic):
             'sources': [f'{a["source"]}: {a["url"]}' for a in topic['articles']], 'source_label': raw.get('source_label', ''), 'topic': topic['topic'], 'lines': lines}
 
 
-def salvage(raw, topic, errs):
-    """a long script rarely passes every check at once, and a retry costs about an hour on the free runner: leave out the few lines that broke a rule
-    (a repeat, a number said twice, a figure that is not in the articles, a line that is too long) when enough of the script remains. None if it cannot be saved."""
-    cur = raw
-    for _ in range(5):
-        n = len(cur['lines'])
-        drop, words_over = set(), False
-        for e in errs:
-            m = re.match(r'line (\d+):', e)
-            if m: drop.add(int(m.group(1)) - 1)
-            m = re.match(r'lines (\d+) and (\d+) repeat', e)
-            if m: drop.add(int(m.group(2)) - 1)
-            m = re.search(r'is said in lines (\d+) and (\d+)', e)
-            if m: drop.add(int(m.group(2)) - 1)
-            m = re.match(r'the number (\S+) does not appear', e)
-            if m:
-                drop |= {i for i, ln in enumerate(cur['lines']) if m.group(1) in ln['text']}
-            if e.startswith('too long'):
-                words_over = True
-            elif e.startswith(('too short', 'need about', 'title')):
-                return None
-        if words_over:
-            total = sum(len(ln['text'].split()) for ln in cur['lines'])
-            for i in sorted(range(3, n - 3), key=lambda i: -len(cur['lines'][i]['text'].split())):
-                if total <= 465: break
-                drop.add(i); total -= len(cur['lines'][i]['text'].split())
-        if not drop:
-            return None
-        if 0 in drop or (n - 1) in drop or n - len(drop) < 18:
-            return None
-        cur = dict(cur, lines=repair({'lines': [ln for i, ln in enumerate(cur['lines']) if i not in drop]})['lines'])
-        errs = validate(cur, topic)
-        if not errs:
-            return cur
-    return None
-
-
 def write(topic, attempts=3):
     feedback, fallback = '', None
-    import time as _t; t_start = _t.time()
     for k in range(attempts):
-        if k and _t.time() - t_start > 5400:        # the model on the free runner is slow: after 90 minutes stop retrying
-            log('writing took too long; no more attempts'); break
         log(f'writing script, attempt {k + 1}/{attempts}')
         try:
-            raw = llm.chat(SYSTEM, build_prompt(topic, feedback), temperature=0.35 if k == 0 else 0.5, num_predict=4500, num_ctx=12288)
+            raw = llm.chat(SYSTEM, build_prompt(topic, feedback), temperature=0.35 if k == 0 else 0.5, num_predict=1800)
         except Exception as e:
             feedback = f'(the last output was not valid JSON: {e})'; continue
         raw = repair(raw)
         errs = validate(raw, topic)
         if errs:
             log('rejected (shape/facts): ' + ' | '.join(errs[:6]))
-            saved = salvage(raw, topic, errs)
-            if saved is None:
-                feedback = '\n'.join('- ' + e for e in errs[:8]); continue
-            log(f'saved the script by leaving out the lines that broke a rule: {len(saved["lines"])} lines remain')
-            raw = saved
+            feedback = '\n'.join('- ' + e for e in errs[:8]); continue
         un = judge(raw, topic)
         if un:
             bad = sorted({int(u['line']) - 1 for u in un if 0 <= int(u['line']) - 1 < len(raw['lines'])})
             keep = [ln for i, ln in enumerate(raw['lines']) if i not in bad]
             log(f'fact judge flagged lines {[i + 1 for i in bad]}: {un}')
             # safest repair: leave the unsupported lines out (the hook must stay; at least 5 lines must remain)
-            if 0 not in bad and len(keep) >= 18:
+            if 0 not in bad and len(keep) >= 7:
                 log(f'dropped {len(bad)} unsupported line(s); {len(keep)} remain')
                 raw['lines'] = repair({'lines': keep})['lines']
             else:       # too much would be cut (a thin video): rewrite with the problems pointed out; the shortened version is only the last resort
-                if 0 not in bad and len(keep) >= 14 and (fallback is None or len(keep) > len(fallback['lines'])):
+                if 0 not in bad and len(keep) >= 5 and (fallback is None or len(keep) > len(fallback['lines'])):
                     fallback = dict(raw, lines=repair({'lines': keep})['lines'])
                 feedback = '\n'.join(f'- line {u["line"]} is not supported by the articles ({u.get("why", "")}); use only facts the articles state' for u in un)
                 continue
