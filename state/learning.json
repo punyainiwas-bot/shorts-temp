@@ -12,39 +12,46 @@
   {
    "t": 1797183689,
    "subs": 10
+  },
+  {
+   "t": 1797204554,
+   "subs": 10
   }
  ],
  "videos": {
   "cavPXxCFsSA": {
    "title": "Jensen Huang's Security Clearance Mystery",
    "pub": 1797086382,
-   "views": 117,
+   "views": 115,
    "likes": 0,
    "comments": 1
   },
   "YSamwoNkMUw": {
    "title": "Met Office's 2027 Heat Forecast: Why Scientists Are Shocked",
    "pub": 1797001666,
-   "views": 103,
+   "views": 102,
    "likes": 2,
    "comments": 1,
-   "age": 2.1067593548088164,
-   "vpd": 48.89025401258846,
-   "total": 1.824,
-   "aud": 1.824
+   "age": 2.3482560649652173,
+   "vpd": 43.4364895386785,
+   "total": 1.509,
+   "aud": 0.991,
+   "ret_pct": 54.02,
+   "subs_a": 1,
+   "sg": 1.466
   },
   "4K28S-Js_eg": {
    "title": "ChatGPT Saves Man from Stroke",
    "pub": 1796914562,
-   "views": 53,
+   "views": 55,
    "likes": 1,
    "comments": 1,
-   "ret_pct": 47.55,
+   "ret_pct": 52.839999999999996,
    "subs_a": 0,
-   "age": 3.114907502984559,
-   "vpd": 17.014951471020527,
-   "total": 0.602,
-   "aud": 0.865,
+   "age": 3.3564042131326817,
+   "vpd": 16.386584126190822,
+   "total": 0.625,
+   "aud": 0.97,
    "sg": 0
   },
   "anOeZRidPjA": {
@@ -55,10 +62,10 @@
    "comments": 1,
    "ret_pct": 51.13999999999999,
    "subs_a": 0,
-   "age": 5.134224632627986,
-   "vpd": 73.0392662636683,
-   "total": 1.071,
-   "aud": 0.93,
+   "age": 5.37572134277059,
+   "vpd": 69.75808009548518,
+   "total": 1.072,
+   "aud": 0.938,
    "sg": 0
   },
   "16uOiEICIrs": {
@@ -69,25 +76,25 @@
    "comments": 1,
    "ret_pct": 33.72,
    "subs_a": 0,
-   "age": 5.673507040040913,
-   "vpd": 26.086157813057504,
-   "total": 0.463,
-   "aud": 0.613,
+   "age": 5.9150037501779975,
+   "vpd": 25.021116849764685,
+   "total": 0.465,
+   "aud": 0.619,
    "sg": 0
   },
   "DyrFup736UI": {
    "title": "Geminid Meteor Shower 2026: Best Night To Watch (Sun 13 Dec) #shorts",
    "pub": 1796633713,
-   "views": 1116,
+   "views": 1120,
    "likes": 9,
    "comments": 1,
-   "ret_pct": 51.53,
+   "ret_pct": 51.46000000000001,
    "subs_a": 1,
-   "age": 6.365474632639024,
-   "vpd": 175.3207835088527,
-   "total": 2.264,
-   "aud": 0.937,
-   "sg": 0.139
+   "age": 6.606971342773349,
+   "vpd": 169.51791401744867,
+   "total": 2.289,
+   "aud": 0.944,
+   "sg": 0.134
   },
   "qCRVM30zmHs": {
    "title": "Riemann Hypothesis Solved? The AI-Assisted Proof Explained",
@@ -97,10 +104,10 @@
    "comments": 0,
    "ret_pct": 58.040000000000006,
    "subs_a": 0,
-   "age": 7.486203799313969,
-   "vpd": 58.90836154372567,
-   "total": 3.061,
-   "aud": 1.056,
+   "age": 7.727700509445535,
+   "vpd": 57.06742897980681,
+   "total": 3.064,
+   "aud": 1.065,
    "sg": 0
   },
   "OKFJblUn6RY": {
@@ -111,10 +118,10 @@
    "comments": 0,
    "ret_pct": 54.98,
    "subs_a": 0,
-   "age": 8.434919077094506,
-   "vpd": 30.11291485768384,
-   "total": 3.041,
-   "aud": 1.0,
+   "age": 8.676415787223313,
+   "vpd": 29.27476117200774,
+   "total": 3.044,
+   "aud": 1.009,
    "sg": 0
   },
   "NLgWYsDFrq0": {
@@ -125,25 +132,25 @@
    "comments": 0,
    "ret_pct": 62.63000000000001,
    "subs_a": 0,
-   "age": 13.332314910458194,
-   "vpd": 0.6750515615964171,
-   "total": 0.935,
-   "aud": 1.139,
+   "age": 13.57381162058976,
+   "vpd": 0.6630414692324251,
+   "total": 0.952,
+   "aud": 1.149,
    "sg": 0
   },
   "wOz-TOGDXek": {
    "title": "अगर 10 लाख सैटेलाइट आसमान में हों तो? 🛰️ What If 1 Million Satellites #shorts",
    "pub": 1795887591,
-   "views": 24,
+   "views": 23,
    "likes": 3,
    "comments": 2,
    "ret_pct": 71.48,
    "subs_a": 2,
    "vcomments": 1,
-   "age": 15.00114592899051,
-   "vpd": 1.5998777769116108,
-   "total": 1.875,
-   "aud": 1.3,
+   "age": 15.242642639116557,
+   "vpd": 1.508924701873943,
+   "total": 1.878,
+   "aud": 1.312,
    "cr": 1.864,
    "sg": 5
   },
@@ -155,10 +162,10 @@
    "comments": 0,
    "ret_pct": 103.68000000000002,
    "subs_a": 0,
-   "age": 15.513402873440473,
-   "vpd": 0.5156831202840931,
-   "total": 1.067,
-   "aud": 1.886,
+   "age": 15.75489958356376,
+   "vpd": 0.507778545814787,
+   "total": 1.084,
+   "aud": 1.902,
    "sg": 0
   },
   "OcgexsdcYKc": {
@@ -169,10 +176,10 @@
    "comments": 0,
    "ret_pct": 32.86,
    "subs_a": 0,
-   "age": 15.56586815122101,
-   "vpd": 0.06424312414091458,
-   "total": 0.622,
-   "aud": 0.598,
+   "age": 15.807364861344297,
+   "vpd": 0.06326165105769296,
+   "total": 0.629,
+   "aud": 0.603,
    "sg": 0
   },
   "Z7e9YRuKTlQ": {
@@ -183,10 +190,10 @@
    "comments": 0,
    "ret_pct": 107.05,
    "subs_a": 0,
-   "age": 16.26609963270801,
-   "vpd": 0.4918204228820493,
-   "total": 1.074,
-   "aud": 1.947,
+   "age": 16.50759634282854,
+   "vpd": 0.48462537088117447,
+   "total": 1.091,
+   "aud": 1.964,
    "sg": 0
   },
   "J6REej_NauI": {
@@ -198,12 +205,12 @@
    "ret_pct": 98.99,
    "subs_a": 1,
    "vcomments": 1,
-   "age": 16.581574169750567,
-   "vpd": 20.62530351454229,
-   "total": 3.536,
-   "aud": 1.8,
+   "age": 16.823070879868336,
+   "vpd": 20.329225409687904,
+   "total": 3.545,
+   "aud": 1.816,
    "cr": 0.136,
-   "sg": 0.453
+   "sg": 0.437
   },
   "So5F9FwWNo0": {
    "title": "पानी में उंगलियाँ झुर्रीदार क्यों हो जाती हैं? #shorts",
@@ -213,10 +220,10 @@
    "comments": 0,
    "ret_pct": 37.85,
    "subs_a": 0,
-   "age": 16.583738521605177,
-   "vpd": 41.66732363150626,
-   "total": 3.013,
-   "aud": 0.688,
+   "age": 16.825235231728467,
+   "vpd": 41.06926235996602,
+   "total": 3.016,
+   "aud": 0.694,
    "sg": 0
   },
   "mL1DvN9C8MU": {
@@ -224,7 +231,7 @@
    "pub": 1797120163,
    "views": 29,
    "likes": 0,
-   "comments": 0,
+   "comments": 1,
    "tags": {
     "src": "plan",
     "forced": [],
@@ -249,10 +256,11 @@
   "Ugx7N7fnqCHRcaGmaIR4AaABAg",
   "UgyRnyd7QdxnlC7z7Fp4AaABAg",
   "UgxpYOnQyZe-L-9fWxp4AaABAg",
-  "Ugy805IgF54tV695o814AaABAg"
+  "Ugy805IgF54tV695o814AaABAg",
+  "Ugyrrlp2vBMw7u9imXZ4AaABAg"
  ],
  "plan": {
-  "built": 1797183690,
+  "built": 1797204555,
   "date": "2026-12-13",
   "src": "plan",
   "why": {
@@ -274,5 +282,5 @@
   "requests": [],
   "hint": "Audience data: still collecting (each genre and style is being tested)."
  },
- "when": "2026-12-13 17:41 UTC"
+ "when": "2026-12-13 23:29 UTC"
 }
