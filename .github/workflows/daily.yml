@@ -1,9 +1,10 @@
 name: Daily short
 
-# Makes and posts one short a day, by itself. 12:45 UTC = 18:15 IST (it is live about 25 minutes later).
+# Makes and posts two 90-second shorts a day, by itself (04:00 and 08:00 IST). Each takes 1-2 hours to make, so it goes live a little later.
 on:
   schedule:
     - cron: '30 22 * * *'   # 22:30 UTC = 04:00 IST
+    - cron: '30 2 * * *'    # 02:30 UTC = 08:00 IST
   workflow_dispatch:
     inputs:
       dry:
@@ -45,7 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@v4
         with:
@@ -96,8 +97,8 @@ jobs:
         id: run
         run: python pipeline/run.py ${{ inputs.dry && '--dry' || '' }}
 
-      - name: Dry run only - save a small contact sheet and the script for review
-        if: always() && inputs.dry
+      - name: Save a small contact sheet and the script for review
+        if: always()
         continue-on-error: true
         run: |
           (cd work/project && node tools/capture.mjs sheet review/all.jpg 6 8) || true
@@ -122,8 +123,8 @@ jobs:
           git add state
           git add -f ci/dry_sheet.jpg ci/dry_script.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Daily short: $(date -u +%F)"
-          git pull --rebase origin main || true
-          git push origin HEAD:main || true
+          git pull --rebase origin ${{ github.ref_name }} || true
+          git push origin HEAD:${{ github.ref_name }} || true
 
       - name: Keep the schedule alive
         if: always()

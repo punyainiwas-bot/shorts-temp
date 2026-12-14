@@ -105,7 +105,7 @@ def guide():
     return out
 
 
-def recent(n=6):
+def recent(n=8):
     try:
         h = json.loads((ROOT / 'state/published.json').read_text(encoding='utf-8'))
     except Exception:
