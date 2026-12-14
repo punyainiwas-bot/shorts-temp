@@ -59,7 +59,7 @@ def plan(script, topic_title):
                 'a named company headquarters or building, a place, an airport terminal, a data center, a smartphone in a hand, a stock exchange floor, an oil refinery, a bank branch, a factory. '
                 'Use the named organisation or place from the line when there is one. '
                 'When the line is mainly about a NAMED company, app, social network, airline, bank or product (Instagram, Facebook, WhatsApp, IndiGo, Microsoft Azure, Nvidia), the search is its logo: the name followed by the word logo, for example "Instagram logo" or "IndiGo logo" (use only the brand name from the line). '
-                'Otherwise a real photograph of a concrete place or thing (an airport, a data center, a headquarters building, an aircraft). '
+                'Otherwise a real photograph of a concrete place or thing (an airport, a data center, a headquarters building, an aircraft). The brand must be named in THAT line; never a famous landmark that only stands for a country or city (the Capitol for the US, Big Ben for the UK) unless the line is about that very building. '
                 'NEVER an abstract idea (calendar, error message, report, question mark, comment, statement, analysis, complaints, clock), never a person, flag, map, chart or text, and never a newspaper or news website. '
                 'If no concrete, photographable thing fits the line, give "" (an empty search is better than a wrong photo). Different on every line.\n'
                 'JSON: {"lines":[{"n":1,"q":"..."}]}')
@@ -67,7 +67,14 @@ def plan(script, topic_title):
         got = {}
         for x in (out or {}).get('lines') or []:
             try:
-                got[int(x['n']) - 1] = clean_q(x.get('q'))
+                n_ = int(x['n']) - 1
+                q_ = clean_q(x.get('q'))
+                if q_ and is_logo_q(q_):          # a brand's logo only when the line itself names that brand
+                    flat = re.sub(r'[^a-z0-9]+', '', script['lines'][n_]['text'].lower())
+                    toks = [t for t in re.findall(r'[a-z0-9]+', re.sub(r'\blogo$', '', q_)) if len(t) > 1]
+                    if not toks or not all(t in flat for t in toks):
+                        q_ = ''
+                got[n_] = q_
             except Exception:
                 continue
         n = 0
