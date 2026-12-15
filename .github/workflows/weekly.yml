@@ -1,0 +1,90 @@
+name: Weekly growth tasks
+
+# Free replacement for scheduled tasks: every Sunday 18:00 IST it (1) scans competitors and trends, (2) builds and posts the "Best of the week" long video,
+# (3) refreshes the growth reports and the live dashboard. Failures never touch the daily shorts.
+on:
+  schedule:
+    - cron: '30 12 * * 0'
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: 'Build the long video but post nothing'
+        type: boolean
+        default: false
+      force:
+        description: 'Build even if one was posted in the last 5 days'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+  pages: write
+
+concurrency:
+  group: weekly-growth
+  cancel-in-progress: false
+
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ZAPIER_HOOK_URL: ${{ secrets.ZAPIER_HOOK_URL }}
+      YT_PLAYLIST_ID: ${{ secrets.YT_PLAYLIST_ID }}
+      GCP_CLIENT_ID: ${{ secrets.GCP_CLIENT_ID }}
+      GCP_CLIENT_SECRET: ${{ secrets.GCP_CLIENT_SECRET }}
+      YT_COMMENT_TOKEN: ${{ secrets.YT_COMMENT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Tools
+        run: |
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install requests
+
+      - name: Competitor and trend scan
+        continue-on-error: true
+        working-directory: pipeline
+        run: python competitors.py
+
+      - name: Best of the week (long video)
+        continue-on-error: true
+        working-directory: pipeline
+        run: python bestof.py ${{ inputs.dry && '--dry' || '' }} ${{ inputs.force && '--force' || '' }}
+
+      - name: Growth reports
+        continue-on-error: true
+        working-directory: pipeline
+        run: python report.py
+
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git add state
+          git diff --cached --quiet || git commit -m "Weekly growth tasks: $(date -u +%F)"
+          git pull --rebase origin ${{ github.ref_name }} || true
+          git push origin HEAD:${{ github.ref_name }} || true
+
+      - name: Refresh the live dashboard (GitHub Pages)
+        if: always()
+        continue-on-error: true
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+
+      - name: Keep the long video for 7 days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bestof
+          path: |
+            work/bestof/bestof.mp4
+            work/bestof/cover.jpg
+          retention-days: 7
+          if-no-files-found: ignore

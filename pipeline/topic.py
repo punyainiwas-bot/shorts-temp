@@ -279,6 +279,13 @@ def learned():
         h = (h + ' ' + pl['hint']).strip() if pl and pl.get('hint') else h
     except Exception:
         pass
+    try:    # what other channels' Shorts got most views in our niches this month (state/competitors.json, weekly scan): a hint, never a script to copy
+        from common import STATE as _S, jload as _j
+        tops = [v['title'] for v in ((_j(_S / 'competitors.json', {}) or {}).get('top') or [])[:8]]
+        if tops:
+            h = (h + ' ' if h else '') + 'Most-viewed Shorts on other channels this month (a hint about what interests people, never copy a title): ' + ' | '.join(tops) + '.'
+    except Exception:
+        pass
     return f'What our audience watched lately (only a hint about taste; public importance still comes first): {h}\n\n' if h else ''
 
 
