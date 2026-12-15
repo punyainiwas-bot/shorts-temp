@@ -1,5 +1,5 @@
 {
- "when": "2026-12-14 08:15 UTC",
+ "when": "2026-12-15 00:57 UTC",
  "replied_last_run": 0,
  "skipped_last_run": 0,
  "done": {
@@ -33,6 +33,10 @@
   },
   "seed:vGkGuLHxNgg": {
    "already": true
+  },
+  "seed:aGmHDin3U2c": {
+   "question": "How did the Meta outage affect your day? #techissues",
+   "when": "2026-12-15"
   }
  },
  "recent": []
