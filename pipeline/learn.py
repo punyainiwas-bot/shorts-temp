@@ -5,7 +5,7 @@
   4. picks today's plan: mostly what works, always some testing, and fixes sound problems the audience complains about
   5. writes state/learning.json (the plan + the data), state/audience.json (what viewers say), state/learning_log.md (plain-English diary)
 
-Guard rails: only our 3 genres, never touches the fact/no-advice/neutrality rules, audio stays inside fixed safe limits, every failure is non-fatal.
+Guard rails: only our 4 genres, never touches the fact/no-advice/neutrality rules, audio stays inside fixed safe limits, every failure is non-fatal.
 
   python learn.py            full daily run
   python learn.py --plan    only (re)build today's plan from saved data (offline)
@@ -33,7 +33,7 @@ CTAS = {
     'series': 'That was one case from Money Trail. Follow for the next case.',
 }
 DIMS = {   # dimension -> options (audio options stay inside these safe limits no matter what)
-    'genre': ['personal_finance', 'business_economics', 'tech_ai'],
+    'genre': ['personal_finance', 'business_economics', 'tech_ai', 'science'],
     'hook_style': list(HOOKS), 'comment_style': list(COMMENTS), 'cta_style': list(CTAS),
     'speed': [1.0, 1.05, 1.1], 'music_db': [-32, -28, -24],
 }
@@ -45,9 +45,12 @@ TECH = re.compile(r"\b(ai|artificial intelligence|chatgpt|openai|gemini|anthropi
 FIN = re.compile(r"\b(invest\w*|mutual funds?|sips?|etfs?|stocks?|shares?|retire\w*|pensions?|savings?|credit (?:cards?|scores?)|loans?|mortgages?|insurance|tax\w*|salary|salaries|budget\w*|debts?|emis?|fixed deposits?|gold|silver|bitcoin|crypto\w*|nps|epf|ppf|ipo|dividends?|wealth|portfolio|rent)\b", re.I)
 
 
+SCI = re.compile(r"\b(space|nasa|planets?|asteroids?|meteors?|comets?|galax\w+|telescopes?|black holes?|moon|mars|solar system|eclipse|physics|quantum|particles?|dna|genes?|genetic\w*|species|fossils?|dinosaurs?|ocean\w*|climate|el ni[nñ]o|volcano\w*|earthquakes?|brain|cancer|vaccines?|scientists?|astronom\w+|mathemat\w+|riemann|universe|cosmic|atoms?)\b", re.I)
+
+
 def genre_of(text):
     t = str(text or '')
-    return 'tech_ai' if TECH.search(t) else 'personal_finance' if FIN.search(t) else 'business_economics'
+    return 'tech_ai' if TECH.search(t) else 'personal_finance' if FIN.search(t) else 'science' if SCI.search(t) else 'business_economics'
 
 
 def norm(t):

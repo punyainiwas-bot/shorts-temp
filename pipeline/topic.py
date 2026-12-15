@@ -21,14 +21,20 @@ FEEDS = [('BBC', 'https://feeds.bbci.co.uk/news/business/rss.xml'), ('BBC', 'htt
          ('Economic Times', 'https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms'), ('Economic Times', 'https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms'),
          ('Mint', 'https://www.livemint.com/rss/money'), ('Mint', 'https://www.livemint.com/rss/economy'), ('Mint', 'https://www.livemint.com/rss/technology'),
          ('Mint', 'https://www.livemint.com/rss/markets'), ('The Hindu', 'https://www.thehindu.com/business/Economy/feeder/default.rss'),
-         ('The Hindu', 'https://www.thehindu.com/sci-tech/technology/feeder/default.rss')]
+         ('The Hindu', 'https://www.thehindu.com/sci-tech/technology/feeder/default.rss'),
+         # science and discovery (user gave a free hand 2026-12-15; our own science shorts out-viewed news reactions 10 to 80 times)
+         ('BBC', 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml'), ('NPR', 'https://feeds.npr.org/1007/rss.xml'),
+         ('The Guardian', 'https://www.theguardian.com/science/rss'), ('The Guardian', 'https://www.theguardian.com/science/space/rss'),
+         ('NASA', 'https://www.nasa.gov/feed/'), ('ScienceDaily', 'https://www.sciencedaily.com/rss/top/science.xml'),
+         ('Ars Technica', 'https://feeds.arstechnica.com/arstechnica/science')]
 # Genres (user decision 2026-12-12): personal finance and investing; business and global economics; technology and AI. Nothing else.
 # Feeds above are all inside those genres, so feed stories pass; Google Trends and search results must match NICHE.
 NICHE = re.compile(r"\b(savings?|invest\w*|mutual funds?|sip|etfs?|stocks?|shares?|retire\w*|pensions?|credit cards?|loans?|mortgages?|insurance|tax\w*|income|salary|salaries|budget\w*|debts?|emi|fixed deposits?|gold|silver|bitcoin|crypto\w*|nps|epf|ppf|demat|ipo|dividends?|wealth|"
                    r"econom\w+|inflation|recession|gdp|tariffs?|trade|exports?|imports?|supply chain|central banks?|federal reserve|fed|rbi|ecb|imf|world bank|interest rates?|currency|dollar|rupee|euro|yuan|oil|opec|markets?|compan\w+|ceo|mergers?|acquisitions?|earnings|profits?|revenue|startups?|billion|trillion|banks?|banking|layoffs?|jobs?|unemployment|prices?|"
                    r"ai|artificial intelligence|chatgpt|openai|gpt-?\d*|gemini|anthropic|llms?|chatbots?|copilot|deepseek|nvidia|chips?|semiconductors?|robot\w*|software|apps?|cyber\w*|data|cloud|apple|google|microsoft|amazon|meta|tesla|smartphones?|tech|technology)\b", re.I)
 NICHE_QUERIES = ['personal finance savings investing', 'mutual funds SIP India investors', 'stock market investors explained', 'global economy inflation interest rates',
-                 'central bank rate decision', 'company layoffs earnings billion', 'new AI tool launch', 'AI chips tech giants']
+                 'central bank rate decision', 'company layoffs earnings billion', 'new AI tool launch', 'AI chips tech giants',
+                 'NASA space discovery', 'scientists discover new', 'climate weather record']
 TRUSTED_FEED = re.compile(r'.', re.I)
 MAX_AGE_H = 40
 NEWS_SECTIONS = ['BUSINESS', 'TECHNOLOGY']
@@ -108,14 +114,17 @@ def fetch_feeds(per_feed=4):
                     age = 0
                 if age > MAX_AGE_H:
                     continue
-                out.append({'title': title, 'traffic': 0, 'geo': 'feed', 'section': name, 'trusted': bool(TRUSTED_FEED.search(url + ' ' + name)), 'news': [{'title': title, 'url': link, 'source': name}]})
+                out.append({'title': title, 'traffic': 0, 'geo': 'feed', 'section': name, 'trusted': bool(TRUSTED_FEED.search(url + ' ' + name)), 'feed': url, 'news': [{'title': title, 'url': link, 'source': name}]})
                 n += 1
                 if n >= per_feed:
                     break
         except Exception as e:
             log(f'feed {name} failed: {type(e).__name__}: {str(e)[:80]}')
     log(f'{len(out)} fresh stories from {len(FEEDS)} publisher feeds')
-    return out
+    by = {}
+    for c in out:    # round robin across feeds, so the first 24 candidates come from many feeds (science included), not from the first few
+        by.setdefault(c['feed'], []).append(c)
+    return interleave(list(by.values()))
 
 
 def interleave(lists):
@@ -278,8 +287,8 @@ def rank_with_llm(cands):
         return list(range(len(cands)))
     lines = '\n'.join(f'{i}: {headline(c)}' + (f'  [trending, {c["traffic"]}+ searches]' if c['traffic'] else '') for i, c in enumerate(cands))
     try:
-        r = llm.chat('You are the chief editor of a money-and-technology explainer channel. Our only genres: personal finance and investing; business and global economics; technology and artificial intelligence. You pick stories that work as a money trail: one big surprising number, a path it followed, and an open question the articles can answer.',
-                     'Pick the 5 best stories from this list. Every pick must fit one of our three genres. Best = it has a big number or a surprising contradiction, it changes money, prices, jobs or technology for ordinary people, '
+        r = llm.chat('You are the chief editor of a money, technology and science explainer channel. Our genres: personal finance and investing; business and global economics; technology and artificial intelligence; science and the world around us (space, the body, Earth, discoveries). You pick stories that work as a money trail: one big surprising number, a path it followed, and an open question the articles can answer.',
+                     'Pick the 5 best stories from this list. Every pick must fit one of our four genres. Best = it has a big number or a surprising contradiction, it changes money, prices, jobs or technology for ordinary people or makes people say wow about the world, '
                      'and the articles hold enough verified facts to explain it in 40 seconds. World stories first, with an India angle as a bonus. Skip sports, celebrity gossip, party politics, wars, crime and tragedies.\n'
                      f'{lines}\n\n{learned()}Return JSON: {{"picks": [numbers, best first]}}', temperature=0.1, num_predict=80)
         order = [int(i) for i in r.get('picks', []) if str(i).isdigit() and 0 <= int(i) < len(cands)]

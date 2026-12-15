@@ -1,0 +1,7 @@
+# Growth log: road to 100,000 subscribers by 2027-12-31
+
+Target = 10 subscribers on 2026-12-15 growing about 2.1 times a month. Numbers come from the YouTube API each run.
+
+| Date | Subscribers | Target | Gap | Views | Videos |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-15 | 10 | 10 | 0 | 6,155 | 22 |
