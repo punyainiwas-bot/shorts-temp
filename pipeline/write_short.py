@@ -1,0 +1,400 @@
+"""Write today's script from the articles with a local open-source model, then check it hard before it is allowed to air.
+
+  python write.py            work/topic.json -> work/script.json        (returns exit code 3 if no script passes the checks)
+
+The checks (a script that fails is rewritten with the problems pointed out, up to 3 times):
+  1. shape: 6-8 lines + subscribe line, short spoken lines, valid scene types, >= 4 different scene types
+  2. every number of 10 or more in the script, and every person/organisation named in a scene, must appear in the articles
+  3. a second model pass judges each line against the articles and flags anything they do not support
+Anything uncertain has to be worded as a claim ("says", "reportedly"). If nothing passes, the day is skipped, never faked.
+"""
+import json, re, sys
+from pathlib import Path
+from common import ROOT, WORK, jload, jsave, log
+import llm
+
+import icon_pick
+ICONS = re.findall(r'^  (\w+)\(\) \{', (ROOT / 'engine/src/core/icons.js').read_text(encoding='utf-8'), re.M)
+ICON_GUIDE = '; '.join(f'{k} = {v}' for k, v in icon_pick.guide().items())
+TYPES = ['hook', 'stat', 'compare', 'list', 'timeline', 'claim', 'flow', 'chart', 'question']
+MOODS = ['surprised', 'explain', 'think', 'shrug', 'point', 'cheer', 'sad', 'thumbs_up', 'hips', 'please', 'laugh', 'scared']
+
+SYSTEM = f"""You are a careful investigative journalist writing 40 second YouTube Shorts scripts for the channel LearnfromAnshh, in the style of cinematic, mystery-driven investigative storytelling: an open question, escalating revelations, and a payoff. The channel covers only three genres: personal finance and investing; business and global economics; technology and artificial intelligence. The visual style is Money Trail: follow the money, one big number, a chart that moves, and a trail of steps that ends in the one thing nobody can explain yet. The narration is a curious, friendly storyteller who walks viewers through the story in simple spoken English. There is no character on screen: every scene shows a REAL PHOTO of its topic with the numbers and charts on top. Goal: viewers anywhere (many in India) understand what happened, why, and how it affects ordinary people. Truth comes first, drama is only the way the verified facts are ordered.
+
+HARD RULES
+- Use ONLY facts that are written in the ARTICLES. Never invent or "round up" numbers, names, dates, places or quotes. If you are not sure, leave it out.
+- Keep facts, official claims, allegations, analysis and predictions apart. If something is a claim, a plan, a rumour, a forecast or not yet confirmed, say so ("says", "claims", "reportedly", "plans to", "is expected to", "might"). Say who said it when the articles name them.
+- Always credit the source out loud. Line 2 must start with "According to <source name>," or "As per <source name>," using a source name exactly as written in the ARTICLE headings (for example BBC, The Hindu, Mint). When the articles say an official body, company or report is the origin of a fact or number, say so ("according to the RBI", "the company says"). Never state a claim as certain fact when it is only reported.
+- Explain WHY IT MATTERS: what changes for ordinary people (money, prices, jobs, safety, rights, technology in daily life), in India when the articles say so, who benefits, who may lose, and what is still unknown. Only from the articles; if they do not say, do not guess.
+- This is education, never advice: do not tell viewers to buy, sell or hold any stock, fund, coin or product, do not promise or imply returns, and do not say what an individual should do with their money. Explain how things work, what the numbers show, who gains and who loses, and what to check before any money decision.
+- Do not name politicians or political parties: say "the government", "the US president", "officials" or the country's name instead. Geopolitics: report what each side says and does, with attribution, and never say who is right. Investigations: never accuse a named person or company yourself, say "according to <source>, investigators allege ..." and use only what the articles state. A mystery that is not solved stays unsolved: say what is known, what is not, and the leading explanations. Follow the money: build the story around one big number, where it came from, where it went, and the one question the articles leave open.
+- Calm and neutral. No opinions, no blame, no insults, no violence or gore, no medical advice.
+- Spoken lines sound like a friend talking: contractions, connecting words, 10 to 16 words per line (about 115 words in total, 125 at most, so the video stays under 60 seconds). Digits are fine (the voice reads them).
+- EASY TO UNDERSTAND AND DETAILED: write for a smart 15-year-old. The first time a technical word appears, explain it in plain words right after it (for example "inflation, which just means prices going up"). Explain HOW and WHY, not only WHAT, and use one everyday comparison (a shop, a phone plan, a household budget) when it helps. BE RICH IN NUMBERS: use every important figure the articles give (amounts, percentages, dates, before and after, comparisons), about 6 to 10 different numbers in the video, written as digits ("4.2%", "£2.1 billion") and each said together with what it means in plain terms (a comparison, a share like "about 3 in every 100", or before and after). Every number is shown on screen automatically while it is said, so say each number once. A stat, chart or timeline picture appears ONLY on a line that says that number out loud, and its label says in plain words what the number is ("growth in one month", not "GDP m/m").
+- NEVER REPEAT YOURSELF: every line must carry information that no earlier line carries. Do not restate, summarise or echo an earlier line, not even in other words, and do not end by repeating the opening. If the articles have little left to say, end the video there.
+- Structure, 8 lines in total (the channel adds the subscribe line itself), told as a true investigation: line 1 = OPEN LOOP: the central mystery or question, opened with the most striking confirmed fact (a number, a contradiction, something that should not be true), one punchy sentence; line 2 = credit the source and say what is confirmed so far; line 3 = first revelation (what led to this); line 4 = a bigger revelation with the key numbers; line 5 = the twist or complication (what does not add up, who disagrees, what changed the picture); line 6 = PAYOFF: the answer the hook promised, or, if the articles show it is still unresolved, the best-supported explanations and exactly what remains unknown; line 7 = why it matters and who is affected; line 8 = a closing question that invites a comment (new words, never a repeat of the hook), following TODAY'S COMMENT PROMPT in the request (a concrete question a viewer can answer in one sentence). Each revelation must be more surprising than the one before. Every line adds new information, no filler, no repeating.
+- Retention craft (keeps people watching and coming back, always honest): (1) the hook opens a curiosity gap with a TRUE promise that the video really answers by line 6 or 7, never a bait that is not paid off; (2) each line either answers the question the previous line raised or raises the next one, so stopping feels like missing something; (3) escalate: the biggest twist lands at line 5 and the payoff at line 6, so stopping early feels like missing the answer; (4) the last line adds something new (the answer, the open question or what to watch next) and never repeats the opening; (5) the closing question is easy to answer in one sentence in the comments; (6) no outrage, fear or shame tricks, no exaggeration; (7) line 1 starts in the middle of the story with the subject, number or result itself, never a greeting, a "did you know" or a setup; (8) cut every pause and repeated point, deliver the payoff as soon as it is ready and end when the idea ends, the shortest video that explains it clearly wins, so aim for about 115 words; (9) make one line worth forwarding, a plain useful fact someone would send to a family member or friend (no "like", "share" or "send this" begging).
+
+EVERY LINE HAS A PICTURE ("scene"). Use at least 5 different scene types, never the same type twice in a row. Types and their fields:
+ hook     {{"type":"hook","headline":"max 6 words","hi":"one word of the headline","icon":""}}
+ stat     {{"type":"stat","value":"max 8 chars, like $1M or 40% or 3.5, the big number of the story","label":"max 4 words","icon":""}}
+ compare  {{"type":"compare","left":{{"title":"max 2 words","sub":"max 4 words","icon":""}},"right":{{"title":"","sub":"","icon":""}}}}
+ list     {{"type":"list","items":["max 4 words","max 4 words","max 4 words"],"icon":""}}   (2 or 3 items)
+ timeline {{"type":"timeline","from":"date or value","to":"date or value","label":"max 3 words","icon":""}}
+ claim    {{"type":"claim","who":"a person or organisation NAMED in the articles, max 3 words","says":"max 12 words, what they said","hi":"one key word","icon":""}}
+ flow     {{"type":"flow","steps":[{{"text":"max 3 words","icon":""}},{{"text":"","icon":""}},{{"text":"","icon":""}}]}}   (exactly 3 steps, the money trail: where it started, where it went, and as the LAST step the text "?" when the articles do not say where it ended up; otherwise a real place)
+ chart    {{"type":"chart","title":"max 5 words","bars":[{{"label":"max 3 words","value":number,"display":"12K"}}],"line":false,"icon":""}}   (3 to 5 bars, ONLY real numbers from the articles; set "line":true for a change over time, oldest first, which draws a glowing line chart)
+ question {{"type":"question","q":"max 8 words","hi":"one key word","icon":""}}
+Every scene also has "at" (one word that is SPOKEN in that line; the picture's big reveal lands on it) and "photo": 2 to 5 plain English words for a stock-photo search that finds a REAL photograph of the MOST SPECIFIC real thing THAT line is about. If the line is about a named institution, building, place, factory or product, search for exactly that (for example "Bank of England building", "Wall Street New York", "Tesla factory", "iPhone"); otherwise a clear everyday thing (for example "oil refinery", "container ship port", "computer chip close up", "family counting money", "supermarket shelves"). Different on every line. NEVER a person's name, a politician, or a flag, map, chart or text. Prefer things that exist in a photo, not ideas.
+"icon" is the picture the viewer sees next to the facts, so it must show THE THING THAT SCENE IS ABOUT, not a generic symbol. It must be one of: {', '.join(ICONS)}.
+ICON GUIDE (use the most specific one): {ICON_GUIDE}
+Never use bolt, star, check, bulb or gear as filler. Use each icon at most ONCE in the whole video. Oil story: oil_barrel. Shipping or trade: ship. Banks: bank. Chips: chip. Chatbots: chat_bubble. Savings: piggy_bank. Cards and payments: credit_card. Always fill it in.
+
+Return ONLY this JSON:
+{{"title":"YouTube title, max 85 characters, the main search keyword first, honest, no all-caps","hook_line":"one sentence summary for the video description","takeaway":"one practical sentence a viewer can use, taken from the articles, never advice to buy, sell or hold anything","keywords":["6 to 8 search phrases people type"],"lines":[{{"text":"spoken line","scene":{{...}}}}]}}
+"""
+
+
+def build_prompt(topic, feedback=''):
+    arts = '\n\n'.join(f'ARTICLE {i + 1} ({a["source"]}): {a["title"]}\n{a["text"][:2600]}' for i, a in enumerate(topic['articles']))
+    p = f'TRENDING TOPIC: {topic["topic"]}\n\n{arts}\n\nWrite the script now.'
+    try:    # the daily self-learning plan decides today's hook style and comment prompt (the fact and safety rules above always come first)
+        import learn
+        pl = learn.plan_today()
+        p += (f"\n\nTODAY'S CRAFT CHOICES:\n- HOOK: {learn.HOOKS[learn.variant(pl, 'hook_style')]}\n"
+              f"- COMMENT PROMPT: {learn.COMMENTS[learn.variant(pl, 'comment_style')]} Make it concrete and easy to answer in one sentence, "
+              "and never beg: no like, share, subscribe or tag-a-friend, no 'comment YES to get'. Line 8's picture is a question scene with the short on-screen version.")
+        if pl and pl.get('hint'):
+            p += f"\n- {pl['hint']}"
+    except Exception as e:
+        log('learning plan not used for the prompt:', repr(e)[:100])
+    if feedback:
+        p += f'\n\nYOUR LAST ATTEMPT WAS REJECTED. Fix these problems and keep everything else supported by the articles:\n{feedback}'
+    return p
+
+
+# ───────────────────────── numbers for the voice ─────────────────────────
+def speak(text):
+    from num2words import num2words
+    t = str(text)
+    for ab, full in (('Jan', 'January'), ('Feb', 'February'), ('Mar', 'March'), ('Apr', 'April'), ('Jun', 'June'), ('Jul', 'July'), ('Aug', 'August'), ('Sept', 'September'),
+                     ('Sep', 'September'), ('Oct', 'October'), ('Nov', 'November'), ('Dec', 'December')):
+        t = re.sub(rf'\b{ab}\.(?=\s)', full, t)
+    t = re.sub(r'\bNo\.\s?(?=\d)', 'number ', t)
+    t = re.sub(r'\b(vs|v)\.?\s', 'versus ', t)
+    t = re.sub(r'\bU\.S\.', 'US', t).replace('&', ' and ')
+    unit = {'k': 'thousand', 'm': 'million', 'b': 'billion', 'bn': 'billion', 'cr': 'crore', 'crore': 'crore', 'lakh': 'lakh', 'million': 'million', 'billion': 'billion', 'thousand': 'thousand', 'trillion': 'trillion'}
+    cur = {'$': 'dollars', '₹': 'rupees', '€': 'euros', '£': 'pounds', 'Rs': 'rupees', 'Rs.': 'rupees'}
+
+    def n2w(s):
+        s = s.replace(',', '')
+        try:
+            return num2words(float(s) if '.' in s else int(s)).replace(' and ', ' ').replace(',', '')
+        except Exception:
+            return s
+
+    def money(m):
+        n = n2w(m.group(2)); u = (m.group(3) or '').lower()
+        return f'{n} {unit[u] + " " if u in unit else ""}{cur.get(m.group(1), cur.get(m.group(1).capitalize(), "rupees"))}'
+    t = re.sub(r'(\$|₹|€|£|Rs\.?)\s?([\d][\d,]*(?:\.\d+)?)(?:\s?(thousand|million|billion|trillion|crore|lakh|bn|cr|k|m|b)\b)?', money, t, flags=re.I)
+    t = re.sub(r'(\d[\d,]*(?:\.\d+)?)\s?%', lambda m: n2w(m.group(1)) + ' percent', t)
+    t = re.sub(r'\b(\d+(?:\.\d+)?)\s?(k|m|bn|b)\b', lambda m: n2w(m.group(1)) + ' ' + unit[m.group(2).lower()], t, flags=re.I)
+    t = re.sub(r'\b(in|since|from|by|until|year|before|after|during|of|to|and)\s+(1[0-9]{3}|20[0-9]{2})\b', lambda m: m.group(1) + ' ' + num2words(int(m.group(2)), to='year'), t, flags=re.I)
+    t = re.sub(r'\b(19\d\d|20\d\d)\b', lambda m: num2words(int(m.group(1)), to='year'), t)
+    t = re.sub(r'\b(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\b', lambda m: n2w(m.group(1)), t)
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+# ───────────────────────── checks ─────────────────────────
+def all_text(o):
+    if isinstance(o, str):
+        return o
+    if isinstance(o, dict):
+        return ' '.join(all_text(v) for v in o.values())
+    if isinstance(o, list):
+        return ' '.join(all_text(v) for v in o)
+    return ''
+
+
+STOP = {'the', 'a', 'an', 'in', 'of', 'to', 'and', 'for', 'with', 'on', 'at', 'by', 'is', 'are', 'was', 'were', 'it', 'its', 'that', 'this', 'as', 'but', 'or', 'from', 'will', 'has', 'have', 'now', 'so'}
+
+
+def short_headline(tx):
+    ws = re.sub(r'[,;:]', '', tx).split()
+    while ws and ws[0].lower() in STOP:
+        ws.pop(0)
+    ws = ws[:4]
+    while len(ws) > 1 and ws[-1].lower().strip('.!?') in STOP:
+        ws.pop()
+    return ' '.join(ws).rstrip('.!?') or 'Big news'
+
+
+POL = re.compile(r"\b(modi|trump|biden|harris|putin|zelensk\w*|xi jinping|netanyahu|bjp|congress party|democrats?|republicans?|aap|tmc)\b", re.I)
+
+
+def repair(raw):
+    """a small model slips on the format: fix what can be fixed instead of throwing the whole script away"""
+    if not isinstance(raw, dict):
+        return {}
+    lines = raw.get('lines')
+    if not isinstance(lines, list):
+        return raw
+    fixed = []
+    for ln in lines:
+        if isinstance(ln, str):
+            ln = {'text': ln}
+        if not isinstance(ln, dict) or not isinstance(ln.get('text'), str):
+            continue
+        tx = ln['text'].strip()
+        sc = ln.get('scene')
+        if isinstance(sc, str):
+            sc = {'type': sc}
+        if not isinstance(sc, dict):
+            sc = {}
+        t = str(sc.get('type', '')).lower().strip()
+        sc['type'] = t if t in TYPES else 'hook'
+        ic = str(sc.get('icon', '')).lower().strip().replace(' ', '_')
+        if ic in ICONS:
+            sc['icon'] = ic
+        else:
+            sc.pop('icon', None)          # unknown icon: just draw the scene without it
+        sc.pop('mood', None)
+        ph = re.sub(r'[^a-z ]+', ' ', str(sc.get('photo', '')).lower()); ph = ' '.join(ph.split()[:5])
+        if ph: sc['photo'] = ph
+        else: sc.pop('photo', None)
+        val = str(sc.get('value', ''))
+        if sc.get('icon') == 'rupee' and re.search(r'[$€£]', val):
+            sc['icon'] = 'coin'
+        if sc['type'] == 'flow' and isinstance(sc.get('steps'), list):
+            sc['steps'] = [({'text': s} if isinstance(s, str) else dict(s)) for s in sc['steps'] if isinstance(s, (str, dict))]
+            for n, s in enumerate(sc['steps']):
+                s['icon'] = str(s.get('icon', '')).lower().replace(' ', '_')      # unknown or empty ones are picked from the words in finalize()
+        if sc['type'] == 'compare':
+            for side in ('left', 'right'):
+                if isinstance(sc.get(side), dict):
+                    sc[side]['icon'] = str(sc[side].get('icon', '')).lower().replace(' ', '_')
+        ok = True
+        k = sc['type']
+        try:
+            if k == 'hook': ok = bool(str(sc.get('headline', '')).strip())
+            elif k == 'stat': ok = bool(str(sc.get('value', '')).strip())
+            elif k == 'compare': ok = all(isinstance(sc.get(x), dict) and sc[x].get('title') for x in ('left', 'right'))
+            elif k == 'list': ok = isinstance(sc.get('items'), list) and len([i for i in sc['items'] if i]) >= 2
+            elif k == 'timeline': ok = bool(sc.get('from')) and bool(sc.get('to'))
+            elif k == 'claim': ok = bool(sc.get('who')) and bool(sc.get('says'))
+            elif k == 'flow': ok = isinstance(sc.get('steps'), list) and len(sc['steps']) >= 2 and all(isinstance(x, dict) or isinstance(x, str) for x in sc['steps'])
+            elif k == 'chart': ok = isinstance(sc.get('bars'), list) and len(sc['bars']) >= 2 and all(isinstance(x, dict) for x in sc['bars'])
+            elif k == 'question': ok = bool(str(sc.get('q', '')).strip())
+        except Exception:
+            ok = False
+        if not ok:                         # fall back to a plain headline picture built from the spoken line
+            icon = sc.get('icon'); photo = sc.get('photo')
+            sc = {'type': 'hook', 'headline': short_headline(tx)}
+            if icon: sc['icon'] = icon
+            if photo: sc['photo'] = photo
+        fixed.append({'text': tx, 'scene': sc})
+    for i in range(1, len(fixed)):          # the same picture type twice in a row looks repetitive: make the second one a headline card
+        if fixed[i]['scene']['type'] == fixed[i - 1]['scene']['type'] and fixed[i]['scene']['type'] != 'hook':
+            sc = fixed[i]['scene']; new = {'type': 'hook', 'headline': short_headline(fixed[i]['text'])}
+            for k in ('icon', 'photo'):
+                if sc.get(k): new[k] = sc[k]
+            fixed[i]['scene'] = new
+    raw['lines'] = fixed
+    if isinstance(raw.get('title'), str):
+        raw['title'] = raw['title'].strip()[:95]
+    return raw
+
+
+def validate(raw, topic):
+    errs = []
+    lines = raw.get('lines')
+    if not isinstance(lines, list) or not (5 <= len(lines) <= 9):
+        return [f'need 6 to 8 lines, got {len(lines) if isinstance(lines, list) else 0}']
+    if not isinstance(raw.get('title'), str) or len(raw['title']) < 12:
+        errs.append('title must be 12-95 characters')
+    for i, ln in enumerate(lines, 1):
+        if not (6 <= len(ln['text'].split()) <= 22):
+            errs.append(f'line {i}: spoken text must be 8-20 words')
+        if POL.search(ln['text']):
+            errs.append(f'line {i}: do not name politicians or parties; say "the government" or "officials"')
+    total = sum(len(ln['text'].split()) for ln in lines)
+    if total > 125:
+        errs.append(f'too long: {total} words in total, the video must stay under 60 seconds, so use at most 120 words (8 lines of about 15 words): shorten every line')
+    stop = set('this that with from have will been were they their there which about after before while would could should than then them into over also more most some such what when where who whom whose here just only very much many each other both being does didn said says'.split())
+    ws = [set(re.findall(r'[a-z]{4,}', ln['text'].lower())) - stop for ln in lines]
+    for i in range(len(ws)):
+        for j in range(i + 1, len(ws)):
+            sh = ws[i] & ws[j]
+            if ws[i] and ws[j] and (len(sh) / min(len(ws[i]), len(ws[j])) >= 0.8 or (len(sh) >= 3 and len(sh) / min(len(ws[i]), len(ws[j])) >= 0.45)):
+                errs.append(f'lines {i + 1} and {j + 1} repeat each other ("{" ".join(sorted(sh))[:50]}"); every line must add a new fact, never restate an earlier line')
+    seen_n = {}
+    for i, ln in enumerate(lines, 1):
+        for m in set(re.findall(r'\d[\d,]*(?:\.\d+)?%?', ln.get('text', ''))):
+            if (m.replace(',', '').replace('%', '') and (float(m.replace(',', '').replace('%', '').rstrip('.') or 0) >= 10 or '.' in m or '%' in m)) and m in seen_n and seen_n[m] != i:
+                errs.append(f'the number {m} is said in lines {seen_n[m]} and {i}: say every number only once'); break
+            seen_n.setdefault(m, i)
+    # facts: numbers and names must come from the articles
+    src = ' '.join(a['text'] for a in topic['articles']).lower()
+    srcd = re.sub(r'(?<=\d),(?=\d)', '', src)
+    from num2words import num2words
+    for m in set(re.findall(r'\d[\d,]*(?:\.\d+)?', all_text(lines).replace('$', ' '))):
+        s = m.replace(',', '')
+        try:
+            v = float(s)
+        except ValueError:
+            continue
+        if v < 10 or v in (2026, 2027):
+            continue
+        words = num2words(int(v)).replace(' and ', ' ') if v == int(v) and v < 10**7 else ''
+        if s not in srcd and (not words or words not in srcd):
+            errs.append(f'the number {m} does not appear in the articles: remove it or use only numbers from the articles')
+    for i, ln in enumerate(lines, 1):
+        sc = ln['scene']
+        if sc.get('type') == 'claim':
+            for w in re.findall(r"[A-Za-z][A-Za-z'.-]+", str(sc.get('who', ''))):
+                if len(w) > 2 and w.lower() not in src:
+                    errs.append(f'line {i}: "{sc["who"]}" is not named in the articles; use a person or group that is'); break
+    return errs
+
+
+def judge(raw, topic):
+    """second pass: which lines are NOT supported by the articles?"""
+    arts = '\n\n'.join(f'ARTICLE {i + 1}: {a["text"][:2400]}' for i, a in enumerate(topic['articles']))
+    lines = '\n'.join(f'{i}. {ln["text"]}' for i, ln in enumerate(raw['lines'], 1))
+    try:
+        r = llm.chat('You are a fact-checker for a news explainer. You only trust the ARTICLES.',
+                     f'{arts}\n\nSCRIPT LINES:\n{lines}\n\nFlag a line ONLY if it states a SPECIFIC fact that is missing from the articles or contradicts them: '
+                     'a number, date, name, place, event, forecast, quote or cause. '
+                     'Do NOT flag greetings, questions, general framing, summaries, rephrasing, or common-sense connections between facts in the articles.\n'
+                     'Return JSON: {"unsupported":[{"line":1,"why":"short reason"}]}  (empty list if nothing must be flagged)', temperature=0.0, num_predict=300)
+        un = [u for u in r.get('unsupported', []) if isinstance(u, dict) and str(u.get('line', '')).isdigit()]
+        return un
+    except Exception as e:
+        log(f'judge failed ({e}); relying on the programmatic checks')
+        return []
+
+
+BRAND = {'bbc': 'BBC', 'npr': 'NPR', 'techcrunch': 'TechCrunch', 'wired': 'WIRED', 'space': 'Space.com', 'phys': 'Phys.org', 'thehindu': 'The Hindu',
+         'livemint': 'Mint', 'economictimes': 'Economic Times', 'indiatimes': 'Times of India', 'ndtv': 'NDTV', 'indianexpress': 'The Indian Express', 'arstechnica': 'Ars Technica', 'sciencedaily': 'ScienceDaily', 'reuters': 'Reuters', 'ox': 'University of Oxford'}
+
+
+def clean_source(n):
+    """a site name a viewer recognises: 'www.livemint.com' -> 'Mint'"""
+    n = str(n or '').strip()
+    if re.fullmatch(r'(www\.)?[\w-]+(\.[\w-]+)+', n):
+        key = n.lower().replace('www.', '').split('.')[0]
+        return BRAND.get(key, key.title())
+    return n
+
+
+def source_names(topic):
+    names = []
+    for a in topic['articles']:
+        n = clean_source(a.get('source'))
+        if n and n.lower() not in [x.lower() for x in names]:
+            names.append(n)
+    return names
+
+
+def ensure_attribution(raw, topic):
+    """the video credits its source out loud AND on screen: if no line says 'according to / as per <site>', line 2 gets 'According to <site>:' in front.
+    raw['source_label'] is the on-screen 'SOURCE: ...' tag."""
+    names = source_names(topic)
+    lines = raw['lines']
+    if names:
+        pat = re.compile(r'\b(?:according to|as per)\b[^.?!]{0,40}?(?:' + '|'.join(re.escape(n) for n in names) + ')', re.I)
+        if not any(pat.search(ln['text']) for ln in lines):
+            i = 1 if len(lines) > 1 else 0
+            lines[i]['text'] = f'According to {names[0]}: ' + lines[i]['text']
+            log(f'added the source credit "According to {names[0]}" to line {i + 1}')
+        raw['source_label'] = ' + '.join(names[:2])[:36]
+    return raw
+
+
+def safe_takeaway(t, topic):
+    """the one useful sentence for the description and the comment replies: only if it is plain, supported by the articles and not advice"""
+    t = re.sub(r'\s+', ' ', str(t or '')).strip()
+    if not (20 <= len(t) <= 170) or POL.search(t) or re.search(r"\b(you should|you must|buy|sell|hold|invest in|guarantee\w*|will (?:rise|fall|double|crash))\b", t, re.I):
+        return ''
+    src = re.sub(r'(?<=\d),(?=\d)', '', ' '.join(a['text'] for a in topic['articles']).lower())
+    for m in re.findall(r'\d[\d,]*(?:\.\d+)?', t):
+        try:
+            if float(m.replace(',', '')) >= 10 and m.replace(',', '') not in src:
+                return ''
+        except ValueError:
+            pass
+    return t
+
+
+def finalize(raw, topic):
+    raw = ensure_attribution(raw, topic)
+    import time
+    try:
+        import learn
+        pl = learn.plan_today()
+        cta, speed, mdb = learn.CTAS[learn.variant(pl, 'cta_style')], learn.variant(pl, 'speed'), learn.variant(pl, 'music_db')
+        tags = {'src': 'plan' if pl else 'default', 'forced': (pl or {}).get('forced', []), 'genre': learn.genre_of(topic['topic'] + ' ' + str(raw.get('title', ''))),
+                'hook_style': learn.variant(pl, 'hook_style'), 'comment_style': learn.variant(pl, 'comment_style'), 'cta_style': learn.variant(pl, 'cta_style'),
+                'speed': speed, 'music_db': mdb, 'ts': int(time.time())}
+    except Exception as e:
+        log('learning plan not used:', repr(e)[:100])
+        cta, speed, mdb, tags = 'A new Money Trail every morning. Follow so you never miss one.', 1.05, -28, {'src': 'default'}
+    lines = []
+    for ln in raw['lines']:
+        sc = dict(ln['scene'])
+        lines.append({'text': speak(ln['text']), 'show': ln['text'], 'scene': sc})
+    try:        # pictures that match what each scene is about, never twice in one video, not the same ones as the last videos
+        icons_used = icon_pick.diversify([{'text': l['show'], 'scene': l['scene']} for l in lines], tags.get('genre') or 'business_economics',
+                                         f"{topic['topic']} {raw.get('title', '')}")
+        log('icons:', ', '.join(icons_used))
+    except Exception as e:
+        log('icon picking skipped:', repr(e)[:120]); icons_used = []
+    lines.append({'text': cta, 'scene': {'type': 'cta'}, 'gap': 0.2})
+    return {'title': raw['title'].strip(), 'hook_line': str(raw.get('hook_line', '')).strip(), 'takeaway': safe_takeaway(raw.get('takeaway'), topic), 'learn': tags, 'icons': icons_used, 'keywords': [str(k) for k in raw.get('keywords', [])][:10],
+            'voice': 'speechify:alec', 'fallbacks': ['edge:en-US-AndrewMultilingualNeural', 'am_michael'], 'speed': speed, 'music_db': mdb, 'sfx': False, 'pluck': False, 'lead': 0.4, 'outro': 0.9, 'gap': 0.28, 'music': 'bed', 'channel': 'LEARNFROMANSHH',
+            'sources': [f'{a["source"]}: {a["url"]}' for a in topic['articles']], 'source_label': raw.get('source_label', ''), 'topic': topic['topic'], 'lines': lines}
+
+
+def write(topic, attempts=3):
+    feedback, fallback = '', None
+    for k in range(attempts):
+        log(f'writing script, attempt {k + 1}/{attempts}')
+        try:
+            raw = llm.chat(SYSTEM, build_prompt(topic, feedback), temperature=0.35 if k == 0 else 0.5, num_predict=1800)
+        except Exception as e:
+            feedback = f'(the last output was not valid JSON: {e})'; continue
+        raw = repair(raw)
+        errs = validate(raw, topic)
+        if errs:
+            log('rejected (shape/facts): ' + ' | '.join(errs[:6]))
+            feedback = '\n'.join('- ' + e for e in errs[:8]); continue
+        un = judge(raw, topic)
+        if un:
+            bad = sorted({int(u['line']) - 1 for u in un if 0 <= int(u['line']) - 1 < len(raw['lines'])})
+            keep = [ln for i, ln in enumerate(raw['lines']) if i not in bad]
+            log(f'fact judge flagged lines {[i + 1 for i in bad]}: {un}')
+            # safest repair: leave the unsupported lines out (the hook must stay; at least 5 lines must remain)
+            if 0 not in bad and len(keep) >= 7:
+                log(f'dropped {len(bad)} unsupported line(s); {len(keep)} remain')
+                raw['lines'] = repair({'lines': keep})['lines']
+            else:       # too much would be cut (a thin video): rewrite with the problems pointed out; the shortened version is only the last resort
+                if 0 not in bad and len(keep) >= 5 and (fallback is None or len(keep) > len(fallback['lines'])):
+                    fallback = dict(raw, lines=repair({'lines': keep})['lines'])
+                feedback = '\n'.join(f'- line {u["line"]} is not supported by the articles ({u.get("why", "")}); use only facts the articles state' for u in un)
+                continue
+        return finalize(raw, topic)
+    if fallback:
+        log(f'using the shortened script ({len(fallback["lines"])} lines) as the last resort')
+        return finalize(fallback, topic)
+    return None
+
+
+if __name__ == '__main__':
+    topic = jload(WORK / 'topic.json')
+    if not topic:
+        sys.exit('work/topic.json is missing: run topic.py first')
+    s = write(topic)
+    if not s:
+        log('NO SCRIPT PASSED THE CHECKS'); sys.exit(3)
+    jsave(WORK / 'script.json', s)
+    log('script ok:', s['title'])

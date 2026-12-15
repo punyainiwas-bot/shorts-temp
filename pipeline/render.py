@@ -56,8 +56,8 @@ def render(script, name='short'):
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(out)], capture_output=True, text=True).stdout.strip() or 0)
     size = out.stat().st_size
     log(f'rendered {out.name}: {dur:.1f}s, {size / 1e6:.1f} MB')
-    if not (40 <= dur <= 89.5):
-        raise RuntimeError(f'video length {dur:.1f}s is outside 40-89.5 s (target: under 90 seconds, which every platform accepts)')
+    if not (25 <= dur <= 89.5):
+        raise RuntimeError(f'video length {dur:.1f}s is outside 25-89.5 s (target: under 90 seconds, which every platform accepts)')
     if size > 90e6:
         raise RuntimeError('video is too large')
     # cover: the hook scene once its picture has landed

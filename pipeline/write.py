@@ -432,7 +432,7 @@ def write_acts(topic, attempts=3):
         n = b - a + 1
         got, feedback = None, ''
         for k in range(attempts):
-            if _t.time() - t_start > 3000:
+            if _t.time() - t_start > 1800:
                 log('writing took too long'); return None
             so_far = '\n'.join(f'{i}. {ln["text"]}' for i, ln in enumerate(lines, 1))
             p = build_prompt(topic, feedback) + (f"\n\nTHE LINES ALREADY WRITTEN (continue straight after them; never repeat, restate or reuse the facts and numbers of these):\n{so_far}" if so_far else '')
@@ -491,8 +491,7 @@ def write_acts(topic, attempts=3):
 def write(topic, attempts=3):
     """what the daily job calls: the script written in three short parts (a small free model keeps the line count and the no-repeat rule much better on short tasks),
     and only if that fails one single attempt at the whole script"""
-    s = write_acts(topic, attempts=attempts)
-    return s or write_single(topic, attempts=1)
+    return write_acts(topic, attempts=attempts)
 
 
 def write_single(topic, attempts=3):

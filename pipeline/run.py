@@ -8,7 +8,7 @@ Exit code 0 = published (or dry-run ok), 2 = no topic, 3 = no script passed the 
 import argparse, json, shutil, sys, time, traceback
 from pathlib import Path
 from common import ROOT, STATE, WORK, history, jload, jsave, log
-import topic as topic_mod, write as write_mod, render as render_mod, meta as meta_mod, publish as pub_mod, llm
+import topic as topic_mod, write as write_mod, write_short, render as render_mod, meta as meta_mod, publish as pub_mod, llm
 
 
 def main():
@@ -30,14 +30,18 @@ def main():
                 if not topic:
                     rec.update(status='no topic', tried=tried); code = 2; break
                 tried.append(topic['topic']); jsave(WORK / 'topic.json', topic)
-                script = write_mod.write(topic)
-                if script:
+                for fmt, writer in (('90-second', write_mod.write), ('50-second safety-net', write_short.write)):      # the long story first; the proven short format if it fails, so a video always goes out
+                    script = writer(topic)
+                    if not script:
+                        log(f'the {fmt} script failed the checks for "{topic["topic"]}"'); continue
                     jsave(WORK / 'script.json', script)
                     try:
                         rendered = render_mod.render(script)
                         break
                     except Exception as e:
-                        rerr = str(e)[-1500:]; log(f'topic "{topic["topic"]}" could not be rendered ({rerr[-160:]}); trying another'); script = None; continue
+                        rerr = str(e)[-1500:]; log(f'the {fmt} video could not be rendered ({rerr[-160:]})'); script = None
+                if script and rendered:
+                    break
                 log(f'topic "{topic["topic"]}" gave no safe script; trying another')
             if code == 0 and not script:
                 if rerr:
