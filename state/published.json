@@ -114,5 +114,41 @@
   "youtube": "",
   "facebook": "",
   "instagram": ""
+ },
+ {
+  "date": "2026-12-15",
+  "topic": "Stock Market Today Highlights: Sensex, Nifty end flat as FMCG, IT, PSU Bank stocks weigh; Nifty closes at 25,931",
+  "title": "Sensex Ends Flat as FMCG, IT Stocks Drag",
+  "tags": {
+   "src": "plan",
+   "forced": [],
+   "genre": "personal_finance",
+   "hook_style": "question",
+   "comment_style": "prediction",
+   "cta_style": "daily_promise",
+   "speed": 1.0,
+   "music_db": -24,
+   "ts": 1797323594
+  },
+  "icons": [
+   "chart_down",
+   "briefcase",
+   "chart_up",
+   "rupee",
+   "dollar_bill",
+   "candles",
+   "building",
+   "car",
+   "shopping_bag",
+   "person",
+   "plane",
+   "bank",
+   "piggy_bank",
+   "wallet",
+   "calendar"
+  ],
+  "youtube": "",
+  "facebook": "",
+  "instagram": ""
  }
 ]

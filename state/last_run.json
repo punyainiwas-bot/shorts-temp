@@ -1,9 +1,23 @@
 {
- "date": "2026-12-15 04:03 UTC",
- "status": "no script passed the fact checks",
- "tried": [
-  "Oyo, Razorpay, Phonepe, and the things companies tell you before an IPO",
-  "BP agrees $3.6bn deal to exit North Sea after 60 years",
-  "US signs trade deals with Vietnam and India at G20"
- ]
+ "date": "2026-12-15 06:31 UTC",
+ "status": "published",
+ "topic": "Stock Market Today Highlights: Sensex, Nifty end flat as FMCG, IT, PSU Bank stocks weigh; Nifty closes at 25,931",
+ "title": "Sensex Ends Flat as FMCG, IT Stocks Drag",
+ "results": {
+  "youtube": {
+   "via": "zapier",
+   "note": "queued: it appears on the channel within a minute or two",
+   "url": ""
+  },
+  "facebook": {
+   "id": "6b2100e2e8a49a7f8b84ae7a",
+   "url": ""
+  },
+  "instagram": {
+   "id": "6b2100ede8a49a7f8b84affa",
+   "url": ""
+  }
+ },
+ "errors": {},
+ "duration": 83.9
 }
