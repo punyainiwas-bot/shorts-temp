@@ -59,3 +59,13 @@
 - speed: 1.0=1.00x (n=0), 1.05=1.00x (n=0), 1.1=1.00x (n=0)  -> today: **1.05** (testing)
 - music_db: -32=1.00x (n=0), -28=1.00x (n=0), -24=1.00x (n=0)  -> today: **-32** (testing)
 - Viewers (last 14 days): 3 comments, 1 praise, complaints {'visuals': 1}, requests none.
+
+## 2026-12-15  (real retention data)
+- Channel: 10 subscribers, 6133 views, 16 videos scored.
+- genre: personal_finance=1.00x (n=0), business_economics=0.95x (n=1), tech_ai=1.00x (n=0)  -> today: **personal_finance** (testing)
+- hook_style: number_shock=0.95x (n=1), contradiction=1.00x (n=0), stakes_to_you=1.00x (n=0), mystery_gap=1.00x (n=0), question=1.00x (n=0)  -> today: **question** (testing)
+- comment_style: prediction=1.00x (n=0)  -> today: **prediction** (testing)
+- cta_style: daily_promise=1.00x (n=0), next_teaser=1.00x (n=0), value=1.00x (n=0), series=0.67x (n=1)  -> today: **daily_promise** (testing)
+- speed: 1.0=1.00x (n=0), 1.05=1.00x (n=0), 1.1=1.00x (n=0)  -> today: **1.0** (testing)
+- music_db: -32=1.00x (n=0), -28=1.00x (n=0), -24=1.00x (n=0)  -> today: **-24** (testing)
+- Viewers (last 14 days): 3 comments, 1 praise, complaints {'visuals': 1}, requests none.
