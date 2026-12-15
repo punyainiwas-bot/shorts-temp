@@ -24,7 +24,7 @@ HOOKS = {
     'question': 'Line 1 is one direct, specific question that the video answers, built on a confirmed fact.',
 }
 COMMENTS = {      # the user chose this one style: a yes-or-no prediction about the story's next step
-    'prediction': "The very last story line is a yes-or-no PREDICTION question about the next step of THIS story: it names the story's own subject and one concrete outcome that is still open, and asks for yes or no plus one reason (for example 'Will Meta fix this outage within a day, yes or no, and why?' or 'Will the RBI cut rates this year, yes or no?'). It must be a real open question about the future, never about a fact the story already states.",
+    'prediction': "The very last story line is ONE yes-or-no PREDICTION question about the next step of THIS story, and it tells the viewer to answer in the comments: it names the story's own subject and one concrete outcome that is still open, then says 'Comment yes or no, and tell us why.' (for example 'Will Meta fix this outage within a day? Comment yes or no, and tell us why.' or 'Will the RBI cut rates this year? Comment yes or no, and tell us why.'). It must be a single question that a plain yes or no answers (never 'A or B', never 'winner or loser'), about the future, never about a fact the story already states.",
 }
 CTAS = {
     'daily_promise': 'A new Money Trail every morning. Follow so you never miss one.',

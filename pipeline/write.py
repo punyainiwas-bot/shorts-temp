@@ -214,12 +214,12 @@ def repair(raw):
 
 
 def _closer_errs(lines):
-    """the last line is the comment question: a yes-or-no prediction about the next step of THIS story (never a generic request)"""
+    """the last line is the comment question: ONE yes-or-no prediction about the next step of THIS story that asks the viewer to answer in the comments"""
     t = str(lines[-1].get('text', '')) if lines else ''
-    if re.search(r"from your own life|share one number|what do you think|share your thoughts|let us know|comments? below|your own answer", t, re.I):
+    if re.search(r"from your own life|share one number|what do you think|share your thoughts|let us know|your own answer", t, re.I):
         return ["the last line is a generic comment request: replace it with a yes-or-no prediction question about the next step of THIS story, naming its subject"]
-    if not (re.search(r'\?', t) and re.search(r'\byes\b', t, re.I) and re.search(r'\bno\b', t, re.I)):
-        return ["the last line must be a yes-or-no prediction question about the next step of this story, naming its subject, for example \"Will Meta fix this outage within a day, yes or no, and why?\""]
+    if not (re.search(r'\?', t) and re.search(r'\byes\b', t, re.I) and re.search(r'\bno\b', t, re.I) and re.search(r'\bcomments?\b', t, re.I)) or re.search(r'\b(winner|loser|or)\b.*\?', t.split('?')[0], re.I) and not re.search(r'\byes or no\b', t, re.I):
+        return ["the last line must be ONE yes-or-no prediction question about the next step of this story, naming its subject, that tells the viewer to answer in the comments, for example \"Will Meta fix this outage within a day? Comment yes or no, and tell us why.\""]
     return []
 
 
@@ -419,7 +419,7 @@ def salvage(raw, topic, errs, protect=0, need=12, partial=False):
 
 ACTS = [('FIRST PART', 1, 6, 'steps 1, 2 and 3 (PATTERN-BREAKING HOOK, CREATE CURIOSITY, FIRST REVELATION): lines 1-2 hook (line 2 credits the source), lines 3-4 curiosity, lines 5-6 first revelation, ending on the next question'),
         ('MIDDLE PART', 7, 12, 'steps 4 and 5 (ESCALATION, UNEXPECTED TWIST): lines 7-10 raise the stakes with evidence, numbers and consequences, lines 11-12 the unexpected twist'),
-        ('LAST PART', 13, 16, 'steps 6 and 7 (BIG PAYOFF, LOOP ENDING): lines 13-14 answer the question the hook promised, lines 15-16 why it matters and a closing thought that connects back to the opening in NEW words, the very last line being a yes-or-no PREDICTION question about the next step of this story that names its subject (for example "Will Meta fix this outage within a day, yes or no, and why?")')]
+        ('LAST PART', 13, 16, 'steps 6 and 7 (BIG PAYOFF, LOOP ENDING): lines 13-14 answer the question the hook promised, lines 15-16 why it matters and a closing thought that connects back to the opening in NEW words, the very last line being ONE yes-or-no PREDICTION question about the next step of this story that names its subject and tells the viewer to answer in the comments (for example "Will Meta fix this outage within a day? Comment yes or no, and tell us why.")')]
 
 
 def write_acts(topic, attempts=3):
