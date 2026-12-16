@@ -176,7 +176,8 @@ SMOKE_MANIM = textwrap.dedent('''
 
 def t_manim():
     tag = pip_from_github('3b1b/manim', 'manimgl')
-    rc, out = run(['manimgl', '--version'], check=False)
+    XV = ['xvfb-run', '-a', '-s', '-screen 0 1280x720x24'] if shutil.which('xvfb-run') else []
+    rc, out = run(XV + ['manimgl', '--version'], check=False, env={'LIBGL_ALWAYS_SOFTWARE': '1'})
     if rc:
         raise RuntimeError('manimgl --version failed: ' + out[-300:])
     ver = out.strip().splitlines()[-1]

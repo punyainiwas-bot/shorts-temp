@@ -1,0 +1,43 @@
+name: Hero clips (Blender via MCP + Manim)
+# Renders the 3D / graph loops once and commits them to engine/assets/hero. Run after the motion stack is installed.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: hero-clips
+  cancel-in-progress: false
+jobs:
+  hero:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: System libraries
+        timeout-minutes: 15
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo apt-get update -y -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends -o Acquire::Retries=3 ffmpeg xvfb libcairo2-dev libpango1.0-dev pkg-config libgl1-mesa-dri libglu1-mesa libegl1 libsndfile1 libgl1 libglib2.0-dev blender
+      - name: Install Manim + Blender MCP (from their GitHub repos)
+        timeout-minutes: 30
+        run: |
+          pip install pillow
+          MOTION_NO_STATE=1 python3 tools/motion-stack/install.py --only manim,blender-mcp
+      - name: Render the clips
+        timeout-minutes: 40
+        run: python3 tools/motion-stack/make_hero.py 2>&1 | tee hero.log
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add engine/assets/hero ci/hero_sheet.jpg state/hero_build.json || true
+          git diff --cached --quiet || git commit -m "Hero clips (Blender + Manim)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break || sleep 5; done
