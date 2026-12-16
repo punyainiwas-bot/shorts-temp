@@ -1,14 +1,26 @@
 {
- "date": "2026-12-15",
- "ts": 1797378127,
- "title": "Best of the week: Jensen Huang's Security Clearance Mystery and 4 more stories",
- "seconds": 228,
+ "date": "2026-12-16",
+ "ts": 1797396417,
+ "title": "Top stories explained: Jensen Huang's Security Clearance Mystery and 4 more",
+ "seconds": 305,
  "stories": [
   "Jensen Huang's Security Clearance Mystery",
-  "Met Office's 2027 Heat Forecast: Why Scientists Are Shocked",
-  "ChatGPT Saves Man from Stroke",
   "Microsoft Azure Outage Disrupts Cloud Services Worldwide",
-  "UK Economy Growth Slows in October"
+  "UK Economy Growth Slows in October",
+  "Meta Outage Affects WhatsApp, Facebook, Instagram, Threads",
+  "Sensex Ends Flat as FMCG, IT Stocks Drag"
  ],
- "status": "built (dry run)"
+ "used": [
+  "Jensen Huang's Security Clearance Mystery",
+  "Microsoft Azure Outage Disrupts Cloud Services Worldwide",
+  "UK Economy Growth Slows in October",
+  "Meta Outage Affects WhatsApp, Facebook, Instagram, Threads",
+  "Sensex Ends Flat as FMCG, IT Stocks Drag"
+ ],
+ "status": "posted",
+ "result": {
+  "via": "zapier",
+  "note": "queued: it appears on the channel within a minute or two",
+  "url": ""
+ }
 }
