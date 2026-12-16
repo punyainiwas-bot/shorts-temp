@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T21:05:14Z",
+ "updated": "2026-12-16T21:29:45Z",
  "all_ok": true,
  "installed": 7,
  "total": 7,
@@ -10,23 +10,23 @@
    "from_github": true,
    "detail": "onset detection ran",
    "ok": true,
-   "checked": "2026-12-16T20:59:47Z",
-   "secs": 52
+   "checked": "2026-12-16T21:24:20Z",
+   "secs": 59
   },
   "pixelfx": {
    "version": "0.3.1 (5294518)",
    "source": "https://github.com/patch-gg/pixelfx",
    "detail": "check passed, 266 effect files, engine subset synced",
    "ok": true,
-   "checked": "2026-12-16T21:03:43Z",
-   "secs": 236
+   "checked": "2026-12-16T21:28:15Z",
+   "secs": 235
   },
   "react-three-rapier": {
    "version": "2.2.0 (ae5c3fe)",
    "source": "https://github.com/pmndrs/react-three-rapier",
    "detail": "built ['react-three-rapier.cjs.dev.js', 'react-three-rapier.cjs.js', 'react-three-rapier.cjs.prod.js', 'react-three-rapier.esm.js']; Rapier3D engine synced (rapier.mjs)",
    "ok": true,
-   "checked": "2026-12-16T21:04:06Z",
+   "checked": "2026-12-16T21:28:39Z",
    "secs": 23
   },
   "lemo-opuscar": {
@@ -34,33 +34,33 @@
    "source": "https://github.com/lemomo-ai/lemo-opuscar",
    "detail": "100 film-style folders; core tier (node+python) installed. Claude Code plugin form needs the Claude Code CLI",
    "ok": true,
-   "checked": "2026-12-16T21:04:12Z",
-   "secs": 6
+   "checked": "2026-12-16T21:28:45Z",
+   "secs": 7
   },
   "video-shotcraft": {
    "version": "16e66b0",
    "source": "https://github.com/Vincentwei1021/video-shotcraft",
-   "detail": "Remotion CLI runs; 125 shot recipe cards; Node.JS = v22.23.5, OS = linux On version: 4.0.484 - @remotion/bundler - @remoti",
+   "detail": "Remotion CLI runs; 125 shot recipe cards; Node.JS = v22.24.0, OS = linux On version: 4.0.484 - @remotion/bundler - @remoti",
    "ok": true,
-   "checked": "2026-12-16T21:04:21Z",
+   "checked": "2026-12-16T21:28:54Z",
    "secs": 8
   },
   "manim": {
    "version": "ManimGL \u001b[32mv1.7.1\u001b[0m (v1.7.2)",
    "source": "https://github.com/3b1b/manim",
    "from_github": true,
-   "detail": "rendered a test scene -> smoke_temp.mov (184 bytes)",
+   "detail": "rendered a test scene -> smoke.mov (125777 bytes)",
    "ok": true,
-   "checked": "2026-12-16T21:04:58Z",
-   "secs": 38
+   "checked": "2026-12-16T21:29:31Z",
+   "secs": 37
   },
   "blender-mcp": {
    "version": "4cae3ff \u00b7 Blender 5.0.1",
    "source": "https://github.com/ahujasid/mcp-for-blender",
    "detail": "add-on server answered get_scene_info and execute_code over the MCP socket (live Blender under a virtual screen)",
    "ok": true,
-   "checked": "2026-12-16T21:05:14Z",
-   "secs": 16
+   "checked": "2026-12-16T21:29:45Z",
+   "secs": 14
   }
  }
 }
