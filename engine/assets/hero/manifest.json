@@ -1,0 +1,23 @@
+{
+ "coin": {
+  "frames": 48,
+  "fps": 24,
+  "loop": true,
+  "ext": "webp",
+  "size": 400
+ },
+ "bars_up": {
+  "frames": 48,
+  "fps": 24,
+  "loop": false,
+  "ext": "webp",
+  "size": 400
+ },
+ "bars_down": {
+  "frames": 48,
+  "fps": 24,
+  "loop": false,
+  "ext": "webp",
+  "size": 400
+ }
+}
