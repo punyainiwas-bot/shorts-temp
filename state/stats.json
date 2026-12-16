@@ -1,110 +1,118 @@
 {
- "when": "2026-12-15 23:45 UTC",
+ "when": "2026-12-16 03:05 UTC",
  "channel_id": "UCer0pkVxcRi_fd0il9mrLNQ",
  "channel_title": "LearnWithAnshh",
  "videos": [
+  {
+   "id": "lKFyvPXmZuA",
+   "title": "SpiceJet Cancels Flights Until Dec 31 Amid Crisis",
+   "published": "2026-12-16",
+   "views": 1,
+   "age_days": 0.2,
+   "views_per_day": 4.0
+  },
   {
    "id": "nmvs7BFoHos",
    "title": "Sensex Ends Flat as FMCG, IT Stocks Drag",
    "published": "2026-12-15",
    "views": 6,
-   "age_days": 0.6,
-   "views_per_day": 9.7
+   "age_days": 0.8,
+   "views_per_day": 7.9
   },
   {
    "id": "aGmHDin3U2c",
    "title": "Meta Outage Affects WhatsApp, Facebook, Instagram, Threads",
    "published": "2026-12-14",
-   "views": 13,
-   "age_days": 1.6,
-   "views_per_day": 7.9
+   "views": 14,
+   "age_days": 1.8,
+   "views_per_day": 7.8
   },
   {
    "id": "vGkGuLHxNgg",
    "title": "Microsoft Azure Outage Disrupts Cloud Services Worldwide",
    "published": "2026-12-14",
    "views": 57,
-   "age_days": 1.8,
-   "views_per_day": 31.4
+   "age_days": 2.0,
+   "views_per_day": 29.2
   },
   {
    "id": "mL1DvN9C8MU",
    "title": "UK Economy Growth Slows in October",
    "published": "2026-12-13",
    "views": 33,
-   "age_days": 3.0,
-   "views_per_day": 11.0
+   "age_days": 3.1,
+   "views_per_day": 10.6
   },
   {
    "id": "cavPXxCFsSA",
    "title": "Jensen Huang's Security Clearance Mystery",
    "published": "2026-12-12",
    "views": 114,
-   "age_days": 3.4,
-   "views_per_day": 33.7
+   "age_days": 3.5,
+   "views_per_day": 32.4
   },
   {
    "id": "YSamwoNkMUw",
    "title": "Met Office's 2027 Heat Forecast: Why Scientists Are Shocked",
    "published": "2026-12-11",
    "views": 103,
-   "age_days": 4.4,
-   "views_per_day": 23.6
+   "age_days": 4.5,
+   "views_per_day": 22.9
   },
   {
    "id": "4K28S-Js_eg",
    "title": "ChatGPT Saves Man from Stroke",
    "published": "2026-12-10",
    "views": 63,
-   "age_days": 5.4,
-   "views_per_day": 11.7
+   "age_days": 5.5,
+   "views_per_day": 11.4
   },
   {
    "id": "anOeZRidPjA",
    "title": "3-Year-Old Trishaan Identifies 63 Celestial Objects",
    "published": "2026-12-08",
    "views": 375,
-   "age_days": 7.4,
-   "views_per_day": 50.8
+   "age_days": 7.5,
+   "views_per_day": 49.8
   },
   {
    "id": "16uOiEICIrs",
    "title": "NHS Approves AI That Predicts Heart Attacks 10 Years Ahead #shorts",
    "published": "2026-12-08",
    "views": 150,
-   "age_days": 7.9,
-   "views_per_day": 18.9
+   "age_days": 8.1,
+   "views_per_day": 18.6
   },
   {
    "id": "DyrFup736UI",
    "title": "Geminid Meteor Shower 2026: Best Night To Watch (Sun 13 Dec) #shorts",
    "published": "2026-12-07",
    "views": 1120,
-   "age_days": 8.6,
-   "views_per_day": 130.0
+   "age_days": 8.8,
+   "views_per_day": 127.9
   },
   {
    "id": "qCRVM30zmHs",
    "title": "Riemann Hypothesis Solved? The AI-Assisted Proof Explained",
    "published": "2026-12-06",
    "views": 441,
-   "age_days": 9.7,
-   "views_per_day": 45.3
+   "age_days": 9.9,
+   "views_per_day": 44.6
   },
   {
    "id": "OKFJblUn6RY",
    "title": "Strongest El Niño Ever Recorded Just Arrived 🌍 #shorts",
    "published": "2026-12-05",
    "views": 254,
-   "age_days": 10.7,
-   "views_per_day": 23.8
+   "age_days": 10.8,
+   "views_per_day": 23.5
   },
   {
    "id": "NLgWYsDFrq0",
    "title": "Delimitation Bill: 543 से 850 सांसद? 🇮🇳 Lok Sabha Seats Explained #shorts",
    "published": "2026-11-30",
    "views": 9,
-   "age_days": 15.6,
+   "age_days": 15.7,
    "views_per_day": 0.6
   },
   {
@@ -112,16 +120,8 @@
    "title": "अगर 10 लाख सैटेलाइट आसमान में हों तो? 🛰️ What If 1 Million Satellites #shorts",
    "published": "2026-11-28",
    "views": 23,
-   "age_days": 17.3,
+   "age_days": 17.4,
    "views_per_day": 1.3
-  },
-  {
-   "id": "6Xa1WuEktcw",
-   "title": "अगर GRAVITY गायब हो गई तो क्या होगा? 😱 #Shorts #science #aging #hindi #education #whatif #anshhu",
-   "published": "2026-11-28",
-   "views": 8,
-   "age_days": 17.8,
-   "views_per_day": 0.5
   }
  ],
  "history": [
@@ -184,7 +184,12 @@
    "when": "2026-12-15 23:45",
    "videos": 15,
    "views": 2769
+  },
+  {
+   "when": "2026-12-16 03:05",
+   "videos": 15,
+   "views": 2763
   }
  ],
- "lessons": "Recent best performers: \"Geminid Meteor Shower 2026: Best Night To Watch (Sun 13 Dec) #shorts\" (130 views/day); \"3-Year-Old Trishaan Identifies 63 Celestial Objects\" (51 views/day); \"Riemann Hypothesis Solved? The AI-Assisted Proof Explained\" (45 views/day). Recent weakest: \"Delimitation Bill: 543 से 850 सांसद? 🇮🇳 Lok Sabha Seats Explained #sho\" (1 views/day); \"अगर GRAVITY गायब हो गई तो क्या होगा? 😱 #Shorts #science #aging #hindi \" (0 views/day)."
+ "lessons": "Recent best performers: \"Geminid Meteor Shower 2026: Best Night To Watch (Sun 13 Dec) #shorts\" (128 views/day); \"3-Year-Old Trishaan Identifies 63 Celestial Objects\" (50 views/day); \"Riemann Hypothesis Solved? The AI-Assisted Proof Explained\" (45 views/day). Recent weakest: \"अगर 10 लाख सैटेलाइट आसमान में हों तो? 🛰️ What If 1 Million Satellites \" (1 views/day); \"Delimitation Bill: 543 से 850 सांसद? 🇮🇳 Lok Sabha Seats Explained #sho\" (1 views/day)."
 }

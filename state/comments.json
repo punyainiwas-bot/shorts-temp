@@ -1,5 +1,5 @@
 {
- "when": "2026-12-16 00:25 UTC",
+ "when": "2026-12-16 03:53 UTC",
  "replied_last_run": 0,
  "skipped_last_run": 0,
  "done": {
@@ -40,6 +40,10 @@
   },
   "seed:nmvs7BFoHos": {
    "question": "How do you think the FMCG and IT sectors will perform in the next quarter? 🤔",
+   "when": "2026-12-16"
+  },
+  "seed:lKFyvPXmZuA": {
+   "question": "Has this flight cancellation affected your travel plans? 🚧",
    "when": "2026-12-16"
   }
  },

@@ -1,49 +1,41 @@
 {
- "title": "SpiceJet Cancels Flights Until Dec 31 Amid Crisis",
- "hook_line": "SpiceJet extends flight cancellations to December 31 due to financial troubles, leaving many wondering if the airline will recover.",
- "takeaway": "Passengers should check their flight status regularly as SpiceJet faces significant financial challenges.",
+ "title": "Nvidia Stock Plunge 50% Amid CEO Scrutiny",
+ "hook_line": "Nvidia's stock fell 50% from its peak as CEO Jensen Huang faces scrutiny.",
+ "takeaway": "Investors face risks from regulatory investigations and rising competition.",
  "learn": {
   "src": "plan",
   "forced": [],
-  "genre": "business_economics",
-  "hook_style": "mystery_gap",
+  "genre": "tech_ai",
+  "hook_style": "question",
   "comment_style": "prediction",
   "cta_style": "daily_promise",
-  "speed": 1.05,
+  "speed": 1.1,
   "music_db": -32,
-  "ts": 1797379873
+  "ts": 1797392731
  },
  "icons": [
-  "plane",
-  "calendar",
-  "factory",
-  "pie_chart",
-  "target",
-  "lock",
   "percent",
-  "ship",
-  "gavel",
+  "chip",
   "candles",
-  "truck",
-  "bar_chart",
-  "scales",
-  "person",
-  "store",
-  "price_tag"
+  "magnifier",
+  "coin",
+  "ship",
+  "warning",
+  "satellite"
  ],
  "keywords": [
-  "SpiceJet flight cancellations",
-  "financial crisis",
-  "flight suspensions",
-  "airline recovery",
-  "investor concerns"
+  "Nvidia stock",
+  "CEO scrutiny",
+  "market volatility",
+  "regulatory risks",
+  "artificial intelligence"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
   "edge:en-US-AndrewMultilingualNeural",
   "am_michael"
  ],
- "speed": 1.05,
+ "speed": 1.1,
  "music_db": -32,
  "sfx": false,
  "pluck": false,
@@ -53,194 +45,116 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "The Times of India: https://timesofindia.indiatimes.com/business/india-business/spicejet-extends-cancellation-of-scheduled-flights-till-december-31-amid-financial-crisis-report/articleshow/136752831.cms",
-  "Livemint: https://www.livemint.com/news/india/spicejet-extends-scheduled-flight-cancellations-till-december-31-amid-financial-crisis-11797327798288.html",
-  "BusinessLine: https://www.thehindubusinessline.com/economy/logistics/spicejet-extends-scheduled-flight-cancellations-till-december-31-amid-financial-crisis/article71817398.ece",
-  "The Economic Times: https://m.economictimes.com/industry/transportation/airlines-/-aviation/spicejet-extends-scheduled-flight-suspension-until-december-31-amid-operational-crisis/articleshow/136770287.cms"
+  "Moneycontrol.com: https://www.moneycontrol.com/news/business/companies/nvidia-plunges-50-from-high-as-jensen-huang-scrutiny-lingers-over-firm-14104818.html",
+  "Livemint: https://www.livemint.com/market/nvidia-plunges-50-from-high-as-huang-scrutiny-lingers-over-firm-11797376576173.html"
  ],
- "source_label": "The Times of India + Livemint",
- "topic": "SpiceJet extends cancellation of scheduled flights till December 31 amid financial crisis: Report",
+ "source_label": "Moneycontrol + Livemint",
+ "topic": "Nvidia plunges 50% from high as Jensen Huang scrutiny lingers over firm",
  "lines": [
   {
-   "text": "SpiceJet cancels flights until December thirty-one amid financial crisis.",
-   "show": "SpiceJet cancels flights until December 31 amid financial crisis.",
-   "scene": {
-    "type": "hook",
-    "headline": "Cancels flights",
-    "hi": "cancels",
-    "icon": "plane",
-    "at": "cancels",
-    "photo": "spicejet logo"
-   }
-  },
-  {
-   "text": "According to The Times of India: According to PTI, the airline extends cancellations due to ongoing financial difficulties.",
-   "show": "According to The Times of India: According to PTI, the airline extends cancellations due to ongoing financial difficulties.",
-   "scene": {
-    "type": "claim",
-    "who": "PTI",
-    "says": "SpiceJet extends cancellations due to financial difficulties",
-    "hi": "extends",
-    "icon": "calendar",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "Why is SpiceJet cancelling flights for so long?",
-   "show": "Why is SpiceJet cancelling flights for so long?",
-   "scene": {
-    "type": "question",
-    "q": "Why cancelling flights?",
-    "hi": "why",
-    "icon": "factory",
-    "photo": "spicejet logo"
-   }
-  },
-  {
-   "text": "SpiceJet faces mounting financial challenges and struggles to raise funds.",
-   "show": "SpiceJet faces mounting financial challenges and struggles to raise funds.",
+   "text": "Nvidia's stock fell fifty percent from its peak.",
+   "show": "Nvidia's stock fell 50% from its peak.",
    "scene": {
     "type": "stat",
-    "value": "5500",
-    "label": "Cr",
-    "icon": "pie_chart",
-    "at": "challenges",
-    "photo": "spicejet logo"
-   }
-  },
-  {
-   "text": "The airline has a fundraising plan of up to five thousand five hundred crore rupees to restore operations.",
-   "show": "The airline has a fundraising plan of up to ₹5,500 crore to restore operations.",
-   "scene": {
-    "type": "hook",
-    "headline": "airline has a fundraising",
-    "icon": "target",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "But will this plan be enough to secure the airline's future?",
-   "show": "But will this plan be enough to secure the airline's future?",
-   "scene": {
-    "type": "question",
-    "q": "Plan enough?",
-    "hi": "enough",
-    "icon": "lock",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "SpiceJet's market share dropped to just one percent in October.",
-   "show": "SpiceJet's market share dropped to just 1% in October.",
-   "scene": {
-    "type": "stat",
-    "value": "1%",
-    "label": "market share",
+    "value": "50%",
+    "label": "Stock fall",
     "icon": "percent",
-    "at": "share",
-    "photo": "spicejet logo"
-   }
+    "at": "50%",
+    "photo": "nvidia logo"
+   },
+   "img": "data/img/00.png",
+   "logo": true
   },
   {
-   "text": "Only six of its aircraft were operational as of December one.",
-   "show": "Only six of its aircraft were operational as of December 1.",
+   "text": "According to Moneycontrol.com, Nvidia's stock closed down three point six percent to one hundred nineteen point one eight dollars.",
+   "show": "According to Moneycontrol.com, Nvidia's stock closed down 3.6% to $119.18.",
    "scene": {
     "type": "hook",
-    "headline": "Only six",
-    "icon": "ship",
+    "headline": "According to Moneycontrol.com Nvidia's",
+    "icon": "chip",
+    "photo": "nvidia logo"
+   },
+   "img": "data/img/01.png",
+   "logo": true
+  },
+  {
+   "text": "The company's stock reached a high of two hundred thirty-nine point two four dollars on October six.",
+   "show": "The company's stock reached a high of $239.24 on Oct. 6.",
+   "scene": {
+    "type": "timeline",
+    "from": "$239.24",
+    "to": "$119.18",
+    "label": "Stock peak",
+    "icon": "candles",
+    "at": "$239.24",
     "photo_none": true
    }
   },
   {
-   "text": "The airline faces a show-cause notice for flight disruptions and delays.",
-   "show": "The airline faces a show-cause notice for flight disruptions and delays.",
+   "text": "Nvidia's CEO, Jensen Huang, faced intense scrutiny over extramarital affairs.",
+   "show": "Nvidia's CEO, Jensen Huang, faced intense scrutiny over extramarital affairs.",
    "scene": {
     "type": "claim",
-    "who": "DGCA",
-    "says": "issued show-cause notice",
-    "hi": "notice",
-    "icon": "gavel",
-    "at": "notice",
-    "photo_none": true
-   }
+    "who": "Jensen Huang",
+    "says": "Facing scrutiny over affairs",
+    "hi": "Affairs",
+    "icon": "magnifier",
+    "at": "scrutiny",
+    "photo": "nvidia logo"
+   },
+   "img": "data/img/03.svg",
+   "logo": true
   },
   {
-   "text": "Trading in SpiceJet shares has been suspended since December ten.",
-   "show": "Trading in SpiceJet shares has been suspended since December 10.",
+   "text": "The company's market value dropped to two point eight six trillion dollars, its lowest since May.",
+   "show": "The company's market value dropped to $2.86 trillion, its lowest since May.",
    "scene": {
     "type": "stat",
-    "value": "December 10",
-    "label": "suspended trading",
-    "icon": "candles",
-    "at": "trading",
-    "photo": "stock exchange floor"
+    "value": "$2.86T",
+    "label": "Market cap",
+    "icon": "coin",
+    "at": "$2.86T",
+    "photo_none": true
    }
   },
   {
-   "text": "The airline's appeal to reinstate trading was dismissed by SAT.",
-   "show": "The airline's appeal to reinstate trading was dismissed by SAT.",
+   "text": "US lawmakers questioned Nvidia's compliance with export restrictions.",
+   "show": "US lawmakers questioned Nvidia's compliance with export restrictions.",
    "scene": {
     "type": "claim",
-    "who": "SAT",
-    "says": "dismissed appeal",
-    "hi": "dismissed",
-    "icon": "truck",
-    "at": "dismissed",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "Despite these challenges, SpiceJet warns the suspension could affect fundraising efforts.",
-   "show": "Despite these challenges, SpiceJet warns the suspension could affect fundraising efforts.",
-   "scene": {
-    "type": "hook",
-    "headline": "Despite these challenges SpiceJet",
-    "icon": "bar_chart",
-    "photo": "spicejet logo"
-   }
-  },
-  {
-   "text": "SpiceJet's extended cancellations and trading suspension raise doubts about its ability to recover.",
-   "show": "SpiceJet's extended cancellations and trading suspension raise doubts about its ability to recover.",
-   "scene": {
-    "type": "question",
-    "q": "Will SpiceJet recover?",
-    "hi": "future",
-    "icon": "scales",
-    "photo": "spicejet logo"
-   }
-  },
-  {
-   "text": "The airline's future depends on securing funds and restoring investor confidence.",
-   "show": "The airline's future depends on securing funds and restoring investor confidence.",
-   "scene": {
-    "type": "hook",
-    "headline": "airline's future depends",
-    "icon": "person",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "For passengers, this means continued uncertainty and potential flight disruptions.",
-   "show": "For passengers, this means continued uncertainty and potential flight disruptions.",
-   "scene": {
-    "type": "question",
-    "q": "Will SpiceJet recover?",
-    "hi": "future",
-    "icon": "store",
-    "photo": "airport terminal"
+    "who": "US lawmakers",
+    "says": "Questioning export compliance",
+    "hi": "Compliance",
+    "icon": "ship",
+    "at": "questioning",
+    "photo": "nvidia logo"
    },
-   "img": "data/img/14.jpg"
+   "img": "data/img/05.svg",
+   "logo": true
   },
   {
-   "text": "Will SpiceJet recover and resume normal operations? Comment yes or no, and tell us why.",
-   "show": "Will SpiceJet recover and resume normal operations? Comment yes or no, and tell us why.",
+   "text": "Stockholders face risks from regulatory investigations and rising competition.",
+   "show": "Stockholders face risks from regulatory investigations and rising competition.",
+   "scene": {
+    "type": "question",
+    "q": "More risks ahead?",
+    "hi": "Risks",
+    "icon": "warning",
+    "at": "risks",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "Will Nvidia recover soon? Comment yes or no, and tell us why.",
+   "show": "Will Nvidia recover soon? Comment yes or no, and tell us why.",
    "scene": {
     "type": "hook",
-    "headline": "SpiceJet recover and resume",
-    "icon": "price_tag",
-    "photo": "spicejet logo"
-   }
+    "headline": "Nvidia recover soon? Comment",
+    "icon": "satellite",
+    "photo": "nvidia logo"
+   },
+   "img": "data/img/07.svg",
+   "logo": true
   },
   {
    "text": "A new Money Trail every morning. Follow so you never miss one.",
@@ -252,6 +166,7 @@
  ],
  "photo_credit": "Photos: Wikimedia Commons (illustrative images, not footage of the events)",
  "photo_credits": [
-  "Arne Müseler (CC BY-SA 3.0 de, Wikimedia Commons)"
+  "nvidia logo, a trademark of its owner, used to identify it in news (Public domain, Wikimedia Commons)",
+  "NVIDIA mark from Simple Icons (CC0); a trademark of its owner, used to identify it in news"
  ]
 }

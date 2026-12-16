@@ -187,5 +187,34 @@
   "youtube": "",
   "facebook": "",
   "instagram": ""
+ },
+ {
+  "date": "2026-12-16",
+  "topic": "Nvidia plunges 50% from high as Jensen Huang scrutiny lingers over firm",
+  "title": "Nvidia Stock Plunge 50% Amid CEO Scrutiny",
+  "tags": {
+   "src": "plan",
+   "forced": [],
+   "genre": "tech_ai",
+   "hook_style": "question",
+   "comment_style": "prediction",
+   "cta_style": "daily_promise",
+   "speed": 1.1,
+   "music_db": -32,
+   "ts": 1797392731
+  },
+  "icons": [
+   "percent",
+   "chip",
+   "candles",
+   "magnifier",
+   "coin",
+   "ship",
+   "warning",
+   "satellite"
+  ],
+  "youtube": "",
+  "facebook": "",
+  "instagram": ""
  }
 ]
