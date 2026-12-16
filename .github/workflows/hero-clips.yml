@@ -1,7 +1,12 @@
 name: Hero clips (Blender via MCP + Manim)
 # Renders the 3D / graph loops once and commits them to engine/assets/hero. Run after the motion stack is installed.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Only these clips (comma separated, e.g. line_up,line_down); empty = all'
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -33,7 +38,7 @@ jobs:
           MOTION_NO_STATE=1 python3 tools/motion-stack/install.py --only manim,blender-mcp
       - name: Render the clips
         timeout-minutes: 40
-        run: python3 tools/motion-stack/make_hero.py 2>&1 | tee hero.log
+        run: python3 tools/motion-stack/make_hero.py ${{ inputs.only != '' && format('--only {0}', inputs.only) || '' }} 2>&1 | tee hero.log
       - name: Save
         if: always()
         run: |

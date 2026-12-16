@@ -156,7 +156,7 @@ def manim_clips(want):
         pts = [(-3.2, -2.0), (-2.2, -1.2), (-1.2, -1.6), (0.0, 0.0), (1.0, -0.4), (2.0, 1.6), (3.0, 2.7)] if up else [(-3.2, 2.2), (-2.2, 1.3), (-1.2, 1.7), (0.0, 0.1), (1.0, 0.5), (2.0, -1.5), (3.0, -2.4)]
         tmp = Path(tempfile.mkdtemp()); (tmp / 'clip.py').write_text(MANIM.replace('{col}', '#2FA37A' if up else '#D62839').replace('{pts}', repr(pts)).replace('{rot}', '0.55' if up else '-2.2'))
         pre = ['xvfb-run', '-a', '-s', '-screen 0 1280x720x24'] if shutil.which('xvfb-run') else []
-        I.run(pre + ['manimgl', 'clip.py', 'Clip', '-w', '-t', '--resolution', f'{RES}x{RES}', '--fps', str(FPS), '--video_dir', str(tmp / 'v'), '--file_name', name], cwd=tmp, timeout=600, env={'LIBGL_ALWAYS_SOFTWARE': '1'})
+        I.run(pre + ['manimgl', 'clip.py', 'Clip', '-w', '-t', '--resolution', f'{RES}x{RES}', '--video_dir', str(tmp / 'v'), '--file_name', name], cwd=tmp, timeout=600, env={'LIBGL_ALWAYS_SOFTWARE': '1'})
         mov = next((tmp / 'v').glob(f'{name}*'))
         png = tmp / 'png'; png.mkdir()
         I.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(mov), '-vf', f'fps={FPS}', str(png / '%04d.png')])

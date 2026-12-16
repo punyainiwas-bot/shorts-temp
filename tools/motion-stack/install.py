@@ -184,9 +184,9 @@ def t_manim():
     # real render test (OpenGL through a virtual screen); the film is written as a .mov with transparency
     tmp = Path(tempfile.mkdtemp()); (tmp / 'smoke.py').write_text(SMOKE_MANIM)
     pre = ['xvfb-run', '-a', '-s', '-screen 0 1280x720x24'] if shutil.which('xvfb-run') else []
-    rc, out = run(pre + ['manimgl', 'smoke.py', 'Smoke', '-w', '-t', '--resolution', '320x320', '--fps', '15', '--video_dir', str(tmp / 'v'), '--file_name', 'smoke'], cwd=tmp, timeout=400, env={'LIBGL_ALWAYS_SOFTWARE': '1'}, check=False)
-    films = list((tmp / 'v').glob('smoke*')) if (tmp / 'v').exists() else []
-    if not films:
+    rc, out = run(pre + ['manimgl', 'smoke.py', 'Smoke', '-w', '-t', '--resolution', '320x320', '--video_dir', str(tmp / 'v'), '--file_name', 'smoke'], cwd=tmp, timeout=400, env={'LIBGL_ALWAYS_SOFTWARE': '1'}, check=False)
+    films = [f for f in (tmp / 'v').glob('smoke*') if '_temp' not in f.name and f.stat().st_size > 2000] if (tmp / 'v').exists() else []
+    if rc or not films:
         raise RuntimeError('manimgl could not render a test scene:\n' + '\n'.join(out.strip().splitlines()[-14:]))
     return {'version': f'{ver} ({tag})', 'source': GH + '3b1b/manim', 'from_github': from_github('manimgl', 'github.com/3b1b/manim'), 'detail': f'rendered a test scene -> {films[0].name} ({films[0].stat().st_size} bytes)'}
 
