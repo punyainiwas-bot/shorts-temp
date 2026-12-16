@@ -1,41 +1,51 @@
 {
- "title": "Nvidia Stock Plunge 50% Amid CEO Scrutiny",
- "hook_line": "Nvidia's stock fell 50% from its peak as CEO Jensen Huang faces scrutiny.",
- "takeaway": "Investors face risks from regulatory investigations and rising competition.",
+ "title": "Sensex Dives 922 Points: What Caused the Crash?",
+ "hook_line": "The Sensex plunged 922 points on December 16, but why did it happen?",
+ "takeaway": "IT stocks and financials led the decline, reflecting concerns over potential Fed rate hikes.",
  "learn": {
   "src": "plan",
   "forced": [],
-  "genre": "tech_ai",
-  "hook_style": "question",
+  "genre": "personal_finance",
+  "hook_style": "mystery_gap",
   "comment_style": "prediction",
-  "cta_style": "daily_promise",
-  "speed": 1.1,
+  "cta_style": "next_teaser",
+  "speed": 1.05,
   "music_db": -32,
-  "ts": 1797392731
+  "ts": 1797462900
  },
  "icons": [
+  "chart_down",
+  "rupee",
+  "credit_card",
   "percent",
-  "chip",
   "candles",
-  "magnifier",
-  "coin",
-  "ship",
-  "warning",
-  "satellite"
+  "bank",
+  "calculator",
+  "dollar_bill",
+  "calendar",
+  "coins_stack",
+  "network",
+  "receipt",
+  "factory",
+  "target",
+  "key",
+  "people",
+  "chart_up",
+  "house"
  ],
  "keywords": [
-  "Nvidia stock",
-  "CEO scrutiny",
-  "market volatility",
-  "regulatory risks",
-  "artificial intelligence"
+  "Sensex crash",
+  "Nifty fall",
+  "IT stocks",
+  "Fed rate hike",
+  "stock market"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
   "edge:en-US-AndrewMultilingualNeural",
   "am_michael"
  ],
- "speed": 1.1,
+ "speed": 1.05,
  "music_db": -32,
  "sfx": false,
  "pluck": false,
@@ -45,119 +55,227 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Moneycontrol.com: https://www.moneycontrol.com/news/business/companies/nvidia-plunges-50-from-high-as-jensen-huang-scrutiny-lingers-over-firm-14104818.html",
-  "Livemint: https://www.livemint.com/market/nvidia-plunges-50-from-high-as-huang-scrutiny-lingers-over-firm-11797376576173.html"
+  "BusinessLine: https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-highlights-16-december-2026/article71818164.ece"
  ],
- "source_label": "Moneycontrol + Livemint",
- "topic": "Nvidia plunges 50% from high as Jensen Huang scrutiny lingers over firm",
+ "source_label": "BusinessLine",
+ "topic": "Stock Market Highlights, December 16: Sensex tanks 922 pts, Nifty slips to 25,666 led by IT stocks, financials",
  "lines": [
   {
-   "text": "Nvidia's stock fell fifty percent from its peak.",
-   "show": "Nvidia's stock fell 50% from its peak.",
-   "scene": {
-    "type": "stat",
-    "value": "50%",
-    "label": "Stock fall",
-    "icon": "percent",
-    "at": "50%",
-    "photo": "nvidia logo"
-   },
-   "img": "data/img/00.png",
-   "logo": true
-  },
-  {
-   "text": "According to Moneycontrol.com, Nvidia's stock closed down three point six percent to one hundred nineteen point one eight dollars.",
-   "show": "According to Moneycontrol.com, Nvidia's stock closed down 3.6% to $119.18.",
+   "text": "The Sensex plunged nine hundred twenty-two points on December sixteen.",
+   "show": "The Sensex plunged 922 points on December 16.",
    "scene": {
     "type": "hook",
-    "headline": "According to Moneycontrol.com Nvidia's",
-    "icon": "chip",
-    "photo": "nvidia logo"
-   },
-   "img": "data/img/01.png",
-   "logo": true
-  },
-  {
-   "text": "The company's stock reached a high of two hundred thirty-nine point two four dollars on October six.",
-   "show": "The company's stock reached a high of $239.24 on Oct. 6.",
-   "scene": {
-    "type": "timeline",
-    "from": "$239.24",
-    "to": "$119.18",
-    "label": "Stock peak",
-    "icon": "candles",
-    "at": "$239.24",
+    "headline": "Sensex Crash",
+    "hi": "plunged",
+    "icon": "chart_down",
+    "at": "plunged",
+    "mood": "surprised",
     "photo_none": true
    }
   },
   {
-   "text": "Nvidia's CEO, Jensen Huang, faced intense scrutiny over extramarital affairs.",
-   "show": "Nvidia's CEO, Jensen Huang, faced intense scrutiny over extramarital affairs.",
-   "scene": {
-    "type": "claim",
-    "who": "Jensen Huang",
-    "says": "Facing scrutiny over affairs",
-    "hi": "Affairs",
-    "icon": "magnifier",
-    "at": "scrutiny",
-    "photo": "nvidia logo"
-   },
-   "img": "data/img/03.svg",
-   "logo": true
-  },
-  {
-   "text": "The company's market value dropped to two point eight six trillion dollars, its lowest since May.",
-   "show": "The company's market value dropped to $2.86 trillion, its lowest since May.",
+   "text": "According to BusinessLine, the Nifty fell two hundred thirty-three points to twenty-five thousand six hundred sixty-six.",
+   "show": "According to BusinessLine, the Nifty fell 233 points to 25,666.",
    "scene": {
     "type": "stat",
-    "value": "$2.86T",
-    "label": "Market cap",
-    "icon": "coin",
-    "at": "$2.86T",
+    "value": "233",
+    "label": "Nifty Drop",
+    "icon": "rupee",
+    "at": "233",
+    "mood": "explain",
     "photo_none": true
    }
   },
   {
-   "text": "US lawmakers questioned Nvidia's compliance with export restrictions.",
-   "show": "US lawmakers questioned Nvidia's compliance with export restrictions.",
-   "scene": {
-    "type": "claim",
-    "who": "US lawmakers",
-    "says": "Questioning export compliance",
-    "hi": "Compliance",
-    "icon": "ship",
-    "at": "questioning",
-    "photo": "nvidia logo"
-   },
-   "img": "data/img/05.svg",
-   "logo": true
-  },
-  {
-   "text": "Stockholders face risks from regulatory investigations and rising competition.",
-   "show": "Stockholders face risks from regulatory investigations and rising competition.",
+   "text": "Why did the Sensex and Nifty suddenly drop?",
+   "show": "Why did the Sensex and Nifty suddenly drop?",
    "scene": {
     "type": "question",
-    "q": "More risks ahead?",
-    "hi": "Risks",
-    "icon": "warning",
-    "at": "risks",
+    "q": "Why did it drop?",
+    "hi": "drop",
+    "icon": "credit_card",
+    "at": "drop",
+    "mood": "think",
     "photo_none": true
    }
   },
   {
-   "text": "Will Nvidia recover soon? Comment yes or no, and tell us why.",
-   "show": "Will Nvidia recover soon? Comment yes or no, and tell us why.",
+   "text": "Asian stocks fell two percent as AI trade concerns grew.",
+   "show": "Asian stocks fell 2% as AI trade concerns grew.",
    "scene": {
-    "type": "hook",
-    "headline": "Nvidia recover soon? Comment",
-    "icon": "satellite",
-    "photo": "nvidia logo"
-   },
-   "img": "data/img/07.svg",
-   "logo": true
+    "type": "stat",
+    "value": "2%",
+    "label": "Asian Stocks",
+    "icon": "percent",
+    "at": "2%",
+    "mood": "explain",
+    "photo": "asian stocks"
+   }
   },
   {
-   "text": "A new Money Trail every morning. Follow so you never miss one.",
+   "text": "IT stocks lost two point seven percent due to rising rate hike expectations.",
+   "show": "IT stocks lost 2.7% due to rising rate hike expectations.",
+   "scene": {
+    "type": "hook",
+    "headline": "stocks lost 2.7% due",
+    "icon": "candles",
+    "photo": "it stocks"
+   }
+  },
+  {
+   "text": "What role did the Federal Reserve play in this?",
+   "show": "What role did the Federal Reserve play in this?",
+   "scene": {
+    "type": "question",
+    "q": "What role did the Fed play?",
+    "hi": "Fed",
+    "icon": "bank",
+    "at": "Fed",
+    "mood": "think",
+    "photo": "federal reserve"
+   }
+  },
+  {
+   "text": "Small-caps and mid-caps fell zero point eight percent, and state-owned banks dropped three point eight percent.",
+   "show": "Small-caps and mid-caps fell 0.8%, and state-owned banks dropped 3.8%.",
+   "scene": {
+    "type": "stat",
+    "value": "3.8%",
+    "label": "banks drop",
+    "icon": "calculator",
+    "at": "drop",
+    "mood": "sad",
+    "photo": "bank branch"
+   },
+   "img": "data/img/06.jpg"
+  },
+  {
+   "text": "The rupee weakened to ninety-two point zero nine against the US dollar.",
+   "show": "The rupee weakened to 92.09 against the US dollar.",
+   "scene": {
+    "type": "hook",
+    "headline": "rupee weakened to 92.09",
+    "icon": "dollar_bill",
+    "photo": "currency exchange"
+   },
+   "img": "data/img/07.jpg"
+  },
+  {
+   "text": "This decline came despite India's economy growing in six of the past seven weeks.",
+   "show": "This decline came despite India's economy growing in six of the past seven weeks.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "six",
+     "sub": "weeks",
+     "icon": "calendar"
+    },
+    "right": {
+     "title": "one",
+     "sub": "week",
+     "icon": "coins_stack"
+    },
+    "at": "despite",
+    "mood": "think",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "Global funds are moving out of AI trades due to debt-funded spending concerns.",
+   "show": "Global funds are moving out of AI trades due to debt-funded spending concerns.",
+   "scene": {
+    "type": "claim",
+    "who": "global funds",
+    "says": "moving out of AI",
+    "hi": "moving",
+    "icon": "network",
+    "at": "moving",
+    "mood": "explain",
+    "photo": "global funds"
+   }
+  },
+  {
+   "text": "Unexpectedly, the IT sector's losses were the most significant.",
+   "show": "Unexpectedly, the IT sector's losses were the most significant.",
+   "scene": {
+    "type": "stat",
+    "value": "2.7%",
+    "label": "IT losses",
+    "icon": "receipt",
+    "at": "Unexpectedly",
+    "mood": "surprised",
+    "photo": "it sector"
+   },
+   "img": "data/img/10.jpg"
+  },
+  {
+   "text": "This suggests deeper issues within the tech industry beyond just rate hikes.",
+   "show": "This suggests deeper issues within the tech industry beyond just rate hikes.",
+   "scene": {
+    "type": "question",
+    "q": "deeper issues?",
+    "hi": "issues",
+    "icon": "factory",
+    "at": "issues",
+    "mood": "point",
+    "photo": "tech industry"
+   }
+  },
+  {
+   "text": "The Federal Reserve's expected rate hike in January spooked investors, leading to a broad market sell-off.",
+   "show": "The Federal Reserve's expected rate hike in January spooked investors, leading to a broad market sell-off.",
+   "scene": {
+    "type": "claim",
+    "who": "Federal Reserve",
+    "says": "plans rate hike in January",
+    "hi": "rate",
+    "icon": "target",
+    "photo": "federal reserve"
+   }
+  },
+  {
+   "text": "IT stocks were hit hardest as higher rates increase borrowing costs for tech firms.",
+   "show": "IT stocks were hit hardest as higher rates increase borrowing costs for tech firms.",
+   "scene": {
+    "type": "stat",
+    "value": "2.7%",
+    "label": "IT stocks loss",
+    "icon": "key",
+    "photo": "it stocks"
+   }
+  },
+  {
+   "text": "This drop affects investors' confidence and could slow economic growth if it continues.",
+   "show": "This drop affects investors' confidence and could slow economic growth if it continues.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "investors",
+     "sub": "confidence",
+     "icon": "people"
+    },
+    "right": {
+     "title": "growth",
+     "sub": "slows",
+     "icon": "chart_up"
+    },
+    "photo": "stock exchange floor"
+   },
+   "img": "data/img/14.jpg"
+  },
+  {
+   "text": "Will the market recover next week? Comment yes or no, and tell us why.",
+   "show": "Will the market recover next week? Comment yes or no, and tell us why.",
+   "scene": {
+    "type": "question",
+    "q": "Will the market recover next week?",
+    "hi": "recovery",
+    "icon": "house",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "Tomorrow, another story. Follow to see where it leads.",
    "scene": {
     "type": "cta"
    },
@@ -166,7 +284,9 @@
  ],
  "photo_credit": "Photos: Wikimedia Commons (illustrative images, not footage of the events)",
  "photo_credits": [
-  "nvidia logo, a trademark of its owner, used to identify it in news (Public domain, Wikimedia Commons)",
-  "NVIDIA mark from Simple Icons (CC0); a trademark of its owner, used to identify it in news"
+  "Acroterion (CC BY-SA 4.0, Wikimedia Commons)",
+  "Tiia Monto (CC BY 4.0, Wikimedia Commons)",
+  "Martin Falbisoner (CC BY-SA 4.0, Wikimedia Commons)",
+  "ZemplinTemplar (CC BY-SA 4.0, Wikimedia Commons)"
  ]
 }

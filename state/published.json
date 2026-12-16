@@ -216,5 +216,44 @@
   "youtube": "",
   "facebook": "",
   "instagram": ""
+ },
+ {
+  "date": "2026-12-16",
+  "topic": "Stock Market Highlights, December 16: Sensex tanks 922 pts, Nifty slips to 25,666 led by IT stocks, financials",
+  "title": "Sensex Dives 922 Points: What Caused the Crash?",
+  "tags": {
+   "src": "plan",
+   "forced": [],
+   "genre": "personal_finance",
+   "hook_style": "mystery_gap",
+   "comment_style": "prediction",
+   "cta_style": "next_teaser",
+   "speed": 1.05,
+   "music_db": -32,
+   "ts": 1797462900
+  },
+  "icons": [
+   "chart_down",
+   "rupee",
+   "credit_card",
+   "percent",
+   "candles",
+   "bank",
+   "calculator",
+   "dollar_bill",
+   "calendar",
+   "coins_stack",
+   "network",
+   "receipt",
+   "factory",
+   "target",
+   "key",
+   "people",
+   "chart_up",
+   "house"
+  ],
+  "youtube": "",
+  "facebook": "",
+  "instagram": ""
  }
 ]

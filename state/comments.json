@@ -1,5 +1,5 @@
 {
- "when": "2026-12-16 03:53 UTC",
+ "when": "2026-12-16 23:38 UTC",
  "replied_last_run": 0,
  "skipped_last_run": 0,
  "done": {
@@ -44,6 +44,14 @@
   },
   "seed:lKFyvPXmZuA": {
    "question": "Has this flight cancellation affected your travel plans? 🚧",
+   "when": "2026-12-16"
+  },
+  "seed:2d_QShUJhJ0": {
+   "question": "What do you think is the most intriguing part of Jensen Huang's security clearance situation? 🤔",
+   "when": "2026-12-16"
+  },
+  "seed:SGVrAVgOrLc": {
+   "question": "What do you think is the biggest factor affecting Nvidia's stock drop? 🤔",
    "when": "2026-12-16"
   }
  },
