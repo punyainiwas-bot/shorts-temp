@@ -1,5 +1,5 @@
 {
- "when": "2026-12-15 08:59 UTC",
+ "when": "2026-12-16 00:25 UTC",
  "replied_last_run": 0,
  "skipped_last_run": 0,
  "done": {
@@ -37,6 +37,10 @@
   "seed:aGmHDin3U2c": {
    "question": "How did the Meta outage affect your day? #techissues",
    "when": "2026-12-15"
+  },
+  "seed:nmvs7BFoHos": {
+   "question": "How do you think the FMCG and IT sectors will perform in the next quarter? 🤔",
+   "when": "2026-12-16"
   }
  },
  "recent": []

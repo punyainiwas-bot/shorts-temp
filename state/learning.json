@@ -1,8 +1,8 @@
 {
  "channel": {
   "subs": 10,
-  "views": 6155,
-  "videos": 22
+  "views": 6164,
+  "videos": 23
  },
  "subs_history": [
   {
@@ -36,20 +36,24 @@
   {
    "t": 1797316268,
    "subs": 10
+  },
+  {
+   "t": 1797378338,
+   "subs": 10
   }
  ],
  "videos": {
   "cavPXxCFsSA": {
    "title": "Jensen Huang's Security Clearance Mystery",
    "pub": 1797086382,
-   "views": 115,
+   "views": 114,
    "likes": 0,
    "comments": 1,
-   "age": 2.6607302382588385,
-   "vpd": 43.221217373488834,
-   "total": 1.423,
-   "aud": 0.788,
-   "ret_pct": 43.09,
+   "age": 3.379128734557717,
+   "vpd": 33.736506938650585,
+   "total": 0.993,
+   "aud": 0.751,
+   "ret_pct": 41.3,
    "subs_a": 0,
    "sg": 0
   },
@@ -59,26 +63,26 @@
    "views": 103,
    "likes": 2,
    "comments": 1,
-   "age": 3.6412394975567306,
-   "vpd": 28.28707094633927,
-   "total": 1.052,
-   "aud": 0.837,
-   "ret_pct": 45.76,
+   "age": 4.359637993844571,
+   "vpd": 23.625814837247272,
+   "total": 1.226,
+   "aud": 0.845,
+   "ret_pct": 46.47,
    "subs_a": 1,
-   "sg": 1.661
+   "sg": 1.869
   },
   "4K28S-Js_eg": {
    "title": "ChatGPT Saves Man from Stroke",
    "pub": 1796914562,
-   "views": 56,
+   "views": 63,
    "likes": 1,
    "comments": 1,
-   "ret_pct": 54.33,
+   "ret_pct": 54.17999999999999,
    "subs_a": 0,
-   "age": 4.649387645718676,
-   "vpd": 12.044596894725872,
-   "total": 0.752,
-   "aud": 0.994,
+   "age": 5.367786142000997,
+   "vpd": 11.736682187661621,
+   "total": 0.899,
+   "aud": 0.985,
    "sg": 0
   },
   "anOeZRidPjA": {
@@ -87,26 +91,26 @@
    "views": 375,
    "likes": 1,
    "comments": 1,
-   "ret_pct": 51.13999999999999,
+   "ret_pct": 50.73,
    "subs_a": 0,
-   "age": 6.668704775359344,
-   "vpd": 56.232808713562086,
-   "total": 1.367,
-   "aud": 0.936,
+   "age": 7.387103271633387,
+   "vpd": 50.764147489315185,
+   "total": 1.8,
+   "aud": 0.923,
    "sg": 0
   },
   "16uOiEICIrs": {
    "title": "NHS Approves AI That Predicts Heart Attacks 10 Years Ahead #shorts",
    "pub": 1796693499,
-   "views": 148,
+   "views": 150,
    "likes": 0,
    "comments": 1,
    "ret_pct": 33.72,
    "subs_a": 0,
-   "age": 7.207987182780548,
-   "vpd": 20.532777909700393,
-   "total": 0.772,
-   "aud": 0.617,
+   "age": 7.926385679046313,
+   "vpd": 18.924135926987557,
+   "total": 0.735,
+   "aud": 0.613,
    "sg": 0
   },
   "DyrFup736UI": {
@@ -117,11 +121,11 @@
    "comments": 1,
    "ret_pct": 51.46000000000001,
    "subs_a": 1,
-   "age": 7.89995477538142,
-   "vpd": 141.7729634972404,
-   "total": 3.106,
-   "aud": 0.942,
-   "sg": 0.153
+   "age": 8.618353271641665,
+   "vpd": 129.95522052748913,
+   "total": 3.176,
+   "aud": 0.936,
+   "sg": 0.172
   },
   "qCRVM30zmHs": {
    "title": "Riemann Hypothesis Solved? The AI-Assisted Proof Explained",
@@ -131,10 +135,10 @@
    "comments": 0,
    "ret_pct": 58.040000000000006,
    "subs_a": 0,
-   "age": 9.020683942059124,
-   "vpd": 48.88764564112799,
-   "total": 1.758,
-   "aud": 1.062,
+   "age": 9.73908243831661,
+   "vpd": 45.281473156543726,
+   "total": 1.716,
+   "aud": 1.056,
    "sg": 0
   },
   "OKFJblUn6RY": {
@@ -145,10 +149,10 @@
    "comments": 0,
    "ret_pct": 54.98,
    "subs_a": 0,
-   "age": 9.969399219886572,
-   "vpd": 25.477964559121137,
-   "total": 1.053,
-   "aud": 1.006,
+   "age": 10.68779771613854,
+   "vpd": 23.765419850383285,
+   "total": 1.049,
+   "aud": 1.0,
    "sg": 0
   },
   "NLgWYsDFrq0": {
@@ -159,10 +163,10 @@
    "comments": 0,
    "ret_pct": 62.63000000000001,
    "subs_a": 0,
-   "age": 14.866795053239223,
-   "vpd": 0.6053759379725258,
-   "total": 0.944,
-   "aud": 1.146,
+   "age": 15.58519354948015,
+   "vpd": 0.5774711729711048,
+   "total": 1.297,
+   "aud": 1.139,
    "sg": 0
   },
   "wOz-TOGDXek": {
@@ -174,10 +178,10 @@
    "ret_pct": 70.19,
    "subs_a": 2,
    "vcomments": 1,
-   "age": 16.53562607177154,
-   "vpd": 1.3909361460019942,
-   "total": 1.376,
-   "aud": 1.284,
+   "age": 17.254024568006948,
+   "vpd": 1.3330223281730718,
+   "total": 1.374,
+   "aud": 1.277,
    "cr": 1.864,
    "sg": 5
   },
@@ -189,10 +193,10 @@
    "comments": 0,
    "ret_pct": 103.68000000000002,
    "subs_a": 0,
-   "age": 17.04788301622702,
-   "vpd": 0.4692664768044926,
-   "total": 1.132,
-   "aud": 1.897,
+   "age": 17.76628151245691,
+   "vpd": 0.4502911875166879,
+   "total": 1.483,
+   "aud": 1.886,
    "sg": 0
   },
   "OcgexsdcYKc": {
@@ -203,10 +207,10 @@
    "comments": 0,
    "ret_pct": 32.86,
    "subs_a": 0,
-   "age": 17.100348294015834,
-   "vpd": 0.05847834107273383,
-   "total": 0.808,
-   "aud": 0.601,
+   "age": 17.818746790237448,
+   "vpd": 0.05612066952698834,
+   "total": 1.161,
+   "aud": 0.598,
    "sg": 0
   },
   "Z7e9YRuKTlQ": {
@@ -217,10 +221,10 @@
    "comments": 0,
    "ret_pct": 107.05,
    "subs_a": 0,
-   "age": 17.800579775505597,
-   "vpd": 0.4494235637767463,
-   "total": 1.148,
-   "aud": 1.959,
+   "age": 18.51897827172445,
+   "vpd": 0.4319892751434745,
+   "total": 1.499,
+   "aud": 1.947,
    "sg": 0
   },
   "J6REej_NauI": {
@@ -232,12 +236,12 @@
    "ret_pct": 98.99,
    "subs_a": 1,
    "vcomments": 1,
-   "age": 18.116054312553672,
-   "vpd": 18.878282991402173,
-   "total": 1.488,
-   "aud": 1.811,
+   "age": 18.834452808764247,
+   "vpd": 18.158212689930494,
+   "total": 1.758,
+   "aud": 1.8,
    "cr": 0.136,
-   "sg": 0.5
+   "sg": 0.563
   },
   "So5F9FwWNo0": {
    "title": "पानी में उंगलियाँ झुर्रीदार क्यों हो जाती हैं? #shorts",
@@ -247,16 +251,16 @@
    "comments": 0,
    "ret_pct": 37.85,
    "subs_a": 0,
-   "age": 18.1182186644138,
-   "vpd": 38.1384071358627,
-   "total": 1.415,
-   "aud": 0.693,
+   "age": 18.836617160621618,
+   "vpd": 36.68386919518391,
+   "total": 1.468,
+   "aud": 0.688,
    "sg": 0
   },
   "mL1DvN9C8MU": {
    "title": "UK Economy Growth Slows in October",
    "pub": 1797120163,
-   "views": 32,
+   "views": 33,
    "likes": 0,
    "comments": 1,
    "tags": {
@@ -271,18 +275,18 @@
     "ts": 1797119837
    },
    "subs_d": 0,
-   "ret_pct": 91.89,
+   "ret_pct": 80.88,
    "subs_a": 0,
-   "age": 2.269746442199857,
-   "vpd": 14.098491093562563,
-   "total": 0.834,
-   "aud": 1.681,
+   "age": 2.988144938402154,
+   "vpd": 11.043641014831778,
+   "total": 0.938,
+   "aud": 1.471,
    "sg": 0
   },
   "vGkGuLHxNgg": {
    "title": "Microsoft Azure Outage Disrupts Cloud Services Worldwide",
    "pub": 1797221591,
-   "views": 54,
+   "views": 57,
    "likes": 0,
    "comments": 1,
    "tags": {
@@ -296,12 +300,19 @@
     "music_db": -28,
     "ts": 1797219951
    },
-   "subs_d": 0
+   "subs_d": 0,
+   "ret_pct": 83.26,
+   "subs_a": 0,
+   "age": 1.8142097532224877,
+   "vpd": 31.41863827969937,
+   "total": 1.963,
+   "aud": 1.514,
+   "sg": 0
   },
   "aGmHDin3U2c": {
    "title": "Meta Outage Affects WhatsApp, Facebook, Instagram, Threads",
    "pub": 1797236046,
-   "views": 13,
+   "views": 14,
    "likes": 0,
    "comments": 1,
    "tags": {
@@ -314,6 +325,30 @@
     "speed": 1.0,
     "music_db": -28,
     "ts": 1797233832
+   },
+   "subs_d": 0,
+   "age": 1.6469065124900253,
+   "vpd": 8.500786106451681,
+   "total": 0.602,
+   "aud": 0.602,
+   "sg": 0
+  },
+  "nmvs7BFoHos": {
+   "title": "Sensex Ends Flat as FMCG, IT Stocks Drag",
+   "pub": 1797325068,
+   "views": 6,
+   "likes": 0,
+   "comments": 0,
+   "tags": {
+    "src": "plan",
+    "forced": [],
+    "genre": "personal_finance",
+    "hook_style": "question",
+    "comment_style": "prediction",
+    "cta_style": "daily_promise",
+    "speed": 1.0,
+    "music_db": -24,
+    "ts": 1797323594
    },
    "subs_d": 0
   }
@@ -334,7 +369,7 @@
   "UgzPm5r26I19RoUJrSR4AaABAg"
  ],
  "plan": {
-  "built": 1797316269,
+  "built": 1797378338,
   "date": "2026-12-15",
   "src": "plan",
   "why": {
@@ -347,14 +382,14 @@
   },
   "forced": [],
   "genre": "personal_finance",
-  "hook_style": "question",
+  "hook_style": "mystery_gap",
   "comment_style": "prediction",
   "cta_style": "daily_promise",
-  "speed": 1.0,
-  "music_db": -24,
+  "speed": 1.05,
+  "music_db": -32,
   "use_request": false,
   "requests": [],
   "hint": "Audience data: still collecting (each genre and style is being tested)."
  },
- "when": "2026-12-15 06:31 UTC"
+ "when": "2026-12-15 23:45 UTC"
 }

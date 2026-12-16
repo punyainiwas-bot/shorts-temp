@@ -150,5 +150,42 @@
   "youtube": "",
   "facebook": "",
   "instagram": ""
+ },
+ {
+  "date": "2026-12-15",
+  "topic": "SpiceJet extends cancellation of scheduled flights till December 31 amid financial crisis: Report",
+  "title": "SpiceJet Cancels Flights Until Dec 31 Amid Crisis",
+  "tags": {
+   "src": "plan",
+   "forced": [],
+   "genre": "business_economics",
+   "hook_style": "mystery_gap",
+   "comment_style": "prediction",
+   "cta_style": "daily_promise",
+   "speed": 1.05,
+   "music_db": -32,
+   "ts": 1797379873
+  },
+  "icons": [
+   "plane",
+   "calendar",
+   "factory",
+   "pie_chart",
+   "target",
+   "lock",
+   "percent",
+   "ship",
+   "gavel",
+   "candles",
+   "truck",
+   "bar_chart",
+   "scales",
+   "person",
+   "store",
+   "price_tag"
+  ],
+  "youtube": "",
+  "facebook": "",
+  "instagram": ""
  }
 ]

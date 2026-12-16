@@ -1,49 +1,50 @@
 {
- "title": "Sensex Ends Flat as FMCG, IT Stocks Drag",
- "hook_line": "Why did the Sensex slip despite Nifty's minor gain?",
- "takeaway": "Check sector performance to understand market trends.",
+ "title": "SpiceJet Cancels Flights Until Dec 31 Amid Crisis",
+ "hook_line": "SpiceJet extends flight cancellations to December 31 due to financial troubles, leaving many wondering if the airline will recover.",
+ "takeaway": "Passengers should check their flight status regularly as SpiceJet faces significant financial challenges.",
  "learn": {
   "src": "plan",
   "forced": [],
-  "genre": "personal_finance",
-  "hook_style": "question",
+  "genre": "business_economics",
+  "hook_style": "mystery_gap",
   "comment_style": "prediction",
   "cta_style": "daily_promise",
-  "speed": 1.0,
-  "music_db": -24,
-  "ts": 1797323594
+  "speed": 1.05,
+  "music_db": -32,
+  "ts": 1797379873
  },
  "icons": [
-  "chart_down",
-  "briefcase",
-  "chart_up",
-  "rupee",
-  "dollar_bill",
-  "candles",
-  "building",
-  "car",
-  "shopping_bag",
-  "person",
   "plane",
-  "bank",
-  "piggy_bank",
-  "wallet",
-  "calendar"
+  "calendar",
+  "factory",
+  "pie_chart",
+  "target",
+  "lock",
+  "percent",
+  "ship",
+  "gavel",
+  "candles",
+  "truck",
+  "bar_chart",
+  "scales",
+  "person",
+  "store",
+  "price_tag"
  ],
  "keywords": [
-  "Sensex",
-  "Nifty",
-  "FMCG",
-  "IT stocks",
-  "market trends"
+  "SpiceJet flight cancellations",
+  "financial crisis",
+  "flight suspensions",
+  "airline recovery",
+  "investor concerns"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
   "edge:en-US-AndrewMultilingualNeural",
   "am_michael"
  ],
- "speed": 1.0,
- "music_db": -24,
+ "speed": 1.05,
+ "music_db": -32,
  "sfx": false,
  "pluck": false,
  "lead": 0.4,
@@ -52,173 +53,193 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "BusinessLine: https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-live-updates-14-december-2026/article71810419.ece",
-  "scanx.trade: https://scanx.trade/stock-market-news/markets/market-today-closing-bell-update-nifty50-share-price-sensex-share-price-crude-fii-gift-nifty-rupee-latest-14-12-2026/58789041"
+  "The Times of India: https://timesofindia.indiatimes.com/business/india-business/spicejet-extends-cancellation-of-scheduled-flights-till-december-31-amid-financial-crisis-report/articleshow/136752831.cms",
+  "Livemint: https://www.livemint.com/news/india/spicejet-extends-scheduled-flight-cancellations-till-december-31-amid-financial-crisis-11797327798288.html",
+  "BusinessLine: https://www.thehindubusinessline.com/economy/logistics/spicejet-extends-scheduled-flight-cancellations-till-december-31-amid-financial-crisis/article71817398.ece",
+  "The Economic Times: https://m.economictimes.com/industry/transportation/airlines-/-aviation/spicejet-extends-scheduled-flight-suspension-until-december-31-amid-operational-crisis/articleshow/136770287.cms"
  ],
- "source_label": "BusinessLine + Scanx",
- "topic": "Stock Market Today Highlights: Sensex, Nifty end flat as FMCG, IT, PSU Bank stocks weigh; Nifty closes at 25,931",
+ "source_label": "The Times of India + Livemint",
+ "topic": "SpiceJet extends cancellation of scheduled flights till December 31 amid financial crisis: Report",
  "lines": [
   {
-   "text": "Sensex slipped two point six four points while Nifty edged up nine point seven points.",
-   "show": "Sensex slipped 2.64 points while Nifty edged up 9.70 points.",
-   "scene": {
-    "type": "stat",
-    "value": "2.64",
-    "label": "Sensex drop",
-    "icon": "chart_down",
-    "at": "drop",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "According to BusinessLine, FMCG and IT stocks weighed on the Sensex.",
-   "show": "According to BusinessLine, FMCG and IT stocks weighed on the Sensex.",
+   "text": "SpiceJet cancels flights until December thirty-one amid financial crisis.",
+   "show": "SpiceJet cancels flights until December 31 amid financial crisis.",
    "scene": {
     "type": "hook",
-    "headline": "According to BusinessLine FMCG",
-    "icon": "briefcase",
-    "photo": "fmcg and it stocks"
-   }
-  },
-  {
-   "text": "Why did the Sensex slip despite Nifty's minor gain?",
-   "show": "Why did the Sensex slip despite Nifty's minor gain?",
-   "scene": {
-    "type": "question",
-    "q": "Why slip despite gain?",
-    "hi": "gain",
-    "icon": "chart_up",
-    "at": "gain",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "The Sensex and Nifty showed contrasting performances due to sectoral differences.",
-   "show": "The Sensex and Nifty showed contrasting performances due to sectoral differences.",
-   "scene": {
-    "type": "compare",
-    "left": {
-     "title": "Sensex",
-     "sub": "slipped",
-     "icon": "rupee"
-    },
-    "right": {
-     "title": "Nifty",
-     "sub": "gained",
-     "icon": "dollar_bill"
-    },
-    "at": "differences",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "What specific sectors drove the divergence between Sensex and Nifty?",
-   "show": "What specific sectors drove the divergence between Sensex and Nifty?",
-   "scene": {
-    "type": "question",
-    "q": "What sectors drove divergence?",
-    "hi": "sectors",
-    "icon": "candles",
-    "at": "sectors",
-    "photo": "fmcg and it stocks"
-   },
-   "img": "data/img/04.jpg"
-  },
-  {
-   "text": "In contrast, construction and auto sectors lifted Nifty, gaining over one point three percent each.",
-   "show": "In contrast, construction and auto sectors lifted Nifty, gaining over 1.3% each.",
-   "scene": {
-    "type": "compare",
-    "left": {
-     "title": "construction",
-     "sub": "1.3%",
-     "icon": "building"
-    },
-    "right": {
-     "title": "auto",
-     "sub": "1.3%",
-     "icon": "car"
-    },
-    "at": "lifted",
-    "photo": "construction and auto sectors"
-   },
-   "img": "data/img/05.jpg"
-  },
-  {
-   "text": "Textiles and consumer durables sectors saw a drop of more than one point five percent, adding to the divergence.",
-   "show": "Textiles and consumer durables sectors saw a drop of more than 1.5%, adding to the divergence.",
-   "scene": {
-    "type": "hook",
-    "headline": "Textiles and consumer durables",
-    "photo": "textiles and consumer durables sectors",
-    "icon": "shopping_bag"
-   },
-   "img": "data/img/06.jpg"
-  },
-  {
-   "text": "Foreign Institutional Investors (FIIs) sold four hundred forty-four point four five crore rupees worth of equities, further weighing on the market.",
-   "show": "Foreign Institutional Investors (FIIs) sold ₹444.45 crore worth of equities, further weighing on the market.",
-   "scene": {
-    "type": "stat",
-    "value": "444.45",
-    "label": "sell",
-    "icon": "person",
-    "at": "sold",
-    "photo": "foreign institutional investors"
-   },
-   "img": "data/img/07.jpg"
-  },
-  {
-   "text": "InterGlobe Aviation's stock fell one point two one percent after canceling two hundred eighty-seven flights due to a Microsoft service outage.",
-   "show": "InterGlobe Aviation's stock fell 1.21% after canceling 287 flights due to a Microsoft service outage.",
-   "scene": {
-    "type": "hook",
-    "headline": "InterGlobe Aviation's stock fell",
+    "headline": "Cancels flights",
+    "hi": "cancels",
     "icon": "plane",
-    "photo": "interglobe aviation logo"
+    "at": "cancels",
+    "photo": "spicejet logo"
    }
   },
   {
-   "text": "Despite these factors, the market remained stable, raising questions about the underlying strength of the indices.",
-   "show": "Despite these factors, the market remained stable, raising questions about the underlying strength of the indices.",
+   "text": "According to The Times of India: According to PTI, the airline extends cancellations due to ongoing financial difficulties.",
+   "show": "According to The Times of India: According to PTI, the airline extends cancellations due to ongoing financial difficulties.",
    "scene": {
-    "type": "question",
-    "q": "market stability",
-    "hi": "stability",
-    "icon": "bank",
-    "at": "questions",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "This divergence reflects sector-specific performance rather than overall market sentiment.",
-   "show": "This divergence reflects sector-specific performance rather than overall market sentiment.",
-   "scene": {
-    "type": "hook",
-    "headline": "divergence reflects sector-specific performance",
-    "icon": "piggy_bank",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "Investors need to focus on sector trends to navigate the market effectively.",
-   "show": "Investors need to focus on sector trends to navigate the market effectively.",
-   "scene": {
-    "type": "hook",
-    "headline": "Investors need to focus",
-    "icon": "wallet",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "Will the market see a clear winner or loser next week, yes or no, and why?",
-   "show": "Will the market see a clear winner or loser next week, yes or no, and why?",
-   "scene": {
-    "type": "question",
-    "q": "Clear winner next week?",
-    "hi": "winner",
+    "type": "claim",
+    "who": "PTI",
+    "says": "SpiceJet extends cancellations due to financial difficulties",
+    "hi": "extends",
     "icon": "calendar",
     "photo_none": true
+   }
+  },
+  {
+   "text": "Why is SpiceJet cancelling flights for so long?",
+   "show": "Why is SpiceJet cancelling flights for so long?",
+   "scene": {
+    "type": "question",
+    "q": "Why cancelling flights?",
+    "hi": "why",
+    "icon": "factory",
+    "photo": "spicejet logo"
+   }
+  },
+  {
+   "text": "SpiceJet faces mounting financial challenges and struggles to raise funds.",
+   "show": "SpiceJet faces mounting financial challenges and struggles to raise funds.",
+   "scene": {
+    "type": "stat",
+    "value": "5500",
+    "label": "Cr",
+    "icon": "pie_chart",
+    "at": "challenges",
+    "photo": "spicejet logo"
+   }
+  },
+  {
+   "text": "The airline has a fundraising plan of up to five thousand five hundred crore rupees to restore operations.",
+   "show": "The airline has a fundraising plan of up to ₹5,500 crore to restore operations.",
+   "scene": {
+    "type": "hook",
+    "headline": "airline has a fundraising",
+    "icon": "target",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "But will this plan be enough to secure the airline's future?",
+   "show": "But will this plan be enough to secure the airline's future?",
+   "scene": {
+    "type": "question",
+    "q": "Plan enough?",
+    "hi": "enough",
+    "icon": "lock",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "SpiceJet's market share dropped to just one percent in October.",
+   "show": "SpiceJet's market share dropped to just 1% in October.",
+   "scene": {
+    "type": "stat",
+    "value": "1%",
+    "label": "market share",
+    "icon": "percent",
+    "at": "share",
+    "photo": "spicejet logo"
+   }
+  },
+  {
+   "text": "Only six of its aircraft were operational as of December one.",
+   "show": "Only six of its aircraft were operational as of December 1.",
+   "scene": {
+    "type": "hook",
+    "headline": "Only six",
+    "icon": "ship",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "The airline faces a show-cause notice for flight disruptions and delays.",
+   "show": "The airline faces a show-cause notice for flight disruptions and delays.",
+   "scene": {
+    "type": "claim",
+    "who": "DGCA",
+    "says": "issued show-cause notice",
+    "hi": "notice",
+    "icon": "gavel",
+    "at": "notice",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "Trading in SpiceJet shares has been suspended since December ten.",
+   "show": "Trading in SpiceJet shares has been suspended since December 10.",
+   "scene": {
+    "type": "stat",
+    "value": "December 10",
+    "label": "suspended trading",
+    "icon": "candles",
+    "at": "trading",
+    "photo": "stock exchange floor"
+   }
+  },
+  {
+   "text": "The airline's appeal to reinstate trading was dismissed by SAT.",
+   "show": "The airline's appeal to reinstate trading was dismissed by SAT.",
+   "scene": {
+    "type": "claim",
+    "who": "SAT",
+    "says": "dismissed appeal",
+    "hi": "dismissed",
+    "icon": "truck",
+    "at": "dismissed",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "Despite these challenges, SpiceJet warns the suspension could affect fundraising efforts.",
+   "show": "Despite these challenges, SpiceJet warns the suspension could affect fundraising efforts.",
+   "scene": {
+    "type": "hook",
+    "headline": "Despite these challenges SpiceJet",
+    "icon": "bar_chart",
+    "photo": "spicejet logo"
+   }
+  },
+  {
+   "text": "SpiceJet's extended cancellations and trading suspension raise doubts about its ability to recover.",
+   "show": "SpiceJet's extended cancellations and trading suspension raise doubts about its ability to recover.",
+   "scene": {
+    "type": "question",
+    "q": "Will SpiceJet recover?",
+    "hi": "future",
+    "icon": "scales",
+    "photo": "spicejet logo"
+   }
+  },
+  {
+   "text": "The airline's future depends on securing funds and restoring investor confidence.",
+   "show": "The airline's future depends on securing funds and restoring investor confidence.",
+   "scene": {
+    "type": "hook",
+    "headline": "airline's future depends",
+    "icon": "person",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "For passengers, this means continued uncertainty and potential flight disruptions.",
+   "show": "For passengers, this means continued uncertainty and potential flight disruptions.",
+   "scene": {
+    "type": "question",
+    "q": "Will SpiceJet recover?",
+    "hi": "future",
+    "icon": "store",
+    "photo": "airport terminal"
+   },
+   "img": "data/img/14.jpg"
+  },
+  {
+   "text": "Will SpiceJet recover and resume normal operations? Comment yes or no, and tell us why.",
+   "show": "Will SpiceJet recover and resume normal operations? Comment yes or no, and tell us why.",
+   "scene": {
+    "type": "hook",
+    "headline": "SpiceJet recover and resume",
+    "icon": "price_tag",
+    "photo": "spicejet logo"
    }
   },
   {
@@ -231,9 +252,6 @@
  ],
  "photo_credit": "Photos: Wikimedia Commons (illustrative images, not footage of the events)",
  "photo_credits": [
-  "Niyantha Shekhar (CC BY 2.0, Wikimedia Commons)",
-  "W.carter (CC BY 4.0, Wikimedia Commons)",
-  "darkday from Brisbane, Australia (CC BY 2.0, Wikimedia Commons)",
-  "George Hodan (CC0, Wikimedia Commons)"
+  "Arne Müseler (CC BY-SA 3.0 de, Wikimedia Commons)"
  ]
 }
