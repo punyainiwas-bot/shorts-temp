@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-16T20:57:16Z",
- "all_ok": false,
- "installed": 6,
+ "updated": "2026-12-16T21:05:14Z",
+ "all_ok": true,
+ "installed": 7,
  "total": 7,
  "tools": {
   "librosa": {
@@ -10,31 +10,31 @@
    "from_github": true,
    "detail": "onset detection ran",
    "ok": true,
-   "checked": "2026-12-16T20:51:59Z",
-   "secs": 56
+   "checked": "2026-12-16T20:59:47Z",
+   "secs": 52
   },
   "pixelfx": {
    "version": "0.3.1 (5294518)",
    "source": "https://github.com/patch-gg/pixelfx",
    "detail": "check passed, 266 effect files, engine subset synced",
    "ok": true,
-   "checked": "2026-12-16T20:55:57Z",
-   "secs": 238
+   "checked": "2026-12-16T21:03:43Z",
+   "secs": 236
   },
   "react-three-rapier": {
    "version": "2.2.0 (ae5c3fe)",
    "source": "https://github.com/pmndrs/react-three-rapier",
    "detail": "built ['react-three-rapier.cjs.dev.js', 'react-three-rapier.cjs.js', 'react-three-rapier.cjs.prod.js', 'react-three-rapier.esm.js']; Rapier3D engine synced (rapier.mjs)",
    "ok": true,
-   "checked": "2026-12-16T20:56:19Z",
-   "secs": 22
+   "checked": "2026-12-16T21:04:06Z",
+   "secs": 23
   },
   "lemo-opuscar": {
    "version": "439b98a",
    "source": "https://github.com/lemomo-ai/lemo-opuscar",
    "detail": "100 film-style folders; core tier (node+python) installed. Claude Code plugin form needs the Claude Code CLI",
    "ok": true,
-   "checked": "2026-12-16T20:56:26Z",
+   "checked": "2026-12-16T21:04:12Z",
    "secs": 6
   },
   "video-shotcraft": {
@@ -42,22 +42,25 @@
    "source": "https://github.com/Vincentwei1021/video-shotcraft",
    "detail": "Remotion CLI runs; 125 shot recipe cards; Node.JS = v22.23.5, OS = linux On version: 4.0.484 - @remotion/bundler - @remoti",
    "ok": true,
-   "checked": "2026-12-16T20:56:34Z",
+   "checked": "2026-12-16T21:04:21Z",
    "secs": 8
   },
   "manim": {
-   "ok": false,
-   "error": "manimgl --version failed: \n    return Display()\n           ^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pyglet/display/xlib.py\", line 102, in __init__\n    raise NoSuchDisplayException(f'Cannot connect to \"{name}\"')\npyglet.display.xlib.NoSuchDisplayException: Cannot connect to \"None\"\n",
-   "checked": "2026-12-16T20:57:03Z",
-   "secs": 30
+   "version": "ManimGL \u001b[32mv1.7.1\u001b[0m (v1.7.2)",
+   "source": "https://github.com/3b1b/manim",
+   "from_github": true,
+   "detail": "rendered a test scene -> smoke_temp.mov (184 bytes)",
+   "ok": true,
+   "checked": "2026-12-16T21:04:58Z",
+   "secs": 38
   },
   "blender-mcp": {
    "version": "4cae3ff \u00b7 Blender 5.0.1",
    "source": "https://github.com/ahujasid/mcp-for-blender",
    "detail": "add-on server answered get_scene_info and execute_code over the MCP socket (live Blender under a virtual screen)",
    "ok": true,
-   "checked": "2026-12-16T20:57:16Z",
-   "secs": 13
+   "checked": "2026-12-16T21:05:14Z",
+   "secs": 16
   }
  }
 }
