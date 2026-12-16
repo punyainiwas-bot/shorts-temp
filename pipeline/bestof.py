@@ -60,23 +60,31 @@ def pick(got, used=()):
 
 
 def card(path, lines, secs, big=None):
-    """a title card: dark Money Trail ground, big gold first line, white lines below (text from files, so no quoting problems)"""
+    """a landscape (1280x720) title card: dark Money Trail ground, big gold first line, white lines below, centred (text from files, so no quoting problems)"""
     d = OUT / 'txt'; d.mkdir(parents=True, exist_ok=True)
-    f, flt, y = font(), [], 520
-    items = ([(big, 56, 'f2c14e')] if big else []) + [(l, 34, 'e6f3ec') for l in lines]
+    f, flt = font(), []
+    items = ([(big, 64, 'f2c14e')] if big else []) + [(l, 40, 'e6f3ec') for l in lines]
+    rows = []
     for i, (txt, size, col) in enumerate(items):
-        for j, part in enumerate(textwrap.wrap(txt, 17 if size > 40 else 26) or ['']):
-            tf = d / f'{path.stem}_{i}_{j}.txt'; tf.write_text(part)
-            flt.append(f"drawtext=fontfile={f}:textfile={tf}:fontcolor=0x{col}:fontsize={size}:x=(w-text_w)/2:y={y}")
-            y += int(size * 1.35)
-        y += 24
-    sh('ffmpeg', '-y', '-f', 'lavfi', '-i', f'color=c={BG}:s=720x1280:r=30:d={secs}', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', secs,
+        for j, part in enumerate(textwrap.wrap(txt, 30 if size > 50 else 46) or ['']):
+            rows.append((i, j, part, size, col))
+    total = sum(int(r[3] * 1.35) for r in rows) + 24 * len(items)
+    y, last = max(40, (720 - total) // 2), 0
+    for i, j, part, size, col in rows:
+        if i != last:
+            y += 24; last = i
+        tf = d / f'{path.stem}_{i}_{j}.txt'; tf.write_text(part)
+        flt.append(f"drawtext=fontfile={f}:textfile={tf}:fontcolor=0x{col}:fontsize={size}:x=(w-text_w)/2:y={y}")
+        y += int(size * 1.35)
+    sh('ffmpeg', '-y', '-f', 'lavfi', '-i', f'color=c={BG}:s=1280x720:r=30:d={secs}', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', secs,
        '-vf', ','.join(flt), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '30', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '64k', '-shortest', path)
 
 
 def shrink(src, dst, crf):
-    sh('ffmpeg', '-y', '-i', src, '-vf', 'scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2:color=0x07130f,fps=30,format=yuv420p',
-       '-c:v', 'libx264', '-preset', 'veryfast', '-crf', crf, '-maxrate', '1400k', '-bufsize', '2800k', '-c:a', 'aac', '-b:a', '80k', '-ar', '44100', '-ac', '2', dst)
+    """the vertical Short, centred on a blurred copy of itself in a 16:9 frame (a vertical video over 3 minutes is refused by Buffer and is no real long video)"""
+    sh('ffmpeg', '-y', '-i', src, '-filter_complex',
+       '[0:v]split[a][b];[a]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,boxblur=30:4,eq=brightness=-0.18[bg];[b]scale=-2:720[fg];[bg][fg]overlay=(W-w)/2:0,fps=30,format=yuv420p[v]',
+       '-map', '[v]', '-map', '0:a:0', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', crf, '-maxrate', '1600k', '-bufsize', '3200k', '-c:a', 'aac', '-b:a', '80k', '-ar', '44100', '-ac', '2', dst)
 
 
 def dur(p):
