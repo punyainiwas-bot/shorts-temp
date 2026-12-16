@@ -23,12 +23,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: System libraries (ffmpeg, Blender, virtual screen, OpenGL, Cairo/Pango)
+      - name: System libraries (ffmpeg, virtual screen, OpenGL, Cairo/Pango)
+        timeout-minutes: 15
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: |
-          sudo apt-get update -y
-          sudo apt-get install -y ffmpeg xvfb blender libcairo2-dev libpango1.0-dev pkg-config libgl1-mesa-dri libglu1-mesa libegl1 libsndfile1 libgl1
+          sudo apt-get update -y -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends -o Acquire::Retries=3 ffmpeg xvfb libcairo2-dev libpango1.0-dev pkg-config libgl1-mesa-dri libglu1-mesa libegl1 libsndfile1 libgl1 libglib2.0-dev
+      - name: Blender (the app the Blender MCP add-on drives)
+        timeout-minutes: 20
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo apt-get install -y --no-install-recommends -o Acquire::Retries=3 blender || echo "apt blender failed"
+          which blender && blender --version | head -1
       - name: Install and verify the 7 tools
         id: inst
+        timeout-minutes: 40
         run: python3 tools/motion-stack/install.py --ci 2>&1 | tee install.log
       - name: Save status
         if: always()

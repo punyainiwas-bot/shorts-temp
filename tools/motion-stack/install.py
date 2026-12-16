@@ -53,14 +53,33 @@ def clone(repo, name, ref=None):
     return dest, sha.strip()
 
 
-def latest_tag(repo):
+def tags_desc(repo):
+    """release tags of github.com/<repo>, newest first"""
     _, out = run(['git', 'ls-remote', '--tags', '--refs', GH + repo])
     tags = []
     for l in out.splitlines():
         t = l.split('refs/tags/')[-1].strip()
         if re.fullmatch(r'v?\d+\.\d+(\.\d+)?', t):
             tags.append((tuple(int(x) for x in t.lstrip('v').split('.')), t))
-    return max(tags)[1] if tags else None
+    return [t for _, t in sorted(tags, reverse=True)]
+
+
+def latest_tag(repo):
+    t = tags_desc(repo)
+    return t[0] if t else None
+
+
+def pip_from_github(repo, dist):
+    """newest release tag of the repo that this Python can install (the newest ones may need a newer Python); returns the tag"""
+    last = None
+    for tag in tags_desc(repo)[:6]:
+        try:
+            pip(f'git+{GH}{repo}.git@{tag}'); return tag
+        except RuntimeError as e:
+            last = e
+            if 'different Python' not in str(e) and 'requires-python' not in str(e).lower():
+                raise
+    raise last or RuntimeError('no release tag found')
 
 
 def pip(*args, timeout=1500):
@@ -81,8 +100,7 @@ def from_github(dist, needle):
 
 # ───────────────────────── the seven ─────────────────────────
 def t_librosa():
-    tag = latest_tag('librosa/librosa')
-    pip(f'git+{GH}librosa/librosa.git' + (f'@{tag}' if tag else ''))
+    tag = pip_from_github('librosa/librosa', 'librosa')
     code = ("import librosa,numpy as np;sr=22050;y=np.zeros(sr*2,dtype='float32');y[::sr//2]=1;"
             "on=librosa.onset.onset_detect(y=y,sr=sr,units='time');print(librosa.__version__,len(on))")
     _, out = run([sys.executable, '-c', code])
@@ -157,8 +175,7 @@ SMOKE_MANIM = textwrap.dedent('''
 
 
 def t_manim():
-    tag = latest_tag('3b1b/manim')
-    pip(f'git+{GH}3b1b/manim.git' + (f'@{tag}' if tag else ''))
+    tag = pip_from_github('3b1b/manim', 'manimgl')
     rc, out = run(['manimgl', '--version'], check=False)
     if rc:
         raise RuntimeError('manimgl --version failed: ' + out[-300:])
