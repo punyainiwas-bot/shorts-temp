@@ -367,14 +367,14 @@ function renderSchedule(){
   if(g){var c=Math.floor((g+OFF)/DAY)*DAY+2*DAY+18*3600000-OFF;if(c>now)gn=c}
   var l=D.last, b=D.bestof;
   var rows=[
-    ['Short 1','every day',nextDaily(4,now),l?'Last short finished '+istText(l.date):'No short recorded yet'],
-    ['Short 2','every day',nextDaily(8,now),l?(l.status||''):''],
+    ['Short 1','every day',nextDaily(4,now),l?'Finished '+istText(l.date):'No short recorded yet'],
+    ['Short 2','every day',nextDaily(8,now),''],
     ['Growth job','every 2 days: competitor scan, long video, reports',gn,g?'Last run '+dtFmt.format(g)+' IST':'Not run yet']
   ];
   var tm=function(t){return new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Kolkata'}).format(t)};
   var h='<div class="srow head"><span>Task</span><span>Next start (IST)</span><span>Last</span></div>'+rows.map(function(r,i){
-    var last=i===1?'':r[3];
-    return '<div class="srow"><div class="nm">'+esc(r[0])+'<small>'+esc(r[1])+'</small></div><div class="nx"><b>'+esc(tm(r[2]))+'</b> '+esc(dayName(r[2]))+'<small>'+esc(inText(r[2]-now))+'</small></div><div class="ls">'+(last?esc(last):'')+(i===1&&l?'<small>status of the last short: '+esc(l.status||'unknown')+'</small>':'')+'</div></div>';
+    var last=r[3];
+    return '<div class="srow"><div class="nm">'+esc(r[0])+'<small>'+esc(r[1])+'</small></div><div class="nx"><b>'+esc(tm(r[2]))+'</b> '+esc(dayName(r[2]))+'<small>'+esc(inText(r[2]-now))+'</small></div><div class="ls">'+(last?esc(last):'')+(i===1&&l?'Status: '+esc(l.status||'unknown'):'')+'</div></div>';
   }).join('');
   var lv=b&&b.title?'Last long video: '+b.title+' ('+(b.status||'unknown')+', '+(b.ts?dtFmt.format(b.ts*1000)+' IST':b.date||'')+')':(b&&b.status?'Last long video: '+b.status:'No long video built yet.');
   h+='<p class="snote">'+esc(lv)+'</p><p class="snote">GitHub often starts a run 30 to 120 minutes after the time shown, and each short then takes about 2.5 hours. After every run this page refreshes by itself.</p>';
