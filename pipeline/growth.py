@@ -7,14 +7,14 @@ import requests
 from common import STATE, jload, jsave, log
 import comments as CM
 
-DESC = """Money Trail: a new 40-second short every morning that follows the money behind personal finance and investing, business and the global economy, and technology and AI.
+DESC = """Stick Figure Story: two new 90-second stories every day, told by a stick-figure narrator over real photos, with every number on screen.
 
-One big number, where it came from, where it went, and the one question nobody has answered yet. Every video names its sources and keeps facts apart from claims. Educational only, not financial advice.
+Business, money, technology, science and the world around us: what happened, why it matters, and the one question nobody has answered yet. Every video names its sources and keeps facts apart from claims. Educational only, not financial advice.
 
-Follow for a new Money Trail every morning. Real photos, numbers and charts. Videos are made with AI tools.
+Follow for two new stories every day. Real photos, numbers and charts. Videos are made with AI tools.
 
-#MoneyTrail #PersonalFinance #AI #Economy #Shorts"""
-KEYWORDS = '"money trail" "personal finance" investing "global economy" business economics "AI news" technology "explained simply" finance Shorts'
+#StickFigureStory #Explained #Economy #AI #Science #Shorts"""
+KEYWORDS = '"stick figure story" explained "personal finance" "global economy" business "AI news" technology science "explained simply" Shorts'
 
 
 def main():

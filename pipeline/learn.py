@@ -27,10 +27,10 @@ COMMENTS = {      # the user chose this one style: a yes-or-no prediction about 
     'prediction': "The very last story line is ONE yes-or-no PREDICTION question about the next step of THIS story, and it tells the viewer to answer in the comments: it names the story's own subject and one concrete outcome that is still open, then says 'Comment yes or no, and tell us why.' (for example 'Will Meta fix this outage within a day? Comment yes or no, and tell us why.' or 'Will the RBI cut rates this year? Comment yes or no, and tell us why.'). It must be a single question that a plain yes or no answers (never 'A or B', never 'winner or loser'), about the future, never about a fact the story already states.",
 }
 CTAS = {
-    'daily_promise': 'A new Money Trail every morning. Follow so you never miss one.',
-    'next_teaser': 'Tomorrow, another money trail. Follow to see where it leads.',
+    'daily_promise': 'Two new stories every day. Follow so you never miss one.',
+    'next_teaser': 'Tomorrow, another story. Follow to see where it leads.',
     'value': 'Follow for one money fact a day that is worth knowing.',
-    'series': 'That was one case from Money Trail. Follow for the next case.',
+    'series': 'That was one story from our daily series. Follow for the next one.',
 }
 DIMS = {   # dimension -> options (audio options stay inside these safe limits no matter what)
     'genre': ['personal_finance', 'business_economics', 'tech_ai', 'science'],

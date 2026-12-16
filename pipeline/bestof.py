@@ -60,7 +60,7 @@ def pick(got, used=()):
 
 
 def card(path, lines, secs, big=None):
-    """a landscape (1280x720) title card: dark Money Trail ground, big gold first line, white lines below, centred (text from files, so no quoting problems)"""
+    """a landscape (1280x720) title card: dark ground, big gold first line, white lines below, centred (text from files, so no quoting problems)"""
     d = OUT / 'txt'; d.mkdir(parents=True, exist_ok=True)
     f, flt = font(), []
     items = ([(big, 64, 'f2c14e')] if big else []) + [(l, 40, 'e6f3ec') for l in lines]

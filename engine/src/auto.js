@@ -7,15 +7,34 @@ import { ctx, C, W, clamp, lerp, seg, eo, eio, eob, rr, line, circle, fillAll, b
 import { L, Wd, T } from './core/timing.js';
 import * as K from './core/kit.js';
 import { icon, iconName } from './core/icons.js';
+import { drawStick, MOODS } from './core/stick.js';
 
 // MONEY TRAIL look: dark green grid, glowing mint cards, one big gold number, line charts and a trail of nodes ending in a red "?".
-const INK = '#041009', MINT = '#3EE8A5', CARD = '#10392E', CARD2 = '#0B2A22', TXT = '#EAF8F1', GOLD = '#FFD54A', RED = '#FF4D4D', MUTED = '#8FB8A8';
+let INK = '#041009', MINT = '#3EE8A5', CARD = '#10392E', CARD2 = '#0B2A22', TXT = '#EAF8F1', GOLD = '#FFD54A', RED = '#FF4D4D', MUTED = '#8FB8A8';
+// STICK FIGURE STORY look (the default): a light notebook wall, white sticker cards with thick ink outlines, hard shadows, no glow, and a stick-figure narrator acting every line.
+// Set script.style = 'money' to get the old dark Money Trail look.
+let STK = false, GB = 1, LABEL = '#9FE3C8', TRACK = '#1B4A3D', ONRED = '#EAF8F1', RED_FILL = '#3A1212', RED_TXT = '#FFD6D6', WALL = '#F6EFE0', SHIRT = '#3A7BD5', BAR = '#127A56', BAR_HOT = '#8A6A10', TONES = null;
+const SHIRTS = ['#3A7BD5', '#E57A8A', '#2FA37A', '#8E6BD6', '#E8833A', '#1FA6BD'];
+function setTheme(stick, seed = '') {
+  STK = !!stick; GB = STK ? 0 : 1;
+  if (STK) {
+    INK = '#1A1A1E'; MINT = '#1A1A1E'; CARD = '#FFFFFF'; CARD2 = '#FFF8E7'; TXT = '#1A1A1E'; GOLD = '#D97F00'; RED = '#D62839'; MUTED = '#55555F';
+    LABEL = '#33333B'; TRACK = '#D9CFB8'; ONRED = '#FFFFFF'; RED_FILL = '#FFE3E3'; RED_TXT = '#D62839'; BAR = '#3A7BD5'; BAR_HOT = '#B86F00';
+    let h = 0; for (const c of String(seed)) h = (h * 31 + c.charCodeAt(0)) >>> 0; SHIRT = SHIRTS[h % SHIRTS.length];
+    TONES = { mint: ['#FFFFFF', TXT, INK], red: ['#FFE3E3', '#B3202A', RED], gold: ['#FFF1C2', '#6B3F00', '#D97F00'] };
+  } else {
+    INK = '#041009'; MINT = '#3EE8A5'; CARD = '#10392E'; CARD2 = '#0B2A22'; TXT = '#EAF8F1'; GOLD = '#FFD54A'; RED = '#FF4D4D'; MUTED = '#8FB8A8';
+    LABEL = '#9FE3C8'; TRACK = '#1B4A3D'; ONRED = '#EAF8F1'; RED_FILL = '#3A1212'; RED_TXT = '#FFD6D6'; BAR = '#127A56'; BAR_HOT = '#8A6A10';
+    TONES = { mint: [CARD2, TXT, MINT], red: ['#3A1212', '#FFD6D6', RED], gold: ['#3A3010', GOLD, GOLD] };
+  }
+}
 const norm = (w) => String(w).toLowerCase().replace(/[^\p{L}\p{M}\p{N}₹$%]+/gu, '');
 const up = (s) => String(s ?? '').toUpperCase().replace(/\s+/g, ' ').trim();
 const FONT = (size) => `900 ${size}px Inter, "Noto Sans Devanagari", sans-serif`;
 
 // ───────────── drawing helpers ─────────────
 const ground = () => {
+  if (STK) { stickWall(); return; }
   const g = ctx.createLinearGradient(0, 0, 0, 1236); g.addColorStop(0, '#05110D'); g.addColorStop(0.6, '#0A2A21'); g.addColorStop(1, '#07150F');
   ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, 1536);
   ctx.strokeStyle = 'rgba(70,200,150,0.075)'; ctx.lineWidth = 2; ctx.beginPath();
@@ -23,13 +42,24 @@ const ground = () => {
   for (let y = -270; y < 1236; y += 54) { ctx.moveTo(-300, y); ctx.lineTo(W + 300, y); }
   ctx.stroke();
   ctx.fillStyle = INK; ctx.fillRect(-300, 1236, W + 600, 900);
-  ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = 24; ctx.strokeStyle = MINT; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-300, 1238); ctx.lineTo(W + 300, 1238); ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = GB * (24); ctx.strokeStyle = MINT; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-300, 1238); ctx.lineTo(W + 300, 1238); ctx.stroke(); ctx.restore();
 };
-function deco(i) {   // soft mint and gold glows that differ on every shot
+function deco(i) {
+  if (STK) return;   // soft mint and gold glows that differ on every shot
   for (let k = 0; k < 2; k++) {
     const x = 120 + rnd(i * 7 + k * 3) * 840, y = 360 + rnd(i * 5 + k * 11) * 700, r = 220 + rnd(i * 3 + k) * 160, col = k ? '255,213,74' : '62,232,165';
     const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},0.16)`); g.addColorStop(1, `rgba(${col},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
   }
+}
+/** Stick Figure Story: a cream notebook wall (faint dots), a dark floor under the caption zone, a thick ink floor line */
+function stickWall() {
+  ctx.fillStyle = WALL; ctx.fillRect(-300, -300, W + 600, 1536);
+  ctx.fillStyle = 'rgba(26,26,30,0.09)'; for (let y = -270; y < 1236; y += 54) for (let x = -270; x < W + 300; x += 54) ctx.fillRect(x - 2, y - 2, 4, 4);
+  stickFloor(1);
+}
+function stickFloor(a) {
+  ctx.fillStyle = `rgba(29,27,43,${0.9 * a + (1 - a) * 0})`; ctx.fillRect(-300, 1236, W + 600, 900);
+  ctx.fillStyle = INK; ctx.fillRect(-300, 1230, W + 600, 12);
 }
 // ───────────── real photos behind every scene ─────────────
 const PH = new Map(), LOGO = new Set();
@@ -47,21 +77,22 @@ function backdrop(i, lt, d) {
   const k = clamp(lt / Math.max(d, 0.1)), sc = 1.04 + 0.12 * eio(k), dir = i % 2 ? 1 : -1;
   const cw = W + 480, ch = 1920 + 480, cover = Math.max(cw / im.naturalWidth, ch / im.naturalHeight) * sc, w = im.naturalWidth * cover, h = im.naturalHeight * cover;
   ctx.drawImage(im, 540 - w / 2 + dir * 46 * (k - 0.5), 960 - h / 2, w, h);
+  if (STK) { ctx.fillStyle = 'rgba(250,244,230,0.56)'; ctx.fillRect(-240, -240, W + 480, 1476 + 240); stickFloor(1); return; }       // the real photo, washed out, is the room
   const g = ctx.createLinearGradient(0, -240, 0, 2160), st = (y) => (y + 240) / 2400;
   for (const [y, a] of [[-240, 0.82], [180, 0.74], [760, 0.62], [900, 0.4], [1180, 0.36], [1236, 0.84], [1900, 0.92], [2160, 0.95]]) g.addColorStop(st(y), `rgba(3,18,12,${a})`);
   ctx.fillStyle = g; ctx.fillRect(-240, -240, W + 480, 2400);
   ctx.fillStyle = 'rgba(8,70,50,0.12)'; ctx.fillRect(-240, -240, W + 480, 2400);                       // a hint of Money Trail green over every photo
   deco(i);
-  ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = 24; ctx.strokeStyle = MINT; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-300, 1238); ctx.lineTo(W + 300, 1238); ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = GB * (24); ctx.strokeStyle = MINT; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-300, 1238); ctx.lineTo(W + 300, 1238); ctx.stroke(); ctx.restore();
 }
 /** a brand's logo (the line is about that company or app): on a light card just above the caption zone (the middle stays free for the scene's own picture), never cropped, with a slow push; the Money Trail ground around it */
 function logoBackdrop(i, im, lt, d) {
   ground(); deco(i);
   const k = clamp(lt / Math.max(d, 0.1)), sc = 1 + 0.05 * eio(k);
   const r = Math.min(560 / im.naturalWidth, 150 / im.naturalHeight), w = im.naturalWidth * r * sc, h = im.naturalHeight * r * sc, cx = 540, cy = 1122, pw = w + 90, ph = h + 70;
-  ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = 46; ctx.fillStyle = 'rgba(255,255,255,0.95)'; rr(cx - pw / 2, cy - ph / 2, pw, ph, 52); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = GB * (46); ctx.fillStyle = 'rgba(255,255,255,0.95)'; rr(cx - pw / 2, cy - ph / 2, pw, ph, 52); ctx.fill(); ctx.restore();
   ctx.drawImage(im, cx - w / 2, cy - h / 2, w, h);
-  ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = 24; ctx.strokeStyle = MINT; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-300, 1238); ctx.lineTo(W + 300, 1238); ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = GB * (24); ctx.strokeStyle = MINT; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-300, 1238); ctx.lineTo(W + 300, 1238); ctx.stroke(); ctx.restore();
 }
 const pop = (lt, a, dd = 0.3) => (lt > a ? eob(seg(lt, a, a + dd)) : 0);
 function at(x, y, k, f, rot = 0) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); if (rot) ctx.rotate(rot); ctx.scale(k, k); f(); ctx.restore(); }
@@ -98,11 +129,11 @@ function drawFit(f, cx, cy, col, hiCol, hi = '', outline = false) {
 }
 /** a glowing dark card */
 function glowCard(x, y, w, h, r, fill, stroke, lw = 5) {
-  ctx.save(); ctx.shadowColor = stroke; ctx.shadowBlur = 26; rr(x - w / 2, y - h / 2, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.shadowBlur = 0; ctx.lineWidth = lw; ctx.strokeStyle = stroke; ctx.stroke(); ctx.restore();
+  if (STK) { ctx.save(); ctx.shadowColor = 'rgba(26,26,30,0.32)'; ctx.shadowOffsetY = 10; rr(x - w / 2, y - h / 2, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.shadowColor = 'transparent'; ctx.shadowOffsetY = 0; ctx.lineWidth = lw + 3; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore(); return; }
+  ctx.save(); ctx.shadowColor = stroke; ctx.shadowBlur = GB * (26); rr(x - w / 2, y - h / 2, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.shadowBlur = 0; ctx.lineWidth = lw; ctx.strokeStyle = stroke; ctx.stroke(); ctx.restore();
 }
 const boardCard = (x, y, w, h) => glowCard(x, y, w, h, 40, CARD2, MINT, 6);
 const paperCard = (x, y, w, h, fill = CARD) => glowCard(x, y, w, h, 34, fill, MINT, 5);
-const TONES = { mint: [CARD2, TXT, MINT], red: ['#3A1212', '#FFD6D6', RED], gold: ['#3A3010', GOLD, GOLD] };
 /** a pill sized to fit maxW; tone = mint | red | gold */
 function fitPill(text, x, y, maxSize, maxW, tone, k) {
   if (k <= 0) return; text = up(text); const [bg, fg, stroke] = TONES[tone] || TONES.mint;
@@ -110,7 +141,7 @@ function fitPill(text, x, y, maxSize, maxW, tone, k) {
   while (size > 26 && ctx.measureText(text).width + size * 1.1 > maxW) { size -= 2; ctx.font = FONT(size); }
   ctx.translate(x, y); ctx.scale(k, k);
   const w = ctx.measureText(text).width + size * 1.1, h = size * 1.6;
-  ctx.shadowColor = stroke; ctx.shadowBlur = 18; rr(-w / 2, -h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); ctx.shadowBlur = 0; ctx.lineWidth = 3; ctx.strokeStyle = stroke; ctx.stroke();
+  ctx.shadowColor = stroke; ctx.shadowBlur = GB * (18); rr(-w / 2, -h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); ctx.shadowBlur = 0; ctx.lineWidth = STK ? 6 : 3; ctx.strokeStyle = stroke; ctx.stroke();
   ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, size * 0.05); ctx.restore(); ctx.letterSpacing = '0px';
 }
 /** letter-spaced caps line in one colour, fitted to maxW */
@@ -121,6 +152,7 @@ function spaced(text, x, y, maxSize, maxW, col, k) {
   ctx.globalAlpha = clamp(k); ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, x, y + (1 - clamp(k)) * 16); ctx.restore(); ctx.letterSpacing = '0px';
 }
 const lowIcon = (S, o, k, extra = 0) => {
+  if (STK) { if (o.icon && iconName(o.icon) && k > 0) icon(o.icon, 1080 - S.lowX, 985 + Math.sin(S.t * 3 + S.i) * 8, 1.75 * k, 1, Math.sin(S.t * 2) * 0.05 + extra); return; }
   if (o.icon && iconName(o.icon) && k > 0) {
     const bob = Math.sin(S.t * 3 + S.i) * 8, g = ctx.createRadialGradient(S.lowX, 960, 0, S.lowX, 960, 190 * k);
     g.addColorStop(0, 'rgba(62,232,165,0.22)'); g.addColorStop(1, 'rgba(62,232,165,0)'); ctx.fillStyle = g; ctx.fillRect(S.lowX - 200, 760, 400, 400);
@@ -160,7 +192,7 @@ function drawChips(chips, lt) {
     const x = x0 + j * (w + gap);
     ctx.save(); ctx.translate(x, y); ctx.scale(p, p); glowCard(0, 0, w, h, 30, CARD2, GOLD, 5);
     let size = k > 2 ? 52 : 58; ctx.font = FONT(size); while (size > 28 && ctx.measureText(c.n).width > w - 46) { size -= 2; ctx.font = FONT(size); }
-    ctx.fillStyle = GOLD; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(c.n, 0, c.label ? -16 : 0);
+    ctx.fillStyle = STK ? BAR_HOT : GOLD; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(c.n, 0, c.label ? -16 : 0);
     ctx.restore(); if (c.label) { ctx.save(); ctx.translate(x, y); ctx.scale(p, p); ctx.font = FONT(k > 2 ? 21 : 24); ctx.letterSpacing = '2px'; ctx.fillStyle = MINT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(up(c.label), 0, 31); ctx.restore(); ctx.letterSpacing = '0px'; }
   });
 }
@@ -178,8 +210,8 @@ const SCENES = {
   stat(S, o) {
     const k = pop(S.lt, S.key, 0.35); let size = 340; const v = up(o.value);
     ctx.font = FONT(size); while (size > 90 && ctx.measureText(v).width > 880) { size -= 10; ctx.font = FONT(size); }
-    ctx.save(); ctx.shadowColor = 'rgba(255,200,60,0.55)'; ctx.shadowBlur = 50; bigText(v, 540, 455 + Math.sin(S.t * 5) * 4, size, GOLD, 0, k); ctx.restore();
-    spaced(o.label, 540, 665, 62, 960, '#9FE3C8', pop(S.lt, S.key + 0.25, 0.3));
+    ctx.save(); ctx.shadowColor = 'rgba(255,200,60,0.55)'; ctx.shadowBlur = GB * (50); bigText(v, 540, 455 + Math.sin(S.t * 5) * 4, size, GOLD, 0, k); ctx.restore();
+    spaced(o.label, 540, 665, 62, 960, LABEL, pop(S.lt, S.key + 0.25, 0.3));
     lowIcon(S, o, pop(S.lt, S.key + 0.35, 0.4));
   },
   /** two cards side by side. { left:{title,sub,icon}, right:{...}, vs } */
@@ -195,7 +227,7 @@ const SCENES = {
       });
     });
     const vk = pop(S.lt, S.key * 0.4 + 0.25, 0.3);
-    at(540, 507, vk, () => { ctx.save(); ctx.shadowColor = RED; ctx.shadowBlur = 24; circle(0, 0, 54, '#B3202A'); ctx.restore(); ctx.lineWidth = 6; ctx.strokeStyle = RED; ctx.stroke(); ctx.font = FONT(46); ctx.fillStyle = TXT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('VS', 0, 3); });
+    at(540, 507, vk, () => { ctx.save(); ctx.shadowColor = RED; ctx.shadowBlur = GB * (24); circle(0, 0, 54, '#B3202A'); ctx.restore(); ctx.lineWidth = 6; ctx.strokeStyle = STK ? INK : RED; ctx.stroke(); ctx.font = FONT(46); ctx.fillStyle = ONRED; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('VS', 0, 3); });
   },
   /** 2-3 stacked points. { items:[..], icon } */
   list(S, o) {
@@ -204,7 +236,7 @@ const SCENES = {
       const kk = pop(S.lt, 0.12 + k * Math.min(0.9, S.d * 0.22), 0.3), y = 366 + k * 142;
       at(540, y, kk, () => {
         paperCard(0, 0, 940, 124); circle(-400, 0, 38, k === n - 1 ? RED : GOLD);
-        ctx.font = FONT(40); ctx.fillStyle = k === n - 1 ? TXT : INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(k + 1), -400, 3);
+        ctx.font = FONT(40); ctx.fillStyle = k === n - 1 ? ONRED : INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(k + 1), -400, 3);
         const f = fit(it, 780, 108, [64, 58, 52, 46, 42, 38, 34], 2, 1.05); drawFit(f, 50, 0, TXT, GOLD, '');
       });
     });
@@ -213,17 +245,18 @@ const SCENES = {
   /** two dates / values joined by a progress bar, with a big label. { from, to, label, icon } */
   timeline(S, o) {
     const tl = eio(seg(S.lt, S.key * 0.5, S.key * 0.5 + Math.max(0.6, S.d * 0.4)));
-    line([[130, 450], [950, 450]], '#1B4A3D', 26); if (tl > 0) { ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = 18; line([[130, 450], [lerp(130, 950, tl), 450]], MINT, 26); ctx.restore(); }
+    line([[130, 450], [950, 450]], TRACK, 26); if (tl > 0) { ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = GB * (18); line([[130, 450], [lerp(130, 950, tl), 450]], MINT, 26); ctx.restore(); }
     circle(130, 450, 34, GOLD); circle(lerp(130, 950, tl), 450, 34, tl >= 0.98 ? RED : MINT);
     fitPill(o.from, 200, 355, 54, 400, 'mint', pop(S.lt, 0.1)); fitPill(o.to, 880, 355, 54, 400, 'mint', pop(S.lt, S.key * 0.5 + 0.3));
     const f = fit(o.label, 920, 200, [170, 150, 130, 110, 96, 84, 72], 2);
-    const k = pop(S.lt, S.key + 0.1, 0.35); at(540, 610, k, () => { ctx.translate(-540, -610); ctx.save(); ctx.shadowColor = 'rgba(255,200,60,0.5)'; ctx.shadowBlur = 30; drawFit(f, 540, 610, GOLD, GOLD, '', true); ctx.restore(); });
+    const k = pop(S.lt, S.key + 0.1, 0.35); at(540, 610, k, () => { ctx.translate(-540, -610); ctx.save(); ctx.shadowColor = 'rgba(255,200,60,0.5)'; ctx.shadowBlur = GB * (30); drawFit(f, 540, 610, GOLD, GOLD, '', true); ctx.restore(); });
     lowIcon(S, o, pop(S.lt, S.key + 0.3, 0.4));
   },
   /** someone says / claims something. { who, says, icon } */
   claim(S, o) {
     const m = S.side === 'R' ? 1 : -1, px = S.side === 'R' ? 195 : 885, bx = S.side === 'R' ? 685 : 395;   // person on the free side, bubble beside them
-    at(px, 470, pop(S.lt, 0, 0.35), () => icon('person', 0, 0, 1.3));
+    if (STK) drawStick({ x: px, y: 690, s: 0.5, face: S.side === 'R' ? 1 : -1, mood: 'explain', lt: S.lt, t: S.t, key: 0.3, shirt: '#E57A8A' });
+    else at(px, 470, pop(S.lt, 0, 0.35), () => icon('person', 0, 0, 1.3));
     fitPill(o.who, px, 655, 38, 290, 'mint', pop(S.lt, 0.2));
     const bk = pop(S.lt, S.key, 0.35);
     at(bx, 490, bk, () => {
@@ -243,8 +276,8 @@ const SCENES = {
     st.forEach((s, k) => {
       const x = 70 + gap * (k + 0.5), kk = pop(S.lt, 0.1 + k * step, 0.3), unknown = k === n - 1 && /^\W*\?+\W*$/.test(s.text || ''), col = unknown ? RED : MINT;
       at(x, cy, kk, () => {
-        ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = unknown ? 40 + Math.sin(S.t * 5) * 12 : 26; circle(0, 0, R, unknown ? '#3A1212' : CARD); ctx.shadowBlur = 0; ctx.lineWidth = 7; ctx.strokeStyle = col; ctx.stroke(); ctx.restore();
-        if (unknown) { ctx.font = FONT(R * 1.25); ctx.fillStyle = '#FFD6D6'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', 0, R * 0.06); }
+        ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = GB * (unknown ? 40 + Math.sin(S.t * 5) * 12 : 26); circle(0, 0, R, unknown ? RED_FILL : CARD); ctx.shadowBlur = 0; ctx.lineWidth = 7; ctx.strokeStyle = col; ctx.stroke(); ctx.restore();
+        if (unknown) { ctx.font = FONT(R * 1.25); ctx.fillStyle = RED_TXT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', 0, R * 0.06); }
         else { icon(s.icon, 0, 0, Math.min(0.62, R / 160)); const f = fit(s.text, gap - 30, 130, [50, 44, 40, 36, 32, 28], 2, 1.05); drawFit(f, 0, R + 70, TXT, GOLD, ''); }
       });
     });
@@ -259,15 +292,15 @@ const SCENES = {
       const p = eo(seg(S.lt, 0.15, 0.15 + Math.min(1.3, S.d * 0.5))), tt = p * (n - 1), full = Math.floor(tt), fr = tt - full;
       const shown = pts.slice(0, Math.min(n, full + 1)); if (full < n - 1 && fr > 0) shown.push([lerp(pts[full][0], pts[full + 1][0], fr), lerp(pts[full][1], pts[full + 1][1], fr)]);
       if (shown.length > 1) {
-        const g = ctx.createLinearGradient(0, base - 250, 0, base); g.addColorStop(0, 'rgba(62,232,165,0.38)'); g.addColorStop(1, 'rgba(62,232,165,0)');
+        const g = ctx.createLinearGradient(0, base - 250, 0, base); g.addColorStop(0, STK ? 'rgba(58,123,213,0.38)' : 'rgba(62,232,165,0.38)'); g.addColorStop(1, STK ? 'rgba(58,123,213,0)' : 'rgba(62,232,165,0)');
         ctx.beginPath(); ctx.moveTo(shown[0][0], base); shown.forEach((q) => ctx.lineTo(q[0], q[1])); ctx.lineTo(shown[shown.length - 1][0], base); ctx.closePath(); ctx.fillStyle = g; ctx.fill();
-        ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = 20; line(shown, MINT, 10); ctx.restore();
+        ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = GB * (20); line(shown, MINT, 10); ctx.restore();
         const drop = vals[n - 1] < vals[n - 2] * 0.85;
-        if (drop && p >= 1) { ctx.save(); ctx.shadowColor = RED; ctx.shadowBlur = 20; line([pts[n - 2], pts[n - 1]], RED, 12); ctx.restore(); }
+        if (drop && p >= 1) { ctx.save(); ctx.shadowColor = RED; ctx.shadowBlur = GB * (20); line([pts[n - 2], pts[n - 1]], RED, 12); ctx.restore(); }
       }
       pts.forEach((q, k) => {
         const kk = pop(S.lt, 0.15 + (0.15 + Math.min(1.3, S.d * 0.5)) * k / Math.max(1, n - 1), 0.25), last = k === n - 1, hot = last || k === hiIdx;
-        at(q[0], q[1], kk, () => { ctx.save(); ctx.shadowColor = hot ? (last && vals[n - 1] < vals[n - 2] * 0.85 ? RED : GOLD) : MINT; ctx.shadowBlur = 20; circle(0, 0, hot ? 20 : 13, hot ? (last && vals[n - 1] < vals[n - 2] * 0.85 ? RED : GOLD) : MINT); ctx.restore(); });
+        at(q[0], q[1], kk, () => { ctx.save(); ctx.shadowColor = hot ? (last && vals[n - 1] < vals[n - 2] * 0.85 ? RED : GOLD) : MINT; ctx.shadowBlur = GB * (20); circle(0, 0, hot ? 20 : 13, hot ? (last && vals[n - 1] < vals[n - 2] * 0.85 ? RED : GOLD) : MINT); ctx.restore(); });
         if (hot) fitPill(disp(bars[k]), Math.min(Math.max(q[0], 150), 930), q[1] - 62, 38, 300, last && vals[n - 1] < vals[n - 2] * 0.85 ? 'red' : 'gold', pop(S.lt, 0.45 + (0.15 + Math.min(1.3, S.d * 0.5)) * k / Math.max(1, n - 1), 0.3));
         const sl = 820 / Math.max(1, n - 1); const f = fit(bars[k].label, Math.min(sl - 8, 190), 80, [32, 28, 24], 2, 1.05); drawFit(f, Math.min(Math.max(q[0], 100), 980), base + 44, MUTED, MUTED, '');
       });
@@ -276,15 +309,15 @@ const SCENES = {
     const slot = 880 / n, bw = Math.min(150, slot * 0.62);
     bars.forEach((b, k) => {
       const x = 100 + slot * (k + 0.5), g = eo(seg(S.lt, 0.15 + k * 0.18, 0.15 + k * 0.18 + 0.5)), hgt = Math.max(14, 250 * (+b.value || 0) / mx) * g, hot = k === hiIdx;
-      const gr = ctx.createLinearGradient(0, base - hgt, 0, base); gr.addColorStop(0, hot ? GOLD : MINT); gr.addColorStop(1, hot ? '#8A6A10' : '#127A56');
-      ctx.save(); ctx.shadowColor = hot ? GOLD : MINT; ctx.shadowBlur = 22; rr(x - bw / 2, base - hgt, bw, hgt, 14); ctx.fillStyle = gr; ctx.fill(); ctx.restore();
+      const gr = ctx.createLinearGradient(0, base - hgt, 0, base); gr.addColorStop(0, hot ? GOLD : (STK ? BAR : MINT)); gr.addColorStop(1, hot ? BAR_HOT : BAR);
+      ctx.save(); ctx.shadowColor = hot ? GOLD : MINT; ctx.shadowBlur = GB * (22); rr(x - bw / 2, base - hgt, bw, hgt, 14); ctx.fillStyle = gr; ctx.fill(); if (STK) { ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke(); } ctx.restore();
       if (g > 0.6) fitPill(disp(b), x, base - hgt - 36, 38, slot * 0.98, hot ? 'gold' : 'mint', eob(seg(g, 0.6, 1)));
       const f = fit(b.label, slot - 14, 80, [34, 30, 26], 2, 1.05); drawFit(f, x, base + 34, TXT, TXT, '');
     });
   },
   /** a big question mark. { q, icon } */
   question(S, o) {
-    ctx.save(); ctx.shadowColor = RED; ctx.shadowBlur = 50; at(540, 425, pop(S.lt, 0, 0.4), () => { bigText('?', 0, 0, 330, RED, -0.08, 1 + Math.sin(S.t * 4) * 0.03); }); ctx.restore();
+    ctx.save(); ctx.shadowColor = RED; ctx.shadowBlur = GB * (50); at(540, 425, pop(S.lt, 0, 0.4), () => { bigText('?', 0, 0, 330, RED, -0.08, 1 + Math.sin(S.t * 4) * 0.03); }); ctx.restore();
     if (o.q) { const f = fit(o.q, 860, 150, [64, 58, 52, 46, 40], 2); at(540, 655, pop(S.lt, S.key, 0.3), () => { glowCard(0, 0, 900, 160, 40, CARD, MINT, 5); drawFit(f, 0, 0, TXT, GOLD, o.hi); }); }
     lowIcon(S, o, pop(S.lt, S.key + 0.3, 0.4));
   },
@@ -314,13 +347,22 @@ function clean(o, text) {
 
 export function buildShots(script) {
   const S = [], CUES = [];
+  setTheme(script.style !== 'money', script.title || script.topic || '');
   const cue = (t, type, o = {}) => CUES.push({ t: +Math.max(0, t).toFixed(3), type, ...o });
   return build(script, S, CUES, cue);
 }
 
+const CYCLE = ['explain', 'point', 'think', 'surprised', 'shrug', 'hips', 'please'];
+/** the narrator's mood for a line: the writer's "mood" if it is a known one, else a default per scene type; never the same twice in a row */
+function moodFor(o, i, prev) {
+  let m = MOODS.includes(o.mood) ? o.mood : (DEFAULT_MOOD[o.type] === 'point_right' ? 'point' : DEFAULT_MOOD[o.type]) || 'explain';
+  if (m === prev) m = CYCLE[(i + 1) % CYCLE.length] === prev ? CYCLE[(i + 2) % CYCLE.length] : CYCLE[(i + 1) % CYCLE.length];
+  return m;
+}
 function build(script, S, CUES, cue) {
   const lines = script.lines, n = lines.length;
   const cut = (i) => (i === 0 ? 0 : L(i) - 0.08);
+  let prevMood = '';
   lines.forEach((ln, i) => {
     const o = clean(ln.scene, ln.text), st = cut(i), isCta = o.type === 'cta' || i === n - 1;
     const keyWord = o.at || o.key_word || o.hi || ''; let keyAbs = null;
@@ -342,18 +384,20 @@ function build(script, S, CUES, cue) {
             rr(-92, 38, 184, 28, 14); ctx.fillStyle = C.yellow; ctx.fill(); ctx.stroke(); circle(0, 86, 16, INK); circle(0, -92, 10, INK);
           });
           fitPill(script.channel || 'LEARNFROMANSHH', 540, 790, 46, 920, 'mint', pop(lt, more));
-          fitPill('A NEW MONEY TRAIL EVERY MORNING', 540, 960, 34, 960, 'gold', pop(lt, more + 0.2));
+          fitPill(STK ? 'TWO NEW STORIES EVERY DAY' : 'A NEW MONEY TRAIL EVERY MORNING', 540, 960, 34, 960, 'gold', pop(lt, more + 0.2));
           for (const [x, y, r, q] of [[130, 380, 40, 0], [950, 400, 34, 0.3], [170, 1100, 26, 0.6], [920, 1120, 30, 0.9]]) { ctx.save(); ctx.translate(x, y); ctx.globalAlpha = clamp(seg(lt, 0.2 + q * 0.2, 0.5 + q * 0.2)); const rr_ = r * (0.7 + 0.3 * Math.sin(t * 6 + q * 6)); ctx.beginPath(); ctx.moveTo(0, -rr_); ctx.quadraticCurveTo(0, 0, rr_, 0); ctx.quadraticCurveTo(0, 0, 0, rr_); ctx.quadraticCurveTo(0, 0, -rr_, 0); ctx.quadraticCurveTo(0, 0, 0, -rr_); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore(); }
         } });
       cue(st, 'whoosh'); cue(st + sub, 'pop', { gain: 0.7 }); cue(st + sub + 0.1, 'sparkle', { gain: 0.5 }); cue(st + more, 'pop', { gain: 0.6 });
       return;
     }
-    S.push({ id: `S${i}`, at: st, cam: [540, 760], zoom: 0.05, note: `${o.type}: ${String(ln.text).slice(0, 60)}`,
+    const mood = moodFor(o, i, prevMood); prevMood = mood; const S0 = { lowX };
+    S.push({ id: `S${i}`, at: st, cam: [540, 760], zoom: 0.05, note: `${o.type} (${mood}): ${String(ln.text).slice(0, 60)}`,
       draw(lt, d, t) {
         backdrop(i, lt, d);
         const ctxo = { lt, d, t, i, side, lowX, key };
         ctx.save(); ctx.translate(0, chips.length ? 30 : 0); SCENES[o.type](ctxo, o); ctx.restore();     // the picture moves down a little to make room for the numbers rail
         drawChips(chips, lt);
+        if (STK) drawStick({ x: S0.lowX, y: 1226, s: 0.95, face: S0.lowX < 540 ? 1 : -1, mood, lt, t, key, shirt: SHIRT });      // the narrator acts the line
       } });
     cue(st, 'whoosh'); cue(st + 0.12, 'pop', { gain: 0.5 });
     const big = { stat: 'slam', hook: 'pop', compare: 'pop', chart: 'pop', timeline: 'slide', claim: 'pop', question: 'boing', list: 'tock', flow: 'tock' }[o.type] || 'pop';

@@ -1,0 +1,63 @@
+name: Stick Figure render test
+
+# Developer test (nothing is uploaded anywhere): renders ci/dry_script.json in the Stick Figure Story look with the real voice, photos and sound,
+# then saves a contact sheet to ci/stick_sheet.jpg and the finished video as a 3-day artifact.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      NO_SANDBOX: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - name: Tools
+        run: |
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg
+          pip install -r pipeline/requirements.txt 2>&1 | tail -2
+      - name: Restore models
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.faceless-shorts
+            ~/.cache/huggingface
+          key: models-v2-${{ hashFiles('pipeline/requirements.txt') }}
+          restore-keys: models-v2-
+      - name: Render the sample (voice, photos, scenes, sound, video)
+        run: python pipeline/run.py --dry --no-localize --script ci/dry_script.json
+      - name: Contact sheet
+        if: always()
+        continue-on-error: true
+        run: |
+          (cd work/project && node tools/capture.mjs sheet review/all.jpg 3 8) || true
+          cp work/project/review/all.jpg ci/stick_sheet.jpg || true
+      - name: Save the sheet
+        if: always()
+        run: |
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git add -f ci/stick_sheet.jpg 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Stick Figure render test sheet"
+          git pull --rebase origin ${{ github.ref_name }} || true
+          git push origin HEAD:${{ github.ref_name }} || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stick-test
+          path: |
+            work/project/renders/short.mp4
+            work/project/review/cover/*.jpg
+          retention-days: 3
+          if-no-files-found: ignore

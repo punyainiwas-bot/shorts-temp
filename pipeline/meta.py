@@ -20,18 +20,18 @@ def build(script, source_names):
     kws = [k for k in script.get('keywords', []) if k]
     stop = {'wants', 'what', 'that', 'this', 'with', 'from', 'have', 'will', 'just', 'than', 'their', 'there', 'standing', 'about', 'after', 'before', 'which', 'would', 'could', 'should', 'being', 'into', 'over', 'your', 'when', 'where', 'while', 'here', 'they', 'them', 'been', 'does', 'more', 'most', 'some', 'many', 'much', 'such'}
     topic_words = [w.lower() for w in re.findall(r'[A-Za-z]{5,}', script.get('topic', '')) if w.lower() not in stop]
-    tags = list(dict.fromkeys([k.lower() for k in kws] + topic_words + ['shorts', 'money trail', 'personal finance', 'learnfromanshh']))[:15]
+    tags = list(dict.fromkeys([k.lower() for k in kws] + topic_words + ['shorts', 'stick figure story', 'explained', 'learnfromanshh']))[:15]
     tags = [t for t in tags if len(t) < 30]
-    hts = [h for h in dict.fromkeys(hashtag(k) for k in kws[:5]) if h][:5] + ['#MoneyTrail', '#LearnFromAnshh']
+    hts = [h for h in dict.fromkeys(hashtag(k) for k in kws[:5]) if h][:5] + ['#StickFigureStory', '#LearnFromAnshh']
     ht_line = ' '.join(hts)
     src = ('Sources: ' + ', '.join(dict.fromkeys(source_names))) if source_names else ''
     if script.get('photo_credit'):
         src = (src + '\n' if src else '') + script['photo_credit'] + ('. ' + '; '.join(script['photo_credits']) if script.get('photo_credits') else '')
     hook = script.get('hook_line') or title
     take = f"💡 {script['takeaway']}\n\n" if script.get('takeaway') else ''
-    yt_desc = f'{hook}\n\n{take}{bullets}\n\n{src}\n\n🔔 Subscribe to LearnfromAnshh: a new Money Trail every morning!\n\n{DISCLOSURE}\n\n{ht_line} #shorts'
-    ig = f'{hook}\n\n{take}{bullets}\n\n{src}\n\n🔔 Follow @learnfromanshh: a new Money Trail every morning!\n\n{DISCLOSURE}\n\n{ht_line} #reels #shorts'
-    fb = f'{hook}\n\n{take}{bullets}\n\n{src}\n\n🔔 Follow LearnfromAnshh: a new Money Trail every morning!\n\n{DISCLOSURE}\n\n{ht_line}'
+    yt_desc = f'{hook}\n\n{take}{bullets}\n\n{src}\n\n🔔 Subscribe to LearnfromAnshh: two new stories every day!\n\n{DISCLOSURE}\n\n{ht_line} #shorts'
+    ig = f'{hook}\n\n{take}{bullets}\n\n{src}\n\n🔔 Follow @learnfromanshh: two new stories every day!\n\n{DISCLOSURE}\n\n{ht_line} #reels #shorts'
+    fb = f'{hook}\n\n{take}{bullets}\n\n{src}\n\n🔔 Follow LearnfromAnshh: two new stories every day!\n\n{DISCLOSURE}\n\n{ht_line}'
     return {'yt_title': title, 'yt_description': yt_desc[:4900], 'tags': tags, 'ig_caption': ig[:2150], 'fb_title': title, 'fb_description': fb[:4900], 'hashtags': hts}
 
 

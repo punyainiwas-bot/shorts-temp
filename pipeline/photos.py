@@ -3,7 +3,7 @@ Wikimedia Commons (no key; only CC0 / public domain / CC BY / CC BY-SA, credited
 Every candidate must pass: (1) its own title, description and categories share the words of the search (the search is the most specific real thing the line is about);
 (2) not a map, chart, drawing, flag, logo or text-picture by its title; (3) a small open-source vision model LOOKS at the picture and confirms it clearly shows
 the subject, and that no flag, logo, text, map or chart is its main point.
-A line with no photo that passes is drawn on the plain Money Trail background: no photo is better than a wrong one. Never raises."""
+A line with no photo that passes is drawn on the plain notebook-wall background: no photo is better than a wrong one. Never raises."""
 import os, re, time, html, hashlib
 import requests
 from common import ROOT, STATE, jload, jsave, log

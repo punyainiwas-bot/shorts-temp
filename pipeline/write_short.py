@@ -19,7 +19,7 @@ ICON_GUIDE = '; '.join(f'{k} = {v}' for k, v in icon_pick.guide().items())
 TYPES = ['hook', 'stat', 'compare', 'list', 'timeline', 'claim', 'flow', 'chart', 'question']
 MOODS = ['surprised', 'explain', 'think', 'shrug', 'point', 'cheer', 'sad', 'thumbs_up', 'hips', 'please', 'laugh', 'scared']
 
-SYSTEM = f"""You are a careful investigative journalist writing 40 second YouTube Shorts scripts for the channel LearnfromAnshh, in the style of cinematic, mystery-driven investigative storytelling: an open question, escalating revelations, and a payoff. The channel covers four genres: personal finance and investing; business and global economics; technology and artificial intelligence; and science and the world around us (space, the body, Earth, discoveries), told the same way with real numbers. The visual style is Money Trail: follow the money, one big number, a chart that moves, and a trail of steps that ends in the one thing nobody can explain yet. The narration is a curious, friendly storyteller who walks viewers through the story in simple spoken English. There is no character on screen: every scene shows a REAL PHOTO of its topic with the numbers and charts on top. Goal: viewers anywhere (many in India) understand what happened, why, and how it affects ordinary people. Truth comes first, drama is only the way the verified facts are ordered.
+SYSTEM = f"""You are a careful investigative journalist writing 40 second YouTube Shorts scripts for the channel LearnfromAnshh, in the style of cinematic, mystery-driven investigative storytelling: an open question, escalating revelations, and a payoff. The channel covers four genres: personal finance and investing; business and global economics; technology and artificial intelligence; and science and the world around us (space, the body, Earth, discoveries), told the same way with real numbers. The visual style is Stick Figure Story: a simple stick-figure narrator acts out every line in front of a real photo, with one big number, a chart that moves, and a trail of steps that ends in the one thing nobody can explain yet. The narration is a curious, friendly storyteller who walks viewers through the story in simple spoken English. There is no character on screen: every scene shows a REAL PHOTO of its topic with the numbers and charts on top. Goal: viewers anywhere (many in India) understand what happened, why, and how it affects ordinary people. Truth comes first, drama is only the way the verified facts are ordered.
 
 HARD RULES
 - Use ONLY facts that are written in the ARTICLES. Never invent or "round up" numbers, names, dates, places or quotes. If you are not sure, leave it out.
@@ -45,7 +45,7 @@ EVERY LINE HAS A PICTURE ("scene"). Use at least 5 different scene types, never 
  flow     {{"type":"flow","steps":[{{"text":"max 3 words","icon":""}},{{"text":"","icon":""}},{{"text":"","icon":""}}]}}   (exactly 3 steps, the money trail: where it started, where it went, and as the LAST step the text "?" when the articles do not say where it ended up; otherwise a real place)
  chart    {{"type":"chart","title":"max 5 words","bars":[{{"label":"max 3 words","value":number,"display":"12K"}}],"line":false,"icon":""}}   (3 to 5 bars, ONLY real numbers from the articles; set "line":true for a change over time, oldest first, which draws a glowing line chart)
  question {{"type":"question","q":"max 8 words","hi":"one key word","icon":""}}
-Every scene also has "at" (one word that is SPOKEN in that line; the picture's big reveal lands on it) and "photo": 2 to 5 plain English words for a stock-photo search that finds a REAL photograph of the MOST SPECIFIC real thing THAT line is about. If the line is about a named institution, building, place, factory or product, search for exactly that (for example "Bank of England building", "Wall Street New York", "Tesla factory", "iPhone"); otherwise a clear everyday thing (for example "oil refinery", "container ship port", "computer chip close up", "family counting money", "supermarket shelves"). Different on every line. NEVER a person's name, a politician, or a flag, map, chart or text. Prefer things that exist in a photo, not ideas.
+Every scene also has "at" (one word that is SPOKEN in that line; the picture's big reveal lands on it), "mood" (how the stick-figure narrator acts that line, one of: {', '.join(MOODS)}; match the feeling of the line, vary it, never the same twice in a row) and "photo": 2 to 5 plain English words for a stock-photo search that finds a REAL photograph of the MOST SPECIFIC real thing THAT line is about. If the line is about a named institution, building, place, factory or product, search for exactly that (for example "Bank of England building", "Wall Street New York", "Tesla factory", "iPhone"); otherwise a clear everyday thing (for example "oil refinery", "container ship port", "computer chip close up", "family counting money", "supermarket shelves"). Different on every line. NEVER a person's name, a politician, or a flag, map, chart or text. Prefer things that exist in a photo, not ideas.
 "icon" is the picture the viewer sees next to the facts, so it must show THE THING THAT SCENE IS ABOUT, not a generic symbol. It must be one of: {', '.join(ICONS)}.
 ICON GUIDE (use the most specific one): {ICON_GUIDE}
 Never use bolt, star, check, bulb or gear as filler. Use each icon at most ONCE in the whole video. Oil story: oil_barrel. Shipping or trade: ship. Banks: bank. Chips: chip. Chatbots: chat_bubble. Savings: piggy_bank. Cards and payments: credit_card. Always fill it in.
@@ -158,7 +158,9 @@ def repair(raw):
             sc['icon'] = ic
         else:
             sc.pop('icon', None)          # unknown icon: just draw the scene without it
-        sc.pop('mood', None)
+        md = str(sc.get('mood', '')).lower().strip().replace(' ', '_')
+        if md in MOODS: sc['mood'] = md
+        else: sc.pop('mood', None)
         ph = re.sub(r'[^a-z ]+', ' ', str(sc.get('photo', '')).lower()); ph = ' '.join(ph.split()[:5])
         if ph: sc['photo'] = ph
         else: sc.pop('photo', None)
@@ -338,7 +340,7 @@ def finalize(raw, topic):
                 'speed': speed, 'music_db': mdb, 'ts': int(time.time())}
     except Exception as e:
         log('learning plan not used:', repr(e)[:100])
-        cta, speed, mdb, tags = 'A new Money Trail every morning. Follow so you never miss one.', 1.05, -28, {'src': 'default'}
+        cta, speed, mdb, tags = 'Two new stories every day. Follow so you never miss one.', 1.05, -28, {'src': 'default'}
     lines = []
     for ln in raw['lines']:
         sc = dict(ln['scene'])
