@@ -115,10 +115,20 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 .empty{color:var(--muted);padding:8px 0}
 .err{border-color:var(--bad)}
 .vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sched{display:flex;flex-direction:column}
+.srow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:4px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.srow:first-of-type{border-top:0;padding-top:2px}
+.srow .nm{font-weight:600}.srow .nm small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:1px}
+.srow .nx b{font-size:17px;font-variant-numeric:tabular-nums}.srow .nx small,.srow .ls small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.srow.head{color:var(--muted);font-size:12px;padding:0 0 6px}
+.snote{color:var(--muted);font-size:12px;margin:10px 0 0}
 @media (max-width:900px){
   .hero{grid-template-columns:minmax(0,1fr)}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .two,.three{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .srow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.srow .nm{grid-column:1/-1}.srow.head{display:none}
 }
 @media (max-width:560px){
   .vrow{grid-template-columns:minmax(0,1fr) 78px}
@@ -155,6 +165,8 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
   </section>
 
   <div class="tiles" id="tiles"></div>
+
+  <section class="card" aria-label="Schedule"><h2><span>Schedule</span><span class="hint" id="clock"></span></h2><div id="sched" class="sched"></div></section>
 
   <section class="card" aria-label="Subscribers over time">
     <h2><span>Subscribers against the target path</span>
@@ -221,8 +233,8 @@ function soft(p,fb){return getJSON(p).catch(function(){return fb})}
 function load(){
   return getJSON('state/learning.json').then(function(learning){
     if(!learning||!learning.channel)throw new Error('empty');
-    return Promise.all([soft('state/stats.json',null),soft('state/reports/growth_log.json',[]),soft('state/last_run.json',null),soft('state/audience.json',null),getText('state/reports/weekly.md').catch(function(){return ''})]).then(function(r){
-      LIVE=true;return {learning:learning,stats:r[0],glog:r[1],last:r[2],aud:r[3],weekly:r[4]};
+    return Promise.all([soft('state/stats.json',null),soft('state/reports/growth_log.json',[]),soft('state/last_run.json',null),soft('state/audience.json',null),getText('state/reports/weekly.md').catch(function(){return ''}),soft('state/growth_job.json',null),soft('state/bestof.json',null)]).then(function(r){
+      LIVE=true;return {learning:learning,stats:r[0],glog:r[1],last:r[2],aud:r[3],weekly:r[4],growth:r[5],bestof:r[6]};
     });
   }).catch(function(){
     LIVE=false;
@@ -282,7 +294,7 @@ function renderChart(){
   var xt=[];
   if(goal){[[2026,11],[2027,2],[2027,5],[2027,8],[2027,11]].forEach(function(a){xt.push(Date.UTC(a[0],a[1],a[0]===2026?15:1))})}
   else{var n=W<520?3:5;for(var i=0;i<=n;i++)xt.push(x0+(x1-x0)*i/n)}
-  xt.forEach(function(t,i){var d=new Date(t),lb=goal?new Intl.DateTimeFormat('en-US',{month:'short',year:'numeric',timeZone:'UTC'}).format(d):new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'}).format(d);
+  xt.forEach(function(t,i){var d=new Date(t),lb=goal?new Intl.DateTimeFormat('en-US',{month:'short',year:'numeric',timeZone:'Asia/Kolkata'}).format(d):new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'}).format(d);
     s+='<text class="ax" x="'+X(t)+'" y="'+(H-8)+'" text-anchor="'+(i===0?'start':i===xt.length-1?'end':'middle')+'">'+esc(lb)+'</text>'});
   var tp='';for(var j=0;j<=60;j++){var t=x0+(x1-x0)*j/60;tp+=(j?'L':'M')+X(t).toFixed(1)+' '+Y(target(t)).toFixed(1)}
   s+='<path class="tp" d="'+tp+'"/>';
@@ -343,10 +355,35 @@ function renderPlat(){
   +'<div class="prow"><b>Instagram</b><span class="pill '+ig[1]+'">'+ig[0]+'</span><span class="m">Reels are posted every run. Followers and views are not collected: no free API. Tick the AI label by hand.</span></div>'
   +'<div class="prow"><b>Facebook</b><span class="pill '+fb[1]+'">'+fb[0]+'</span><span class="m">Page posts go out every run. Followers and views are not collected: no free API.</span></div>';
 }
+var OFF=19800000;
+function istText(s){var t=parseWhen(s);return t==null?(s?String(s):'–'):dtFmt.format(t)+' IST'}
+function nextDaily(h,now){var x=now+OFF,t=Math.floor(x/DAY)*DAY+h*3600000;if(t<=x)t+=DAY;return t-OFF}
+function inText(ms){var m=Math.max(0,Math.round(ms/60000)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;return 'in '+(d?d+' d ':'')+(h||d?h+' h ':'')+mm+' min'}
+function dayName(t){return new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'Asia/Kolkata'}).format(t)}
+function renderSchedule(){
+  if(!D)return;var now=Date.now();
+  $('clock').textContent='now '+new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Kolkata'}).format(now)+' IST';
+  var g=D.growth&&D.growth.ts?D.growth.ts*1000:null, gn=nextDaily(18,now);
+  if(g){var c=Math.floor((g+OFF)/DAY)*DAY+2*DAY+18*3600000-OFF;if(c>now)gn=c}
+  var l=D.last, b=D.bestof;
+  var rows=[
+    ['Short 1','every day',nextDaily(4,now),l?'Finished '+istText(l.date):'No short recorded yet'],
+    ['Short 2','every day',nextDaily(8,now),''],
+    ['Growth job','every 2 days: competitor scan, long video, reports',gn,g?'Last run '+dtFmt.format(g)+' IST':'Not run yet']
+  ];
+  var tm=function(t){return new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Kolkata'}).format(t)};
+  var h='<div class="srow head"><span>Task</span><span>Next start (IST)</span><span>Last</span></div>'+rows.map(function(r,i){
+    var last=r[3];
+    return '<div class="srow"><div class="nm">'+esc(r[0])+'<small>'+esc(r[1])+'</small></div><div class="nx"><b>'+esc(tm(r[2]))+'</b> '+esc(dayName(r[2]))+'<small>'+esc(inText(r[2]-now))+'</small></div><div class="ls">'+(last?esc(last):'')+(i===1&&l?'Status: '+esc(l.status||'unknown'):'')+'</div></div>';
+  }).join('');
+  var lv=b&&b.title?'Last long video: '+b.title+' ('+(b.status||'unknown')+', '+(b.ts?dtFmt.format(b.ts*1000)+' IST':b.date||'')+')':(b&&b.status?'Last long video: '+b.status:'No long video built yet.');
+  h+='<p class="snote">'+esc(lv)+'</p><p class="snote">GitHub often starts a run 30 to 120 minutes after the time shown, and each short then takes about 2.5 hours. After every run this page refreshes by itself.</p>';
+  $('sched').innerHTML=h;
+}
 function renderRun(){
   var l=D.last;if(!l){$('run').innerHTML='<div class="empty">No run recorded yet.</div>';return}
   var ok=l.status==='published';
-  $('run').innerHTML='<dl class="kv"><dt>Status</dt><dd><span class="pill '+(ok?'good':'bad')+'">'+esc(l.status||'unknown')+'</span></dd><dt>Title</dt><dd>'+esc(l.title||'–')+'</dd><dt>Length</dt><dd>'+(l.duration?Number(l.duration).toFixed(1)+' s':'–')+'</dd><dt>Run time</dt><dd>'+esc(l.date||'–')+'</dd></dl>'
+  $('run').innerHTML='<dl class="kv"><dt>Status</dt><dd><span class="pill '+(ok?'good':'bad')+'">'+esc(l.status||'unknown')+'</span></dd><dt>Title</dt><dd>'+esc(l.title||'–')+'</dd><dt>Length</dt><dd>'+(l.duration?Number(l.duration).toFixed(1)+' s':'–')+'</dd><dt>Finished</dt><dd>'+esc(istText(l.date))+'</dd></dl>'
    +(l.topic?'<p class="hint" style="margin:10px 0 0">Story: '+esc(l.topic)+'</p>':'');
 }
 function renderPlan(){
@@ -369,7 +406,7 @@ function renderAud(){
 
 function paint(){
   asOf=parseWhen(D.learning.when)||Date.now();
-  renderHead();renderHero();renderTiles();renderChart();renderVideos();renderGenres();renderPlat();renderRun();renderPlan();renderReview();renderAud();
+  renderHead();renderHero();renderTiles();renderChart();renderVideos();renderGenres();renderPlat();renderRun();renderPlan();renderReview();renderAud();renderSchedule();
 }
 function refresh(){
   if(busy)return;busy=true;$('refresh').disabled=true;
@@ -388,6 +425,7 @@ document.addEventListener('click',function(e){
 $('sort').addEventListener('change',function(e){st.sort=e.target.value;if(D)renderVideos()});
 var rz=null;if(window.ResizeObserver)new ResizeObserver(function(){if(!D)return;cancelAnimationFrame(rz);rz=requestAnimationFrame(renderChart)}).observe($('chart'));
 setInterval(function(){if(LIVE&&!document.hidden)refresh()},300000);
+setInterval(function(){if(!document.hidden)renderSchedule()},30000);
 refresh();
 })();
 </script>

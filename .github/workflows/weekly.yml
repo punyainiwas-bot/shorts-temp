@@ -1,10 +1,11 @@
-name: Weekly growth tasks
+name: Growth tasks (every 2 days)
 
-# Free replacement for scheduled tasks: every Sunday 18:00 IST it (1) scans competitors and trends, (2) builds and posts the "Best of the week" long video,
-# (3) refreshes the growth reports and the live dashboard. Failures never touch the daily shorts.
+# Free replacement for scheduled tasks: every 2 days at 18:00 IST it (1) scans competitors and trends, (2) builds and posts a "Top stories" long video
+# (YouTube through Buffer, then Zapier as the back-up), (3) refreshes the growth reports and the live dashboard. Failures never touch the daily shorts.
+# GitHub cron cannot say "every 2 days", so it wakes every day and the first step skips the day if the last run was less than 40 hours ago.
 on:
   schedule:
-    - cron: '30 12 * * 0'
+    - cron: '30 12 * * *'
   workflow_dispatch:
     inputs:
       dry:
@@ -12,7 +13,7 @@ on:
         type: boolean
         default: false
       force:
-        description: 'Build even if one was posted in the last 5 days'
+        description: 'Run even if the last run was less than 40 hours ago'
         type: boolean
         default: false
 
@@ -33,6 +34,7 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       ZAPIER_HOOK_URL: ${{ secrets.ZAPIER_HOOK_URL }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
       YT_PLAYLIST_ID: ${{ secrets.YT_PLAYLIST_ID }}
       GCP_CLIENT_ID: ${{ secrets.GCP_CLIENT_ID }}
       GCP_CLIENT_SECRET: ${{ secrets.GCP_CLIENT_SECRET }}
@@ -49,37 +51,52 @@ jobs:
           sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-dejavu-core
           pip install requests
 
+      - name: Every-2-days gate
+        id: gate
+        run: |
+          go=true
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f state/growth_job.json ]; then
+            last=$(python3 -c "import json;print(int(json.load(open('state/growth_job.json')).get('ts',0)))" 2>/dev/null || echo 0)
+            now=$(date +%s)
+            if [ $((now-last)) -lt 144000 ]; then go=false; echo "last run $(( (now-last)/3600 )) h ago: skipped today"; fi
+          fi
+          if [ "$go" = true ]; then mkdir -p state; echo "{\"ts\": $(date +%s), \"date\": \"$(date -u +%F)\"}" > state/growth_job.json; fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+
       - name: Competitor and trend scan
+        if: steps.gate.outputs.go == 'true'
         continue-on-error: true
         working-directory: pipeline
         run: python competitors.py
 
-      - name: Best of the week (long video)
+      - name: Top stories (long video)
+        if: steps.gate.outputs.go == 'true'
         continue-on-error: true
         working-directory: pipeline
         run: python bestof.py ${{ inputs.dry && '--dry' || '' }} ${{ inputs.force && '--force' || '' }}
 
       - name: Growth reports
+        if: steps.gate.outputs.go == 'true'
         continue-on-error: true
         working-directory: pipeline
         run: python report.py
 
       - name: Save results
-        if: always()
+        if: always() && steps.gate.outputs.go == 'true'
         run: |
           git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
           git add state
-          git diff --cached --quiet || git commit -m "Weekly growth tasks: $(date -u +%F)"
+          git diff --cached --quiet || git commit -m "Growth tasks: $(date -u +%F)"
           git pull --rebase origin ${{ github.ref_name }} || true
           git push origin HEAD:${{ github.ref_name }} || true
 
       - name: Refresh the live dashboard (GitHub Pages)
-        if: always()
+        if: always() && steps.gate.outputs.go == 'true'
         continue-on-error: true
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
 
       - name: Keep the long video for 7 days
-        if: always()
+        if: always() && steps.gate.outputs.go == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: bestof

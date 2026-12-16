@@ -74,13 +74,13 @@ def has_youtube(key):
     return 'youtube' in pick(channels(key))
 
 
-def create_post(key, channel_id, text, asset_id, service='', draft=False, delay_s=0, yt_title=''):
+def create_post(key, channel_id, text, asset_id, service='', draft=False, delay_s=0, yt_title='', long=False):
     """returns the post id. Tries to publish right away, falls back to 'in 2 minutes', then to a plain post type."""
     when = time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(time.time() + (delay_s or 150)))
     metas = {'instagram': ['metadata: { instagram: { type: reel, shouldShareToFeed: true } }', 'metadata: { instagram: { type: reel } }', ''],
              'facebook': ['metadata: { facebook: { type: reel } }', 'metadata: { facebook: { type: post } }'],
              'youtube': [('metadata: { youtube: { title: %s, privacy: public, categoryId: "27", madeForKids: false, notifySubscribers: true, license: youtube, '
-                          'embeddable: true, isAiGenerated: true%s } }') % (lit(yt_title[:95]), t) for t in (', type: short', '')]}.get(service, [''])
+                          'embeddable: true, isAiGenerated: true%s } }') % (lit(yt_title[:95]), t) for t in (('', ', type: short') if long else (', type: short', ''))]}.get(service, [''])
     modes = ['schedulingType: automatic, mode: shareNow', f'schedulingType: automatic, mode: customScheduled, dueAt: "{when}"']
     if delay_s:
         modes = [modes[1]]          # scheduled for later (the Hindi version goes out a few hours after the English one)
@@ -106,7 +106,7 @@ def create_post(key, channel_id, text, asset_id, service='', draft=False, delay_
     raise RuntimeError('Buffer would not create the post: ' + last[:300])
 
 
-def publish(video_url, meta, delay_s=0, youtube=False, only=None):
+def publish(video_url, meta, delay_s=0, youtube=False, only=None, long=False):
     """posts the video to the Facebook Page and as an Instagram Reel (and as a YouTube Short when youtube=True). returns (results, errors)"""
     from publish import env
     key = env('BUFFER_API_KEY')
@@ -136,7 +136,7 @@ def publish(video_url, meta, delay_s=0, youtube=False, only=None):
     texts = {'facebook': meta.get('fb_description') or meta.get('yt_title', ''), 'instagram': meta.get('ig_caption') or meta.get('yt_title', ''), 'youtube': meta.get('yt_description') or meta.get('yt_title', '')}
     for need, ch in chans.items():
         try:
-            pid = create_post(key, ch['id'], texts[need], asset, service=need, delay_s=delay_s, yt_title=meta.get('yt_title', ''))
+            pid = create_post(key, ch['id'], texts[need], asset, service=need, delay_s=delay_s, yt_title=meta.get('yt_title', ''), long=long)
             res[need] = {'id': pid, 'url': ''}
             log(f'buffer: {need} post {pid} created')
         except Exception as e:

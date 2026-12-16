@@ -16,7 +16,7 @@ def snapshot():
     try: weekly = (ROOT / 'state/reports/weekly.md').read_text()
     except Exception: weekly = ''
     return {'learning': j('state/learning.json', None), 'stats': j('state/stats.json', None), 'glog': j('state/reports/growth_log.json', []),
-            'last': j('state/last_run.json', None), 'aud': j('state/audience.json', None), 'weekly': weekly}
+            'last': j('state/last_run.json', None), 'aud': j('state/audience.json', None), 'weekly': weekly, 'growth': j('state/growth_job.json', None), 'bestof': j('state/bestof.json', None)}
 
 page = src.replace("'__LIVE_URL__'", json.dumps(live))
 if art:

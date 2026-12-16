@@ -1,4 +1,4 @@
-"""Weekly 'Best of the week' long video (free): the week's best Shorts joined into one 6 to 8 minute video with a title card before each story.
+"""'Story roundup' long video (free, every 2 days): the latest finished Shorts not yet used, joined into one 4 to 8 minute video with a title card before each story.
 Why: YouTube needs long-form watch hours before monetising, and a longer video turns viewers into subscribers more easily.
 Steps: download the finished videos of the last daily runs (kept 7 days as the 'short' artifact), pick the most-viewed, build the video with ffmpeg
 (720x1280, small enough for the free hosting), upload to YouTube through the Zapier bridge. Dry mode builds the file and posts nothing.
@@ -23,9 +23,9 @@ def font():
 
 
 def download():
-    """finished videos of the successful daily runs of the last 8 days"""
+    """finished videos of the successful daily runs of the last 4 days"""
     runs = json.loads(sh('gh', 'run', 'list', '--workflow', 'daily.yml', '--status', 'success', '--limit', '30', '--json', 'databaseId,createdAt').stdout or '[]')
-    cut = time.time() - 8 * 86400
+    cut = time.time() - 4 * 86400
     got = []
     for r in runs:
         t = time.mktime(time.strptime(r['createdAt'][:19], '%Y-%m-%dT%H:%M:%S')) - time.timezone
@@ -42,7 +42,8 @@ def download():
     return got
 
 
-def pick(got):
+def pick(got, used=()):
+    got = [g for g in got if not any(similar(g['meta'].get('yt_title') or g['meta'].get('title') or '', u, 0.6) for u in used)]
     L = (jload(STATE / 'learning.json', {}) or {}).get('videos') or {}
     for g in got:
         t = g['meta'].get('yt_title') or g['meta'].get('title') or ''
@@ -87,7 +88,7 @@ def build(sel, label):
     parts, marks, t = [], [], 0.0
     for crf in ('29', '33', '36'):
         parts, marks, t = [], [], 0.0
-        card(seg / '00.mp4', [label, f'{len(sel)} stories, explained with the numbers'], 4, big='Best of the week')
+        card(seg / '00.mp4', [label, f'{len(sel)} stories, explained with the numbers'], 4, big='Story roundup')
         parts.append(seg / '00.mp4'); marks.append((t, 'Intro')); t += dur(seg / '00.mp4')
         for i, g in enumerate(sel, 1):
             c = seg / f'{i}c.mp4'; card(c, [g['title'].replace('#shorts', '').replace('#Shorts', '').strip()], 3, big=f'Story {i} of {len(sel)}')
@@ -115,38 +116,63 @@ def mmss(s):
 
 def meta_for(sel, marks, label):
     names = [m[1] for m in marks[1:]]
-    title = f"Best of the week: {names[0]} and {len(names) - 1} more stories"
-    title = title if len(title) <= 100 else f"Best of the week: {len(names)} stories explained with the numbers"
+    title = f"Top stories explained: {names[0]} and {len(names) - 1} more"
+    title = title if len(title) <= 100 else f"Top {len(names)} stories explained with the numbers ({label})"
     chap = '\n'.join(f'{mmss(t)} {n}' for t, n in marks)
     links = '\n'.join(f'{g["title"].replace("#shorts", "").strip()}: https://www.youtube.com/shorts/{g["id"]}' for g in sel if g.get('id'))
-    desc = (f'The most-watched stories of the week ({label}), joined into one video, each explained with the numbers behind it.\n\n{chap}\n\n'
+    desc = (f'The latest stories from the channel ({label}), joined into one video, each explained with the numbers behind it.\n\n{chap}\n\n'
             + (f'Watch the originals:\n{links}\n\n' if links else '') + 'Narration and visuals are AI-generated; facts are taken from the news articles named in each Short.\n\n#news #explained #economy #technology')
-    return {'yt_title': title, 'yt_description': desc, 'tags': ['best of the week', 'news explained', 'economy', 'technology', 'science', 'finance', 'weekly roundup']}
+    return {'yt_title': title, 'yt_description': desc, 'tags': ['top stories', 'news explained', 'economy', 'technology', 'science', 'finance', 'daily news']}
+
+
+def post_youtube(url, meta):
+    """YouTube through Buffer first (it keeps the free Zapier tasks for the daily Shorts), then through the Zapier bridge. Raises only when every route failed."""
+    import publish
+    errs, key = [], publish.env('BUFFER_API_KEY')
+    if key:
+        try:
+            import buffer as B
+            if B.has_youtube(key):
+                res, err = B.publish(url, meta, youtube=True, only=('youtube',), long=True)
+                if 'youtube' in res:
+                    publish._remember_youtube(meta, 'buffer')     # yt_followup.py adds the playlist once the video is live
+                    time.sleep(45)
+                    return {'via': 'buffer', **res['youtube']}
+                errs.append('buffer: ' + str(err.get('youtube', 'no post'))[:160])
+            else:
+                errs.append('buffer: no YouTube channel connected')
+        except Exception as e:
+            errs.append('buffer: ' + repr(e)[:160])
+    if publish.env('ZAPIER_HOOK_URL') and not publish._zapier_off():
+        try:
+            r = publish.youtube_zapier(url, meta)
+            time.sleep(150)         # Zapier downloads the file a few seconds after the call
+            return r
+        except Exception as e:
+            errs.append('zapier: ' + repr(e)[:160])
+    raise RuntimeError('every YouTube route failed: ' + '; '.join(errs))
 
 
 def main():
     dry, force = '--dry' in sys.argv, '--force' in sys.argv
     last = jload(STATE / 'bestof.json', {}) or {}
-    if not force and time.time() - last.get('ts', 0) < 5 * 86400 and last.get('status') == 'posted':
-        log('a best-of video was posted less than 5 days ago: skipped'); return
+    if not force and time.time() - last.get('ts', 0) < 40 * 3600 and last.get('status') == 'posted':
+        log('a roundup was posted less than 40 hours ago: skipped'); return
     shutil.rmtree(OUT, ignore_errors=True); OUT.mkdir(parents=True)
-    sel = pick(download())
+    used = list(last.get('used') or [])
+    sel = pick(download(), used)
     if len(sel) < N_MIN:
-        jsave(STATE / 'bestof.json', {'date': time.strftime('%Y-%m-%d'), 'ts': int(time.time()), 'status': f'skipped: only {len(sel)} finished videos found'}); log('not enough videos this week'); return
-    label = time.strftime('%d %b', time.gmtime(time.time() - 7 * 86400)) + ' to ' + time.strftime('%d %b %Y', time.gmtime())
+        jsave(STATE / 'bestof.json', {'date': time.strftime('%Y-%m-%d'), 'ts': int(time.time()), 'status': f'skipped: only {len(sel)} finished videos found'}); log('not enough new videos yet'); return
+    label = time.strftime('%d %b', time.gmtime(time.time() - 2 * 86400)) + ' to ' + time.strftime('%d %b %Y', time.gmtime())
     video, marks, d = build(sel, label)
     meta = meta_for(sel, marks, label)
-    rec = {'date': time.strftime('%Y-%m-%d'), 'ts': int(time.time()), 'title': meta['yt_title'], 'seconds': round(d), 'stories': [g['title'] for g in sel], 'status': 'built (dry run)' if dry else 'built'}
+    rec = {'date': time.strftime('%Y-%m-%d'), 'ts': int(time.time()), 'title': meta['yt_title'], 'seconds': round(d), 'stories': [g['title'] for g in sel], 'used': (used + [g['title'] for g in sel])[-40:], 'status': 'built (dry run)' if dry else 'built'}
     if not dry:
         import publish
         host = publish.Host([(video, 'bestof.mp4'), (OUT / 'cover.jpg', 'bestof_cover.jpg')])
         try:
-            if not publish.env('ZAPIER_HOOK_URL') or publish._zapier_off():
-                rec['status'] = 'built, not posted: the Zapier bridge is off this week (free task limit?)'
-            else:
-                urls = host.up(); t0 = time.time()
-                rec['result'] = publish.youtube_zapier(urls['bestof.mp4'], meta); rec['status'] = 'posted'
-                time.sleep(max(0, 150 - (time.time() - t0)))
+            urls = host.up()
+            rec['result'] = post_youtube(urls['bestof.mp4'], meta); rec['status'] = 'posted'
         except Exception as e:
             rec['status'] = 'failed: ' + str(e)[:200]; log('BEST-OF POST FAILED:', e)
         finally:
