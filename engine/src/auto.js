@@ -88,6 +88,7 @@ function backdrop(i, lt, d) {
 /** a brand's logo (the line is about that company or app): on a light card just above the caption zone (the middle stays free for the scene's own picture), never cropped, with a slow push; the Money Trail ground around it */
 function logoBackdrop(i, im, lt, d) {
   ground(); deco(i);
+  if (STK) return;
   const k = clamp(lt / Math.max(d, 0.1)), sc = 1 + 0.05 * eio(k);
   const r = Math.min(560 / im.naturalWidth, 150 / im.naturalHeight), w = im.naturalWidth * r * sc, h = im.naturalHeight * r * sc, cx = 540, cy = 1122, pw = w + 90, ph = h + 70;
   ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = GB * (46); ctx.fillStyle = 'rgba(255,255,255,0.95)'; rr(cx - pw / 2, cy - ph / 2, pw, ph, 52); ctx.fill(); ctx.restore();
@@ -95,6 +96,14 @@ function logoBackdrop(i, im, lt, d) {
   ctx.save(); ctx.shadowColor = MINT; ctx.shadowBlur = GB * (24); ctx.strokeStyle = MINT; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-300, 1238); ctx.lineTo(W + 300, 1238); ctx.stroke(); ctx.restore();
 }
 const pop = (lt, a, dd = 0.3) => (lt > a ? eob(seg(lt, a, a + dd)) : 0);
+/** Stick Figure Story: the brand's logo as a white sticker on the side opposite the narrator (never cropped, pops in, slight sway) */
+function stickLogo(i, lowX, lt, d) {
+  const im = PH.get(i); if (!im) return;
+  const k = pop(lt, 0.25, 0.35); if (k <= 0) return;
+  const r = Math.min(360 / im.naturalWidth, 200 / im.naturalHeight), w = im.naturalWidth * r, h = im.naturalHeight * r, cx = 1080 - lowX, cy = 985;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(Math.sin(lt * 2 + i) * 0.03 + (lowX < 540 ? 0.03 : -0.03)); ctx.scale(k, k);
+  glowCard(0, 0, w + 70, h + 60, 40, '#FFFFFF', INK, 6); ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore();
+}
 function at(x, y, k, f, rot = 0) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); if (rot) ctx.rotate(rot); ctx.scale(k, k); f(); ctx.restore(); }
 
 /** greedy word wrap at a font size → lines */
@@ -152,7 +161,7 @@ function spaced(text, x, y, maxSize, maxW, col, k) {
   ctx.globalAlpha = clamp(k); ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, x, y + (1 - clamp(k)) * 16); ctx.restore(); ctx.letterSpacing = '0px';
 }
 const lowIcon = (S, o, k, extra = 0) => {
-  if (STK) { if (o.icon && iconName(o.icon) && k > 0) icon(o.icon, 1080 - S.lowX, 985 + Math.sin(S.t * 3 + S.i) * 8, 1.75 * k, 1, Math.sin(S.t * 2) * 0.05 + extra); return; }
+  if (STK) { if (!LOGO.has(S.i) && o.icon && iconName(o.icon) && k > 0) icon(o.icon, 1080 - S.lowX, 985 + Math.sin(S.t * 3 + S.i) * 8, 1.75 * k, 1, Math.sin(S.t * 2) * 0.05 + extra); return; }
   if (o.icon && iconName(o.icon) && k > 0) {
     const bob = Math.sin(S.t * 3 + S.i) * 8, g = ctx.createRadialGradient(S.lowX, 960, 0, S.lowX, 960, 190 * k);
     g.addColorStop(0, 'rgba(62,232,165,0.22)'); g.addColorStop(1, 'rgba(62,232,165,0)'); ctx.fillStyle = g; ctx.fillRect(S.lowX - 200, 760, 400, 400);
@@ -397,7 +406,7 @@ function build(script, S, CUES, cue) {
         const ctxo = { lt, d, t, i, side, lowX, key };
         ctx.save(); ctx.translate(0, chips.length ? 30 : 0); SCENES[o.type](ctxo, o); ctx.restore();     // the picture moves down a little to make room for the numbers rail
         drawChips(chips, lt);
-        if (STK) drawStick({ x: S0.lowX, y: 1226, s: 0.95, face: S0.lowX < 540 ? 1 : -1, mood, lt, t, key, shirt: SHIRT });      // the narrator acts the line
+        if (STK) { drawStick({ x: S0.lowX, y: 1226, s: 0.95, face: S0.lowX < 540 ? 1 : -1, mood, lt, t, key, shirt: SHIRT }); if (LOGO.has(i)) stickLogo(i, S0.lowX, lt, d); }      // the narrator acts the line
       } });
     cue(st, 'whoosh'); cue(st + 0.12, 'pop', { gain: 0.5 });
     const big = { stat: 'slam', hook: 'pop', compare: 'pop', chart: 'pop', timeline: 'slide', claim: 'pop', question: 'boing', list: 'tock', flow: 'tock' }[o.type] || 'pop';
