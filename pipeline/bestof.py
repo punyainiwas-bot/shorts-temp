@@ -162,19 +162,33 @@ def post_youtube(url, meta):
 
 
 def main():
-    dry, force = '--dry' in sys.argv, '--force' in sys.argv
+    dry, force, draft = '--dry' in sys.argv, '--force' in sys.argv, '--draft' in sys.argv   # --draft: re-use the latest stories and only save a DRAFT in Buffer (proves Buffer accepts the long video, posts nothing)
     last = jload(STATE / 'bestof.json', {}) or {}
     if not force and time.time() - last.get('ts', 0) < 40 * 3600 and last.get('status') == 'posted':
         log('a roundup was posted less than 40 hours ago: skipped'); return
     shutil.rmtree(OUT, ignore_errors=True); OUT.mkdir(parents=True)
     used = list(last.get('used') or [])
-    sel = pick(download(), used)
+    sel = pick(download(), [] if draft else used)
     if len(sel) < N_MIN:
         jsave(STATE / 'bestof.json', {'date': time.strftime('%Y-%m-%d'), 'ts': int(time.time()), 'status': f'skipped: only {len(sel)} finished videos found'}); log('not enough new videos yet'); return
     label = time.strftime('%d %b', time.gmtime(time.time() - 2 * 86400)) + ' to ' + time.strftime('%d %b %Y', time.gmtime())
     video, marks, d = build(sel, label)
     meta = meta_for(sel, marks, label)
     rec = {'date': time.strftime('%Y-%m-%d'), 'ts': int(time.time()), 'title': meta['yt_title'], 'seconds': round(d), 'stories': [g['title'] for g in sel], 'used': (used + [g['title'] for g in sel])[-40:], 'status': 'built (dry run)' if dry else 'built'}
+    if draft:
+        import publish, buffer as BF
+        host = publish.Host([(video, 'bestof.mp4')])
+        try:
+            url = host.up()['bestof.mp4']
+            res, err = BF.publish(url, meta, youtube=True, only=('youtube',), long=True, draft=True)
+            rec['status'] = 'buffer draft test ok' if 'youtube' in res else 'buffer draft test failed: ' + str(err.get('youtube'))[:200]
+        except Exception as e:
+            rec['status'] = 'buffer draft test failed: ' + str(e)[:200]
+        finally:
+            if host.dir:
+                host.down()
+        rec['used'] = used; log('best-of:', rec['status'])
+        jsave(STATE / 'bestof_test.json', rec); return
     if not dry:
         import publish
         host = publish.Host([(video, 'bestof.mp4'), (OUT / 'cover.jpg', 'bestof_cover.jpg')])

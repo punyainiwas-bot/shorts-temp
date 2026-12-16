@@ -106,7 +106,7 @@ def create_post(key, channel_id, text, asset_id, service='', draft=False, delay_
     raise RuntimeError('Buffer would not create the post: ' + last[:300])
 
 
-def publish(video_url, meta, delay_s=0, youtube=False, only=None, long=False):
+def publish(video_url, meta, delay_s=0, youtube=False, only=None, long=False, draft=False):
     """posts the video to the Facebook Page and as an Instagram Reel (and as a YouTube Short when youtube=True). returns (results, errors)"""
     from publish import env
     key = env('BUFFER_API_KEY')
@@ -136,7 +136,7 @@ def publish(video_url, meta, delay_s=0, youtube=False, only=None, long=False):
     texts = {'facebook': meta.get('fb_description') or meta.get('yt_title', ''), 'instagram': meta.get('ig_caption') or meta.get('yt_title', ''), 'youtube': meta.get('yt_description') or meta.get('yt_title', '')}
     for need, ch in chans.items():
         try:
-            pid = create_post(key, ch['id'], texts[need], asset, service=need, delay_s=delay_s, yt_title=meta.get('yt_title', ''), long=long)
+            pid = create_post(key, ch['id'], texts[need], asset, service=need, delay_s=delay_s, yt_title=meta.get('yt_title', ''), long=long, draft=draft)
             res[need] = {'id': pid, 'url': ''}
             log(f'buffer: {need} post {pid} created')
         except Exception as e:

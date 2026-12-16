@@ -16,6 +16,10 @@ on:
         description: 'Run even if the last run was less than 40 hours ago'
         type: boolean
         default: false
+      draft:
+        description: 'Test only: save the long video as a Buffer draft (posts nothing)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -73,7 +77,7 @@ jobs:
         if: steps.gate.outputs.go == 'true'
         continue-on-error: true
         working-directory: pipeline
-        run: python bestof.py ${{ inputs.dry && '--dry' || '' }} ${{ inputs.force && '--force' || '' }}
+        run: python bestof.py ${{ inputs.dry && '--dry' || '' }} ${{ inputs.force && '--force' || '' }} ${{ inputs.draft && '--draft' || '' }}
 
       - name: Growth reports
         if: steps.gate.outputs.go == 'true'
