@@ -28,6 +28,7 @@ jobs:
         run: |
           sudo apt-get update -y && sudo apt-get install -y ffmpeg
           pip install -r pipeline/requirements.txt 2>&1 | tail -2
+          MOTION_NO_STATE=1 python3 tools/motion-stack/install.py --only librosa 2>&1 | tail -3 || true     # librosa from github.com/librosa/librosa (voice lip-sync); the video renders without it
       - name: Restore models
         uses: actions/cache@v4
         with:

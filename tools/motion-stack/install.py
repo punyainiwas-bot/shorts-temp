@@ -251,7 +251,8 @@ def main():
         tools[n] = r
     all_ok = all(tools.get(n, {}).get('ok') for n in NAMES)
     STATE.parent.mkdir(exist_ok=True)
-    STATE.write_text(json.dumps({'updated': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'all_ok': all_ok, 'installed': sum(1 for n in NAMES if tools.get(n, {}).get('ok')), 'total': len(NAMES), 'tools': tools}, indent=1))
+    if not os.environ.get('MOTION_NO_STATE'):
+        STATE.write_text(json.dumps({'updated': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'all_ok': all_ok, 'installed': sum(1 for n in NAMES if tools.get(n, {}).get('ok')), 'total': len(NAMES), 'tools': tools}, indent=1))
     log(f'\nRESULT {sum(1 for n in NAMES if tools.get(n, {}).get("ok"))}/{len(NAMES)} installed, all_ok={all_ok}')
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a') as f:

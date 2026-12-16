@@ -4,6 +4,10 @@ import { W, H, setCtx, ctx, clamp, eo, eio } from './core/lib.js';
 import { T, loadTiming } from './core/timing.js';
 import { buildCaptions, drawCaption, captionList } from './core/captions.js';
 import { buildShots, loadPhotos } from './auto.js';
+import { loadVoice } from './core/voice.js';
+import { loadPhys } from './core/phys.js';
+import { loadPix, pixPrepare } from './core/pixfx.js';
+import { loadHero } from './core/hero.js';
 
 const cv = document.getElementById('cv');
 setCtx(cv.getContext('2d'));
@@ -52,8 +56,10 @@ function drawSource(t) {
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
     await loadTiming();
     await loadPhotos(script);
+    await Promise.all([loadVoice(), loadPhys(), loadPix(), loadHero()]);        // optional extras: each one switches itself off if it cannot load
     buildCaptions(script);
     const { shots, cues } = buildShots(script);
+    pixPrepare();
     shots.sort((a, b) => a.at - b.at);
     OP._shots = shots; OP.script = script;
     OP.duration = () => T.dur;

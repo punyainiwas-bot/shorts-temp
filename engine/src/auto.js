@@ -8,6 +8,9 @@ import { L, Wd, T } from './core/timing.js';
 import * as K from './core/kit.js';
 import { icon, iconName } from './core/icons.js';
 import { drawStick, MOODS } from './core/stick.js';
+import { pixAdd, pixDraw } from './core/pixfx.js';
+import { pourCoins, physOn } from './core/phys.js';
+import { heroDraw, heroHas } from './core/hero.js';
 
 // MONEY TRAIL look: dark green grid, glowing mint cards, one big gold number, line charts and a trail of nodes ending in a red "?".
 let INK = '#041009', MINT = '#3EE8A5', CARD = '#10392E', CARD2 = '#0B2A22', TXT = '#EAF8F1', GOLD = '#FFD54A', RED = '#FF4D4D', MUTED = '#8FB8A8';
@@ -97,6 +100,11 @@ function logoBackdrop(i, im, lt, d) {
 }
 const pop = (lt, a, dd = 0.3) => (lt > a ? eob(seg(lt, a, a + dd)) : 0);
 /** Stick Figure Story: the brand's logo as a white sticker on the side opposite the narrator (never cropped, pops in, slight sway) */
+function stickCoin(x, y, a) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(a); circle(0, 0, 42, '#F6BE2A'); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, 29, 0, TAU); ctx.lineWidth = 4; ctx.strokeStyle = '#C98A12'; ctx.stroke();
+  ctx.font = FONT(40); ctx.fillStyle = '#8A5A00'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('$', 0, 3); ctx.restore();
+}
 function stickLogo(i, lowX, lt, d) {
   const im = PH.get(i); if (!im) return;
   const k = pop(lt, 0.25, 0.35); if (k <= 0) return;
@@ -161,6 +169,7 @@ function spaced(text, x, y, maxSize, maxW, col, k) {
   ctx.globalAlpha = clamp(k); ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, x, y + (1 - clamp(k)) * 16); ctx.restore(); ctx.letterSpacing = '0px';
 }
 const lowIcon = (S, o, k, extra = 0) => {
+  if (S.noIcon) return;
   if (STK) { if (!LOGO.has(S.i) && o.icon && iconName(o.icon) && k > 0) icon(o.icon, 1080 - S.lowX, 985 + Math.sin(S.t * 3 + S.i) * 8, 1.75 * k, 1, Math.sin(S.t * 2) * 0.05 + extra); return; }
   if (o.icon && iconName(o.icon) && k > 0) {
     const bob = Math.sin(S.t * 3 + S.i) * 8, g = ctx.createRadialGradient(S.lowX, 960, 0, S.lowX, 960, 190 * k);
@@ -213,6 +222,8 @@ const SCENES = {
   hook(S, o) {
     const bs = pop(S.lt, 0, 0.35), f = fit(o.headline, 850, 350, [170, 150, 134, 120, 108, 96, 86, 76, 68]);
     at(540, 507, bs, () => { boardCard(0, 0, 960, 430); ctx.translate(-540, -507); drawFit(f, 540, 507, TXT, GOLD, o.hi); });
+    const sk = seg(S.lt, S.key + 0.45, S.key + 1.35);
+    if (STK && sk > 0 && sk < 1) { ctx.save(); rr(60, 292, 960, 430, 40); ctx.clip(); ctx.translate(lerp(-120, 1200, eio(sk)), 507); ctx.rotate(0.32); const g = ctx.createLinearGradient(-90, 0, 90, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,0.62)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(-90, -560, 180, 1120); ctx.restore(); }
     lowIcon(S, o, pop(S.lt, S.key, 0.4));
   },
   /** one huge glowing number or word. { value, label, hi, icon } */
@@ -368,6 +379,12 @@ function moodFor(o, i, prev) {
   if (m === prev) m = CYCLE[(i + 1) % CYCLE.length] === prev ? CYCLE[(i + 2) % CYCLE.length] : CYCLE[(i + 1) % CYCLE.length];
   return m;
 }
+const T_UP = /\b(rose|rises?|rising|jump(?:ed|s)?|surg(?:e|ed|es|ing)|soar(?:ed|s|ing)?|gain(?:ed|s)?|grew|grow(?:s|th|ing)?|record|rall(?:y|ied|ies)|climb(?:ed|s|ing)?|doubl(?:e|ed|es)|boom(?:ed|ing)?|higher|highest|up)\b/i;
+const T_DN = /\b(fell|falls?|falling|drop(?:ped|s|ping)?|plung(?:e|ed|es|ing)|crash(?:ed|es|ing)?|loss(?:es)?|slump(?:ed)?|lower|declin(?:e|ed|es|ing)|sank|tumbl(?:e|ed|es)|slid|down|collaps(?:e|ed))\b/i;
+const T_MONEY = /[$₹€£]|\b(billion|million|trillion|dollars?|rupees?|revenue|profit|prices?|cash|stocks?|shares?|market cap|worth|sales|earnings|gdp|salary|salaries|fund|invest(?:ing|ment|ors?)?)\b/i;
+// one pixel effect per scene type (patch-gg/pixelfx): [effect, scale]
+const PFX = { hook: [['explosions/cartoon-pow', 4.2], ['pickups/collect-burst', 9]], stat: [['explosions/firework-burst', 5], ['explosions/cartoon-pow', 4.2]], chart: [['pickups/collect-burst', 9]], question: [['ui/exclamation', 8]], claim: [['impacts/crit-hit', 6]] };
+
 function build(script, S, CUES, cue) {
   const lines = script.lines, n = lines.length;
   const cut = (i) => (i === 0 ? 0 : L(i) - 0.08);
@@ -381,6 +398,7 @@ function build(script, S, CUES, cue) {
     const onScene = new Set([o.value, ...(o.bars || []).map((b) => b.display ?? b.value)].filter((v) => v != null).map((v) => String(v).replace(/[^\d.]/g, '')).filter(Boolean));
     const chips = isCta ? [] : numbersOf(ln.show || '').filter((c) => !onScene.has(c.digits));      // numbers already drawn by a stat or chart are not shown twice
     if (isCta) {
+      const cf = STK ? pixAdd('ui/confetti', { seed: 5 }) : null;
       const sub = L(i) - st, more = Math.min(1.0, Math.max(0.3, (T.dur - L(i)) * 0.5));
       S.push({ id: `S${i}`, at: st, cam: [540, 800], zoom: 0.05, note: 'cta',
         draw(lt, d, t) {
@@ -392,6 +410,7 @@ function build(script, S, CUES, cue) {
             ctx.beginPath(); ctx.moveTo(-76, 44); ctx.quadraticCurveTo(-76, -76, 0, -84); ctx.quadraticCurveTo(76, -76, 76, 44); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
             rr(-92, 38, 184, 28, 14); ctx.fillStyle = C.yellow; ctx.fill(); ctx.stroke(); circle(0, 86, 16, INK); circle(0, -92, 10, INK);
           });
+          if (cf) pixDraw(cf, lt - sub, 540, 220, 8);
           fitPill(script.channel || 'LEARNFROMANSHH', 540, 790, 46, 920, 'mint', pop(lt, more));
           fitPill(STK ? 'TWO NEW STORIES EVERY DAY' : 'A NEW MONEY TRAIL EVERY MORNING', 540, 960, 34, 960, 'gold', pop(lt, more + 0.2));
           for (const [x, y, r, q] of [[130, 380, 40, 0], [950, 400, 34, 0.3], [170, 1100, 26, 0.6], [920, 1120, 30, 0.9]]) { ctx.save(); ctx.translate(x, y); ctx.globalAlpha = clamp(seg(lt, 0.2 + q * 0.2, 0.5 + q * 0.2)); const rr_ = r * (0.7 + 0.3 * Math.sin(t * 6 + q * 6)); ctx.beginPath(); ctx.moveTo(0, -rr_); ctx.quadraticCurveTo(0, 0, rr_, 0); ctx.quadraticCurveTo(0, 0, 0, rr_); ctx.quadraticCurveTo(0, 0, -rr_, 0); ctx.quadraticCurveTo(0, 0, 0, -rr_); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore(); }
@@ -400,12 +419,29 @@ function build(script, S, CUES, cue) {
       return;
     }
     const mood = moodFor(o, i, prevMood); prevMood = mood; const S0 = { lowX };
+    // extras that only the Stick Figure look uses: pixel effects (pixelfx), poured coins (Rapier), 3D / graph loops (Blender, Manim)
+    let pfH = null, pfS = 8, coins = null, heroName = '';
+    if (STK && !LOGO.has(i)) {
+      const txt = [ln.text, ln.show, o.headline, o.value, o.label].filter(Boolean).join(' '), mu = txt.search(T_UP), md = txt.search(T_DN);
+      const trend = mu < 0 && md < 0 ? '' : md < 0 || (mu >= 0 && mu < md) ? 'up' : 'down', money = T_MONEY.test(txt);
+      const pl = PFX[o.type]; if (pl) { const c = pl[i % pl.length]; pfH = pixAdd(c[0], { seed: i + 3 }); pfS = c[1]; }
+      if (o.type === 'stat' && money && physOn()) coins = pourCoins({ n: 11, x: 1080 - lowX, y: 760, seed: i + 1 });
+      else if (trend && ['hook', 'stat', 'chart', 'claim', 'question'].includes(o.type)) heroName = (trend === 'up' ? ['bars_up', 'line_up'] : ['bars_down', 'line_down'])[i % 2];
+      else if (money && o.type !== 'stat') heroName = 'coin';
+      if (heroName && !heroHas(heroName)) heroName = '';
+    }
     S.push({ id: `S${i}`, at: st, cam: [540, 760], zoom: 0.05, note: `${o.type} (${mood}): ${String(ln.text).slice(0, 60)}`,
       draw(lt, d, t) {
         backdrop(i, lt, d);
-        const ctxo = { lt, d, t, i, side, lowX, key };
+        const ctxo = { lt, d, t, i, side, lowX, key, noIcon: !!(coins || heroName) };
         ctx.save(); ctx.translate(0, chips.length ? 30 : 0); SCENES[o.type](ctxo, o); ctx.restore();     // the picture moves down a little to make room for the numbers rail
         drawChips(chips, lt);
+        if (STK) {
+          const px = 1080 - lowX;
+          if (heroName) heroDraw(heroName, lt - key - 0.3, px, 985, 460);
+          if (coins) { const fr = coins[Math.min(coins.length - 1, Math.max(0, Math.floor((lt - key - 0.3) * 60)))]; if (lt > key + 0.3) for (const [cx, cy, ca] of fr) { if (cy > -80 && cy < 1300) stickCoin(cx, cy, ca); } }
+          if (pfH) pixDraw(pfH, lt - key, 860, 360, pfS);
+        }
         if (STK) { drawStick({ x: S0.lowX, y: 1226, s: 0.95, face: S0.lowX < 540 ? 1 : -1, mood, lt, t, key, shirt: SHIRT }); if (LOGO.has(i)) stickLogo(i, S0.lowX, lt, d); }      // the narrator acts the line
       } });
     cue(st, 'whoosh'); cue(st + 0.12, 'pop', { gain: 0.5 });

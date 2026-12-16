@@ -46,6 +46,10 @@ def render(script, name='short'):
         W.inline_fallback(proj, json.loads((proj / 'script.json').read_text()))
     if not (proj / 'data/words.json').exists():
         raise RuntimeError('no word timings were produced')
+    try:                      # real voice loudness + emphasis hits (librosa) for lip-sync; the engine works without it
+        sh([py, HERE / 'envelope.py', '.'], proj, tail=1)
+    except Exception as e:
+        log('envelope skipped:', str(e)[:160])
     chk = sh(['node', 'tools/capture.mjs', 'check'], proj, tail=3)
     if 'CHECK OK' not in chk:
         raise RuntimeError('the scene check did not pass:\n' + chk[-600:])
