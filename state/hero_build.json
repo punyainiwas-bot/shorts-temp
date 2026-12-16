@@ -1,11 +1,11 @@
 {
- "ts": "2026-12-16T21:21:36Z",
- "errors": {
-  "manim_clips": "ions):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manimlib/scene/scene.py\", line 499, in get_animation_time_progression\n    time_progression = self.get_time_progression(run_time, desc=description)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/manimlib/scene/scene.py\", line 471, in get_time_progression\n    times = np.arange(0, run_time, 1 / self.camera.fps) + 1 / self.camera.fps\n                                   ~~^~~~~~~~~~~~~~~~~\nTypeError: unsupported operand type(s) for /: 'int' and 'str'"
- },
+ "ts": "2026-12-16T21:25:53Z",
+ "errors": {},
  "clips": [
   "bars_down",
   "bars_up",
-  "coin"
+  "coin",
+  "line_down",
+  "line_up"
  ]
 }

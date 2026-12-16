@@ -19,5 +19,19 @@
   "loop": false,
   "ext": "webp",
   "size": 400
+ },
+ "line_up": {
+  "frames": 48,
+  "fps": 24,
+  "loop": false,
+  "ext": "webp",
+  "size": 400
+ },
+ "line_down": {
+  "frames": 48,
+  "fps": 24,
+  "loop": false,
+  "ext": "webp",
+  "size": 400
  }
 }
