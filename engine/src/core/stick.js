@@ -1,5 +1,6 @@
 // Stick Figure Story: the narrator. One simple stick person acts out every line (arms by 2-bone IK, acting eyes, brows and mouth by mood).
 // drawStick({ x, y, s, mood, face, lt, t, key, shirt, talk }) draws the figure standing with its feet at (x, y); face = +1 looks right, -1 looks left.
+import { V, amp, hit } from './voice.js';
 import { ctx, clamp, lerp, seg, eo, eob, TAU } from './lib.js';
 
 const INK = '#1A1A1E', SKIN = '#FFF6E6';
@@ -47,7 +48,7 @@ export function drawStick(o) {
   const enter = eob(clamp(lt / 0.38)); if (enter <= 0) return;
   const jump = P.jump ? Math.abs(Math.sin(t * 7)) * 22 * P.jump * k : 0, sway = Math.sin(t * 2.2) * 4, shake = P.shake ? Math.sin(t * 38) * 3.2 * P.shake * k : 0;
   const wave = P.wave ? Math.sin(t * 6) * 26 * k : 0, droop = P.droop ? 16 * k : 0;
-  ctx.save(); ctx.translate(x, y); ctx.scale(face * s * enter, s * enter);
+  const hb = talk ? hit(t) : 0; ctx.save(); ctx.translate(x, y - 14 * hb); ctx.scale(face * s * enter * (1 + 0.025 * hb), s * enter * (1 - 0.02 * hb));
   ctx.fillStyle = 'rgba(26,26,30,0.2)'; ctx.beginPath(); ctx.ellipse(0, 4, 92 - jump * 0.8, 15, 0, 0, TAU); ctx.fill();   // shadow on the floor
   ctx.translate(shake, -jump);
   // legs and shoes
@@ -88,7 +89,7 @@ function face_(P, k, lt, t, talk) {
     lin([[inner, by + b * 9], [outer, by - b * 5]], 6);
   }
   // mouth
-  const mx = 6, my = 30, m = k > 0.4 ? P.mouth : 'smile', talking = talk && (m === 'open') ? 0.5 + 0.5 * Math.abs(Math.sin(t * 13)) : 1;
+  const mx = 6, my = 30, a_ = talk ? amp(t) : 0, talkNow = talk && (V.on ? a_ > 0.14 : false), m = talkNow && !['big', 'laugh'].includes(k > 0.4 ? P.mouth : 'smile') ? 'open' : (k > 0.4 ? P.mouth : 'smile'), talking = talk && m === 'open' ? (V.on ? Math.min(1, a_ * 1.15) : 0.5 + 0.5 * Math.abs(Math.sin(t * 13))) : 1;
   ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.lineCap = 'round';
   if (m === 'smile') { ctx.beginPath(); ctx.arc(mx, my - 12, 20, 0.25, Math.PI - 0.25); ctx.stroke(); }
   else if (m === 'big' || m === 'laugh') { ctx.beginPath(); ctx.moveTo(mx - 26, my - 6); ctx.quadraticCurveTo(mx, my + 34, mx + 26, my - 6); ctx.closePath(); ctx.fillStyle = '#7A1F2B'; ctx.fill(); ctx.stroke(); }

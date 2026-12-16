@@ -1,0 +1,1 @@
+@dimforge/rapier3d-compat (Rapier physics engine), Apache-2.0. Source: https://github.com/dimforge/rapier.js. Installed as the engine of pmndrs/react-three-rapier.

@@ -1,0 +1,49 @@
+name: Motion stack install check (hourly until all 7 are installed)
+# Installs the 7 motion tools only from their GitHub repos (tools/motion-stack/install.py), proves each one works, and writes state/motion_stack.json.
+# Runs every hour; when all 7 pass it switches itself off.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: motion-stack
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: System libraries (ffmpeg, Blender, virtual screen, OpenGL, Cairo/Pango)
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg xvfb blender libcairo2-dev libpango1.0-dev pkg-config libgl1-mesa-dri libglu1-mesa libegl1 libsndfile1 libgl1
+      - name: Install and verify the 7 tools
+        id: inst
+        run: python3 tools/motion-stack/install.py --ci 2>&1 | tee install.log
+      - name: Save status
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/motion_stack.json engine/vendor || true
+          git diff --cached --quiet || git commit -m "Motion stack install status: $(python3 -c "import json;d=json.load(open('state/motion_stack.json'));print(d['installed'],'of',d['total'])")"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break || sleep 5; done
+      - name: All 7 installed, stop the hourly check
+        if: steps.inst.outputs.all_ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow disable motion-stack.yml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: install-log
+          path: install.log

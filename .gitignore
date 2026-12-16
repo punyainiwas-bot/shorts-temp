@@ -4,3 +4,4 @@ host/
 __pycache__/
 *.pyc
 node_modules/
+third_party/
