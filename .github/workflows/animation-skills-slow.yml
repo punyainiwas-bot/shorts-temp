@@ -1,0 +1,41 @@
+name: Animation skills (the two slow shader scenes)
+
+# Retries /anthropic and /vox with a long timeout (software OpenGL renders them slowly; hours are fine). Dispatch-only; writes state/animation_skills_<name>.json.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  slow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        skill: [anthropic, vox]
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      ANIM_TIMEOUT: '19800'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: ffmpeg and browser libraries
+        run: |
+          sudo apt-get update -y -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends -o Acquire::Retries=3 ffmpeg xvfb fonts-liberation libnss3 libatk-bridge2.0-0 libgbm1 libasound2t64 libxkbcommon0 libxdamage1 libxrandr2 libgtk-3-0t64 || true
+      - name: Render ${{ matrix.skill }}
+        run: python3 tools/animation-skills/install.py --only ${{ matrix.skill }}
+      - name: Save the result
+        if: always()
+        run: |
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git add -f state/animation_skills_*.json ci/anim 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Animation skills slow scenes: ${{ matrix.skill }}"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep $((RANDOM % 15 + 5)); done
