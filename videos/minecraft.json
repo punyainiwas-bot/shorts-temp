@@ -1,0 +1,14 @@
+{
+ "skill": "minecraft",
+ "ok": true,
+ "spec": {
+  "lines": [
+   "a tiny cottage",
+   "home."
+  ],
+  "hold": 1.5
+ },
+ "seconds": 5.5,
+ "mb": 5.63,
+ "render_minutes": 4.8
+}
