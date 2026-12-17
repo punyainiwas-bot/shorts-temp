@@ -20,9 +20,9 @@
  ],
  "results": {
   "anthropic": {
-   "ok": false,
-   "err": "VideoCount\":0,\"totalFramesExtracted\":0,\"maxFramesPerVideo\":0,\"authoredTimedClipCount\":1},\"browserConsoleErrors\":[\"[FrameCapture:NAV] page.goto start mode=screenshot timeoutMs=60000 url=http://localhost:37763/index.html\",\"[FrameCapture:NAV] page.goto start mode=screenshot timeoutMs=60000 url=http://localhost:37763/index.html\"]}\n\n\u2717  Render failed\n\n   [Render] Sequential screenshot capture stalled: no frame progress for 60000ms (stuck at frame 53/132).\n   Try --docker for containerized rendering\n\n\n",
-   "sec": 1468
+   "ok": true,
+   "mb": 44.52,
+   "sec": 1705
   },
   "breakdown": {
    "ok": true,
@@ -85,9 +85,9 @@
    "sec": 0
   },
   "vox": {
-   "ok": false,
-   "err": "timeout",
-   "sec": 1500
+   "ok": true,
+   "mb": 38.98,
+   "sec": 1960
   },
   "zach-3d-films": {
    "ok": true,
@@ -101,9 +101,9 @@
   }
  },
  "setup": "ok",
- "installed": 14,
+ "installed": 16,
  "total": 16,
- "all_ok": false,
+ "all_ok": true,
  "when": "2026-12-17 08:38 UTC",
  "minutes": 75.1
 }
