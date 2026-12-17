@@ -1,0 +1,11 @@
+{
+ "skill": "anthropic",
+ "ok": true,
+ "spec": {
+  "title": "Keep going",
+  "hold": 1.5
+ },
+ "seconds": 5.9,
+ "mb": 7.29,
+ "render_minutes": 39.5
+}
