@@ -20,15 +20,15 @@
  ],
  "results": {
   "anthropic": {
-   "ok": false,
-   "err": "VideoCount\":0,\"totalFramesExtracted\":0,\"maxFramesPerVideo\":0,\"authoredTimedClipCount\":1},\"browserConsoleErrors\":[\"[FrameCapture:NAV] page.goto start mode=screenshot timeoutMs=60000 url=http://localhost:42579/index.html\",\"[FrameCapture:NAV] page.goto start mode=screenshot timeoutMs=60000 url=http://localhost:42579/index.html\"]}\n\n\u2717  Render failed\n\n   [Render] Sequential screenshot capture stalled: no frame progress for 60000ms (stuck at frame 53/132).\n   Try --docker for containerized rendering\n\n\n",
-   "sec": 1920
+   "ok": true,
+   "mb": 44.52,
+   "sec": 1705
   }
  },
  "setup": "ok",
- "installed": 0,
+ "installed": 1,
  "total": 1,
  "all_ok": false,
- "when": "2026-12-17 09:12 UTC",
- "minutes": 32.3
+ "when": "2026-12-17 09:43 UTC",
+ "minutes": 28.7
 }
