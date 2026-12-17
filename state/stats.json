@@ -1,86 +1,94 @@
 {
- "when": "2026-12-16 22:59 UTC",
+ "when": "2026-12-17 03:12 UTC",
  "channel_id": "UCer0pkVxcRi_fd0il9mrLNQ",
  "channel_title": "LearnWithAnshh",
  "videos": [
+  {
+   "id": "bevN0FaBbdM",
+   "title": "Sensex Dives 922 Points: What Caused the Crash?",
+   "published": "2026-12-16",
+   "views": 2,
+   "age_days": 0.2,
+   "views_per_day": 8.0
+  },
   {
    "id": "2d_QShUJhJ0",
    "title": "Top stories explained: Jensen Huang's Security Clearance Mystery and 4 more",
    "published": "2026-12-16",
    "views": 2,
-   "age_days": 0.8,
-   "views_per_day": 2.6
+   "age_days": 0.9,
+   "views_per_day": 2.1
   },
   {
    "id": "SGVrAVgOrLc",
    "title": "Nvidia Stock Plunge 50% Amid CEO Scrutiny",
    "published": "2026-12-16",
    "views": 7,
-   "age_days": 0.8,
-   "views_per_day": 8.8
+   "age_days": 1.0,
+   "views_per_day": 7.2
   },
   {
    "id": "lKFyvPXmZuA",
    "title": "SpiceJet Cancels Flights Until Dec 31 Amid Crisis",
    "published": "2026-12-16",
    "views": 6,
-   "age_days": 0.9,
-   "views_per_day": 6.4
+   "age_days": 1.1,
+   "views_per_day": 5.4
   },
   {
    "id": "nmvs7BFoHos",
    "title": "Sensex Ends Flat as FMCG, IT Stocks Drag",
    "published": "2026-12-15",
    "views": 5,
-   "age_days": 1.6,
-   "views_per_day": 3.2
+   "age_days": 1.8,
+   "views_per_day": 2.8
   },
   {
    "id": "aGmHDin3U2c",
    "title": "Meta Outage Affects WhatsApp, Facebook, Instagram, Threads",
    "published": "2026-12-14",
    "views": 16,
-   "age_days": 2.6,
-   "views_per_day": 6.1
+   "age_days": 2.8,
+   "views_per_day": 5.7
   },
   {
    "id": "vGkGuLHxNgg",
    "title": "Microsoft Azure Outage Disrupts Cloud Services Worldwide",
    "published": "2026-12-14",
    "views": 57,
-   "age_days": 2.8,
-   "views_per_day": 20.5
+   "age_days": 3.0,
+   "views_per_day": 19.3
   },
   {
    "id": "mL1DvN9C8MU",
    "title": "UK Economy Growth Slows in October",
    "published": "2026-12-13",
    "views": 33,
-   "age_days": 4.0,
-   "views_per_day": 8.3
+   "age_days": 4.1,
+   "views_per_day": 8.0
   },
   {
    "id": "cavPXxCFsSA",
    "title": "Jensen Huang's Security Clearance Mystery",
    "published": "2026-12-12",
    "views": 114,
-   "age_days": 4.3,
-   "views_per_day": 26.2
+   "age_days": 4.5,
+   "views_per_day": 25.2
   },
   {
    "id": "YSamwoNkMUw",
    "title": "Met Office's 2027 Heat Forecast: Why Scientists Are Shocked",
    "published": "2026-12-11",
    "views": 103,
-   "age_days": 5.3,
-   "views_per_day": 19.3
+   "age_days": 5.5,
+   "views_per_day": 18.7
   },
   {
    "id": "4K28S-Js_eg",
    "title": "ChatGPT Saves Man from Stroke",
    "published": "2026-12-10",
-   "views": 66,
-   "age_days": 6.3,
+   "views": 68,
+   "age_days": 6.5,
    "views_per_day": 10.4
   },
   {
@@ -88,40 +96,32 @@
    "title": "3-Year-Old Trishaan Identifies 63 Celestial Objects",
    "published": "2026-12-08",
    "views": 375,
-   "age_days": 8.4,
-   "views_per_day": 44.9
+   "age_days": 8.5,
+   "views_per_day": 44.0
   },
   {
    "id": "16uOiEICIrs",
    "title": "NHS Approves AI That Predicts Heart Attacks 10 Years Ahead #shorts",
    "published": "2026-12-08",
    "views": 150,
-   "age_days": 8.9,
-   "views_per_day": 16.9
+   "age_days": 9.1,
+   "views_per_day": 16.5
   },
   {
    "id": "DyrFup736UI",
    "title": "Geminid Meteor Shower 2026: Best Night To Watch (Sun 13 Dec) #shorts",
    "published": "2026-12-07",
    "views": 1120,
-   "age_days": 9.6,
-   "views_per_day": 116.8
+   "age_days": 9.8,
+   "views_per_day": 114.7
   },
   {
    "id": "qCRVM30zmHs",
    "title": "Riemann Hypothesis Solved? The AI-Assisted Proof Explained",
    "published": "2026-12-06",
    "views": 441,
-   "age_days": 10.7,
-   "views_per_day": 41.2
-  },
-  {
-   "id": "OKFJblUn6RY",
-   "title": "Strongest El Niño Ever Recorded Just Arrived 🌍 #shorts",
-   "published": "2026-12-05",
-   "views": 254,
-   "age_days": 11.7,
-   "views_per_day": 21.8
+   "age_days": 10.9,
+   "views_per_day": 40.5
   }
  ],
  "history": [
@@ -194,7 +194,12 @@
    "when": "2026-12-16 22:59",
    "videos": 15,
    "views": 2749
+  },
+  {
+   "when": "2026-12-17 03:12",
+   "videos": 15,
+   "views": 2499
   }
  ],
- "lessons": "Recent best performers: \"Geminid Meteor Shower 2026: Best Night To Watch (Sun 13 Dec) #shorts\" (117 views/day); \"3-Year-Old Trishaan Identifies 63 Celestial Objects\" (45 views/day); \"Riemann Hypothesis Solved? The AI-Assisted Proof Explained\" (41 views/day). Recent weakest: \"Meta Outage Affects WhatsApp, Facebook, Instagram, Threads\" (6 views/day); \"Sensex Ends Flat as FMCG, IT Stocks Drag\" (3 views/day)."
+ "lessons": "Recent best performers: \"Geminid Meteor Shower 2026: Best Night To Watch (Sun 13 Dec) #shorts\" (115 views/day); \"3-Year-Old Trishaan Identifies 63 Celestial Objects\" (44 views/day); \"Riemann Hypothesis Solved? The AI-Assisted Proof Explained\" (40 views/day). Recent weakest: \"SpiceJet Cancels Flights Until Dec 31 Amid Crisis\" (5 views/day); \"Sensex Ends Flat as FMCG, IT Stocks Drag\" (3 views/day)."
 }

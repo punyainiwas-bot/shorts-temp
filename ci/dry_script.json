@@ -1,44 +1,40 @@
 {
- "title": "Sensex Dives 922 Points: What Caused the Crash?",
- "hook_line": "The Sensex plunged 922 points on December 16, but why did it happen?",
- "takeaway": "IT stocks and financials led the decline, reflecting concerns over potential Fed rate hikes.",
+ "title": "2026 Global Economy: War and AI Growth",
+ "hook_line": "Despite war and inflation, AI investment helped offset economic shocks in 2026",
+ "takeaway": "AI investment can help economies recover from geopolitical shocks",
  "learn": {
   "src": "plan",
   "forced": [],
-  "genre": "personal_finance",
-  "hook_style": "mystery_gap",
+  "genre": "tech_ai",
+  "hook_style": "contradiction",
   "comment_style": "prediction",
   "cta_style": "next_teaser",
   "speed": 1.05,
   "music_db": -32,
-  "ts": 1797462900
+  "ts": 1797479034
  },
  "icons": [
-  "chart_down",
-  "rupee",
-  "credit_card",
   "percent",
-  "candles",
-  "bank",
-  "calculator",
-  "dollar_bill",
-  "calendar",
-  "coins_stack",
+  "chart_down",
+  "brain",
+  "oil_barrel",
   "network",
-  "receipt",
-  "factory",
-  "target",
-  "key",
-  "people",
+  "wind",
+  "price_tag",
+  "fuel",
+  "screen",
+  "chip",
+  "bar_chart",
+  "ship",
   "chart_up",
-  "house"
+  "globe"
  ],
  "keywords": [
-  "Sensex crash",
-  "Nifty fall",
-  "IT stocks",
-  "Fed rate hike",
-  "stock market"
+  "global economy 2026",
+  "war impact",
+  "AI growth",
+  "inflation",
+  "energy prices"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -55,222 +51,172 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "BusinessLine: https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-highlights-16-december-2026/article71818164.ece"
+  "Anadolu Ajansı: https://aa.com.tr/en/economy/year-ender-global-economy-in-2026-war-and-inflation-contrast-with-ai-driven-growth/4161712",
+  "US Muslims: https://www.usmuslims.com/year-ender-global-economy-in-2026-war-and-inflation-contrast-with-ai-driven-387683h.htm"
  ],
- "source_label": "BusinessLine",
- "topic": "Stock Market Highlights, December 16: Sensex tanks 922 pts, Nifty slips to 25,666 led by IT stocks, financials",
+ "source_label": "Anadolu Ajansı + US Muslims",
+ "topic": "YEAR-ENDER - Global economy in 2026: War and inflation contrast with AI-driven growth",
  "lines": [
   {
-   "text": "The Sensex plunged nine hundred twenty-two points on December sixteen.",
-   "show": "The Sensex plunged 922 points on December 16.",
+   "text": "In twenty twenty-six, global inflation hit four point seven percent while AI investment offset economic shocks.",
+   "show": "In 2026, global inflation hit 4.7% while AI investment offset economic shocks.",
    "scene": {
-    "type": "hook",
-    "headline": "Sensex Crash",
-    "hi": "plunged",
-    "icon": "chart_down",
-    "at": "plunged",
+    "type": "stat",
+    "value": "4.7%",
+    "label": "inflation",
+    "icon": "percent",
+    "at": "inflation",
     "mood": "surprised",
     "photo_none": true
    }
   },
   {
-   "text": "According to BusinessLine, the Nifty fell two hundred thirty-three points to twenty-five thousand six hundred sixty-six.",
-   "show": "According to BusinessLine, the Nifty fell 233 points to 25,666.",
-   "scene": {
-    "type": "stat",
-    "value": "233",
-    "label": "Nifty Drop",
-    "icon": "rupee",
-    "at": "233",
-    "mood": "explain",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "Why did the Sensex and Nifty suddenly drop?",
-   "show": "Why did the Sensex and Nifty suddenly drop?",
-   "scene": {
-    "type": "question",
-    "q": "Why did it drop?",
-    "hi": "drop",
-    "icon": "credit_card",
-    "at": "drop",
-    "mood": "think",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "Asian stocks fell two percent as AI trade concerns grew.",
-   "show": "Asian stocks fell 2% as AI trade concerns grew.",
-   "scene": {
-    "type": "stat",
-    "value": "2%",
-    "label": "Asian Stocks",
-    "icon": "percent",
-    "at": "2%",
-    "mood": "explain",
-    "photo": "asian stocks"
-   }
-  },
-  {
-   "text": "IT stocks lost two point seven percent due to rising rate hike expectations.",
-   "show": "IT stocks lost 2.7% due to rising rate hike expectations.",
+   "text": "According to Anadolu Ajansı, the IMF projected global growth to slow to three point one percent.",
+   "show": "According to Anadolu Ajansı, the IMF projected global growth to slow to 3.1%.",
    "scene": {
     "type": "hook",
-    "headline": "stocks lost 2.7% due",
-    "icon": "candles",
-    "photo": "it stocks"
-   }
-  },
-  {
-   "text": "What role did the Federal Reserve play in this?",
-   "show": "What role did the Federal Reserve play in this?",
-   "scene": {
-    "type": "question",
-    "q": "What role did the Fed play?",
-    "hi": "Fed",
-    "icon": "bank",
-    "at": "Fed",
-    "mood": "think",
-    "photo": "federal reserve"
-   }
-  },
-  {
-   "text": "Small-caps and mid-caps fell zero point eight percent, and state-owned banks dropped three point eight percent.",
-   "show": "Small-caps and mid-caps fell 0.8%, and state-owned banks dropped 3.8%.",
-   "scene": {
-    "type": "stat",
-    "value": "3.8%",
-    "label": "banks drop",
-    "icon": "calculator",
-    "at": "drop",
-    "mood": "sad",
-    "photo": "bank branch"
+    "headline": "According to Anadolu Ajansı",
+    "icon": "chart_down",
+    "photo": "imf headquarters"
    },
-   "img": "data/img/06.jpg"
+   "img": "data/img/01.jpg"
   },
   {
-   "text": "The rupee weakened to ninety-two point zero nine against the US dollar.",
-   "show": "The rupee weakened to 92.09 against the US dollar.",
+   "text": "How did AI investment help economies despite war and inflation?",
+   "show": "How did AI investment help economies despite war and inflation?",
    "scene": {
-    "type": "hook",
-    "headline": "rupee weakened to 92.09",
-    "icon": "dollar_bill",
-    "photo": "currency exchange"
+    "type": "question",
+    "q": "help economies",
+    "hi": "help",
+    "icon": "brain",
+    "at": "help",
+    "mood": "think",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "The World Bank reported global commodity prices surged twenty-three percent in twenty twenty-six.",
+   "show": "The World Bank reported global commodity prices surged 23% in 2026.",
+   "scene": {
+    "type": "stat",
+    "value": "23%",
+    "label": "commodities",
+    "icon": "oil_barrel",
+    "at": "commodities",
+    "mood": "point",
+    "photo": "world bank headquarters"
+   },
+   "img": "data/img/03.jpg"
+  },
+  {
+   "text": "AI investment increased as energy prices rose and global trade was disrupted.",
+   "show": "AI investment increased as energy prices rose and global trade was disrupted.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "AI",
+     "sub": "investment",
+     "icon": "network"
+    },
+    "right": {
+     "title": "energy",
+     "sub": "prices",
+     "icon": "wind"
+    },
+    "at": "investment",
+    "mood": "explain",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "Energy prices spiked thirty-two percent, pushing crude oil above one hundred nineteen dollars per barrel in March.",
+   "show": "Energy prices spiked 32%, pushing crude oil above $119 per barrel in March.",
+   "scene": {
+    "type": "stat",
+    "value": "$119",
+    "label": "oil price",
+    "icon": "price_tag",
+    "at": "price",
+    "mood": "explain",
+    "photo": "oil refinery"
+   },
+   "img": "data/img/05.jpg"
+  },
+  {
+   "text": "Governments introduced fuel rationing and tax relief to ease the burden.",
+   "show": "Governments introduced fuel rationing and tax relief to ease the burden.",
+   "scene": {
+    "type": "list",
+    "items": [
+     "fuel rationing",
+     "tax relief",
+     "storage levels"
+    ],
+    "icon": "fuel",
+    "at": "measures",
+    "mood": "shrug",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "Meanwhile, AI investment surged, with tech companies like Google and Microsoft leading.",
+   "show": "Meanwhile, AI investment surged, with tech companies like Google and Microsoft leading.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "AI",
+     "sub": "investment",
+     "icon": "screen"
+    },
+    "right": {
+     "title": "energy",
+     "sub": "prices",
+     "icon": "chip"
+    },
+    "at": "investment",
+    "mood": "point",
+    "photo": "google headquarters"
    },
    "img": "data/img/07.jpg"
   },
   {
-   "text": "This decline came despite India's economy growing in six of the past seven weeks.",
-   "show": "This decline came despite India's economy growing in six of the past seven weeks.",
+   "text": "AI investment helped by reducing costs and boosting productivity despite economic challenges.",
+   "show": "AI investment helped by reducing costs and boosting productivity despite economic challenges.",
    "scene": {
-    "type": "compare",
-    "left": {
-     "title": "six",
-     "sub": "weeks",
-     "icon": "calendar"
-    },
-    "right": {
-     "title": "one",
-     "sub": "week",
-     "icon": "coins_stack"
-    },
-    "at": "despite",
-    "mood": "think",
+    "type": "hook",
+    "headline": "AI investment helped",
+    "icon": "bar_chart",
     "photo_none": true
    }
   },
   {
-   "text": "Global funds are moving out of AI trades due to debt-funded spending concerns.",
-   "show": "Global funds are moving out of AI trades due to debt-funded spending concerns.",
+   "text": "AI-driven efficiency offset the impact of high energy prices and disrupted supply chains.",
+   "show": "AI-driven efficiency offset the impact of high energy prices and disrupted supply chains.",
    "scene": {
-    "type": "claim",
-    "who": "global funds",
-    "says": "moving out of AI",
-    "hi": "moving",
-    "icon": "network",
-    "at": "moving",
-    "mood": "explain",
-    "photo": "global funds"
-   }
-  },
-  {
-   "text": "Unexpectedly, the IT sector's losses were the most significant.",
-   "show": "Unexpectedly, the IT sector's losses were the most significant.",
-   "scene": {
-    "type": "stat",
-    "value": "2.7%",
-    "label": "IT losses",
-    "icon": "receipt",
-    "at": "Unexpectedly",
-    "mood": "surprised",
-    "photo": "it sector"
+    "type": "hook",
+    "headline": "AI-driven efficiency offset",
+    "icon": "ship",
+    "photo": "data center"
    },
-   "img": "data/img/10.jpg"
+   "img": "data/img/09.jpg"
   },
   {
-   "text": "This suggests deeper issues within the tech industry beyond just rate hikes.",
-   "show": "This suggests deeper issues within the tech industry beyond just rate hikes.",
+   "text": "This shows how technology can mitigate economic downturns and support growth during crises.",
+   "show": "This shows how technology can mitigate economic downturns and support growth during crises.",
    "scene": {
-    "type": "question",
-    "q": "deeper issues?",
-    "hi": "issues",
-    "icon": "factory",
-    "at": "issues",
-    "mood": "point",
-    "photo": "tech industry"
+    "type": "hook",
+    "headline": "shows how technology can",
+    "icon": "chart_up",
+    "photo_none": true
    }
   },
   {
-   "text": "The Federal Reserve's expected rate hike in January spooked investors, leading to a broad market sell-off.",
-   "show": "The Federal Reserve's expected rate hike in January spooked investors, leading to a broad market sell-off.",
+   "text": "Will AI investment continue to grow in twenty twenty-seven despite ongoing economic uncertainty? Comment yes or no, and tell us why.",
+   "show": "Will AI investment continue to grow in 2027 despite ongoing economic uncertainty? Comment yes or no, and tell us why.",
    "scene": {
-    "type": "claim",
-    "who": "Federal Reserve",
-    "says": "plans rate hike in January",
-    "hi": "rate",
-    "icon": "target",
-    "photo": "federal reserve"
-   }
-  },
-  {
-   "text": "IT stocks were hit hardest as higher rates increase borrowing costs for tech firms.",
-   "show": "IT stocks were hit hardest as higher rates increase borrowing costs for tech firms.",
-   "scene": {
-    "type": "stat",
-    "value": "2.7%",
-    "label": "IT stocks loss",
-    "icon": "key",
-    "photo": "it stocks"
-   }
-  },
-  {
-   "text": "This drop affects investors' confidence and could slow economic growth if it continues.",
-   "show": "This drop affects investors' confidence and could slow economic growth if it continues.",
-   "scene": {
-    "type": "compare",
-    "left": {
-     "title": "investors",
-     "sub": "confidence",
-     "icon": "people"
-    },
-    "right": {
-     "title": "growth",
-     "sub": "slows",
-     "icon": "chart_up"
-    },
-    "photo": "stock exchange floor"
-   },
-   "img": "data/img/14.jpg"
-  },
-  {
-   "text": "Will the market recover next week? Comment yes or no, and tell us why.",
-   "show": "Will the market recover next week? Comment yes or no, and tell us why.",
-   "scene": {
-    "type": "question",
-    "q": "Will the market recover next week?",
-    "hi": "recovery",
-    "icon": "house",
+    "type": "hook",
+    "headline": "AI investment continue",
+    "icon": "globe",
     "photo_none": true
    }
   },
@@ -281,12 +227,5 @@
    },
    "gap": 0.2
   }
- ],
- "photo_credit": "Photos: Wikimedia Commons (illustrative images, not footage of the events)",
- "photo_credits": [
-  "Acroterion (CC BY-SA 4.0, Wikimedia Commons)",
-  "Tiia Monto (CC BY 4.0, Wikimedia Commons)",
-  "Martin Falbisoner (CC BY-SA 4.0, Wikimedia Commons)",
-  "ZemplinTemplar (CC BY-SA 4.0, Wikimedia Commons)"
  ]
 }

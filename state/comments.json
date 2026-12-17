@@ -1,5 +1,5 @@
 {
- "when": "2026-12-16 23:38 UTC",
+ "when": "2026-12-17 04:18 UTC",
  "replied_last_run": 0,
  "skipped_last_run": 0,
  "done": {
@@ -53,6 +53,10 @@
   "seed:SGVrAVgOrLc": {
    "question": "What do you think is the biggest factor affecting Nvidia's stock drop? 🤔",
    "when": "2026-12-16"
+  },
+  "seed:bevN0FaBbdM": {
+   "question": "What do you think triggered the sudden drop in the Sensex? Let's discuss! 📉",
+   "when": "2026-12-17"
   }
  },
  "recent": []

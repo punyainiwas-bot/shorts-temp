@@ -255,5 +255,40 @@
   "youtube": "",
   "facebook": "",
   "instagram": ""
+ },
+ {
+  "date": "2026-12-17",
+  "topic": "YEAR-ENDER - Global economy in 2026: War and inflation contrast with AI-driven growth",
+  "title": "2026 Global Economy: War and AI Growth",
+  "tags": {
+   "src": "plan",
+   "forced": [],
+   "genre": "tech_ai",
+   "hook_style": "contradiction",
+   "comment_style": "prediction",
+   "cta_style": "next_teaser",
+   "speed": 1.05,
+   "music_db": -32,
+   "ts": 1797479034
+  },
+  "icons": [
+   "percent",
+   "chart_down",
+   "brain",
+   "oil_barrel",
+   "network",
+   "wind",
+   "price_tag",
+   "fuel",
+   "screen",
+   "chip",
+   "bar_chart",
+   "ship",
+   "chart_up",
+   "globe"
+  ],
+  "youtube": "",
+  "facebook": "",
+  "instagram": ""
  }
 ]
