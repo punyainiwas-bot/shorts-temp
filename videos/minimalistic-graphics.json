@@ -1,0 +1,10 @@
+{
+ "skill": "minimalistic-graphics",
+ "ok": true,
+ "spec": {
+  "hold": 1.5
+ },
+ "seconds": 5.3,
+ "mb": 0.1,
+ "render_minutes": 0.7
+}
