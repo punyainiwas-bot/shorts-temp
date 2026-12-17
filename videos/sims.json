@@ -1,0 +1,14 @@
+{
+ "skill": "sims",
+ "ok": true,
+ "spec": {
+  "lines": [
+   "my Sim makes toast",
+   "level 0"
+  ],
+  "hold": 1.2
+ },
+ "seconds": 5.6,
+ "mb": 4.35,
+ "render_minutes": 8.7
+}
