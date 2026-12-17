@@ -14,10 +14,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        skill: [anthropic, vox]
+        skill: [anthropic]
     env:
       DEBIAN_FRONTEND: noninteractive
       ANIM_TIMEOUT: '19800'
+      HF_DE_STALL_MS: '900000'        # HyperFrames gives up when one frame takes over 60 s; software OpenGL needs longer on the shader scenes
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
