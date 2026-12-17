@@ -1,0 +1,12 @@
+{
+ "skill": "breakdown",
+ "ok": true,
+ "spec": {
+  "title": "My phone",
+  "subtitle": "Every part labelled",
+  "hold": 1.5
+ },
+ "seconds": 5.7,
+ "mb": 0.59,
+ "render_minutes": 2.8
+}
