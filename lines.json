@@ -1,0 +1,25 @@
+{
+ "duration": 10.822,
+ "voice": "speechify:alec",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Scientists let 1,700 mosquitoes loose at a Dutch music festival.",
+   "start": 0.4,
+   "end": 5.651
+  },
+  {
+   "i": 1,
+   "text": "They went for beer drinkers more,",
+   "start": 5.931,
+   "end": 7.091
+  },
+  {
+   "i": 2,
+   "text": "and bothered sunscreen users less.",
+   "start": 7.681,
+   "end": 9.642
+  }
+ ]
+}
