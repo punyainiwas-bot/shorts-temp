@@ -1,0 +1,10 @@
+{
+ "skill": "dan-koe",
+ "ok": true,
+ "spec": {
+  "hold": 1.5
+ },
+ "seconds": 5.5,
+ "mb": 0.73,
+ "render_minutes": 0.7
+}
