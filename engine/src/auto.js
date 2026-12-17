@@ -445,10 +445,10 @@ function build(script, S, CUES, cue) {
         if (pfH) pixDraw(pfH, lt - key, 860, 360, pfS);
       }
     };
-    const narLayer = (lt, d, t) => { if (STK) { drawStick({ x: S0.lowX, y: 1226, s: 0.95, face: S0.lowX < 540 ? 1 : -1, mood, lt, t, key, shirt: SHIRT }); if (LOGO.has(i)) stickLogo(i, S0.lowX, lt, d); } };      // the narrator acts the line
-    S.push({ id: `S${i}`, at: st, cam: [540, 760], zoom: 0.05, note: `${o.type} (${mood}): ${String(ln.text).slice(0, 60)}`, s3: { lowX, cam: camKind(i), coins: coins3, hero: hero3, key },
+    const narLayer = (lt, d, t, fig = true) => { if (STK) { if (fig) drawStick({ x: S0.lowX, y: 1226, s: 0.95, face: S0.lowX < 540 ? 1 : -1, mood, lt, t, key, shirt: SHIRT }); if (LOGO.has(i)) stickLogo(i, S0.lowX, lt, d); } };      // the narrator acts the line
+    S.push({ id: `S${i}`, at: st, cam: [540, 760], zoom: 0.05, note: `${o.type} (${mood}): ${String(ln.text).slice(0, 60)}`, s3: { lowX, cam: camKind(i), coins: coins3, hero: hero3, key, nar: STK ? { mood, face: lowX < 540 ? 1 : -1, key, shirt: SHIRT } : null },
       draw(lt, d, t) { backdrop(i, lt, d); uiLayer(lt, d, t); narLayer(lt, d, t); },
-      draw3(lt, d, t, Ly) { setCtx(Ly.bg.ctx); backdrop(i, lt, d); setCtx(Ly.ui.ctx); uiLayer(lt, d, t); setCtx(Ly.nar.ctx); narLayer(lt, d, t); setCtx(Ly.main); } });
+      draw3(lt, d, t, Ly) { setCtx(Ly.bg.ctx); backdrop(i, lt, d); setCtx(Ly.ui.ctx); uiLayer(lt, d, t); setCtx(Ly.nar.ctx); narLayer(lt, d, t, false); setCtx(Ly.main); } });
     cue(st, 'whoosh'); cue(st + 0.12, 'pop', { gain: 0.5 });
     const big = { stat: 'slam', hook: 'pop', compare: 'pop', chart: 'pop', timeline: 'slide', claim: 'pop', question: 'boing', list: 'tock', flow: 'tock' }[o.type] || 'pop';
     if (o.type === 'list') (o.items || []).forEach((_, k) => cue(st + 0.12 + k * Math.min(0.9, (n ? 1 : 1) * 0.9), 'tock', { gain: 0.4 }));

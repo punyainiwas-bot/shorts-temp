@@ -1,7 +1,7 @@
 // Stick Figure Story: the narrator. One simple stick person acts out every line (arms by 2-bone IK, acting eyes, brows and mouth by mood).
 // drawStick({ x, y, s, mood, face, lt, t, key, shirt, talk }) draws the figure standing with its feet at (x, y); face = +1 looks right, -1 looks left.
 import { V, amp, hit } from './voice.js';
-import { ctx, clamp, lerp, seg, eo, eob, TAU } from './lib.js';
+import { ctx, setCtx, clamp, lerp, seg, eo, eob, TAU } from './lib.js';
 
 const INK = '#1A1A1E', SKIN = '#FFF6E6';
 // figure space: feet at (0,0), y up is negative, the figure faces +x. Shoulder (0,-335), hip (0,-190), head centre (0,-415) radius 62.
@@ -98,4 +98,24 @@ function face_(P, k, lt, t, talk) {
   else if (m === 'frown') { ctx.beginPath(); ctx.arc(mx, my + 16, 18, Math.PI + 0.4, TAU - 0.4); ctx.stroke(); }
   else if (m === 'wavy') { ctx.beginPath(); ctx.moveTo(mx - 22, my); for (let i = 0; i < 4; i++) ctx.quadraticCurveTo(mx - 22 + i * 11 + 5.5, my + (i % 2 ? 8 : -8), mx - 22 + (i + 1) * 11, my); ctx.stroke(); }
   else { ctx.beginPath(); ctx.moveTo(mx - 16, my + 2); ctx.lineTo(mx + 16, my + 2); ctx.stroke(); }
+}
+
+// ---- 3D narrator support (stage3d.js builds a real mannequin from these): the same poses, the same IK, the same acting face ----
+export const FIG = { SH, HIP, HEAD, HR };
+/** joint positions in figure space for the 3D mannequin: { enter, jump, shake, hb, lean, tilt, shY, hy, fa, ba, thumb } */
+export function stickRig(o) {
+  const { lt = 1, t = 0, key = 0.4, talk = true } = o;
+  const mood = POSES[o.mood] ? o.mood : 'idle', pp = pose(mood, lt, key), P = pp.P, k = pp.k;
+  const enter = eob(clamp(lt / 0.38));
+  const jump = P.jump ? Math.abs(Math.sin(t * 7)) * 22 * P.jump * k : 0, sway = Math.sin(t * 2.2) * 4, shake = P.shake ? Math.sin(t * 38) * 3.2 * P.shake * k : 0;
+  const wave = P.wave ? Math.sin(t * 6) * 26 * k : 0, droop = P.droop ? 16 * k : 0, hb = talk ? hit(t) : 0;
+  const shY = SH[1] + (P.raise ? -P.raise * k : 0) + droop;
+  const fa = arm(22, shY, pp.F[0], pp.F[1] + wave, false), ba = arm(-22, shY, pp.B[0], pp.B[1], true);
+  return { enter, jump, shake, hb, lean: sway * 0.004 + (P.tilt || 0) * 0.3, tilt: (P.tilt || 0) * k + Math.sin(t * 1.7) * 0.025, shY, hy: HEAD[1] + droop, fa, ba, thumb: P.thumb || 0 };
+}
+/** paints the acting face (eyes, brows, the mouth that follows the voice) on an equirectangular head texture (front of the head at u = 0.25) */
+export function stickFace(o, cv) {
+  const { face = 1, lt = 1, t = 0, key = 0.4, talk = true } = o, mood = POSES[o.mood] ? o.mood : 'idle', pp = pose(mood, lt, key), c = cv.getContext('2d'), prev = ctx;
+  setCtx(c); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = SKIN; c.fillRect(0, 0, cv.width, cv.height);
+  const S = cv.width / TAU / HR; c.save(); c.translate(cv.width * 0.25, cv.height / 2); c.scale(S * face, S); face_(pp.P, pp.k, lt, t, talk); c.restore(); setCtx(prev);
 }

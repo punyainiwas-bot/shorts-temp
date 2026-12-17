@@ -5,12 +5,13 @@
 // Render quality from the URL (software OpenGL on the free runner): ?res=0.6  ?aa=0  ?shadow=1024
 import * as THREE from '../../vendor/three/three.module.js';
 import { W, H, clamp, lerp, eio, eo, eob } from './lib.js';
+import { stickRig, stickFace } from './stick.js';
 
 const Q = new URLSearchParams(location.search);
 const RES = +(Q.get('res') || 1), AA = +(Q.get('aa') ?? 0), SHADOW = +(Q.get('shadow') ?? 1024);
 export const S3 = { ok: false };
 const D = 3850, FOV = (2 * Math.atan(960 / D) * 180) / Math.PI, FLOOR = -264, Z_BG = -420, Z_NAR = 160;
-let renderer, scene, camera, tx = {}, M = {}, coinPool = [], barPool = [], bigCoin = null, blob = null;
+let renderer, scene, camera, tx = {}, M = {}, coinPool = [], barPool = [], bigCoin = null, blob = null, man = null;
 
 const canvasTex = (c, srgb = true) => { const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; return t; };
 function mkCanvas(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; }
@@ -51,9 +52,56 @@ export function initStage3d(layers) {
     for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(bg, new THREE.MeshStandardMaterial({ color: '#2FA37A', roughness: 0.55 })); m.castShadow = true; m.visible = false; scene.add(m); barPool.push(m); }
     const bgeo = new THREE.CylinderGeometry(170, 170, 30, 72); bgeo.rotateX(Math.PI / 2);
     bigCoin = new THREE.Mesh(bgeo, [side, face, face]); bigCoin.castShadow = true; bigCoin.visible = false; scene.add(bigCoin);
+    man = buildMan(); scene.add(man.g);
     S3.ok = true;
   } catch (e) { console.warn('3D stage off:', e); S3.ok = false; }
   return S3.ok;
+}
+
+
+// ---- the 3D narrator: a mannequin (capsule limbs, a sphere head with the acting face painted on) posed by the same IK as the 2D figure ----
+const UPV = new THREE.Vector3(0, 1, 0), tA = new THREE.Vector3(), tB = new THREE.Vector3();
+function buildMan() {
+  const g = new THREE.Group(), cyl = new THREE.CylinderGeometry(1, 1, 1, 14), sph = new THREE.SphereGeometry(1, 22, 16);
+  const mat = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55 }), ink = mat('#1A1A1E'), skin = mat('#FFF6E6'), shirt = mat('#3A7BD5');
+  const add = (geo, m, cast = true) => { const o = new THREE.Mesh(geo, m); o.castShadow = cast; g.add(o); return o; };
+  const faceCv = document.createElement('canvas'); faceCv.width = 1024; faceCv.height = 512; const ft = canvasTex(faceCv);
+  const headM = new THREE.MeshStandardMaterial({ map: ft, emissive: '#FFFFFF', emissiveMap: ft, emissiveIntensity: 0.4, roughness: 0.8 });
+  const edge = new THREE.MeshBasicMaterial({ color: '#1A1A1E', side: THREE.BackSide });
+  const m = {
+    thighL: add(cyl, ink), shinL: add(cyl, ink), thighR: add(cyl, ink), shinR: add(cyl, ink), kneeL: add(sph, ink), kneeR: add(sph, ink), hipL: add(sph, ink), hipR: add(sph, ink),
+    shoeL: add(sph, ink), shoeR: add(sph, ink),
+    torso: add(cyl, shirt), torsoTop: add(sph, shirt), torsoBot: add(sph, shirt), torsoEdge: add(cyl, edge, false), neck: add(cyl, ink),
+    upF: add(cyl, ink), foreF: add(cyl, ink), upB: add(cyl, ink), foreB: add(cyl, ink), shF: add(sph, shirt), shB: add(sph, shirt), elF: add(sph, ink), elB: add(sph, ink), hdF: add(sph, skin), hdB: add(sph, skin), thumb: add(cyl, ink),
+    head: add(sph, headM), headEdge: add(sph, edge, false),
+  };
+  return { g, m, faceCv, ft, shirt };
+}
+function limb(o, a, b, r) { tA.subVectors(b, a); const len = Math.max(0.01, tA.length()); o.position.copy(a).addScaledVector(tA, 0.5); o.scale.set(r, len, r); o.quaternion.setFromUnitVectors(UPV, tA.divideScalar(len)); }
+function ball(o, p, rx, ry = rx, rz = rx) { o.position.copy(p); o.scale.set(rx, ry, rz); }
+/** n = { mood, face, key, shirt } -> poses the mannequin for this moment of the shot */
+function poseMan(n, lt, t, lowX) {
+  const o = { ...n, lt, t, talk: true }, R = stickRig(o), f = n.face || 1, m = man.m, kN = (D - Z_NAR) / D;
+  man.g.visible = R.enter > 0.002; if (!man.g.visible) return;
+  man.shirt.color.set(n.shirt || '#3A7BD5'); stickFace(o, man.faceCv); man.ft.needsUpdate = true;
+  const cl = Math.cos(R.lean), sl = Math.sin(R.lean), rot = (p) => [p[0] * cl - (p[1] + 190) * sl, (p[0] * sl + (p[1] + 190) * cl) - 190];          // lean the upper body about the hip
+  const P = (p, z = 0) => new THREE.Vector3(p[0] * f + R.shake, -p[1] + R.jump, z);
+  const hipC = P([0, -190], 0), top = P(rot([0, R.shY + 14]), 0), hd = P(rot([0, R.hy]), 0);
+  limb(m.torso, hipC, top, 26); ball(m.torsoTop, top, 26); ball(m.torsoBot, hipC, 26); limb(m.torsoEdge, hipC, top, 30);
+  limb(m.neck, top, hd, 7);
+  for (const [s, hx, kx, fx] of [['L', -12, -26, -40], ['R', 14, 28, 44]]) {
+    const a = P([hx, -190]), kn = P([kx, -96], 4), ft = P([fx, -8], 8);
+    limb(m['thigh' + s], a, kn, 9); limb(m['shin' + s], kn, ft, 8.5); ball(m['knee' + s], kn, 9.5); ball(m['hip' + s], a, 10);
+    const sh = P([fx, -12], 22); ball(m['shoe' + s], sh, 19, 12, 33);
+  }
+  for (const [s, A, zz] of [['F', R.fa, 26], ['B', R.ba, 14]]) {
+    const sx = s === 'F' ? 22 : -22, sp = P(rot([sx, R.shY]), 14), el = P(rot(A.e), zz * 0.6 + 8), hn = P(rot(A.h), zz);
+    limb(m['up' + s], sp, el, 8.5); limb(m['fore' + s], el, hn, 7.5); ball(m['sh' + s], sp, 14); ball(m['el' + s], el, 8.5); ball(m['hd' + s], hn, 15);
+    if (s === 'F') { m.thumb.visible = !!R.thumb; if (R.thumb) { const q = rot(A.h); limb(m.thumb, P([q[0] - 2, q[1] - 10 * R.thumb], zz), P([q[0] - 2, q[1] - 38 * R.thumb], zz), 6); } }
+  }
+  ball(m.head, hd, 62); ball(m.headEdge, hd, 66); m.head.rotation.set(0, Math.sin(t * 1.1) * 0.06, -(R.tilt + R.lean) * f); m.headEdge.rotation.copy(m.head.rotation);
+  const sc = 0.95 * kN * R.enter;
+  man.g.position.set((lowX - 540) * kN, FLOOR + 14 * R.hb * sc, Z_NAR); man.g.scale.set(sc * (1 + 0.025 * R.hb), sc * (1 - 0.02 * R.hb), sc);
 }
 
 const CAMS = 6;
@@ -80,6 +128,7 @@ export function stageRender(s3, lt, d, t) {
   tx.bg.t.needsUpdate = tx.ui.t.needsUpdate = tx.nar.t.needsUpdate = true;
   placeCamera(s3.cam ?? 0, lt / Math.max(d, 0.1), lt, t);
   const propX = 540 - (s3.lowX ?? 330), kN = (D - Z_NAR) / D;
+  if (s3.nar) poseMan(s3.nar, lt, t, s3.lowX ?? 330); else man.g.visible = false;
   blob.visible = s3.lowX !== 540; blob.position.x = ((s3.lowX ?? 330) - 540) * kN;
   // physics coins
   const fr = s3.coins && lt > (s3.key ?? 0) + 0.3 ? s3.coins[Math.min(s3.coins.length - 1, Math.floor((lt - (s3.key ?? 0) - 0.3) * 60))] : null;
