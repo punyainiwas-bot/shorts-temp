@@ -1,0 +1,10 @@
+{
+ "skill": "kurzgesagt",
+ "ok": true,
+ "spec": {
+  "hold": 1.2
+ },
+ "seconds": 5.2,
+ "mb": 0.35,
+ "render_minutes": 0.6
+}
