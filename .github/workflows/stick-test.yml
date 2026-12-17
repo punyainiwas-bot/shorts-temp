@@ -4,6 +4,13 @@ name: Stick Figure render test
 # then saves a contact sheet to ci/stick_sheet.jpg and the finished video as a 3-day artifact.
 on:
   workflow_dispatch:
+    inputs:
+      look:
+        description: '2d or 3d'
+        default: '2d'
+      res:
+        description: '3D render scale (0.6 = fast, 1 = full)'
+        default: '0.6'
 
 permissions:
   contents: write
@@ -14,6 +21,10 @@ jobs:
     timeout-minutes: 120
     env:
       NO_SANDBOX: '1'
+      LOOK: ${{ inputs.look || '2d' }}
+      SOFTWARE_GL: ${{ inputs.look == '3d' && '1' || '' }}
+      QS: ${{ inputs.look == '3d' && format('&res={0}&aa=0&shadow=1024', inputs.res || '0.6') || '' }}
+      FPS: ${{ inputs.look == '3d' && '24' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

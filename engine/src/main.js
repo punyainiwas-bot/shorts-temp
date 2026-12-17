@@ -8,9 +8,13 @@ import { loadVoice } from './core/voice.js';
 import { loadPhys } from './core/phys.js';
 import { loadPix, pixPrepare } from './core/pixfx.js';
 import { loadHero } from './core/hero.js';
+import { initStage3d, stageRender } from './core/stage3d.js';
 
 const cv = document.getElementById('cv');
-setCtx(cv.getContext('2d'));
+const mainCtx = cv.getContext('2d');
+setCtx(mainCtx);
+const mkLayer = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return { cv: c, ctx: c.getContext('2d') }; };
+const LAYERS = { bg: mkLayer(), ui: mkLayer(), nar: mkLayer(), main: mainCtx };      // the 3D stage draws each layer on its own canvas
 const OP = (window.OP = { ready: false });
 
 function draw(t) {
@@ -19,13 +23,19 @@ function draw(t) {
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   const S = OP._shots; let i = S.length - 1; while (i > 0 && S[i].at > t) i--;
   const sh = S[i], end = i < S.length - 1 ? S[i + 1].at : T.dur, d = end - sh.at, lt = t - sh.at;
-  // camera: punch-in on the cut + a slow push across the shot ("camera always moving")
-  const punch = 1 + 0.13 * (1 - eo(clamp(lt / 0.32)));
-  const drift = 1 + (sh.zoom ?? 0.06) * eio(clamp(lt / d));
-  const [cx, cy] = sh.cam || [540, 900];
-  ctx.save(); ctx.translate(cx, cy); ctx.scale(punch * drift, punch * drift); ctx.translate(-cx, -cy);
-  sh.draw(lt, d, t);
-  ctx.restore();
+  if (OP.m3 && sh.draw3) {
+    for (const k of ['bg', 'ui', 'nar']) { const c = LAYERS[k].ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.letterSpacing = '0px'; if (k !== 'bg') c.clearRect(0, 0, W, H); }
+    sh.draw3(lt, d, t, LAYERS);
+    ctx.drawImage(stageRender({ ...sh.s3, cam: sh.s3.cam }, lt, d, t), 0, 0, W, H);
+  } else {
+    // camera: punch-in on the cut + a slow push across the shot ("camera always moving")
+    const punch = 1 + 0.13 * (1 - eo(clamp(lt / 0.32)));
+    const drift = 1 + (sh.zoom ?? 0.06) * eio(clamp(lt / d));
+    const [cx, cy] = sh.cam || [540, 900];
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(punch * drift, punch * drift); ctx.translate(-cx, -cy);
+    sh.draw(lt, d, t);
+    ctx.restore();
+  }
   ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
   if (i > 0 && lt < 0.12) { ctx.fillStyle = '#BFFFE6'; ctx.globalAlpha = 0.3 * (1 - lt / 0.12); ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   // fade from / to black on the first and last 0.25 s
@@ -56,6 +66,7 @@ function drawSource(t) {
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
     await loadTiming();
     await loadPhotos(script);
+    if (script.look === '3d') OP.m3 = initStage3d(LAYERS);        // real 3D stage (falls back to the flat look if WebGL is missing)
     await Promise.all([loadVoice(), loadPhys(), loadPix(), loadHero()]);        // optional extras: each one switches itself off if it cannot load
     buildCaptions(script);
     const { shots, cues } = buildShots(script);

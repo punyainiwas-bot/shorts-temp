@@ -3,13 +3,14 @@
 // Scene types: hook · stat · compare · list · timeline · claim · flow · chart · question · cta   (see SCENES below for fields).
 // No character on screen: every scene sits on a REAL PHOTO of its topic (line.img, fetched by pipeline/photos.py), darkened so the numbers and cards read well.
 // Layout rule: content lives in TOP (y 290-725, full width) and in one LOW column (y 720-1190); the photo shows through in between and under the captions.
-import { ctx, C, W, clamp, lerp, seg, eo, eio, eob, rr, line, circle, fillAll, bigText, rnd, TAU } from './core/lib.js';
+import { ctx, C, W, clamp, lerp, seg, eo, eio, eob, rr, line, circle, fillAll, bigText, rnd, TAU , setCtx } from './core/lib.js';
 import { L, Wd, T } from './core/timing.js';
 import * as K from './core/kit.js';
 import { icon, iconName } from './core/icons.js';
 import { drawStick, MOODS } from './core/stick.js';
 import { pixAdd, pixDraw } from './core/pixfx.js';
-import { pourCoins, physOn } from './core/phys.js';
+import { pourCoins, pourCoins3, physOn } from './core/phys.js';
+import { S3, camKind } from './core/stage3d.js';
 import { heroDraw, heroHas } from './core/hero.js';
 
 // MONEY TRAIL look: dark green grid, glowing mint cards, one big gold number, line charts and a trail of nodes ending in a red "?".
@@ -386,7 +387,7 @@ const T_MONEY = /[$₹€£]|\b(billion|million|trillion|dollars?|rupees?|revenu
 const PFX = { hook: [['explosions/cartoon-pow', 4.2], ['pickups/collect-burst', 9]], stat: [['explosions/firework-burst', 5], ['explosions/cartoon-pow', 4.2]], chart: [['pickups/collect-burst', 9]], question: [['ui/exclamation', 8]], claim: [['impacts/crit-hit', 6]] };
 
 function build(script, S, CUES, cue) {
-  const lines = script.lines, n = lines.length;
+  const lines = script.lines, n = lines.length, M3 = script.look === '3d' && S3.ok;      // M3: the shots also know how to draw themselves as 3D layers
   const cut = (i) => (i === 0 ? 0 : L(i) - 0.08);
   let prevMood = '';
   lines.forEach((ln, i) => {
@@ -400,50 +401,54 @@ function build(script, S, CUES, cue) {
     if (isCta) {
       const cf = STK ? pixAdd('ui/confetti', { seed: 5 }) : null;
       const sub = L(i) - st, more = Math.min(1.0, Math.max(0.3, (T.dur - L(i)) * 0.5));
-      S.push({ id: `S${i}`, at: st, cam: [540, 800], zoom: 0.05, note: 'cta',
-        draw(lt, d, t) {
-          backdrop(i, lt, d);
-          K.pill('SUBSCRIBE', 450, 560, 84, C.red, C.white, pop(lt, sub));
-          // the bell
-          at(870, 560, 0.85 * pop(lt, sub + 0.1), () => {
-            ctx.rotate(Math.sin(t * 14) * 0.2 * Math.max(0, 1 - (lt - sub - 0.1) * 0.6));
-            ctx.beginPath(); ctx.moveTo(-76, 44); ctx.quadraticCurveTo(-76, -76, 0, -84); ctx.quadraticCurveTo(76, -76, 76, 44); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
-            rr(-92, 38, 184, 28, 14); ctx.fillStyle = C.yellow; ctx.fill(); ctx.stroke(); circle(0, 86, 16, INK); circle(0, -92, 10, INK);
-          });
-          if (cf) pixDraw(cf, lt - sub, 540, 220, 8);
-          fitPill(script.channel || 'LEARNFROMANSHH', 540, 790, 46, 920, 'mint', pop(lt, more));
-          fitPill(STK ? 'TWO NEW STORIES EVERY DAY' : 'A NEW MONEY TRAIL EVERY MORNING', 540, 960, 34, 960, 'gold', pop(lt, more + 0.2));
-          for (const [x, y, r, q] of [[130, 380, 40, 0], [950, 400, 34, 0.3], [170, 1100, 26, 0.6], [920, 1120, 30, 0.9]]) { ctx.save(); ctx.translate(x, y); ctx.globalAlpha = clamp(seg(lt, 0.2 + q * 0.2, 0.5 + q * 0.2)); const rr_ = r * (0.7 + 0.3 * Math.sin(t * 6 + q * 6)); ctx.beginPath(); ctx.moveTo(0, -rr_); ctx.quadraticCurveTo(0, 0, rr_, 0); ctx.quadraticCurveTo(0, 0, 0, rr_); ctx.quadraticCurveTo(0, 0, -rr_, 0); ctx.quadraticCurveTo(0, 0, 0, -rr_); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore(); }
-        } });
+      const ctaUI = (lt, d, t) => {
+        K.pill('SUBSCRIBE', 450, 560, 84, C.red, C.white, pop(lt, sub));
+        // the bell
+        at(870, 560, 0.85 * pop(lt, sub + 0.1), () => {
+          ctx.rotate(Math.sin(t * 14) * 0.2 * Math.max(0, 1 - (lt - sub - 0.1) * 0.6));
+          ctx.beginPath(); ctx.moveTo(-76, 44); ctx.quadraticCurveTo(-76, -76, 0, -84); ctx.quadraticCurveTo(76, -76, 76, 44); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
+          rr(-92, 38, 184, 28, 14); ctx.fillStyle = C.yellow; ctx.fill(); ctx.stroke(); circle(0, 86, 16, INK); circle(0, -92, 10, INK);
+        });
+        if (cf) pixDraw(cf, lt - sub, 540, 220, 8);
+        fitPill(script.channel || 'LEARNFROMANSHH', 540, 790, 46, 920, 'mint', pop(lt, more));
+        fitPill(STK ? 'TWO NEW STORIES EVERY DAY' : 'A NEW MONEY TRAIL EVERY MORNING', 540, 960, 34, 960, 'gold', pop(lt, more + 0.2));
+        for (const [x, y, r, q] of [[130, 380, 40, 0], [950, 400, 34, 0.3], [170, 1100, 26, 0.6], [920, 1120, 30, 0.9]]) { ctx.save(); ctx.translate(x, y); ctx.globalAlpha = clamp(seg(lt, 0.2 + q * 0.2, 0.5 + q * 0.2)); const rr_ = r * (0.7 + 0.3 * Math.sin(t * 6 + q * 6)); ctx.beginPath(); ctx.moveTo(0, -rr_); ctx.quadraticCurveTo(0, 0, rr_, 0); ctx.quadraticCurveTo(0, 0, 0, rr_); ctx.quadraticCurveTo(0, 0, -rr_, 0); ctx.quadraticCurveTo(0, 0, 0, -rr_); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore(); }
+      };
+      S.push({ id: `S${i}`, at: st, cam: [540, 800], zoom: 0.05, note: 'cta', s3: { lowX: 540, cam: 0 },
+        draw(lt, d, t) { backdrop(i, lt, d); ctaUI(lt, d, t); },
+        draw3(lt, d, t, Ly) { setCtx(Ly.bg.ctx); backdrop(i, lt, d); setCtx(Ly.ui.ctx); ctaUI(lt, d, t); setCtx(Ly.main); } });
       cue(st, 'whoosh'); cue(st + sub, 'pop', { gain: 0.7 }); cue(st + sub + 0.1, 'sparkle', { gain: 0.5 }); cue(st + more, 'pop', { gain: 0.6 });
       return;
     }
     const mood = moodFor(o, i, prevMood); prevMood = mood; const S0 = { lowX };
     // extras that only the Stick Figure look uses: pixel effects (pixelfx), poured coins (Rapier), 3D / graph loops (Blender, Manim)
-    let pfH = null, pfS = 8, coins = null, heroName = '';
+    let pfH = null, pfS = 8, coins = null, coins3 = null, hero3 = '', heroName = '';
     if (STK && !LOGO.has(i)) {
       const txt = [ln.text, ln.show, o.headline, o.value, o.label].filter(Boolean).join(' '), mu = txt.search(T_UP), md = txt.search(T_DN);
       const trend = mu < 0 && md < 0 ? '' : md < 0 || (mu >= 0 && mu < md) ? 'up' : 'down', money = T_MONEY.test(txt);
       const pl = PFX[o.type]; if (pl) { const c = pl[i % pl.length]; pfH = pixAdd(c[0], { seed: i + 3 }); pfS = c[1]; }
-      if (o.type === 'stat' && money && physOn()) coins = pourCoins({ n: 11, x: 1080 - lowX, y: 760, seed: i + 1 });
+      if (o.type === 'stat' && money && physOn()) { if (M3) coins3 = pourCoins3({ n: 11, x: 540 - lowX, seed: i + 1 }); else coins = pourCoins({ n: 11, x: 1080 - lowX, y: 760, seed: i + 1 }); }
       else if (trend && ['hook', 'stat', 'chart', 'claim', 'question'].includes(o.type)) heroName = (trend === 'up' ? ['bars_up', 'line_up'] : ['bars_down', 'line_down'])[i % 2];
       else if (money && o.type !== 'stat') heroName = 'coin';
-      if (heroName && !heroHas(heroName)) heroName = '';
+      if (M3 && /^(bars_|coin)/.test(heroName)) { hero3 = heroName; heroName = ''; }       // 3D stage: bars and the coin are real 3D objects
+      else if (heroName && !heroHas(heroName)) heroName = '';
     }
-    S.push({ id: `S${i}`, at: st, cam: [540, 760], zoom: 0.05, note: `${o.type} (${mood}): ${String(ln.text).slice(0, 60)}`,
-      draw(lt, d, t) {
-        backdrop(i, lt, d);
-        const ctxo = { lt, d, t, i, side, lowX, key, noIcon: !!(coins || heroName) };
-        ctx.save(); ctx.translate(0, chips.length ? 30 : 0); SCENES[o.type](ctxo, o); ctx.restore();     // the picture moves down a little to make room for the numbers rail
-        drawChips(chips, lt);
-        if (STK) {
-          const px = 1080 - lowX;
-          if (heroName) heroDraw(heroName, lt - key - 0.3, px, 985, 460);
-          if (coins) { const fr = coins[Math.min(coins.length - 1, Math.max(0, Math.floor((lt - key - 0.3) * 60)))]; if (lt > key + 0.3) for (const [cx, cy, ca] of fr) { if (cy > -80 && cy < 1300) stickCoin(cx, cy, ca); } }
-          if (pfH) pixDraw(pfH, lt - key, 860, 360, pfS);
-        }
-        if (STK) { drawStick({ x: S0.lowX, y: 1226, s: 0.95, face: S0.lowX < 540 ? 1 : -1, mood, lt, t, key, shirt: SHIRT }); if (LOGO.has(i)) stickLogo(i, S0.lowX, lt, d); }      // the narrator acts the line
-      } });
+    const noIcon = !!(coins || coins3 || heroName || hero3);
+    const uiLayer = (lt, d, t) => {
+      const ctxo = { lt, d, t, i, side, lowX, key, noIcon };
+      ctx.save(); ctx.translate(0, chips.length ? 30 : 0); SCENES[o.type](ctxo, o); ctx.restore();     // the picture moves down a little to make room for the numbers rail
+      drawChips(chips, lt);
+      if (STK) {
+        const px = 1080 - lowX;
+        if (heroName) heroDraw(heroName, lt - key - 0.3, px, 985, 460);
+        if (coins) { const fr = coins[Math.min(coins.length - 1, Math.max(0, Math.floor((lt - key - 0.3) * 60)))]; if (lt > key + 0.3) for (const [cx, cy, ca] of fr) { if (cy > -80 && cy < 1300) stickCoin(cx, cy, ca); } }
+        if (pfH) pixDraw(pfH, lt - key, 860, 360, pfS);
+      }
+    };
+    const narLayer = (lt, d, t) => { if (STK) { drawStick({ x: S0.lowX, y: 1226, s: 0.95, face: S0.lowX < 540 ? 1 : -1, mood, lt, t, key, shirt: SHIRT }); if (LOGO.has(i)) stickLogo(i, S0.lowX, lt, d); } };      // the narrator acts the line
+    S.push({ id: `S${i}`, at: st, cam: [540, 760], zoom: 0.05, note: `${o.type} (${mood}): ${String(ln.text).slice(0, 60)}`, s3: { lowX, cam: camKind(i), coins: coins3, hero: hero3, key },
+      draw(lt, d, t) { backdrop(i, lt, d); uiLayer(lt, d, t); narLayer(lt, d, t); },
+      draw3(lt, d, t, Ly) { setCtx(Ly.bg.ctx); backdrop(i, lt, d); setCtx(Ly.ui.ctx); uiLayer(lt, d, t); setCtx(Ly.nar.ctx); narLayer(lt, d, t); setCtx(Ly.main); } });
     cue(st, 'whoosh'); cue(st + 0.12, 'pop', { gain: 0.5 });
     const big = { stat: 'slam', hook: 'pop', compare: 'pop', chart: 'pop', timeline: 'slide', claim: 'pop', question: 'boing', list: 'tock', flow: 'tock' }[o.type] || 'pop';
     if (o.type === 'list') (o.items || []).forEach((_, k) => cue(st + 0.12 + k * Math.min(0.9, (n ? 1 : 1) * 0.9), 'tock', { gain: 0.4 }));

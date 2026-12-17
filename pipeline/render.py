@@ -19,6 +19,12 @@ def sh(cmd, cwd, tail=6):
 
 def render(script, name='short'):
     proj = WORK / 'project'
+    look = os.environ.get('LOOK') or ''
+    if not look and (ROOT / 'state/look.json').exists():
+        try: look = json.loads((ROOT / 'state/look.json').read_text()).get('look', '')
+        except Exception: look = ''
+    if look in ('3d', '2d'):
+        script = dict(script); script['look'] = look       # 3d = the Stick Figure Story inside a real 3D stage (software OpenGL; slow but free)
     if proj.exists():
         shutil.rmtree(proj)
     shutil.copytree(ROOT / 'engine', proj)

@@ -27,3 +27,26 @@ export function pourCoins({ n = 12, x = 540, y = 720, spread = 150, floor = 1236
   world.free();
   return frames;
 }
+
+/** The same pour in full 3D: coins are flat cylinders that tumble, land on the floor and settle in a pile with real depth.
+ *  Units: pixels, y up. Returns frames[step] = [[x, y, z, qx, qy, qz, qw], ...] at 60 Hz, or null without physics. */
+export function pourCoins3({ n = 12, x = 210, z = 90, y = 700, floorY = -264, spread = 130, r = 42, h = 14, T = 3.6, every = 7, seed = 1 } = {}) {
+  if (!R) return null;
+  const U = 100, rand = rng(seed * 7919 + 29), fy = floorY / U;
+  const world = new R.World({ x: 0, y: -26, z: 0 });
+  world.createCollider(R.ColliderDesc.cuboid(10, 0.5, 10).setTranslation(x / U, fy - 0.5, z / U).setFriction(0.9).setRestitution(0.25));
+  const wx = spread + 70, wz = spread + 20;
+  for (const [cx, cz, hx, hz] of [[x - wx, z, 0.5, 3], [x + wx, z, 0.5, 3], [x, z - wz, 3, 0.5], [x, z + wz, 3, 0.5]]) world.createCollider(R.ColliderDesc.cuboid(hx, 20, hz).setTranslation(cx / U, 0, cz / U));
+  const bodies = [], frames = [], steps = Math.round(T * 60);
+  for (let s = 0; s < steps; s++) {
+    if (bodies.length < n && s % every === 0) {
+      const a = rand() * 6.28, b = rand() * 6.28, c = rand() * 6.28, qa = { w: Math.cos(a / 2) * Math.cos(b / 2), x: Math.sin(a / 2) * 0.6, y: Math.sin(b / 2) * 0.2, z: Math.sin(c / 2) * 0.6 };
+      const body = world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation((x + (rand() - 0.5) * spread) / U, (y + rand() * 60) / U, (z + (rand() - 0.5) * spread * 0.6) / U).setRotation(qa).setLinvel((rand() - 0.5) * 1.5, 0, (rand() - 0.5) * 1.5).setAngvel({ x: (rand() - 0.5) * 14, y: (rand() - 0.5) * 8, z: (rand() - 0.5) * 14 }));
+      world.createCollider(R.ColliderDesc.cylinder(h / 2 / U, r / U).setRestitution(0.4).setFriction(0.7).setDensity(1.2), body); bodies.push(body);
+    }
+    world.step();
+    frames.push(bodies.map((b) => { const p = b.translation(), q = b.rotation(); return [p.x * U, p.y * U, p.z * U, q.x, q.y, q.z, q.w]; }));
+  }
+  world.free();
+  return frames;
+}
