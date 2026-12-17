@@ -1,0 +1,109 @@
+{
+ "source": "https://github.com/artemnovitckii/claude-animation-skills",
+ "skills_found": [
+  "anthropic",
+  "breakdown",
+  "dan-koe",
+  "graph",
+  "kurzgesagt",
+  "low-poly",
+  "map-route",
+  "minecraft",
+  "minimalistic-graphics",
+  "ps2",
+  "roblox",
+  "sims",
+  "stick-figure",
+  "vox",
+  "zach-3d-films",
+  "zach-d-films"
+ ],
+ "results": {
+  "anthropic": {
+   "ok": false,
+   "err": "VideoCount\":0,\"totalFramesExtracted\":0,\"maxFramesPerVideo\":0,\"authoredTimedClipCount\":1},\"browserConsoleErrors\":[\"[FrameCapture:NAV] page.goto start mode=screenshot timeoutMs=60000 url=http://localhost:37763/index.html\",\"[FrameCapture:NAV] page.goto start mode=screenshot timeoutMs=60000 url=http://localhost:37763/index.html\"]}\n\n\u2717  Render failed\n\n   [Render] Sequential screenshot capture stalled: no frame progress for 60000ms (stuck at frame 53/132).\n   Try --docker for containerized rendering\n\n\n",
+   "sec": 1468
+  },
+  "breakdown": {
+   "ok": true,
+   "mb": 2.45,
+   "sec": 126
+  },
+  "dan-koe": {
+   "ok": true,
+   "mb": 1.53,
+   "sec": 8
+  },
+  "graph": {
+   "ok": true,
+   "mb": 0.15,
+   "sec": 7
+  },
+  "kurzgesagt": {
+   "ok": true,
+   "mb": 1.1,
+   "sec": 9
+  },
+  "low-poly": {
+   "ok": true,
+   "mb": 19.22,
+   "sec": 116
+  },
+  "map-route": {
+   "ok": true,
+   "mb": 5.56,
+   "sec": 137
+  },
+  "minecraft": {
+   "ok": true,
+   "mb": 33.33,
+   "sec": 202
+  },
+  "minimalistic-graphics": {
+   "ok": true,
+   "mb": 0.22,
+   "sec": 7
+  },
+  "ps2": {
+   "ok": true,
+   "mb": 21.63,
+   "sec": 170
+  },
+  "roblox": {
+   "ok": true,
+   "mb": 12.27,
+   "sec": 476
+  },
+  "sims": {
+   "ok": true,
+   "mb": 11.83,
+   "sec": 261
+  },
+  "stick-figure": {
+   "ok": true,
+   "kind": "full engine (files checked)",
+   "sec": 0
+  },
+  "vox": {
+   "ok": false,
+   "err": "timeout",
+   "sec": 1500
+  },
+  "zach-3d-films": {
+   "ok": true,
+   "kind": "full engine (files checked)",
+   "sec": 0
+  },
+  "zach-d-films": {
+   "ok": true,
+   "kind": "full engine (files checked)",
+   "sec": 0
+  }
+ },
+ "setup": "ok",
+ "installed": 14,
+ "total": 16,
+ "all_ok": false,
+ "when": "2026-12-17 08:38 UTC",
+ "minutes": 75.1
+}
