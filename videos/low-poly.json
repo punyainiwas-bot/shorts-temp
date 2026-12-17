@@ -1,0 +1,14 @@
+{
+ "skill": "low-poly",
+ "ok": true,
+ "spec": {
+  "lines": [
+   "the dog who waited",
+   "at the station for 10 years"
+  ],
+  "hold": 1.2
+ },
+ "seconds": 6.0,
+ "mb": 5.62,
+ "render_minutes": 2.9
+}
