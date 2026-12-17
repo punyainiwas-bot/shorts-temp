@@ -1,0 +1,35 @@
+name: Sims story voice
+
+# One-off: makes the narration for ci/sims_story/script.json with the channel voice (Speechify "alec", same fallbacks as the daily short)
+# and pushes narration.wav + lines.json to the sims-voice branch.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg
+          pip install numpy scipy requests edge-tts kokoro-onnx
+      - name: Narration
+        env:
+          SPEECHIFY_API_KEY: ${{ secrets.SPEECHIFY_API_KEY }}
+        run: python pipeline/voice.py ci/sims_story
+      - name: Push to the sims-voice branch
+        if: always()
+        run: |
+          mkdir -p /tmp/keep && cp ci/sims_story/data/narration.wav ci/sims_story/data/lines.json /tmp/keep/ || true
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git checkout --orphan sims-voice-out; git rm -rf . -q
+          cp /tmp/keep/* . ; git add -f narration.wav lines.json
+          git commit -m "sims story narration"
+          git push -f origin HEAD:refs/heads/sims-voice

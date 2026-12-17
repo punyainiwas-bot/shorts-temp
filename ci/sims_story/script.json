@@ -1,0 +1,6 @@
+{"voice": "speechify:alec", "fallbacks": ["edge:en-US-AndrewMultilingualNeural", "am_michael"], "speed": 1.05, "lead": 0.4, "outro": 0.9, "gap": 0.28,
+ "lines": [
+  {"text": "Scientists let 1,700 mosquitoes loose at a Dutch music festival."},
+  {"text": "They went for beer drinkers more,"},
+  {"text": "and bothered sunscreen users less."}
+ ]}
