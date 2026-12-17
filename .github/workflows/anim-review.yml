@@ -1,0 +1,61 @@
+name: Animation skills review videos
+
+# One review sample per animation skill (13 quick styles in parallel). Videos are pushed to the anim-review branch, never to main.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'comma list of skills (empty = all 13)'
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      skills: ${{ steps.p.outputs.skills }}
+    steps:
+      - id: p
+        run: |
+          ALL='["ps2","sims","roblox","anthropic","vox","low-poly","minecraft","kurzgesagt","dan-koe","map-route","breakdown","graph","minimalistic-graphics"]'
+          ONLY='${{ inputs.only }}'
+          if [ -z "$ONLY" ]; then echo "skills=$ALL" >> $GITHUB_OUTPUT; else echo "skills=$(python3 -c "import json,sys;print(json.dumps(sys.argv[1].split(',')))" "$ONLY")" >> $GITHUB_OUTPUT; fi
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        skill: ${{ fromJson(needs.plan.outputs.skills) }}
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      ANIM_TIMEOUT: '19800'
+      HF_DE_STALL_MS: '900000'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: ffmpeg and browser libraries
+        run: |
+          sudo apt-get update -y -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends -o Acquire::Retries=3 ffmpeg xvfb fonts-liberation libnss3 libatk-bridge2.0-0 libgbm1 libasound2t64 libxkbcommon0 libxdamage1 libxrandr2 libgtk-3-0t64 || true
+      - name: Render ${{ matrix.skill }}
+        run: python3 tools/animation-skills/review.py ${{ matrix.skill }}
+      - name: Push the video to the anim-review branch
+        if: always()
+        run: |
+          mkdir -p /tmp/keep && cp -r review_out/* /tmp/keep/ 2>/dev/null || true
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git fetch origin anim-review
+          git checkout -f -B anim-review origin/anim-review
+          mkdir -p videos && cp /tmp/keep/* videos/ 2>/dev/null || true
+          git add -f videos
+          git commit -m "review sample: ${{ matrix.skill }}" || exit 0
+          for i in 1 2 3 4 5 6; do git push origin anim-review && break; git pull --rebase origin anim-review; sleep $((RANDOM % 20 + 5)); done
