@@ -1,0 +1,34 @@
+{
+ "skill": "graph",
+ "ok": true,
+ "spec": {
+  "label": "Followers",
+  "values": [
+   1.2,
+   2.1,
+   3.4,
+   5,
+   9,
+   24,
+   51,
+   78,
+   100
+  ],
+  "labels": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep"
+  ],
+  "final": 100000,
+  "hold": 1.5
+ },
+ "seconds": 5.5,
+ "mb": 0.14,
+ "render_minutes": 0.7
+}
