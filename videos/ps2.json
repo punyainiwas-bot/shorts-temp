@@ -1,0 +1,12 @@
+{
+ "skill": "ps2",
+ "ok": true,
+ "spec": {
+  "title": "MISSION PASSED",
+  "sub": "grandma outruns the cops",
+  "hold": 1.2
+ },
+ "seconds": 5.6,
+ "mb": 6.96,
+ "render_minutes": 4.0
+}
