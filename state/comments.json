@@ -1,5 +1,5 @@
 {
- "when": "2026-12-17 04:18 UTC",
+ "when": "2026-12-18 01:20 UTC",
  "replied_last_run": 0,
  "skipped_last_run": 0,
  "done": {
@@ -57,6 +57,10 @@
   "seed:bevN0FaBbdM": {
    "question": "What do you think triggered the sudden drop in the Sensex? Let's discuss! 📉",
    "when": "2026-12-17"
+  },
+  "seed:kJkxbe52PWM": {
+   "question": "How do you think AI will impact the global economy more than war in 2026? 🤔",
+   "when": "2026-12-18"
   }
  },
  "recent": []

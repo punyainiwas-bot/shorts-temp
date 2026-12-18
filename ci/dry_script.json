@@ -1,40 +1,33 @@
 {
- "title": "2026 Global Economy: War and AI Growth",
- "hook_line": "Despite war and inflation, AI investment helped offset economic shocks in 2026",
- "takeaway": "AI investment can help economies recover from geopolitical shocks",
+ "title": "Micron's Revenue Quadruples but Stock Drops",
+ "hook_line": "Micron's revenue quadrupled, yet its stock fell after earnings report.",
+ "takeaway": "Micron's strong earnings and revenue growth are driven by AI demand, but concerns about future demand slow down the stock.",
  "learn": {
   "src": "plan",
   "forced": [],
-  "genre": "tech_ai",
+  "genre": "personal_finance",
   "hook_style": "contradiction",
   "comment_style": "prediction",
   "cta_style": "next_teaser",
   "speed": 1.05,
-  "music_db": -32,
-  "ts": 1797479034
+  "music_db": -24,
+  "ts": 1797553219
  },
  "icons": [
-  "percent",
-  "chart_down",
-  "brain",
-  "oil_barrel",
-  "network",
-  "wind",
-  "price_tag",
-  "fuel",
-  "screen",
-  "chip",
-  "bar_chart",
-  "ship",
+  "coins_stack",
+  "candles",
   "chart_up",
-  "globe"
+  "percent",
+  "ship",
+  "briefcase",
+  "price_tag",
+  "calendar"
  ],
  "keywords": [
-  "global economy 2026",
-  "war impact",
-  "AI growth",
-  "inflation",
-  "energy prices"
+  "Micron earnings",
+  "memory chip shortage",
+  "AI demand",
+  "stock market reaction"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -42,7 +35,7 @@
   "am_michael"
  ],
  "speed": 1.05,
- "music_db": -32,
+ "music_db": -24,
  "sfx": false,
  "pluck": false,
  "lead": 0.4,
@@ -51,172 +44,104 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Anadolu Ajansı: https://aa.com.tr/en/economy/year-ender-global-economy-in-2026-war-and-inflation-contrast-with-ai-driven-growth/4161712",
-  "US Muslims: https://www.usmuslims.com/year-ender-global-economy-in-2026-war-and-inflation-contrast-with-ai-driven-387683h.htm"
+  "CNBC: https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html",
+  "Yahoo Finance: https://finance.yahoo.com/markets/stocks/article/micron-stock-falls-despite-handily-topping-estimates-amid-high-expectations-212103405.html",
+  "Seoul Economic Daily: https://en.sedaily.com/world/2026/12/18/micron-beats-estimates-but-shares-slide-as-investors-want",
+  "cwibc.co.id: https://cwibc.co.id/en/micron-beats-earnings-revenue-growth"
  ],
- "source_label": "Anadolu Ajansı + US Muslims",
- "topic": "YEAR-ENDER - Global economy in 2026: War and inflation contrast with AI-driven growth",
+ "source_label": "CNBC + Yahoo Finance",
+ "topic": "Micron beats on earnings as revenue more than quadruples",
  "lines": [
   {
-   "text": "In twenty twenty-six, global inflation hit four point seven percent while AI investment offset economic shocks.",
-   "show": "In 2026, global inflation hit 4.7% while AI investment offset economic shocks.",
-   "scene": {
-    "type": "stat",
-    "value": "4.7%",
-    "label": "inflation",
-    "icon": "percent",
-    "at": "inflation",
-    "mood": "surprised",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "According to Anadolu Ajansı, the IMF projected global growth to slow to three point one percent.",
-   "show": "According to Anadolu Ajansı, the IMF projected global growth to slow to 3.1%.",
+   "text": "Micron's revenue quadrupled, yet its stock fell after earnings report.",
+   "show": "Micron's revenue quadrupled, yet its stock fell after earnings report.",
    "scene": {
     "type": "hook",
-    "headline": "According to Anadolu Ajansı",
-    "icon": "chart_down",
-    "photo": "imf headquarters"
+    "headline": "Revenue Soars, Stock Dips",
+    "hi": "Contradiction",
+    "icon": "coins_stack",
+    "photo": "micron headquarters"
+   },
+   "img": "data/img/00.jpg"
+  },
+  {
+   "text": "According to CNBC, Micron's revenue jumped to sixty-three point six one billion dollars, but shares dropped five percent in after-hours trading.",
+   "show": "According to CNBC, Micron's revenue jumped to $63.61 billion, but shares dropped 5% in after-hours trading.",
+   "scene": {
+    "type": "stat",
+    "value": "63.61B",
+    "label": "Revenue",
+    "icon": "candles",
+    "photo": "micron headquarters"
    },
    "img": "data/img/01.jpg"
   },
   {
-   "text": "How did AI investment help economies despite war and inflation?",
-   "show": "How did AI investment help economies despite war and inflation?",
+   "text": "Revenue surged due to soaring demand for memory chips used in AI.",
+   "show": "Revenue surged due to soaring demand for memory chips used in AI.",
    "scene": {
-    "type": "question",
-    "q": "help economies",
-    "hi": "help",
-    "icon": "brain",
-    "at": "help",
-    "mood": "think",
-    "photo_none": true
-   }
+    "type": "hook",
+    "headline": "Revenue surged due",
+    "icon": "chart_up",
+    "photo": "memory chips"
+   },
+   "img": "data/img/02.jpg"
   },
   {
-   "text": "The World Bank reported global commodity prices surged twenty-three percent in twenty twenty-six.",
-   "show": "The World Bank reported global commodity prices surged 23% in 2026.",
+   "text": "Micron's gross margin soared to eighty-six point seven percent, up from fifty-six percent a year ago.",
+   "show": "Micron's gross margin soared to 86.7%, up from 56% a year ago.",
    "scene": {
     "type": "stat",
-    "value": "23%",
-    "label": "commodities",
-    "icon": "oil_barrel",
-    "at": "commodities",
-    "mood": "point",
-    "photo": "world bank headquarters"
+    "value": "86.7%",
+    "label": "Gross Margin",
+    "icon": "percent",
+    "photo": "micron headquarters"
    },
    "img": "data/img/03.jpg"
   },
   {
-   "text": "AI investment increased as energy prices rose and global trade was disrupted.",
-   "show": "AI investment increased as energy prices rose and global trade was disrupted.",
+   "text": "Despite strong results, investors worried about future demand and export controls.",
+   "show": "Despite strong results, investors worried about future demand and export controls.",
    "scene": {
-    "type": "compare",
-    "left": {
-     "title": "AI",
-     "sub": "investment",
-     "icon": "network"
-    },
-    "right": {
-     "title": "energy",
-     "sub": "prices",
-     "icon": "wind"
-    },
-    "at": "investment",
-    "mood": "explain",
-    "photo_none": true
-   }
+    "type": "claim",
+    "who": "Analysts",
+    "says": "Micron's revenue may peak soon.",
+    "hi": "Peak",
+    "icon": "ship",
+    "photo": "micron headquarters"
+   },
+   "img": "data/img/04.jpg"
   },
   {
-   "text": "Energy prices spiked thirty-two percent, pushing crude oil above one hundred nineteen dollars per barrel in March.",
-   "show": "Energy prices spiked 32%, pushing crude oil above $119 per barrel in March.",
+   "text": "Micron's CEO says supply-demand imbalance will persist through twenty twenty-seven and twenty twenty-eight.",
+   "show": "Micron's CEO says supply-demand imbalance will persist through 2027 and 2028.",
    "scene": {
-    "type": "stat",
-    "value": "$119",
-    "label": "oil price",
-    "icon": "price_tag",
-    "at": "price",
-    "mood": "explain",
-    "photo": "oil refinery"
+    "type": "hook",
+    "headline": "Micron's CEO says supply-demand",
+    "icon": "briefcase",
+    "photo": "micron headquarters"
    },
    "img": "data/img/05.jpg"
   },
   {
-   "text": "Governments introduced fuel rationing and tax relief to ease the burden.",
-   "show": "Governments introduced fuel rationing and tax relief to ease the burden.",
+   "text": "This affects ordinary people as AI hardware prices may rise due to continued shortages.",
+   "show": "This affects ordinary people as AI hardware prices may rise due to continued shortages.",
    "scene": {
-    "type": "list",
-    "items": [
-     "fuel rationing",
-     "tax relief",
-     "storage levels"
-    ],
-    "icon": "fuel",
-    "at": "measures",
-    "mood": "shrug",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "Meanwhile, AI investment surged, with tech companies like Google and Microsoft leading.",
-   "show": "Meanwhile, AI investment surged, with tech companies like Google and Microsoft leading.",
-   "scene": {
-    "type": "compare",
-    "left": {
-     "title": "AI",
-     "sub": "investment",
-     "icon": "screen"
-    },
-    "right": {
-     "title": "energy",
-     "sub": "prices",
-     "icon": "chip"
-    },
-    "at": "investment",
-    "mood": "point",
-    "photo": "google headquarters"
-   },
-   "img": "data/img/07.jpg"
-  },
-  {
-   "text": "AI investment helped by reducing costs and boosting productivity despite economic challenges.",
-   "show": "AI investment helped by reducing costs and boosting productivity despite economic challenges.",
-   "scene": {
-    "type": "hook",
-    "headline": "AI investment helped",
-    "icon": "bar_chart",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "AI-driven efficiency offset the impact of high energy prices and disrupted supply chains.",
-   "show": "AI-driven efficiency offset the impact of high energy prices and disrupted supply chains.",
-   "scene": {
-    "type": "hook",
-    "headline": "AI-driven efficiency offset",
-    "icon": "ship",
+    "type": "question",
+    "q": "Will prices rise?",
+    "hi": "Prices",
+    "icon": "price_tag",
     "photo": "data center"
    },
-   "img": "data/img/09.jpg"
+   "img": "data/img/06.jpg"
   },
   {
-   "text": "This shows how technology can mitigate economic downturns and support growth during crises.",
-   "show": "This shows how technology can mitigate economic downturns and support growth during crises.",
+   "text": "Comment yes or no, and tell us why you think Micron's stock will rise next quarter.",
+   "show": "Comment yes or no, and tell us why you think Micron's stock will rise next quarter.",
    "scene": {
     "type": "hook",
-    "headline": "shows how technology can",
-    "icon": "chart_up",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "Will AI investment continue to grow in twenty twenty-seven despite ongoing economic uncertainty? Comment yes or no, and tell us why.",
-   "show": "Will AI investment continue to grow in 2027 despite ongoing economic uncertainty? Comment yes or no, and tell us why.",
-   "scene": {
-    "type": "hook",
-    "headline": "AI investment continue",
-    "icon": "globe",
+    "headline": "Comment yes or no",
+    "icon": "calendar",
     "photo_none": true
    }
   },
@@ -225,7 +150,8 @@
    "scene": {
     "type": "cta"
    },
-   "gap": 0.2
+   "gap": 0.2,
+   "img": "data/img/00.jpg"
   }
  ]
 }

@@ -290,5 +290,34 @@
   "youtube": "",
   "facebook": "",
   "instagram": ""
+ },
+ {
+  "date": "2026-12-17",
+  "topic": "Micron beats on earnings as revenue more than quadruples",
+  "title": "Micron's Revenue Quadruples but Stock Drops",
+  "tags": {
+   "src": "plan",
+   "forced": [],
+   "genre": "personal_finance",
+   "hook_style": "contradiction",
+   "comment_style": "prediction",
+   "cta_style": "next_teaser",
+   "speed": 1.05,
+   "music_db": -24,
+   "ts": 1797553219
+  },
+  "icons": [
+   "coins_stack",
+   "candles",
+   "chart_up",
+   "percent",
+   "ship",
+   "briefcase",
+   "price_tag",
+   "calendar"
+  ],
+  "youtube": "",
+  "facebook": "",
+  "instagram": ""
  }
 ]

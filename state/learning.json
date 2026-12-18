@@ -1,8 +1,8 @@
 {
  "channel": {
   "subs": 10,
-  "views": 6196,
-  "videos": 27
+  "views": 6209,
+  "videos": 28
  },
  "subs_history": [
   {
@@ -52,6 +52,10 @@
   {
    "t": 1797477155,
    "subs": 10
+  },
+  {
+   "t": 1797548355,
+   "subs": 10
   }
  ],
  "videos": {
@@ -61,10 +65,10 @@
    "views": 114,
    "likes": 0,
    "comments": 1,
-   "age": 4.522845967831435,
-   "vpd": 25.20536865743838,
-   "total": 1.147,
-   "aud": 0.706,
+   "age": 5.34692666541923,
+   "vpd": 21.320658975423175,
+   "total": 0.982,
+   "aud": 0.737,
    "ret_pct": 39.88,
    "subs_a": 0,
    "sg": 0
@@ -75,13 +79,13 @@
    "views": 103,
    "likes": 2,
    "comments": 1,
-   "age": 5.503355227126567,
-   "vpd": 18.715855282665217,
-   "total": 1.391,
-   "aud": 0.805,
+   "age": 6.327435924717122,
+   "vpd": 16.27831577047614,
+   "total": 1.581,
+   "aud": 0.841,
    "ret_pct": 45.48,
    "subs_a": 1,
-   "sg": 1.972
+   "sg": 2.284
   },
   "4K28S-Js_eg": {
    "title": "ChatGPT Saves Man from Stroke",
@@ -89,12 +93,12 @@
    "views": 68,
    "likes": 1,
    "comments": 1,
-   "ret_pct": 52.87,
+   "ret_pct": 53.22,
    "subs_a": 0,
-   "age": 6.511503375282994,
-   "vpd": 10.443056861203681,
-   "total": 0.994,
-   "aud": 0.936,
+   "age": 7.335584072879067,
+   "vpd": 9.269882169493204,
+   "total": 1.17,
+   "aud": 0.984,
    "sg": 0
   },
   "anOeZRidPjA": {
@@ -105,10 +109,10 @@
    "comments": 1,
    "ret_pct": 50.73,
    "subs_a": 0,
-   "age": 8.530820504920902,
-   "vpd": 43.9582569793475,
-   "total": 1.727,
-   "aud": 0.898,
+   "age": 9.354901202522495,
+   "vpd": 40.08593911166945,
+   "total": 1.795,
+   "aud": 0.938,
    "sg": 0
   },
   "16uOiEICIrs": {
@@ -119,10 +123,10 @@
    "comments": 1,
    "ret_pct": 33.72,
    "subs_a": 0,
-   "age": 9.070102912336587,
-   "vpd": 16.537849840268006,
-   "total": 0.71,
-   "aud": 0.597,
+   "age": 9.894183609940939,
+   "vpd": 15.160422113987371,
+   "total": 0.726,
+   "aud": 0.623,
    "sg": 0
   },
   "DyrFup736UI": {
@@ -133,11 +137,11 @@
    "comments": 1,
    "ret_pct": 51.46000000000001,
    "subs_a": 1,
-   "age": 9.762070504937459,
-   "vpd": 114.729759371593,
-   "total": 3.178,
-   "aud": 0.911,
-   "sg": 0.181
+   "age": 10.58615120254733,
+   "vpd": 105.79860220875139,
+   "total": 3.309,
+   "aud": 0.951,
+   "sg": 0.21
   },
   "qCRVM30zmHs": {
    "title": "Riemann Hypothesis Solved? The AI-Assisted Proof Explained",
@@ -147,10 +151,10 @@
    "comments": 0,
    "ret_pct": 58.040000000000006,
    "subs_a": 0,
-   "age": 10.882799671609645,
-   "vpd": 40.522660832437516,
-   "total": 1.694,
-   "aud": 1.027,
+   "age": 11.706880369227793,
+   "vpd": 37.67015516441031,
+   "total": 1.816,
+   "aud": 1.073,
    "sg": 0
   },
   "OKFJblUn6RY": {
@@ -161,10 +165,10 @@
    "comments": 0,
    "ret_pct": 54.98,
    "subs_a": 0,
-   "age": 11.831514949423296,
-   "vpd": 21.46808765283103,
-   "total": 1.043,
-   "aud": 0.973,
+   "age": 12.655595647055241,
+   "vpd": 20.070173469796487,
+   "total": 1.14,
+   "aud": 1.016,
    "sg": 0
   },
   "NLgWYsDFrq0": {
@@ -175,10 +179,10 @@
    "comments": 0,
    "ret_pct": 62.63000000000001,
    "subs_a": 0,
-   "age": 16.728910782767667,
-   "vpd": 0.5379907943122535,
-   "total": 1.328,
-   "aud": 1.108,
+   "age": 17.552991480405133,
+   "vpd": 0.5127331150389344,
+   "total": 1.344,
+   "aud": 1.158,
    "sg": 0
   },
   "wOz-TOGDXek": {
@@ -190,10 +194,10 @@
    "ret_pct": 70.19,
    "subs_a": 2,
    "vcomments": 1,
-   "age": 18.397741801288944,
-   "vpd": 1.2501534290685947,
-   "total": 1.366,
-   "aud": 1.242,
+   "age": 19.22182249893745,
+   "vpd": 1.1965566741276172,
+   "total": 1.379,
+   "aud": 1.297,
    "cr": 1.864,
    "sg": 5
   },
@@ -205,10 +209,10 @@
    "comments": 0,
    "ret_pct": 103.68000000000002,
    "subs_a": 0,
-   "age": 18.909998745738907,
-   "vpd": 0.4230566118785536,
-   "total": 1.509,
-   "aud": 1.835,
+   "age": 19.734079443390172,
+   "vpd": 0.4053900777560495,
+   "total": 1.534,
+   "aud": 1.916,
    "sg": 0
   },
   "OcgexsdcYKc": {
@@ -219,10 +223,10 @@
    "comments": 0,
    "ret_pct": 32.86,
    "subs_a": 0,
-   "age": 18.962464023522205,
-   "vpd": 0.05273576254433699,
-   "total": 1.196,
-   "aud": 0.581,
+   "age": 19.786544721178988,
+   "vpd": 0.05053939503290975,
+   "total": 1.207,
+   "aud": 0.607,
    "sg": 0
   },
   "Z7e9YRuKTlQ": {
@@ -233,10 +237,10 @@
    "comments": 0,
    "ret_pct": 107.05,
    "subs_a": 0,
-   "age": 19.662695505011964,
-   "vpd": 0.4068618159682544,
-   "total": 1.524,
-   "aud": 1.894,
+   "age": 20.486776202668747,
+   "vpd": 0.3904957969403632,
+   "total": 1.55,
+   "aud": 1.979,
    "sg": 0
   },
   "J6REej_NauI": {
@@ -248,12 +252,12 @@
    "ret_pct": 98.99,
    "subs_a": 1,
    "vcomments": 1,
-   "age": 19.978170042054522,
-   "vpd": 17.11868500869108,
-   "total": 1.798,
-   "aud": 1.752,
+   "age": 20.802250739716822,
+   "vpd": 16.44052868505399,
+   "total": 2.054,
+   "aud": 1.83,
    "cr": 0.136,
-   "sg": 0.594
+   "sg": 0.688
   },
   "So5F9FwWNo0": {
    "title": "पानी में उंगलियाँ झुर्रीदार क्यों हो जाती हैं? #shorts",
@@ -263,10 +267,10 @@
    "comments": 0,
    "ret_pct": 37.85,
    "subs_a": 0,
-   "age": 19.980334393909132,
-   "vpd": 34.584005771727554,
-   "total": 1.514,
-   "aud": 0.67,
+   "age": 20.804415091576953,
+   "vpd": 33.21410368704689,
+   "total": 1.727,
+   "aud": 0.7,
    "sg": 0
   },
   "mL1DvN9C8MU": {
@@ -289,10 +293,10 @@
    "subs_d": 0,
    "ret_pct": 59.56,
    "subs_a": 0,
-   "age": 4.131862171692429,
-   "vpd": 7.986713648408813,
-   "total": 0.585,
-   "aud": 1.054,
+   "age": 4.955942869363008,
+   "vpd": 6.658672399958784,
+   "total": 0.538,
+   "aud": 1.101,
    "sg": 0
   },
   "vGkGuLHxNgg": {
@@ -313,12 +317,12 @@
     "ts": 1797219951
    },
    "subs_d": 0,
-   "ret_pct": 70.91,
+   "ret_pct": 71.87,
    "subs_a": 0,
-   "age": 2.9579269865127626,
-   "vpd": 19.27025253155418,
-   "total": 2.182,
-   "aud": 1.255,
+   "age": 3.7820076841888604,
+   "vpd": 15.071360176843474,
+   "total": 0.902,
+   "aud": 1.328,
    "sg": 0
   },
   "aGmHDin3U2c": {
@@ -339,12 +343,12 @@
     "ts": 1797233832
    },
    "subs_d": 0,
-   "age": 2.7906237457775407,
-   "vpd": 5.733485219642888,
-   "total": 0.913,
-   "aud": 1.374,
+   "age": 3.614704443456398,
+   "vpd": 4.42636465865539,
+   "total": 0.503,
+   "aud": 1.285,
    "sg": 0,
-   "ret_pct": 77.62,
+   "ret_pct": 69.52,
    "subs_a": 0
   },
   "nmvs7BFoHos": {
@@ -365,16 +369,18 @@
     "ts": 1797323594
    },
    "subs_d": 0,
-   "age": 1.760276523558078,
-   "vpd": 2.8404628097257194,
-   "total": 0.397,
-   "aud": 0.397,
-   "sg": 0
+   "age": 2.584357221245214,
+   "vpd": 1.9347170580353683,
+   "total": 0.631,
+   "aud": 0.557,
+   "sg": 0,
+   "ret_pct": 30.12,
+   "subs_a": 0
   },
   "lKFyvPXmZuA": {
    "title": "SpiceJet Cancels Flights Until Dec 31 Amid Crisis",
    "pub": 1797380635,
-   "views": 6,
+   "views": 5,
    "likes": 0,
    "comments": 1,
    "tags": {
@@ -388,19 +394,33 @@
     "music_db": -32,
     "ts": 1797379873
    },
-   "subs_d": 0
+   "subs_d": 0,
+   "ret_pct": 11.95,
+   "subs_a": 0,
+   "age": 1.9412206471794182,
+   "vpd": 2.575698958933375,
+   "total": 0.723,
+   "aud": 0.3,
+   "sg": 0
   },
   "2d_QShUJhJ0": {
    "title": "Top stories explained: Jensen Huang's Security Clearance Mystery and 4 more",
    "pub": 1797396490,
-   "views": 2,
+   "views": 1,
    "likes": 0,
-   "comments": 1
+   "comments": 1,
+   "ret_pct": 16.37,
+   "subs_a": 0,
+   "age": 1.757713702748771,
+   "vpd": 0.5689208648918005,
+   "total": 0.234,
+   "aud": 0.303,
+   "sg": 0
   },
   "SGVrAVgOrLc": {
    "title": "Nvidia Stock Plunge 50% Amid CEO Scrutiny",
    "pub": 1797393081,
-   "views": 7,
+   "views": 5,
    "likes": 0,
    "comments": 1,
    "tags": {
@@ -413,14 +433,21 @@
     "speed": 1.1,
     "music_db": -32,
     "ts": 1797392731
-   }
+   },
+   "ret_pct": 100.70000000000002,
+   "subs_a": 0,
+   "age": 1.7971697212783275,
+   "vpd": 2.7821523703634945,
+   "total": 1.164,
+   "aud": 1.861,
+   "sg": 0
   },
   "bevN0FaBbdM": {
    "title": "Sensex Dives 922 Points: What Caused the Crash?",
    "pub": 1797464186,
-   "views": 2,
+   "views": 6,
    "likes": 0,
-   "comments": 0,
+   "comments": 1,
    "tags": {
     "src": "plan",
     "forced": [],
@@ -431,6 +458,25 @@
     "speed": 1.05,
     "music_db": -32,
     "ts": 1797462900
+   },
+   "subs_d": 0
+  },
+  "kJkxbe52PWM": {
+   "title": "2026 Global Economy: War and AI Growth",
+   "pub": 1797480992,
+   "views": 16,
+   "likes": 1,
+   "comments": 0,
+   "tags": {
+    "src": "plan",
+    "forced": [],
+    "genre": "tech_ai",
+    "hook_style": "contradiction",
+    "comment_style": "prediction",
+    "cta_style": "next_teaser",
+    "speed": 1.05,
+    "music_db": -32,
+    "ts": 1797479034
    },
    "subs_d": 0
   }
@@ -452,10 +498,11 @@
   "Ugzwb-b3VbYozZvvnlZ4AaABAg",
   "UgzwjU5etxsSX5Lkoj54AaABAg",
   "UgwhOonvx7fe4xTi6bF4AaABAg",
-  "Ugyz7egGgEaQBB2d4xx4AaABAg"
+  "Ugyz7egGgEaQBB2d4xx4AaABAg",
+  "UgxTwuirxfxxCJqyHpN4AaABAg"
  ],
  "plan": {
-  "built": 1797477155,
+  "built": 1797548356,
   "date": "2026-12-17",
   "src": "plan",
   "why": {
@@ -472,10 +519,10 @@
   "comment_style": "prediction",
   "cta_style": "next_teaser",
   "speed": 1.05,
-  "music_db": -32,
+  "music_db": -24,
   "use_request": false,
   "requests": [],
   "hint": "Audience data: still collecting (each genre and style is being tested)."
  },
- "when": "2026-12-17 03:12 UTC"
+ "when": "2026-12-17 22:59 UTC"
 }
