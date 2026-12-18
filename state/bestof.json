@@ -1,5 +1,26 @@
 {
- "date": "2026-12-16",
- "ts": 1797396697,
- "status": "skipped: only 2 finished videos found"
+ "date": "2026-12-18",
+ "ts": 1797600796,
+ "title": "Top stories explained: 2026 Global Economy: War and AI Growth and 4 more",
+ "seconds": 395,
+ "stories": [
+  "2026 Global Economy: War and AI Growth",
+  "Sensex Dives 922 Points: What Caused the Crash?",
+  "Nvidia Stock Plunge 50% Amid CEO Scrutiny",
+  "SpiceJet Cancels Flights Until Dec 31 Amid Crisis",
+  "Sensex Ends Flat as FMCG, IT Stocks Drag"
+ ],
+ "used": [
+  "2026 Global Economy: War and AI Growth",
+  "Sensex Dives 922 Points: What Caused the Crash?",
+  "Nvidia Stock Plunge 50% Amid CEO Scrutiny",
+  "SpiceJet Cancels Flights Until Dec 31 Amid Crisis",
+  "Sensex Ends Flat as FMCG, IT Stocks Drag"
+ ],
+ "status": "posted",
+ "result": {
+  "via": "zapier",
+  "note": "queued: it appears on the channel within a minute or two",
+  "url": ""
+ }
 }
