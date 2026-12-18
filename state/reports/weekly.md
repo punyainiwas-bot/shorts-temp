@@ -1,22 +1,22 @@
-# Weekly report, week ending 2026-12-17
+# Weekly report, week ending 2026-12-18
 
-Subscribers 10 against a target of 10 today (0). Views 6,209, videos 28.
+Subscribers 10 against a target of 11 today (-1). Views 6,215, videos 29.
 
 ## Best videos this week
 
 | Views | Views per day | Retention % | Title |
 | --- | --- | --- | --- |
 | 114 | 21 | 39.9 | Jensen Huang's Security Clearance Mystery |
-| 103 | 16 | 45.5 | Met Office's 2027 Heat Forecast: Why Scientists Are Shocked |
-| 57 | 15 | 71.9 | Microsoft Azure Outage Disrupts Cloud Services Worldwide |
-| 33 | 7 | 59.6 | UK Economy Growth Slows in October |
-| 16 | 4 | 69.5 | Meta Outage Affects WhatsApp, Facebook, Instagram, Threads |
+| 104 | 16 | 45.5 | Met Office's 2027 Heat Forecast: Why Scientists Are Shocked |
+| 57 | 14 | 71.9 | Microsoft Azure Outage Disrupts Cloud Services Worldwide |
+| 33 | 6 | 59.6 | UK Economy Growth Slows in October |
+| 17 | 0 |  | 2026 Global Economy: War and AI Growth |
 
 ## Weakest videos this week
 
 - 1 views: Top stories explained: Jensen Huang's Security Clearance Mystery and 4 more
+- 3 views: Micron's Revenue Quadruples but Stock Drops
 - 5 views: Sensex Ends Flat as FMCG, IT Stocks Drag
-- 5 views: SpiceJet Cancels Flights Until Dec 31 Amid Crisis
 
 ## Average views per video by genre (all tracked videos)
 
@@ -25,7 +25,7 @@ Subscribers 10 against a target of 10 today (0). Views 6,209, videos 28.
 | science | 371 | 4 |
 | business_economics | 134 | 12 |
 | tech_ai | 107 | 7 |
-| personal_finance | 5 | 1 |
+| personal_finance | 4 | 2 |
 
 ## Self-review: what changes next week
 

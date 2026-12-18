@@ -1,23 +1,9 @@
 {
- "date": "2026-12-17 22:59 UTC",
- "status": "published",
- "topic": "Micron beats on earnings as revenue more than quadruples",
- "title": "Micron's Revenue Quadruples but Stock Drops",
- "results": {
-  "youtube": {
-   "via": "zapier",
-   "note": "queued: it appears on the channel within a minute or two",
-   "url": ""
-  },
-  "facebook": {
-   "id": "6b2489d19ad967ec1ee21d3c",
-   "url": ""
-  },
-  "instagram": {
-   "id": "6b2489db51188606e605e96d",
-   "url": ""
-  }
- },
- "errors": {},
- "duration": 51.4
+ "date": "2026-12-18 03:14 UTC",
+ "status": "no script passed the fact checks",
+ "tried": [
+  "Crypto thefts soar past $9bn to new high, researchers say",
+  "India's FY28 growth seen at 7.2%; inflation, global rate risks may prompt another 50 bps hike: Axis Bank",
+  "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year"
+ ]
 }
