@@ -1,0 +1,97 @@
+{
+ "voice": "speechify:alec",
+ "fallbacks": [
+  "edge:en-US-AndrewMultilingualNeural",
+  "am_michael"
+ ],
+ "speed": 1.05,
+ "lead": 0.4,
+ "outro": 1.2,
+ "gap": 0.28,
+ "lines": [
+  {
+   "text": "Why do mosquitoes bite some people more?"
+  },
+  {
+   "text": "Scientists took that question to a music festival."
+  },
+  {
+   "text": "At Lowlands, in the Netherlands, in August 2023,"
+  },
+  {
+   "text": "Radboud University Medical Center welded four shipping containers into a pop-up lab."
+  },
+  {
+   "text": "465 festivalgoers took part."
+  },
+  {
+   "text": "Each answered survey questions, was breathalyzed, and gave a skin swab."
+  },
+  {
+   "text": "Inside, 1,700 female mosquitoes waited in clear cages, about thirty each,"
+  },
+  {
+   "text": "with holes too small to bite through."
+  },
+  {
+   "text": "When the sun made them sluggish, the team cooled the room."
+  },
+  {
+   "text": "Each volunteer blew into a cage for ten seconds,"
+  },
+  {
+   "text": "then pressed an arm against it."
+  },
+  {
+   "text": "On the far side: a sugar feeder."
+  },
+  {
+   "text": "A camera tracked where the mosquitoes landed."
+  },
+  {
+   "text": "A score flashed up on a scoreboard, and the crowd cheered."
+  },
+  {
+   "text": "The results: beer drinkers attracted more mosquitoes."
+  },
+  {
+   "text": "So did sharing a bed the night before,"
+  },
+  {
+   "text": "and showering recently."
+  },
+  {
+   "text": "Sunscreen users attracted fewer."
+  },
+  {
+   "text": "Age, gender, blood type and skin microbes made no difference."
+  },
+  {
+   "text": "Neither did the canned sausage about fifteen percent had eaten."
+  },
+  {
+   "text": "Why? Maybe beer makes people sweat and dance more,"
+  },
+  {
+   "text": "or widens blood vessels."
+  },
+  {
+   "text": "Sunscreen might mask body odor."
+  },
+  {
+   "text": "It was a festival, not a lab, so these are clues, not proof."
+  },
+  {
+   "text": "The lead scientist's tip: go slow on the beer, use sunscreen,"
+  },
+  {
+   "text": "and maybe don't share your bed, if fewer bites is your goal."
+  },
+  {
+   "text": "Would you skip the beer to dodge the bites?"
+  },
+  {
+   "text": "Comment yes or no."
+  }
+ ]
+}

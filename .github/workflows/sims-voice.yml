@@ -4,6 +4,11 @@ name: Sims story voice
 # and pushes narration.wav + lines.json to the sims-voice branch.
 on:
   workflow_dispatch:
+    inputs:
+      project:
+        default: ci/sims_story
+      branch:
+        default: sims-voice
 
 permissions:
   contents: write
@@ -23,13 +28,13 @@ jobs:
       - name: Narration
         env:
           SPEECHIFY_API_KEY: ${{ secrets.SPEECHIFY_API_KEY }}
-        run: python pipeline/voice.py ci/sims_story
+        run: python pipeline/voice.py "${{ inputs.project }}"
       - name: Push to the sims-voice branch
         if: always()
         run: |
-          mkdir -p /tmp/keep && cp ci/sims_story/data/narration.wav ci/sims_story/data/lines.json /tmp/keep/ || true
+          mkdir -p /tmp/keep && cp "${{ inputs.project }}/data/narration.wav" "${{ inputs.project }}/data/lines.json" /tmp/keep/ || true
           git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
           git checkout --orphan sims-voice-out; git rm -rf . -q
           cp /tmp/keep/* . ; git add -f narration.wav lines.json
           git commit -m "sims story narration"
-          git push -f origin HEAD:refs/heads/sims-voice
+          git push -f origin HEAD:refs/heads/${{ inputs.branch }}
