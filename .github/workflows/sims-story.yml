@@ -1,0 +1,40 @@
+name: Sims story render
+
+# One-off: renders the Sims-style mosquito story (silent) and pushes it to the sims-story branch.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      HF_DE_STALL_MS: '900000'
+      ANIM_TIMEOUT: '19800'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: ffmpeg and browser libraries
+        run: |
+          sudo apt-get update -y -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends -o Acquire::Retries=3 ffmpeg xvfb fonts-liberation libnss3 libatk-bridge2.0-0 libgbm1 libasound2t64 libxkbcommon0 libxdamage1 libxrandr2 libgtk-3-0t64 || true
+      - name: Render
+        run: python3 tools/animation-skills/sims_story.py
+      - name: Push to the sims-story branch
+        if: always()
+        run: |
+          mkdir -p /tmp/keep && cp review_out/* /tmp/keep/ 2>/dev/null || true
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git checkout --orphan sims-story-out; git rm -rf . -q
+          cp /tmp/keep/* . 2>/dev/null || true
+          git add -f . && git commit -m "sims story render" || exit 0
+          git push -f origin HEAD:refs/heads/sims-story
