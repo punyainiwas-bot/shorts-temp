@@ -27,11 +27,17 @@ def history():
     return jload(STATE / 'sims_history.json', []) or []
 
 
-def brief(topic_key, hist):
+DARK = ('night', 'stormy', 'dusk', 'misty', 'fog', 'neon', 'overcast')
+GENRE_NOTE = {'comedy': "GENRE = ANIMATED COMEDY WITH A TWIST. Play it for laughs: big exaggerated acting (cheer / worry / point poses at the right comic beat), visual gags, absurd oversized props, a running gag that comes back bigger, surprising camera cuts, comic timing (hold the camera on the reaction). Keep it bright, silly and kind. The twist scene must be a visual reveal (camera pull-back, a hidden thing appearing). Invent the characters, the set and every detail from the writer's visual idea.",
+              'mystery_survival': "GENRE = SUSPENSE / SURVIVAL / MYSTERY FACTS. Build tension: moody light and shadow, empty or vast spaces, a small figure against a huge place, slow push-ins toward the key object, tilts and pull-backs for reveals, the cast reacting with worry, thinking and pointing poses. The twist scene is a reveal. Show the real place, objects and people count of the true story (never invent facts)."}
+
+
+def brief(topic_key, hist, genre=''):
     rnd = random.Random(f'{time.strftime("%Y-%m-%d-%H")}-{topic_key}-{len(hist)}')
     used = lambda k: {h.get(k) for h in hist[-6:]}
     pick = lambda pool, k, key=lambda x: x: rnd.choice([x for x in pool if key(x) not in used(k)] or pool)
-    look = pick(LOOKS, 'look', lambda x: x[0]); return {'look': look[0], 'sky': look[1], 'sun': look[2], 'sunI': look[3], 'lawn': look[4], 'ground': look[5], 'camera': pick(CAMS, 'camera'), 'opening': pick(OPENS, 'opening'), 'motif': pick(MOTIFS, 'motif')}
+    looks = [l for l in LOOKS if any(d in l[0] for d in DARK) == (genre == 'mystery_survival')] if genre in ('comedy', 'mystery_survival') else LOOKS
+    look = pick(looks or LOOKS, 'look', lambda x: x[0]); return {'look': look[0], 'sky': look[1], 'sun': look[2], 'sunI': look[3], 'lawn': look[4], 'ground': look[5], 'camera': pick(CAMS, 'camera'), 'opening': pick(OPENS, 'opening'), 'motif': pick(MOTIFS, 'motif')}
 
 
 def nums_in(*texts):
@@ -260,7 +266,8 @@ SCENE {i + 1} OF {n}, LASTS {dur:.1f} SECONDS.
 LINE (spoken): {line.get('text', '')}
 ON-SCREEN TEXT: {line.get('show', '')}
 FACTS (structured, from the verified script): {json.dumps({k: v for k, v in sc.items() if k not in ('mood', 'at')}, ensure_ascii=False)[:700]}
-PHOTO HINT (what a real photo of this line would show): {sc.get('photo', '')}
+WRITER'S VISUAL IDEA FOR THIS LINE (build the scene around it, make it richer): {sc.get('visual', '') or sc.get('photo', '')}
+{GENRE_NOTE.get(ctx.get('genre', ''), '')}
 PROPS YOU MAY USE IN THIS SCENE (only these, and only if they relate to the line; never decorate with unrelated props): {', '.join(mine)}
 SCENES ALREADY DESIGNED (do something different): {'; '.join(ctx['done'][-6:]) or 'none yet'}
 {EXAMPLE}
@@ -283,7 +290,7 @@ def summarize(sc):
 
 
 def build(script, lines, topic_title='', use_llm=True, dur_total=None):
-    hist = history(); br = brief(topic_title or script.get('title', ''), hist); L = script['lines']; n = len(L)
+    hist = history(); br = brief(topic_title or script.get('title', ''), hist, (script.get('learn') or {}).get('genre', '')); L = script['lines']; n = len(L)
     times = [max(0.0, lines[0]['start'] - .15) if i == 0 else max(0.0, lines[i]['start'] - .15) for i in range(n)]; times[0] = 0.0
     total = dur_total or (lines[-1]['end'] + .9)
     ctx = {'title': script.get('title') or topic_title, 'genre': (script.get('learn') or {}).get('genre', ''), 'done': []}

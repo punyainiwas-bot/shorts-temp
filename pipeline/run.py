@@ -9,6 +9,7 @@ import argparse, json, shutil, sys, time, traceback
 from pathlib import Path
 from common import ROOT, STATE, WORK, history, jload, jsave, log
 import os
+import genre_daily
 import topic as topic_mod, write as write_mod, write_short, render as render_mod, meta as meta_mod, publish as pub_mod, llm
 
 
@@ -33,6 +34,8 @@ def main():
     jsave(STATE / 'last_run.json', rec)
     code = 0
     rendered = None; T0 = time.time()
+    GENRE_MODE = os.environ.get('GENRES', '1') != '0' and not a.script; SLOT = genre_daily.slot()
+    log(f'genre slot {SLOT}: {genre_daily.GENRES[SLOT]}' + ('' if GENRE_MODE else ' (genre mode off)'))
     try:
         if a.script:
             script = jload(a.script); topic = {'topic': script.get('topic', script.get('title', 'test')), 'articles': []}
@@ -41,11 +44,11 @@ def main():
             for k in range(3):
                 if k and time.time() - T0 > 140 * 60:
                     log('140 minutes used already: no time for another topic'); break
-                topic = topic_mod.pick(skip=tried)
+                topic = genre_daily.pick(SLOT, skip=tried) if GENRE_MODE else topic_mod.pick(skip=tried)
                 if not topic:
                     rec.update(status='no topic', tried=tried); code = 2; break
                 tried.append(topic['topic']); jsave(WORK / 'topic.json', topic)
-                for fmt, writer in (('90-second', write_mod.write), ('50-second safety-net', write_short.write)):      # the long story first; the proven short format if it fails, so a video always goes out
+                for fmt, writer in ((('genre story', genre_daily.write),) if GENRE_MODE else (('90-second', write_mod.write), ('50-second safety-net', write_short.write))):      # the long story first; the proven short format if it fails, so a video always goes out
                     script = writer(topic)
                     if not script:
                         log(f'the {fmt} script failed the checks for "{topic["topic"]}"'); continue

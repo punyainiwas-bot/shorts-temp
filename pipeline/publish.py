@@ -17,7 +17,7 @@ from common import log, get
 GRAPH = 'https://graph.facebook.com/v21.0'
 PLAYLIST_TITLE = os.environ.get('YT_PLAYLIST_TITLE', 'News Explained')
 # every video goes into the YouTube playlist of its genre (created on the first video of that genre)
-GENRE_PLAYLISTS = {'personal_finance': 'Personal Finance & Investing', 'business_economics': 'Business & Global Economics',
+GENRE_PLAYLISTS = {'comedy': 'Animated Comedy & Twists', 'mystery_survival': 'Suspense, Survival & Mystery Facts', 'personal_finance': 'Personal Finance & Investing', 'business_economics': 'Business & Global Economics',
                    'tech_ai': 'Technology & AI', 'science': 'Science & Health'}
 
 
@@ -138,7 +138,7 @@ def ensure_playlist(title):
 
 def youtube(video, cover, meta):
     tok = yt_token(); H = {'Authorization': f'Bearer {tok}'}
-    body = {'snippet': {'title': meta['yt_title'], 'description': meta['yt_description'], 'tags': meta['tags'], 'categoryId': '27',
+    body = {'snippet': {'title': meta['yt_title'], 'description': meta['yt_description'], 'tags': meta['tags'], 'categoryId': meta.get('category_id', '27'),
                         'defaultLanguage': 'en', 'defaultAudioLanguage': 'en'},
             'status': {'privacyStatus': 'public', 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': True, 'embeddable': True,
                        'license': 'youtube', 'publicStatsViewable': True}}
@@ -195,7 +195,7 @@ def youtube_localizations(vid, meta, localizations):
     loc = {k: v for k, v in localizations.items() if v.get('title') and v.get('description')}
     if not loc:
         return 0
-    snippet = {'title': meta['yt_title'], 'description': meta['yt_description'], 'tags': meta['tags'], 'categoryId': '27', 'defaultLanguage': 'en'}
+    snippet = {'title': meta['yt_title'], 'description': meta['yt_description'], 'tags': meta['tags'], 'categoryId': meta.get('category_id', '27'), 'defaultLanguage': 'en'}
     r = requests.put('https://www.googleapis.com/youtube/v3/videos?part=snippet,localizations', headers={'Authorization': f'Bearer {tok}', 'Content-Type': 'application/json'},
                      data=json.dumps({'id': vid, 'snippet': snippet, 'localizations': loc}), timeout=60)
     log('localizations:', r.status_code, len(loc), 'languages', '' if r.ok else r.text[:200])

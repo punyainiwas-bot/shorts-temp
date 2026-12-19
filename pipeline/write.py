@@ -137,6 +137,7 @@ def short_headline(tx):
     return ' '.join(ws).rstrip('.!?') or 'Big news'
 
 
+LENIENT_REPEAT = False      # comedy: running gags repeat words on purpose
 POL = re.compile(r"\b(modi|trump|biden|harris|putin|zelensk\w*|xi jinping|netanyahu|bjp|congress party|democrats?|republicans?|aap|tmc)\b", re.I)
 
 
@@ -198,15 +199,16 @@ def repair(raw):
         except Exception:
             ok = False
         if not ok:                         # fall back to a plain headline picture built from the spoken line
-            icon = sc.get('icon'); photo = sc.get('photo')
+            icon = sc.get('icon'); photo = sc.get('photo'); vis = sc.get('visual')
             sc = {'type': 'hook', 'headline': short_headline(tx)}
             if icon: sc['icon'] = icon
             if photo: sc['photo'] = photo
+            if vis: sc['visual'] = vis
         fixed.append({'text': tx, 'scene': sc})
     for i in range(1, len(fixed)):          # the same picture type twice in a row looks repetitive: make the second one a headline card
         if fixed[i]['scene']['type'] == fixed[i - 1]['scene']['type'] and fixed[i]['scene']['type'] != 'hook':
             sc = fixed[i]['scene']; new = {'type': 'hook', 'headline': short_headline(fixed[i]['text'])}
-            for k in ('icon', 'photo'):
+            for k in ('icon', 'photo', 'visual'):
                 if sc.get(k): new[k] = sc[k]
             fixed[i]['scene'] = new
     raw['lines'] = fixed
@@ -249,7 +251,8 @@ def validate(raw, topic, partial=False):
     for i in range(len(ws)):
         for j in range(i + 1, len(ws)):
             sh = ws[i] & ws[j]
-            if ws[i] and ws[j] and (len(sh) / min(len(ws[i]), len(ws[j])) >= 0.8 or (len(sh) >= 3 and len(sh) / min(len(ws[i]), len(ws[j])) >= 0.45)):
+            t1, t2 = (0.92, 0.65) if LENIENT_REPEAT else (0.8, 0.45)
+            if ws[i] and ws[j] and (len(sh) / min(len(ws[i]), len(ws[j])) >= t1 or (len(sh) >= 3 and len(sh) / min(len(ws[i]), len(ws[j])) >= t2)):
                 errs.append(f'lines {i + 1} and {j + 1} repeat each other ("{" ".join(sorted(sh))[:50]}"); every line must add a new fact, never restate an earlier line')
     seen_n = {}
     for i, ln in enumerate(lines, 1):
