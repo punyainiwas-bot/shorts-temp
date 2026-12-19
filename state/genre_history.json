@@ -1,12 +1,20 @@
 {
- "mystery": [
+ "comedy": [
   {
-   "page": "Kensington Runestone",
-   "ts": 1797698417
+   "setting": "a pirate ship that is mostly paperwork",
+   "hero": "a tourist who is certain he is lost (he is not)",
+   "problem": "has to win a tiny contest with a huge prize",
+   "twist": "the thing everyone feared is the nicest character",
+   "device": "deadpan understatement while chaos grows",
+   "ts": 1797705881
   },
   {
-   "page": "Vesna Vulović",
-   "ts": 1797700320
+   "setting": "a bakery with a very ambitious oven",
+   "hero": "a talking parrot who hates repeating himself",
+   "problem": "must return a borrowed item before sunrise",
+   "twist": "the missing item was on the hero's head all along",
+   "device": "a running gag that returns three times, bigger each time",
+   "ts": 1797706688
   }
  ]
 }
