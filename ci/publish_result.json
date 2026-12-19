@@ -1,0 +1,20 @@
+{
+ "results": {
+  "youtube": {
+   "via": "zapier",
+   "note": "queued: it appears on the channel within a minute or two",
+   "url": ""
+  },
+  "facebook": {
+   "id": "6b25ece96bf2cf66f5ebe70a",
+   "url": ""
+  },
+  "instagram": {
+   "id": "6b25ecf49707a666006142c9",
+   "url": ""
+  }
+ },
+ "errors": {},
+ "playlist": "Science & Health",
+ "playlist_id": "PLVLSkxJnCTYs"
+}
