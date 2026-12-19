@@ -1,9 +1,9 @@
 {
- "date": "2026-12-19 07:53 UTC",
- "status": "no script passed the fact checks",
- "tried": [
-  "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year",
-  "Japan lifts interest rate again, ending the year with most hikes since 1989",
-  "Live coverage: SpaceX to launch Amazon Leo satellites from Florida"
- ]
+ "date": "2026-12-19 12:57 UTC",
+ "status": "dry run ok",
+ "topic": "International mutual funds open now: worst falls and recovery",
+ "title": "International Mutual Funds: Worst Falls and Recovery",
+ "results": {},
+ "errors": {},
+ "duration": 78.0
 }

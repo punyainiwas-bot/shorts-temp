@@ -1,0 +1,28 @@
+[
+ {
+  "ts": 1797686911,
+  "topic": "International Mutual Funds: Worst Falls and Recovery",
+  "look": "fresh spring day",
+  "camera": "pull-back reveals that end wide",
+  "opening": "start on a crowd, then push in to one person",
+  "motif": "a toy-town miniature with giant props",
+  "scenes": [
+   "1: custom(box, crowd, prop:chart, prop:coin, sign)",
+   "2: custom(crowd, prop:cash, prop:chip, prop:coin, prop:plane, prop:rocket, sign)",
+   "3: custom(crowd, prop:chart, prop:coin, prop:house, sign)",
+   "4: custom(prop:chart, prop:coin, prop:house, prop:plane, prop:rocket)",
+   "5: custom(prop:chart, prop:clock, prop:coin, prop:house)",
+   "6: board",
+   "7: venue house",
+   "8: custom(prop:chart, prop:coin, prop:house, prop:plane, prop:rocket, sign)",
+   "9: board",
+   "10: custom(prop:chart, prop:coin, prop:house, prop:plane, prop:rocket, sign)",
+   "11: custom(prop:chart, prop:coin, prop:house, prop:plane, prop:rocket)",
+   "12: custom(box, prop:chart, prop:chip, prop:coin, prop:house, prop:laptop, prop:plane)",
+   "13: custom(box, furn:tree, prop:chart, prop:coin, prop:house, prop:plane, prop:rocket)",
+   "14: custom(box, crowd, prop:chip, prop:coin, prop:house, prop:plane, prop:rocket)",
+   "15: venue office",
+   "16: object"
+  ]
+ }
+]
