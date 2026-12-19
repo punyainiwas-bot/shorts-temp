@@ -1,5 +1,5 @@
 {
- "when": "2026-12-18 04:55 UTC",
+ "when": "2026-12-19 00:07 UTC",
  "replied_last_run": 0,
  "skipped_last_run": 0,
  "done": {
@@ -65,6 +65,10 @@
   "seed:vO7OR5ZxF-U": {
    "question": "Anyone have thoughts on why a company's stock might drop despite a huge increase in revenue? 🤔",
    "when": "2026-12-18"
+  },
+  "seed:dPqM2LqwftM": {
+   "question": "How do you think AI will impact the global economy in 2026? 🤖",
+   "when": "2026-12-19"
   }
  },
  "recent": []

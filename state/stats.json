@@ -1,127 +1,127 @@
 {
- "when": "2026-12-18 03:14 UTC",
+ "when": "2026-12-18 23:00 UTC",
  "channel_id": "UCer0pkVxcRi_fd0il9mrLNQ",
  "channel_title": "LearnWithAnshh",
  "videos": [
   {
+   "id": "dPqM2LqwftM",
+   "title": "Top stories explained: 2026 Global Economy: War and AI Growth and 4 more",
+   "published": "2026-12-18",
+   "views": 0,
+   "age_days": 0.4,
+   "views_per_day": 0.0
+  },
+  {
    "id": "vO7OR5ZxF-U",
    "title": "Micron's Revenue Quadruples but Stock Drops",
    "published": "2026-12-18",
-   "views": 3,
-   "age_days": 0.2,
-   "views_per_day": 12.0
+   "views": 45,
+   "age_days": 0.9,
+   "views_per_day": 49.8
   },
   {
    "id": "kJkxbe52PWM",
    "title": "2026 Global Economy: War and AI Growth",
    "published": "2026-12-17",
-   "views": 17,
-   "age_days": 1.0,
-   "views_per_day": 17.8
+   "views": 20,
+   "age_days": 1.8,
+   "views_per_day": 11.2
   },
   {
    "id": "bevN0FaBbdM",
    "title": "Sensex Dives 922 Points: What Caused the Crash?",
    "published": "2026-12-16",
-   "views": 6,
-   "age_days": 1.2,
-   "views_per_day": 5.2
+   "views": 7,
+   "age_days": 2.0,
+   "views_per_day": 3.5
   },
   {
    "id": "2d_QShUJhJ0",
    "title": "Top stories explained: Jensen Huang's Security Clearance Mystery and 4 more",
    "published": "2026-12-16",
    "views": 1,
-   "age_days": 1.9,
-   "views_per_day": 0.5
+   "age_days": 2.8,
+   "views_per_day": 0.4
   },
   {
    "id": "SGVrAVgOrLc",
    "title": "Nvidia Stock Plunge 50% Amid CEO Scrutiny",
    "published": "2026-12-16",
    "views": 5,
-   "age_days": 2.0,
-   "views_per_day": 2.5
+   "age_days": 2.8,
+   "views_per_day": 1.8
   },
   {
    "id": "lKFyvPXmZuA",
    "title": "SpiceJet Cancels Flights Until Dec 31 Amid Crisis",
    "published": "2026-12-16",
    "views": 5,
-   "age_days": 2.1,
-   "views_per_day": 2.4
+   "age_days": 2.9,
+   "views_per_day": 1.7
   },
   {
    "id": "nmvs7BFoHos",
    "title": "Sensex Ends Flat as FMCG, IT Stocks Drag",
    "published": "2026-12-15",
    "views": 5,
-   "age_days": 2.8,
-   "views_per_day": 1.8
+   "age_days": 3.6,
+   "views_per_day": 1.4
   },
   {
    "id": "aGmHDin3U2c",
    "title": "Meta Outage Affects WhatsApp, Facebook, Instagram, Threads",
    "published": "2026-12-14",
    "views": 16,
-   "age_days": 3.8,
-   "views_per_day": 4.2
+   "age_days": 4.6,
+   "views_per_day": 3.5
   },
   {
    "id": "vGkGuLHxNgg",
    "title": "Microsoft Azure Outage Disrupts Cloud Services Worldwide",
    "published": "2026-12-14",
    "views": 57,
-   "age_days": 4.0,
-   "views_per_day": 14.4
+   "age_days": 4.8,
+   "views_per_day": 11.9
   },
   {
    "id": "mL1DvN9C8MU",
    "title": "UK Economy Growth Slows in October",
    "published": "2026-12-13",
    "views": 33,
-   "age_days": 5.1,
-   "views_per_day": 6.4
+   "age_days": 6.0,
+   "views_per_day": 5.5
   },
   {
    "id": "cavPXxCFsSA",
    "title": "Jensen Huang's Security Clearance Mystery",
    "published": "2026-12-12",
    "views": 114,
-   "age_days": 5.5,
-   "views_per_day": 20.6
+   "age_days": 6.3,
+   "views_per_day": 18.0
   },
   {
    "id": "YSamwoNkMUw",
    "title": "Met Office's 2027 Heat Forecast: Why Scientists Are Shocked",
    "published": "2026-12-11",
-   "views": 103,
-   "age_days": 6.5,
-   "views_per_day": 15.8
+   "views": 104,
+   "age_days": 7.3,
+   "views_per_day": 14.2
   },
   {
    "id": "4K28S-Js_eg",
    "title": "ChatGPT Saves Man from Stroke",
    "published": "2026-12-10",
    "views": 68,
-   "age_days": 7.5,
-   "views_per_day": 9.1
+   "age_days": 8.3,
+   "views_per_day": 8.2
   },
   {
    "id": "anOeZRidPjA",
    "title": "3-Year-Old Trishaan Identifies 63 Celestial Objects",
    "published": "2026-12-08",
    "views": 375,
-   "age_days": 9.5,
-   "views_per_day": 39.3
-  },
-  {
-   "id": "16uOiEICIrs",
-   "title": "NHS Approves AI That Predicts Heart Attacks 10 Years Ahead #shorts",
-   "published": "2026-12-08",
-   "views": 150,
-   "age_days": 10.1,
-   "views_per_day": 14.9
+   "age_days": 10.4,
+   "views_per_day": 36.2
   }
  ],
  "history": [
@@ -209,7 +209,12 @@
    "when": "2026-12-18 03:14",
    "videos": 15,
    "views": 958
+  },
+  {
+   "when": "2026-12-18 23:00",
+   "videos": 15,
+   "views": 855
   }
  ],
- "lessons": "Recent best performers: \"3-Year-Old Trishaan Identifies 63 Celestial Objects\" (39 views/day); \"Jensen Huang's Security Clearance Mystery\" (21 views/day); \"2026 Global Economy: War and AI Growth\" (18 views/day). Recent weakest: \"Sensex Ends Flat as FMCG, IT Stocks Drag\" (2 views/day); \"Top stories explained: Jensen Huang's Security Clearance Mystery and 4\" (0 views/day)."
+ "lessons": "Recent best performers: \"3-Year-Old Trishaan Identifies 63 Celestial Objects\" (36 views/day); \"Jensen Huang's Security Clearance Mystery\" (18 views/day); \"Met Office's 2027 Heat Forecast: Why Scientists Are Shocked\" (14 views/day). Recent weakest: \"Sensex Ends Flat as FMCG, IT Stocks Drag\" (1 views/day); \"Top stories explained: Jensen Huang's Security Clearance Mystery and 4\" (0 views/day)."
 }

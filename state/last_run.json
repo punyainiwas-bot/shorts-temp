@@ -1,9 +1,23 @@
 {
- "date": "2026-12-18 03:14 UTC",
- "status": "no script passed the fact checks",
- "tried": [
-  "Crypto thefts soar past $9bn to new high, researchers say",
-  "India's FY28 growth seen at 7.2%; inflation, global rate risks may prompt another 50 bps hike: Axis Bank",
-  "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year"
- ]
+ "date": "2026-12-18 23:00 UTC",
+ "status": "published",
+ "topic": "International mutual funds open now: worst falls and recovery",
+ "title": "International Mutual Funds: Worst Falls and Recovery",
+ "results": {
+  "youtube": {
+   "via": "zapier",
+   "note": "queued: it appears on the channel within a minute or two",
+   "url": ""
+  },
+  "facebook": {
+   "id": "6b25ca219707a666005649f0",
+   "url": ""
+  },
+  "instagram": {
+   "id": "6b25ca2b47b676a5063a8a82",
+   "url": ""
+  }
+ },
+ "errors": {},
+ "duration": 77.1
 }

@@ -1,21 +1,21 @@
 # Weekly report, week ending 2026-12-18
 
-Subscribers 10 against a target of 11 today (-1). Views 6,215, videos 29.
+Subscribers 10 against a target of 11 today (-1). Views 6,254, videos 30.
 
 ## Best videos this week
 
 | Views | Views per day | Retention % | Title |
 | --- | --- | --- | --- |
-| 114 | 21 | 39.9 | Jensen Huang's Security Clearance Mystery |
-| 104 | 16 | 45.5 | Met Office's 2027 Heat Forecast: Why Scientists Are Shocked |
-| 57 | 14 | 71.9 | Microsoft Azure Outage Disrupts Cloud Services Worldwide |
+| 114 | 18 | 39.9 | Jensen Huang's Security Clearance Mystery |
+| 57 | 12 | 70.2 | Microsoft Azure Outage Disrupts Cloud Services Worldwide |
+| 45 | 0 |  | Micron's Revenue Quadruples but Stock Drops |
 | 33 | 6 | 59.6 | UK Economy Growth Slows in October |
-| 17 | 0 |  | 2026 Global Economy: War and AI Growth |
+| 22 | 12 | 50.9 | 2026 Global Economy: War and AI Growth |
 
 ## Weakest videos this week
 
+- 0 views: Top stories explained: 2026 Global Economy: War and AI Growth and 4 more
 - 1 views: Top stories explained: Jensen Huang's Security Clearance Mystery and 4 more
-- 3 views: Micron's Revenue Quadruples but Stock Drops
 - 5 views: Sensex Ends Flat as FMCG, IT Stocks Drag
 
 ## Average views per video by genre (all tracked videos)
@@ -24,8 +24,8 @@ Subscribers 10 against a target of 11 today (-1). Views 6,215, videos 29.
 | --- | --- | --- |
 | science | 371 | 4 |
 | business_economics | 134 | 12 |
-| tech_ai | 107 | 7 |
-| personal_finance | 4 | 2 |
+| tech_ai | 94 | 8 |
+| personal_finance | 25 | 2 |
 
 ## Self-review: what changes next week
 
