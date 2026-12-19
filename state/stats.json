@@ -1,5 +1,5 @@
 {
- "when": "2026-12-19 16:27 UTC",
+ "when": "2026-12-19 16:40 UTC",
  "channel_id": "UCer0pkVxcRi_fd0il9mrLNQ",
  "channel_title": "LearnWithAnshh",
  "videos": [
@@ -9,7 +9,7 @@
    "published": "2026-12-19",
    "views": 269,
    "age_days": 0.6,
-   "views_per_day": 464.7
+   "views_per_day": 457.7
   },
   {
    "id": "Sz5eUNwIjDs",
@@ -17,7 +17,7 @@
    "published": "2026-12-19",
    "views": 18,
    "age_days": 0.7,
-   "views_per_day": 26.4
+   "views_per_day": 26.1
   },
   {
    "id": "dPqM2LqwftM",
@@ -33,7 +33,7 @@
    "published": "2026-12-18",
    "views": 48,
    "age_days": 1.6,
-   "views_per_day": 29.4
+   "views_per_day": 29.3
   },
   {
    "id": "kJkxbe52PWM",
@@ -41,7 +41,7 @@
    "published": "2026-12-17",
    "views": 23,
    "age_days": 2.5,
-   "views_per_day": 9.2
+   "views_per_day": 9.1
   },
   {
    "id": "bevN0FaBbdM",
@@ -88,7 +88,7 @@
    "title": "Meta Outage Affects WhatsApp, Facebook, Instagram, Threads",
    "published": "2026-12-14",
    "views": 16,
-   "age_days": 5.3,
+   "age_days": 5.4,
    "views_per_day": 3.0
   },
   {
@@ -232,6 +232,11 @@
   },
   {
    "when": "2026-12-19 16:27",
+   "videos": 15,
+   "views": 709
+  },
+  {
+   "when": "2026-12-19 16:40",
    "videos": 15,
    "views": 709
   }

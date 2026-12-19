@@ -6,7 +6,7 @@ Subscribers 10 against a target of 11 today (-1). Views 6,490, videos 32.
 
 | Views | Views per day | Retention % | Title |
 | --- | --- | --- | --- |
-| 277 | 0 |  | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
+| 269 | 0 |  | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
 | 57 | 10 | 70.2 | Microsoft Azure Outage Disrupts Cloud Services Worldwide |
 | 48 | 29 |  | Micron's Revenue Quadruples but Stock Drops |
 | 33 | 5 | 59.6 | UK Economy Growth Slows in October |
@@ -23,7 +23,7 @@ Subscribers 10 against a target of 11 today (-1). Views 6,490, videos 32.
 | Genre | Average views | Videos |
 | --- | --- | --- |
 | science | 371 | 4 |
-| business_economics | 145 | 13 |
+| business_economics | 144 | 13 |
 | tech_ai | 95 | 8 |
 | personal_finance | 23 | 3 |
 
