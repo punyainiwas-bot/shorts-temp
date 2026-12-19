@@ -144,8 +144,10 @@ jobs:
           git add state
           git add -f ci/dry_sheet.jpg ci/dry_script.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Daily short: $(date -u +%F)"
-          git pull --rebase origin ${{ github.ref_name }} || true
-          git push origin HEAD:${{ github.ref_name }} || true
+          for i in 1 2 3 4 5; do      # two runs can overlap: when the other one pushed first, replay this commit on top of it (this run's files win a conflict)
+            git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break
+            git rebase --abort 2>/dev/null || true; sleep 8
+          done
 
       - name: Refresh the live dashboard (GitHub Pages)
         if: always()
@@ -172,3 +174,13 @@ jobs:
             out/script.json
           retention-days: 7
           if-no-files-found: ignore
+
+      - name: Keep the video and sheet of a test run on a review branch
+        if: always() && inputs.dry
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/keep && cp out/short.mp4 out/cover.jpg out/script.json ci/dry_sheet.jpg work/sims/story.json /tmp/keep/ 2>/dev/null || true
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git checkout --orphan review-out; git rm -rf . -q
+          cp /tmp/keep/* . 2>/dev/null || true
+          git add -f . && git commit -q -m "review ${{ github.run_id }}" && git push -f origin HEAD:refs/heads/review-${{ github.run_id }}
