@@ -70,8 +70,11 @@ WIKI = 'https://en.wikipedia.org/w/api.php'
 
 
 def wiki_text(title):
-    r = get(f'{WIKI}?action=query&prop=extracts&explaintext=1&redirects=1&format=json&titles=' + re.sub(r'\s', '_', title))
-    if not r.ok: return None, None
+    import requests
+    r = requests.get(WIKI, params={'action': 'query', 'prop': 'extracts', 'explaintext': 1, 'redirects': 1, 'format': 'json', 'titles': title}, timeout=30,
+                     headers={'User-Agent': 'LearnfromAnshhBot/1.0 (https://github.com/punyainiwas-bot/shorts-temp; educational shorts) python-requests', 'Accept': 'application/json'})
+    if not r.ok:
+        log(f'wikipedia HTTP {r.status_code} for "{title}"'); return None, None
     pages = (r.json().get('query') or {}).get('pages') or {}
     p = next(iter(pages.values()), {})
     tx = p.get('extract') or ''
