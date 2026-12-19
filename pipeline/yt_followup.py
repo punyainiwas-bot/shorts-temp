@@ -45,6 +45,18 @@ def zapier_state(off_days=None, note=''):
 
 
 def finish(tok, H, p, vid, pid, inpl):
+    pid = p.get('playlist_id') or pid
+    if p.get('playlist_title') and not p.get('playlist_id'):
+        try:
+            from publish import ensure_playlist
+            pid = p['playlist_id'] = ensure_playlist(p['playlist_title'])
+        except Exception as e:
+            log('followup: genre playlist not available:', repr(e)[:160])
+    if pid:
+        try:
+            inpl = {i['snippet']['resourceId']['videoId'] for i in CM.get(tok, 'playlistItems', part='snippet', playlistId=pid, maxResults=50).get('items', [])}
+        except Exception:
+            inpl = set()
     if pid and vid not in inpl:
         r = requests.post(f'{API}/playlistItems?part=snippet', headers={**H, 'Content-Type': 'application/json'}, timeout=60,
                           data=json.dumps({'snippet': {'playlistId': pid, 'resourceId': {'kind': 'youtube#video', 'videoId': vid}}}))

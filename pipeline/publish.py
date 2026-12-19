@@ -16,6 +16,14 @@ from common import log, get
 
 GRAPH = 'https://graph.facebook.com/v21.0'
 PLAYLIST_TITLE = os.environ.get('YT_PLAYLIST_TITLE', 'News Explained')
+# every video goes into the YouTube playlist of its genre (created on the first video of that genre)
+GENRE_PLAYLISTS = {'personal_finance': 'Personal Finance & Investing', 'business_economics': 'Business & Global Economics',
+                   'tech_ai': 'Technology & AI', 'science': 'Science & Health'}
+
+
+def playlist_title(script):
+    g = ((script.get('learn') or {}).get('genre')) or script.get('genre') or ''
+    return GENRE_PLAYLISTS.get(g, PLAYLIST_TITLE)
 
 
 def env(k, default=''):
@@ -103,6 +111,31 @@ def yt_playlist_id(tok):
     return None
 
 
+def ensure_playlist(title):
+    """id of the channel playlist called `title` (found, else created as public); remembered in state/playlists.json"""
+    from common import STATE, jload, jsave
+    import comments as CM
+    known = jload(STATE / 'playlists.json', {}) or {}
+    if known.get(title):
+        return known[title]
+    tok = CM.token(); H = {'Authorization': f'Bearer {tok}', 'Content-Type': 'application/json'}
+    page = ''
+    while True:
+        r = CM.get(tok, 'playlists', part='snippet', mine='true', maxResults=50, **({'pageToken': page} if page else {}))
+        for it in r.get('items', []):
+            if it['snippet']['title'].strip().lower() == title.lower():
+                known[title] = it['id']; jsave(STATE / 'playlists.json', known); return it['id']
+        page = r.get('nextPageToken', '')
+        if not page:
+            break
+    c = requests.post('https://www.googleapis.com/youtube/v3/playlists?part=snippet,status', headers=H, timeout=60,
+                      data=json.dumps({'snippet': {'title': title, 'description': f'{title}: short animated explainers by LearnfromAnshh.', 'defaultLanguage': 'en'}, 'status': {'privacyStatus': 'public'}}))
+    if not c.ok:
+        raise RuntimeError(f'could not create the playlist "{title}" ({c.status_code}): {c.text[:200]}')
+    known[title] = c.json()['id']; jsave(STATE / 'playlists.json', known); log('created playlist', title, known[title])
+    return known[title]
+
+
 def youtube(video, cover, meta):
     tok = yt_token(); H = {'Authorization': f'Bearer {tok}'}
     body = {'snippet': {'title': meta['yt_title'], 'description': meta['yt_description'], 'tags': meta['tags'], 'categoryId': '27',
@@ -146,8 +179,9 @@ def youtube_zapier(video_url, meta):
     payload = {'video_url': video_url, 'title': meta['yt_title'], 'description': meta['yt_description'], 'tags': ','.join(meta['tags']), 'privacy': 'public'}
     if meta.get('localizations'):
         payload['localizations'] = json.dumps(meta['localizations'], ensure_ascii=False)
-    if env('YT_PLAYLIST_ID'):
-        payload['playlist_id'] = env('YT_PLAYLIST_ID')
+    pid = meta.get('playlist_id') or env('YT_PLAYLIST_ID')
+    if pid:
+        payload['playlist_id'] = pid
     r = requests.post(env('ZAPIER_HOOK_URL'), json=payload, timeout=60)
     if not r.ok:
         raise RuntimeError(f'the Zapier bridge refused the video ({r.status_code}): {r.text[:300]}')
@@ -230,6 +264,11 @@ def publish(video, cover, meta, dry=False):
     have_buf = bool(env('BUFFER_API_KEY')) and not have_meta
     if dry:
         log('dry run: nothing is uploaded'); return res, errs
+    if meta.get('playlist_title') and not meta.get('playlist_id'):
+        try:
+            meta['playlist_id'] = ensure_playlist(meta['playlist_title'])
+        except Exception as e:
+            log('genre playlist not available (the default playlist is used):', repr(e)[:200])
     if not (zap or have_yt):
         errs['youtube'] = 'not configured (add the ZAPIER_HOOK_URL secret)'
     if not (have_meta or have_buf):
@@ -315,7 +354,7 @@ def _remember_youtube(meta, via):
     """remember the YouTube post for yt_followup.py: it waits for the video to appear, adds playlist + translations (Buffer posts) and, if a Zapier post never appears, posts it through Buffer"""
     from common import STATE, jload, jsave
     pend = [p for p in (jload(STATE / 'pending_yt.json', []) or []) if time.time() - p.get('ts', 0) < 7 * 86400]
-    pend.append({'title': meta['yt_title'], 'via': via, 'ts': int(time.time()), 'done': False, 'loc': meta.get('localizations') or {}, 'desc': meta.get('yt_description', ''), 'tags': meta.get('tags', [])})
+    pend.append({'title': meta['yt_title'], 'via': via, 'ts': int(time.time()), 'done': False, 'playlist_title': meta.get('playlist_title', ''), 'playlist_id': meta.get('playlist_id', ''), 'loc': meta.get('localizations') or {}, 'desc': meta.get('yt_description', ''), 'tags': meta.get('tags', [])})
     jsave(STATE / 'pending_yt.json', pend[-10:])
 
 

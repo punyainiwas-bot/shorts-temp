@@ -1,0 +1,64 @@
+name: Publish a finished video
+
+# Posts a finished video (short.mp4 + cover.jpg + meta.json on a branch) to YouTube, Facebook and Instagram, and puts it in its genre playlist.
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Branch that holds short.mp4, cover.jpg and meta.json'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ZAPIER_HOOK_URL: ${{ secrets.ZAPIER_HOOK_URL }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_PLAYLIST_ID: ${{ secrets.YT_PLAYLIST_ID }}
+      META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      GCP_CLIENT_ID: ${{ secrets.GCP_CLIENT_ID }}
+      GCP_CLIENT_SECRET: ${{ secrets.GCP_CLIENT_SECRET }}
+      YT_COMMENT_TOKEN: ${{ secrets.YT_COMMENT_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch the finished video
+        run: |
+          git fetch -q origin "${{ inputs.branch }}:refs/remotes/origin/vid"
+          mkdir -p out && git archive origin/vid | tar -x -C out
+          ls -la out
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: Publish
+        id: pub
+        run: python pipeline/publish_file.py out
+      - name: Playlist and translations follow-up
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 30
+        run: python pipeline/yt_followup.py --wait 900
+      - name: Save what happened
+        if: always()
+        run: |
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git add state
+          git add -f ci/publish_result.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Published a finished video"
+          git pull --rebase origin main || true
+          git push origin HEAD:main || true
+      - name: Remove the video branch
+        if: always()
+        run: git push origin --delete "${{ inputs.branch }}" || true

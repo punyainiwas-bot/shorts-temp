@@ -58,6 +58,7 @@ def main():
             out = ROOT / 'out'; out.mkdir(exist_ok=True)
             shutil.copy(video, out / 'short.mp4'); shutil.copy(cover, out / 'cover.jpg'); shutil.copy(WORK / 'script.json', out / 'script.json')
             meta = meta_mod.build(script, meta_mod.sources_of(script))
+            meta['playlist_title'] = pub_mod.playlist_title(script)
             if not a.no_localize and not a.dry and not a.script:
                 try:    # translated titles/descriptions: a bonus, any failure just means no translations today
                     meta['localizations'] = meta_mod.localize(script, meta)
