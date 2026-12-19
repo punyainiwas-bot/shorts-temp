@@ -43,6 +43,8 @@ jobs:
       OLLAMA_MODELS: /home/runner/.ollama/models
       OLLAMA_MODEL: qwen2.5:14b-instruct
       SIMS_DIRECTOR_MIN: '40'
+      OLLAMA_MAX_LOADED_MODELS: '1'
+      OLLAMA_KEEP_ALIVE: '2m'
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       ZAPIER_HOOK_URL: ${{ secrets.ZAPIER_HOOK_URL }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}

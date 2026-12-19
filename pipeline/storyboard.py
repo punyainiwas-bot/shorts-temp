@@ -295,6 +295,7 @@ def build(script, lines, topic_title='', use_llm=True, dur_total=None):
     total = dur_total or (lines[-1]['end'] + .9)
     ctx = {'title': script.get('title') or topic_title, 'genre': (script.get('learn') or {}).get('genre', ''), 'done': []}
     scenes = []; up = use_llm and llm.up(); t_start = time.time()
+    if up and DIRECTOR_MODEL != llm.MODEL: llm.unload()
     if use_llm and not up: log('director: no LLM available, rule-based designs only')
     for i, line in enumerate(L):
         a = times[i]; b = times[i + 1] if i + 1 < n else total; dur = max(1.0, b - a)

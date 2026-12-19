@@ -42,6 +42,14 @@ def chat(system, user, json_mode=True, temperature=0.3, num_ctx=8192, num_predic
 VISION = os.environ.get('OLLAMA_VISION_MODEL', 'qwen2.5vl:3b')
 
 
+def unload(name=None):
+    """free the memory of a model right away (the free runner has 16 GB: the 14B writer and the 7B director must never sit in memory together)"""
+    try:
+        requests.post(f'{HOST}/api/generate', json={'model': name or MODEL, 'keep_alive': 0}, timeout=60)
+    except Exception as e:
+        log('unload failed (harmless):', repr(e)[:100])
+
+
 def has_model(name):
     try:
         return any(m.get('name', '').split(':')[0] == name.split(':')[0] and (':' not in name or m.get('name') == name) for m in requests.get(HOST + '/api/tags', timeout=5).json().get('models', []))
