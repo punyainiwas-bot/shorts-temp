@@ -137,6 +137,7 @@ def short_headline(tx):
     return ' '.join(ws).rstrip('.!?') or 'Big news'
 
 
+MAX_WORDS = 205      # the script may not be longer than this (the genre writers raise it a little; the voice is sped up a little when needed)
 LENIENT_REPEAT = False      # comedy: running gags repeat words on purpose
 POL = re.compile(r"\b(modi|trump|biden|harris|putin|zelensk\w*|xi jinping|netanyahu|bjp|congress party|democrats?|republicans?|aap|tmc)\b", re.I)
 
@@ -242,8 +243,8 @@ def validate(raw, topic, partial=False):
     total = sum(len(ln['text'].split()) for ln in lines)
     if not partial:
         errs += _closer_errs(lines)
-    if total > 215 and not partial:
-        errs.append(f'too long: {total} words in total, the video must stay under 90 seconds, so use at most 205 words (16 lines of about 12 words): shorten the longest lines')
+    if total > MAX_WORDS + 10 and not partial:
+        errs.append(f'too long: {total} words in total, the video must stay under 90 seconds, so use at most {MAX_WORDS} words (16 lines of about 12 words): shorten the longest lines')
     if total < 150 and not partial:
         errs.append(f'too short: {total} words in total, a 90 second video needs about 190 words (16 lines of about 12 words): add more detail, numbers and consequences from the articles')
     stop = set('this that with from have will been were they their there which about after before while would could should than then them into over also more most some such what when where who whom whose here just only very much many each other both being does didn said says'.split())
@@ -408,7 +409,7 @@ def salvage(raw, topic, errs, protect=0, need=12, partial=False):
         if words_over:
             total = sum(len(ln['text'].split()) for ln in cur['lines'])
             for i in sorted(range(3, n - 3), key=lambda i: -len(cur['lines'][i]['text'].split())):
-                if total <= 465: break
+                if total <= MAX_WORDS: break
                 drop.add(i); total -= len(cur['lines'][i]['text'].split())
         if not drop:
             return None

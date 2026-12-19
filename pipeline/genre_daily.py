@@ -192,14 +192,14 @@ def _bp_mystery(topic, feedback=''):
 def write(topic, attempts=3):
     comedy = topic.get('genre') == GENRES[1]
     old = (W.SYSTEM, W.ACTS, W.build_prompt, W.judge)
-    W.SYSTEM = SYSTEM_COMEDY if comedy else SYSTEM_MYSTERY; W.LENIENT_REPEAT = comedy      # running gags repeat words on purpose
+    W.SYSTEM = SYSTEM_COMEDY if comedy else SYSTEM_MYSTERY; W.LENIENT_REPEAT = comedy; W.MAX_WORDS = 228      # running gags repeat words on purpose; the voice speeds up a little for the longer script
     W.build_prompt = _bp_comedy if comedy else _bp_mystery
     if comedy:
         W.ACTS = ACTS_COMEDY; W.judge = lambda raw, topic: []      # fiction: nothing to check against articles
     try:
         script = W.write_acts(topic, attempts=attempts)
     finally:
-        W.SYSTEM, W.ACTS, W.build_prompt, W.judge = old; W.LENIENT_REPEAT = False
+        W.SYSTEM, W.ACTS, W.build_prompt, W.judge = old; W.LENIENT_REPEAT = False; W.MAX_WORDS = 205
     if not script: return None
     script.setdefault('learn', {})['genre'] = topic['genre']; script['genre_slot'] = topic['slot']
     for ln in script['lines']: ln['scene'].pop('icon', None)      # the finance-flavoured icon picker does not fit these genres: the animation picks its own props from the words
