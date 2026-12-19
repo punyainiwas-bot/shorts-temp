@@ -1,0 +1,1558 @@
+{
+ "scenes": [
+  {
+   "msg": [
+    "A ship found adrift in the",
+    "Atlantic with no crew on board"
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "person"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "neutral",
+   "set": "venue",
+   "venue": "port",
+   "sign": "Abandoned",
+   "people": 24,
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 0.0,
+   "b": 3.787
+  },
+  {
+   "msg": [
+    "According to Wikipedia,",
+    "this happened to the Mary…"
+   ],
+   "icon": "chart",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "orbit",
+   "mood": "neutral",
+   "set": "board",
+   "board": {
+    "value": "1872",
+    "label": "Date",
+    "num": 1872.0,
+    "prefix": "",
+    "suffix": "",
+    "dec": 0
+   },
+   "props": [
+    "phone"
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 3.787,
+   "b": 8.389
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "port",
+     "t": "SHIPWRECK"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -1.0,
+      0,
+      -4.0
+     ],
+     "s": [
+      0.8
+     ],
+     "c": "#3f51b5",
+     "ry": 0.0,
+     "n": "table"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -0.5,
+      0.2,
+      -4.0
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "c": "#ffffff",
+     "e": true,
+     "n": "chip"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -3.5,
+      0.8,
+      -5.0
+     ],
+     "s": [
+      0.7
+     ],
+     "c": "#ffffff",
+     "e": true,
+     "n": "battery"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -3.2,
+      0.8,
+      -5.0
+     ],
+     "s": [
+      1.4
+     ],
+     "c": "#3f51b5",
+     "e": true,
+     "n": "clock"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "person",
+     "at": [
+      0,
+      2.5
+     ],
+     "face": 0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -1.5,
+      1.8,
+      -5.5
+     ],
+     "az": -15.0,
+     "pitch": 30.0,
+     "zoom": 75.0
+    },
+    {
+     "t": 2.9960000000000004,
+     "tg": [
+      -1.5,
+      1.3,
+      -5.5
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 130.0
+    }
+   ],
+   "msg": [
+    "Deserted without a trace",
+    "Mystery surrounds"
+   ],
+   "icon": "doc",
+   "tags": [
+    {
+     "text": "Puzzled investigator",
+     "tone": "q",
+     "at": "cast0",
+     "t": 2.0
+    }
+   ],
+   "mood": "mixed",
+   "a": 8.389,
+   "b": 11.385,
+   "cam": "pull"
+  },
+  {
+   "msg": [
+    "The ship was found off the",
+    "Azores, still seaworthy and…"
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "expert"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "high",
+   "mood": "neutral",
+   "set": "venue",
+   "venue": "port",
+   "sign": "Dei Gratia crew",
+   "people": 45,
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 11.385,
+   "b": 16.285
+  },
+  {
+   "msg": [
+    "The last log entry was 10",
+    "days before the discovery, on…"
+   ],
+   "icon": "chart",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "low",
+   "mood": "neutral",
+   "set": "board",
+   "board": {
+    "value": "10",
+    "label": "Days",
+    "num": 10.0,
+    "prefix": "",
+    "suffix": "",
+    "dec": 0
+   },
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 16.285,
+   "b": 20.919
+  },
+  {
+   "msg": [
+    "The ship's lifeboat was",
+    "missing, raising more questions"
+   ],
+   "icon": "q",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "neutral",
+   "set": "question",
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 20.919,
+   "b": 23.97
+  },
+  {
+   "msg": [
+    "The cargo of alcohol was",
+    "intact, with no signs of…"
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "expert"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "orbit",
+   "mood": "neutral",
+   "set": "venue",
+   "venue": "port",
+   "sign": "Dei Gratia",
+   "people": 26,
+   "props": [
+    "car"
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 23.97,
+   "b": 27.493
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      1.2,
+      -3.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "bolt",
+     "a": {
+      "m": "appear",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 0.5,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.0,
+      1.2,
+      -3.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "coin",
+     "a": {
+      "m": "appear",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0.3,
+      "t1": 0.8,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.0,
+      1.2,
+      -3.0
+     ],
+     "s": [
+      1.9599999999999997
+     ],
+     "n": "clock",
+     "a": {
+      "m": "appear",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0.6,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "furn",
+     "p": [
+      -0.5,
+      0,
+      -3.0
+     ],
+     "s": [
+      1.8
+     ],
+     "c": "#282c34",
+     "ry": 0.0,
+     "n": "table"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -1.2,
+      0,
+      -3.5
+     ],
+     "s": [
+      1.0
+     ],
+     "c": "#282c34",
+     "ry": 0.0,
+     "n": "chair"
+    },
+    {
+     "k": "venue",
+     "p": [
+      -2.0,
+      0,
+      -6.0
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "house",
+     "t": "OLD MANSION"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#444d56",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "worker",
+     "at": [
+      -2.0,
+      1.2
+     ],
+     "to": [
+      -2.0,
+      1.2
+     ],
+     "t0": 0,
+     "t1": 3.6,
+     "face": 0.0,
+     "pose": "think"
+    },
+    {
+     "role": "expert",
+     "at": [
+      -1.2,
+      1.2
+     ],
+     "to": [
+      -1.2,
+      1.2
+     ],
+     "t0": 0,
+     "t1": 3.6,
+     "face": 0.0,
+     "pose": "worry"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -0.5,
+      2.5,
+      -7.0
+     ],
+     "az": 10.0,
+     "pitch": 30.0,
+     "zoom": 75.0
+    },
+    {
+     "t": 3.571999999999999,
+     "tg": [
+      -0.5,
+      1.2,
+      -4.5
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 150.0
+    }
+   ],
+   "msg": [
+    "Captain Briggs' personal",
+    "belongings were untouched,…"
+   ],
+   "icon": "bolt",
+   "tags": [
+    {
+     "text": "Mystery Solved",
+     "tone": "pos",
+     "at": "center",
+     "t": 2.0
+    }
+   ],
+   "mood": "good",
+   "a": 27.493,
+   "b": 31.065,
+   "cam": "pull"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "port",
+     "t": "SHIPWRECK"
+    },
+    {
+     "k": "box",
+     "p": [
+      -2.5,
+      0.2,
+      -5.0
+     ],
+     "s": [
+      3.0,
+      1.0,
+      10.0
+     ],
+     "c": "#2e3440",
+     "ry": 0.0,
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.5,
+      "to": [
+       -2.5,
+       0.5,
+       -6.0
+      ]
+     }
+    },
+    {
+     "k": "box",
+     "p": [
+      1.5,
+      0.2,
+      -5.0
+     ],
+     "s": [
+      3.0,
+      1.0,
+      10.0
+     ],
+     "c": "#2e3440",
+     "ry": 0.0,
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 1.0,
+      "t1": 2.5,
+      "to": [
+       1.5,
+       0.5,
+       -6.0
+      ]
+     }
+    },
+    {
+     "k": "box",
+     "p": [
+      -2.5,
+      0.2,
+      -8.0
+     ],
+     "s": [
+      14,
+      1.0,
+      5.0
+     ],
+     "c": "#2e3440",
+     "ry": 0.0,
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 2.0,
+      "t1": 3.0,
+      "to": [
+       -2.5,
+       0.5,
+       -7.0
+      ]
+     }
+    },
+    {
+     "k": "box",
+     "p": [
+      1.5,
+      0.2,
+      -8.0
+     ],
+     "s": [
+      14,
+      1.0,
+      5.0
+     ],
+     "c": "#2e3440",
+     "ry": 0.0,
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 2.5,
+      "t1": 3.5,
+      "to": [
+       1.5,
+       0.5,
+       -7.0
+      ]
+     }
+    },
+    {
+     "k": "box",
+     "p": [
+      0.0,
+      0,
+      -9.0
+     ],
+     "s": [
+      1.0,
+      1.8,
+      1.0
+     ],
+     "c": "#2e3440",
+     "ry": 0.0,
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 3.0,
+      "t1": 4.0,
+      "to": [
+       0.0,
+       0.9,
+       -8
+      ]
+     }
+    },
+    {
+     "k": "sign",
+     "p": [
+      0.0,
+      1.4,
+      -7.0
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "MARY CELESTE",
+     "fg": "#ffffff"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "worker",
+     "at": [
+      -3.0,
+      1.4
+     ],
+     "to": [
+      0.0,
+      0
+     ],
+     "t0": 0,
+     "t1": 3.2,
+     "face": 120,
+     "pose": "think"
+    },
+    {
+     "role": "worker",
+     "at": [
+      3.0,
+      1.4
+     ],
+     "to": [
+      0.0,
+      0
+     ],
+     "t0": 0,
+     "t1": 3.2,
+     "face": -45.0,
+     "pose": "worry"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0.0,
+      2.0,
+      -7.5
+     ],
+     "az": -15.0,
+     "pitch": 30.0,
+     "zoom": 80.0
+    },
+    {
+     "t": 2.0,
+     "tg": [
+      0.0,
+      1.5,
+      -6.5
+     ],
+     "az": -5.0,
+     "pitch": 40.0,
+     "zoom": 100.0
+    },
+    {
+     "t": 4.8,
+     "tg": [
+      0.0,
+      1.0,
+      -5.0
+     ],
+     "az": 10.0,
+     "pitch": 50.0,
+     "zoom": 120.0
+    }
+   ],
+   "msg": [
+    "Despite ample provisions",
+    "crew vanished"
+   ],
+   "icon": "pin",
+   "tags": [
+    {
+     "text": "NO CLUES",
+     "tone": "neg",
+     "at": "sign",
+     "t": 3.5
+    }
+   ],
+   "mood": "bad",
+   "a": 31.065,
+   "b": 35.898,
+   "cam": "high"
+  },
+  {
+   "msg": [
+    "Theories ranged from",
+    "alcohol fumes to giant squids,…"
+   ],
+   "icon": "warn",
+   "cast": [
+    {
+     "role": "person"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "low",
+   "mood": "mixed",
+   "set": "compare",
+   "left": {
+    "title": "theories",
+    "sub": "many",
+    "prop": "chart"
+   },
+   "right": {
+    "title": "proven",
+    "sub": "none",
+    "prop": "barrel"
+   },
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 35.898,
+   "b": 40.626
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "box",
+     "p": [
+      -2.0,
+      1.8,
+      -5.0
+     ],
+     "s": [
+      2.2,
+      1.2,
+      2.2
+     ],
+     "c": "#66758c",
+     "e": true,
+     "ry": 0.0,
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.5,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "sign",
+     "p": [
+      0.0,
+      1.8,
+      -4.0
+     ],
+     "s": [
+      2.0,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "MISTERY",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "furn",
+     "p": [
+      0.0,
+      0,
+      -3.0
+     ],
+     "s": [
+      1.0
+     ],
+     "c": "#999999",
+     "ry": 90.0,
+     "n": "table"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.5,
+      1.0,
+      -4.5
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "c": "#ffffff",
+     "n": "chart"
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.5,
+      1.0,
+      -4.5
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "c": "#ffffff",
+     "n": "bolt"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#4a5a6a",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "person",
+     "at": [
+      0,
+      2.5
+     ],
+     "face": 0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0,
+      1.8,
+      -2
+     ],
+     "az": -10,
+     "pitch": 28,
+     "zoom": 85
+    },
+    {
+     "t": 3.9509999999999934,
+     "tg": [
+      0,
+      1.8,
+      -2
+     ],
+     "az": 10,
+     "pitch": 32,
+     "zoom": 115
+    }
+   ],
+   "msg": [
+    "The mystery remains…",
+    "with no definitive proof"
+   ],
+   "icon": "pin",
+   "tags": [
+    {
+     "text": "Tension rising",
+     "tone": "neg",
+     "at": "sign",
+     "t": 2.0
+    }
+   ],
+   "mood": "mixed",
+   "a": 40.626,
+   "b": 44.577,
+   "cam": "push"
+  },
+  {
+   "msg": [
+    "Speculations continue, but",
+    "the truth about the crew's fate…"
+   ],
+   "icon": "q",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "orbit",
+   "mood": "neutral",
+   "set": "question",
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 44.577,
+   "b": 48.946
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "box",
+     "p": [
+      -2.0,
+      1.2,
+      -5.0
+     ],
+     "s": [
+      2.0,
+      0.5,
+      2.0
+     ],
+     "c": "#343434",
+     "ry": 0.0,
+     "a": {
+      "m": "grow",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.5,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "sign",
+     "p": [
+      -2.0,
+      1.8,
+      -5.0
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "SEA",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "port",
+     "t": "SHIPWRECK"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -1.5,
+      2.0,
+      -5.0
+     ],
+     "s": [
+      1.0
+     ],
+     "c": "#ffffff",
+     "ry": 0.0,
+     "n": "lamp"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.5,
+      1.0,
+      -5.0
+     ],
+     "s": [
+      1.68
+     ],
+     "c": "#2a9d8f",
+     "n": "battery"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.2,
+      1.0,
+      -5.0
+     ],
+     "s": [
+      1.68
+     ],
+     "c": "#6c5e5c",
+     "n": "doc"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "person",
+     "at": [
+      0,
+      2.5
+     ],
+     "face": 0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0.0,
+      2.0,
+      -8.0
+     ],
+     "az": 0.0,
+     "pitch": 30.0,
+     "zoom": 75.0
+    },
+    {
+     "t": 3.5,
+     "tg": [
+      0.0,
+      1.5,
+      -6.0
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 160.0
+    }
+   ],
+   "msg": [
+    "This eerie tale",
+    "reminds us"
+   ],
+   "icon": "warn",
+   "tags": [
+    {
+     "text": "Unknown Ocean",
+     "tone": "q",
+     "at": "sign",
+     "t": 2.0
+    }
+   ],
+   "mood": "mixed",
+   "a": 48.946,
+   "b": 52.784,
+   "cam": "pull"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "box",
+     "p": [
+      -2.0,
+      1.5,
+      -4.0
+     ],
+     "s": [
+      1.2,
+      0.8,
+      1.2
+     ],
+     "c": "#404040",
+     "ry": 0.0
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      1.2,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "clock"
+    },
+    {
+     "k": "prop",
+     "p": [
+      2.0,
+      1.2,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "bolt"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      1.2,
+      -4.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "plane"
+    },
+    {
+     "k": "prop",
+     "p": [
+      2.0,
+      1.2,
+      -4.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "goldbar"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      1.2,
+      -5.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "cart"
+    },
+    {
+     "k": "prop",
+     "p": [
+      2.0,
+      1.2,
+      -5.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "rocket"
+    },
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "port",
+     "t": "ABANDONED SHIP"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#404040",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "person",
+     "at": [
+      0,
+      2.5
+     ],
+     "face": 0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0,
+      1.8,
+      -2
+     ],
+     "az": -10,
+     "pitch": 28,
+     "zoom": 85
+    },
+    {
+     "t": 5.190000000000005,
+     "tg": [
+      0,
+      1.8,
+      -2
+     ],
+     "az": 10,
+     "pitch": 32,
+     "zoom": 115
+    }
+   ],
+   "msg": [
+    "Will historians ever solve",
+    "this mystery? Comment yes or…"
+   ],
+   "icon": "q",
+   "tags": [],
+   "mood": "mixed",
+   "a": 52.784,
+   "b": 57.974,
+   "cam": "high"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "box",
+     "p": [
+      -2.5,
+      1.5,
+      -7.0
+     ],
+     "s": [
+      4.0,
+      1.5,
+      1.8
+     ],
+     "ry": 0.0,
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 0.6,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "box",
+     "p": [
+      -1.0,
+      1.2,
+      -9.0
+     ],
+     "s": [
+      2.0,
+      1.8,
+      2.0
+     ],
+     "ry": 0.0,
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0.6,
+      "t1": 1.2,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "box",
+     "p": [
+      1.5,
+      1.2,
+      -8.5
+     ],
+     "s": [
+      2.5,
+      1.5,
+      2.0
+     ],
+     "ry": 0.0,
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 1.2,
+      "t1": 1.8,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.5,
+      0,
+      -9.5
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "n": "chip"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#4a4a4a",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -3.0,
+      2.2
+     ],
+     "to": [
+      -3.0,
+      2.2
+     ],
+     "t0": 1.8,
+     "t1": 4.6,
+     "face": 0.0,
+     "pose": "talk"
+    },
+    {
+     "role": "worker",
+     "at": [
+      -1.5,
+      1.8
+     ],
+     "to": [
+      -1.5,
+      1.8
+     ],
+     "t0": 1.8,
+     "t1": 4.6,
+     "face": 0.0,
+     "pose": "think"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -3.0,
+      2.0,
+      -8.5
+     ],
+     "az": -15.0,
+     "pitch": 28.0,
+     "zoom": 60.0
+    },
+    {
+     "t": 1.2,
+     "tg": [
+      -3.0,
+      2.0,
+      -8.5
+     ],
+     "az": -10.0,
+     "pitch": 32.0,
+     "zoom": 90.0
+    },
+    {
+     "t": 2.4,
+     "tg": [
+      -3.0,
+      1.8,
+      -8.0
+     ],
+     "az": -5.0,
+     "pitch": 36.0,
+     "zoom": 120.0
+    },
+    {
+     "t": 3.6,
+     "tg": [
+      -3.0,
+      1.6,
+      -7.5
+     ],
+     "az": 0.0,
+     "pitch": 40.0,
+     "zoom": 150.0
+    }
+   ],
+   "msg": [
+    "Stay tuned",
+    "for more"
+   ],
+   "icon": "bolt",
+   "tags": [
+    {
+     "text": "What's next?",
+     "tone": "q",
+     "at": "cast1",
+     "t": 4.2
+    },
+    {
+     "text": "YES",
+     "tone": "pos huge",
+     "sx": 300,
+     "sy": 1130,
+     "t": 0.5
+    },
+    {
+     "text": "NO",
+     "tone": "neg huge",
+     "sx": 780,
+     "sy": 1130,
+     "t": 0.5
+    }
+   ],
+   "mood": "good",
+   "a": 57.974,
+   "b": 63.548,
+   "cam": "low",
+   "conf": true
+  }
+ ],
+ "brief": {
+  "look": "stormy overcast",
+  "sky": "#8a96a3",
+  "sun": "#d8e0e8",
+  "sunI": 0.8,
+  "lawn": "#7a9a7a",
+  "ground": "#a8a8a0",
+  "camera": "slow push-ins that end tight on the key object",
+  "opening": "start on the sky, then tilt down into the story",
+  "motif": "a museum exhibit with plinths and spotlights"
+ }
+}

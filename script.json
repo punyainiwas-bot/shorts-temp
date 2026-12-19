@@ -1,0 +1,222 @@
+{
+ "title": "Mary Celeste: The Abandoned Ship",
+ "hook_line": "A ship found adrift with no crew in 1872",
+ "takeaway": "Mary Celeste was discovered with all provisions intact but deserted.",
+ "learn": {
+  "src": "plan",
+  "forced": [],
+  "genre": "mystery_survival",
+  "hook_style": "number_shock",
+  "comment_style": "prediction",
+  "cta_style": "series",
+  "speed": 1.1,
+  "music_db": -24,
+  "ts": 1797719241
+ },
+ "icons": [],
+ "keywords": [
+  "Mary Celeste mystery",
+  "abandoned ship",
+  "1872 Atlantic Ocean",
+  "Benjamin Briggs",
+  "unexplained desertion"
+ ],
+ "voice": "speechify:alec",
+ "fallbacks": [
+  "edge:en-US-AndrewMultilingualNeural",
+  "am_michael"
+ ],
+ "speed": 1.1,
+ "music_db": -24,
+ "sfx": false,
+ "pluck": false,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.28,
+ "music": "bed",
+ "channel": "LEARNFROMANSHH",
+ "sources": [
+  "Wikipedia: https://en.wikipedia.org/wiki/Mary_Celeste",
+  "Wikipedia: https://en.wikipedia.org/wiki/Mary_Celeste"
+ ],
+ "source_label": "Wikipedia",
+ "topic": "Mary Celeste",
+ "lines": [
+  {
+   "text": "A ship found adrift in the Atlantic with no crew on board.",
+   "show": "A ship found adrift in the Atlantic with no crew on board.",
+   "scene": {
+    "type": "hook",
+    "headline": "Abandoned",
+    "visual": "A ship floating in the ocean, sails partially set, with a worried expression on the face of a sailor looking at it from a distance."
+   }
+  },
+  {
+   "text": "According to Wikipedia, this happened to the Mary Celeste in eighteen seventy-two.",
+   "show": "According to Wikipedia, this happened to the Mary Celeste in 1872.",
+   "scene": {
+    "type": "stat",
+    "value": "1872",
+    "label": "Date",
+    "visual": "A calendar flipping to the year 1872 with a worried expression."
+   }
+  },
+  {
+   "text": "How could a well-provisioned ship be deserted without a trace?",
+   "show": "How could a well-provisioned ship be deserted without a trace?",
+   "scene": {
+    "type": "question",
+    "q": "Deserted?",
+    "hi": "Trace",
+    "visual": "A person looking puzzled, holding a magnifying glass over a ship's logbook."
+   }
+  },
+  {
+   "text": "The ship was found off the Azores, still seaworthy and amply provisioned.",
+   "show": "The ship was found off the Azores, still seaworthy and amply provisioned.",
+   "scene": {
+    "type": "claim",
+    "who": "Dei Gratia crew",
+    "says": "Found Mary Celeste",
+    "hi": "Found",
+    "visual": "A crew of sailors pointing at a ship in the distance, looking surprised."
+   }
+  },
+  {
+   "text": "The last log entry was ten days before the discovery, on November 25th.",
+   "show": "The last log entry was 10 days before the discovery, on November 25th.",
+   "scene": {
+    "type": "stat",
+    "value": "10",
+    "label": "Days",
+    "visual": "A calendar showing 10 days circled, with a worried expression."
+   }
+  },
+  {
+   "text": "The ship's lifeboat was missing, raising more questions.",
+   "show": "The ship's lifeboat was missing, raising more questions.",
+   "scene": {
+    "type": "question",
+    "q": "missing lifeboat",
+    "hi": "question"
+   }
+  },
+  {
+   "text": "The cargo of alcohol was intact, with no signs of struggle.",
+   "show": "The cargo of alcohol was intact, with no signs of struggle.",
+   "scene": {
+    "type": "claim",
+    "who": "Dei Gratia",
+    "says": "cargo intact",
+    "hi": "cargo"
+   }
+  },
+  {
+   "text": "Captain Briggs' personal belongings were untouched, still in place.",
+   "show": "Captain Briggs' personal belongings were untouched, still in place.",
+   "scene": {
+    "type": "stat",
+    "value": "untouched",
+    "label": "belongings"
+   }
+  },
+  {
+   "text": "Despite ample provisions, the crew vanished without a trace, leaving no clues.",
+   "show": "Despite ample provisions, the crew vanished without a trace, leaving no clues.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "vanished",
+      "icon": "scales"
+     },
+     {
+      "text": "no",
+      "icon": "store"
+     },
+     {
+      "text": "clues",
+      "icon": "globe"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Theories ranged from alcohol fumes to giant squids, but none were proven.",
+   "show": "Theories ranged from alcohol fumes to giant squids, but none were proven.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "theories",
+     "sub": "many",
+     "icon": "price_tag"
+    },
+    "right": {
+     "title": "proven",
+     "sub": "none",
+     "icon": "oil_barrel"
+    }
+   }
+  },
+  {
+   "text": "The mystery remains unsolved, with no definitive proof of what happened.",
+   "show": "The mystery remains unsolved, with no definitive proof of what happened.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "unsolved",
+      "icon": "candles"
+     },
+     {
+      "text": "?",
+      "icon": "question"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Speculations continue, but the truth about the crew's fate is still unknown.",
+   "show": "Speculations continue, but the truth about the crew's fate is still unknown.",
+   "scene": {
+    "type": "question",
+    "q": "What happened?",
+    "hi": "happened"
+   }
+  },
+  {
+   "text": "This eerie tale reminds us of the vast unknowns of the ocean.",
+   "show": "This eerie tale reminds us of the vast unknowns of the ocean.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "ocean",
+     "sub": "vast unknowns",
+     "icon": "chart_up"
+    },
+    "right": {
+     "title": "mystery",
+     "sub": "unknown fate",
+     "icon": "chart_down"
+    }
+   }
+  },
+  {
+   "text": "Will historians ever solve this mystery? Comment yes or no, and tell us why.",
+   "show": "Will historians ever solve this mystery? Comment yes or no, and tell us why.",
+   "scene": {
+    "type": "question",
+    "q": "solve mystery",
+    "hi": "solve"
+   }
+  },
+  {
+   "text": "That was one story from our daily series. Follow for the next one.",
+   "scene": {
+    "type": "cta"
+   },
+   "gap": 0.2
+  }
+ ],
+ "genre_slot": 2
+}
