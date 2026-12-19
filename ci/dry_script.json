@@ -1,7 +1,7 @@
 {
- "title": "Parrot's Dilemma in the Bakery",
- "hook_line": "A parrot with a problem in a bakery oven.",
- "takeaway": "",
+ "title": "Pripyat: Abandoned City of Chernobyl",
+ "hook_line": "A city evacuated overnight after a nuclear disaster, now a haunting ghost town.",
+ "takeaway": "Pripyat was a thriving city until the Chernobyl disaster forced its evacuation.",
  "learn": {
   "src": "plan",
   "forced": [],
@@ -11,15 +11,15 @@
   "cta_style": "series",
   "speed": 1.1,
   "music_db": -24,
-  "ts": 1797707358
+  "ts": 1797712089
  },
  "icons": [],
  "keywords": [
-  "funny animation",
-  "comedy shorts",
-  "parrot",
-  "bakery",
-  "unexpected twist"
+  "Pripyat",
+  "Chernobyl disaster",
+  "abandoned city",
+  "Ukraine",
+  "nuclear power plant"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -35,42 +35,86 @@
  "gap": 0.28,
  "music": "bed",
  "channel": "LEARNFROMANSHH",
- "sources": [],
- "source_label": "",
- "topic": "a talking parrot who hates repeating himself in a bakery with a very ambitious oven",
+ "sources": [
+  "Wikipedia: https://en.wikipedia.org/wiki/Pripyat",
+  "Wikipedia: https://en.wikipedia.org/wiki/Pripyat"
+ ],
+ "source_label": "Wikipedia",
+ "topic": "Pripyat",
  "lines": [
   {
-   "text": "Parrot: I can't find the timer!",
-   "show": "Parrot: I can't find the timer!",
+   "text": "Pripyat was a bustling city until it was evacuated overnight after the Chernobyl disaster.",
+   "show": "Pripyat was a bustling city until it was evacuated overnight after the Chernobyl disaster.",
    "scene": {
     "type": "hook",
-    "headline": "Timer",
-    "visual": "A parrot frantically searching inside a bakery oven."
+    "headline": "Evacuated",
+    "visual": "A bustling city suddenly empty, with people leaving in a hurry."
    }
   },
   {
-   "text": "Oven: It's not my fault, you're a bad bird!",
-   "show": "Oven: It's not my fault, you're a bad bird!",
+   "text": "According to Wikipedia, the city was abandoned on April twenty-seven, nineteen eighty-six.",
+   "show": "According to Wikipedia, the city was abandoned on April 27, 1986.",
+   "scene": {
+    "type": "stat",
+    "value": "1986",
+    "label": "Evacuation",
+    "visual": "A calendar flipping to the year 1986."
+   }
+  },
+  {
+   "text": "How could a city be completely abandoned in just one day?",
+   "show": "How could a city be completely abandoned in just one day?",
    "scene": {
     "type": "question",
-    "q": "Is it?",
-    "hi": "Is",
-    "visual": "The oven has a grumpy expression, with steam puffing out."
+    "q": "How could a city be evacuated overnight?",
+    "hi": "Evacuation",
+    "visual": "A person looking puzzled at a sudden empty street."
    }
   },
   {
-   "text": "Meet Tweety, the parrot who hates repeating himself.",
-   "show": "Meet Tweety, the parrot who hates repeating himself.",
+   "text": "Residents had just one day to leave their homes and never return.",
+   "show": "Residents had just one day to leave their homes and never return.",
+   "scene": {
+    "type": "stat",
+    "value": "1",
+    "label": "Day",
+    "visual": "A clock showing 24 hours."
+   }
+  },
+  {
+   "text": "The city was evacuated due to a catastrophic nuclear accident at the nearby plant.",
+   "show": "The city was evacuated due to a catastrophic nuclear accident at the nearby plant.",
+   "scene": {
+    "type": "claim",
+    "who": "Residents",
+    "says": "Evacuated due to nuclear accident.",
+    "hi": "Accident",
+    "visual": "A person pointing at a nuclear plant in the distance."
+   }
+  },
+  {
+   "text": "But what exactly happened at the Chernobyl Nuclear Power Plant?",
+   "show": "But what exactly happened at the Chernobyl Nuclear Power Plant?",
+   "scene": {
+    "type": "question",
+    "q": "What happened at Chernobyl?",
+    "hi": "Disaster",
+    "visual": "A person looking worried at a news headline."
+   }
+  },
+  {
+   "text": "The reactor exploded, releasing radioactive material into the air.",
+   "show": "The reactor exploded, releasing radioactive material into the air.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "Tweety",
-      "icon": "factory"
+      "text": "reactor",
+      "icon": "bar_chart"
      },
      {
-      "text": "hates",
-      "icon": "heart"
+      "text": "explodes",
+      "icon": "bank"
      },
      {
       "text": "repeating",
@@ -257,16 +301,104 @@
       "text": "laugh",
       "icon": "house"
      }
+    ],
+    "at": "think",
+    "mood": "think",
+    "photo": "reactor explosion"
+   }
+  },
+  {
+   "text": "The evacuation order came with no warning, leaving people in shock.",
+   "show": "The evacuation order came with no warning, leaving people in shock.",
+   "scene": {
+    "type": "claim",
+    "who": "residents",
+    "says": "evacuated shocked",
+    "hi": "shocked",
+    "at": "think",
+    "mood": "think",
+    "photo": "people evacuating"
+   }
+  },
+  {
+   "text": "Within hours, the city was empty, with no one allowed to return.",
+   "show": "Within hours, the city was empty, with no one allowed to return.",
+   "scene": {
+    "type": "timeline",
+    "from": "hours",
+    "to": "empty",
+    "label": "empty",
+    "at": "explain",
+    "mood": "explain",
+    "photo": "empty city"
+   }
+  },
+  {
+   "text": "Radiation levels were dangerously high, forcing a permanent evacuation.",
+   "show": "Radiation levels were dangerously high, forcing a permanent evacuation.",
+   "scene": {
+    "type": "stat",
+    "value": "high",
+    "label": "radiation",
+    "at": "explain",
+    "mood": "explain",
+    "photo": "radiation meter"
+   }
+  },
+  {
+   "text": "It was later revealed that the accident was far worse than first reported.",
+   "show": "It was later revealed that the accident was far worse than first reported.",
+   "scene": {
+    "type": "hook",
+    "headline": "later revealed",
+    "photo": "investigation"
+   }
+  },
+  {
+   "text": "The explosion caused a massive release of radioactive material, leading to long-term contamination.",
+   "show": "The explosion caused a massive release of radioactive material, leading to long-term contamination.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "explosion",
+      "icon": "scales"
+     },
+     {
+      "text": "release",
+      "icon": "cloud"
+     },
+     {
+      "text": "contamination",
+      "icon": "store"
+     }
     ]
    }
   },
   {
-   "text": "Will Tweety learn to listen to others next time? Comment yes or no, and tell us why.",
-   "show": "Will Tweety learn to listen to others next time? Comment yes or no, and tell us why.",
+   "text": "This event forced the permanent abandonment of Pripyat and the surrounding area.",
+   "show": "This event forced the permanent abandonment of Pripyat and the surrounding area.",
+   "scene": {
+    "type": "hook",
+    "headline": "event forced the permanent"
+   }
+  },
+  {
+   "text": "The ghost town of Pripyat stands as a stark reminder of the dangers of nuclear accidents.",
+   "show": "The ghost town of Pripyat stands as a stark reminder of the dangers of nuclear accidents.",
+   "scene": {
+    "type": "stat",
+    "value": "49,400",
+    "label": "population"
+   }
+  },
+  {
+   "text": "Will Pripyat ever be safe for permanent human habitation again? Comment yes or no, and tell us why.",
+   "show": "Will Pripyat ever be safe for permanent human habitation again? Comment yes or no, and tell us why.",
    "scene": {
     "type": "question",
-    "q": "Will Tweety listen next time?",
-    "hi": "question"
+    "q": "habitation",
+    "hi": "future"
    }
   },
   {

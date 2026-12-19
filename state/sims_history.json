@@ -76,5 +76,31 @@
    "15: question",
    "16: object"
   ]
+ },
+ {
+  "ts": 1797714519,
+  "topic": "Pripyat: Abandoned City of Chernobyl",
+  "look": "misty morning",
+  "camera": "low heroic angles that look up at the subject",
+  "opening": "start inside a tiny detail, then reveal the big picture",
+  "motif": "everything is built from oversize versions of the story's main object",
+  "scenes": [
+   "1: custom(crowd, furn:lamp, prop:barrel, prop:car, prop:chart, prop:pill, prop:shield)",
+   "2: board",
+   "3: question",
+   "4: custom(furn:lamp, prop:battery, prop:bolt, prop:chip, prop:house, prop:laptop, sign)",
+   "5: custom(crowd, furn:lamp, prop:barrel, prop:clock, prop:coin, prop:flask, prop:heart)",
+   "6: custom(crowd, furn:table, prop:cart, prop:globe, sign, venue:factory)",
+   "7: custom(prop:bolt, prop:chart, sign, venue:factory)",
+   "8: custom(crowd, furn:rug, furn:table, prop:chip, prop:clock, prop:doc, prop:house)",
+   "9: custom(crowd, furn:tree, prop:barrel, prop:coin, prop:goldbar, prop:laptop, prop:phone)",
+   "10: custom(furn:lamp, furn:tree, prop:bolt, prop:chart, prop:globe, prop:heart, sign)",
+   "11: object",
+   "12: custom(furn:rug, prop:clock, prop:flask, prop:pill, sign, venue:house)",
+   "13: custom(crowd, furn:tree, prop:house, sign)",
+   "14: board",
+   "15: question",
+   "16: object"
+  ]
  }
 ]
