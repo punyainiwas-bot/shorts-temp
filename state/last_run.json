@@ -1,23 +1,9 @@
 {
- "date": "2026-12-18 23:00 UTC",
- "status": "published",
- "topic": "International mutual funds open now: worst falls and recovery",
- "title": "International Mutual Funds: Worst Falls and Recovery",
- "results": {
-  "youtube": {
-   "via": "zapier",
-   "note": "queued: it appears on the channel within a minute or two",
-   "url": ""
-  },
-  "facebook": {
-   "id": "6b25ca219707a666005649f0",
-   "url": ""
-  },
-  "instagram": {
-   "id": "6b25ca2b47b676a5063a8a82",
-   "url": ""
-  }
- },
- "errors": {},
- "duration": 77.1
+ "date": "2026-12-19 03:10 UTC",
+ "status": "no script passed the fact checks",
+ "tried": [
+  "Private equity has eyed 401(k)s for years. A new Labor Department rule may help ease access",
+  "Bitcoin investors face over $400 billion in paper losses as crypto selloff deepens",
+  "Japan raises rates to fresh 31-year high as core inflation surges to highest in a year"
+ ]
 }

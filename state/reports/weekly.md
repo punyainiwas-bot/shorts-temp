@@ -1,16 +1,16 @@
-# Weekly report, week ending 2026-12-18
+# Weekly report, week ending 2026-12-19
 
-Subscribers 10 against a target of 11 today (-1). Views 6,254, videos 30.
+Subscribers 10 against a target of 11 today (-1). Views 6,254, videos 32.
 
 ## Best videos this week
 
 | Views | Views per day | Retention % | Title |
 | --- | --- | --- | --- |
-| 114 | 18 | 39.9 | Jensen Huang's Security Clearance Mystery |
+| 114 | 17 | 39.9 | Jensen Huang's Security Clearance Mystery |
 | 57 | 12 | 70.2 | Microsoft Azure Outage Disrupts Cloud Services Worldwide |
-| 45 | 0 |  | Micron's Revenue Quadruples but Stock Drops |
-| 33 | 6 | 59.6 | UK Economy Growth Slows in October |
-| 22 | 12 | 50.9 | 2026 Global Economy: War and AI Growth |
+| 46 | 0 |  | Micron's Revenue Quadruples but Stock Drops |
+| 33 | 5 | 59.6 | UK Economy Growth Slows in October |
+| 23 | 12 | 50.9 | 2026 Global Economy: War and AI Growth |
 
 ## Weakest videos this week
 
@@ -23,9 +23,9 @@ Subscribers 10 against a target of 11 today (-1). Views 6,254, videos 30.
 | Genre | Average views | Videos |
 | --- | --- | --- |
 | science | 371 | 4 |
-| business_economics | 134 | 12 |
-| tech_ai | 94 | 8 |
-| personal_finance | 25 | 2 |
+| business_economics | 124 | 13 |
+| tech_ai | 95 | 8 |
+| personal_finance | 19 | 3 |
 
 ## Self-review: what changes next week
 

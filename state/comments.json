@@ -1,5 +1,5 @@
 {
- "when": "2026-12-19 00:07 UTC",
+ "when": "2026-12-19 07:35 UTC",
  "replied_last_run": 0,
  "skipped_last_run": 0,
  "done": {
@@ -68,6 +68,14 @@
   },
   "seed:dPqM2LqwftM": {
    "question": "How do you think AI will impact the global economy in 2026? 🤖",
+   "when": "2026-12-19"
+  },
+  "seed:E4WnyJRhO5s": {
+   "question": "Have you ever tried a mosquito magnet? Did it work for you? 🦟",
+   "when": "2026-12-19"
+  },
+  "seed:Sz5eUNwIjDs": {
+   "question": "Have you ever invested in international mutual funds? What was your experience like? 🤔",
    "when": "2026-12-19"
   }
  },
