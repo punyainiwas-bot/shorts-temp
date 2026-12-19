@@ -1,25 +1,25 @@
 {
- "title": "Pripyat: Abandoned City of Chernobyl",
- "hook_line": "A city evacuated overnight after a nuclear disaster, now a haunting ghost town.",
- "takeaway": "Pripyat was a thriving city until the Chernobyl disaster forced its evacuation.",
+ "title": "Mary Celeste: The Abandoned Ship",
+ "hook_line": "A ship found adrift with no crew in 1872",
+ "takeaway": "Mary Celeste was discovered with all provisions intact but deserted.",
  "learn": {
   "src": "plan",
   "forced": [],
-  "genre": "comedy",
+  "genre": "mystery_survival",
   "hook_style": "number_shock",
   "comment_style": "prediction",
   "cta_style": "series",
   "speed": 1.1,
   "music_db": -24,
-  "ts": 1797712089
+  "ts": 1797719241
  },
  "icons": [],
  "keywords": [
-  "Pripyat",
-  "Chernobyl disaster",
-  "abandoned city",
-  "Ukraine",
-  "nuclear power plant"
+  "Mary Celeste mystery",
+  "abandoned ship",
+  "1872 Atlantic Ocean",
+  "Benjamin Briggs",
+  "unexplained desertion"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -36,369 +36,178 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Wikipedia: https://en.wikipedia.org/wiki/Pripyat",
-  "Wikipedia: https://en.wikipedia.org/wiki/Pripyat"
+  "Wikipedia: https://en.wikipedia.org/wiki/Mary_Celeste",
+  "Wikipedia: https://en.wikipedia.org/wiki/Mary_Celeste"
  ],
  "source_label": "Wikipedia",
- "topic": "Pripyat",
+ "topic": "Mary Celeste",
  "lines": [
   {
-   "text": "Pripyat was a bustling city until it was evacuated overnight after the Chernobyl disaster.",
-   "show": "Pripyat was a bustling city until it was evacuated overnight after the Chernobyl disaster.",
+   "text": "A ship found adrift in the Atlantic with no crew on board.",
+   "show": "A ship found adrift in the Atlantic with no crew on board.",
    "scene": {
     "type": "hook",
-    "headline": "Evacuated",
-    "visual": "A bustling city suddenly empty, with people leaving in a hurry."
+    "headline": "Abandoned",
+    "visual": "A ship floating in the ocean, sails partially set, with a worried expression on the face of a sailor looking at it from a distance."
    }
   },
   {
-   "text": "According to Wikipedia, the city was abandoned on April twenty-seven, nineteen eighty-six.",
-   "show": "According to Wikipedia, the city was abandoned on April 27, 1986.",
+   "text": "According to Wikipedia, this happened to the Mary Celeste in eighteen seventy-two.",
+   "show": "According to Wikipedia, this happened to the Mary Celeste in 1872.",
    "scene": {
     "type": "stat",
-    "value": "1986",
-    "label": "Evacuation",
-    "visual": "A calendar flipping to the year 1986."
+    "value": "1872",
+    "label": "Date",
+    "visual": "A calendar flipping to the year 1872 with a worried expression."
    }
   },
   {
-   "text": "How could a city be completely abandoned in just one day?",
-   "show": "How could a city be completely abandoned in just one day?",
+   "text": "How could a well-provisioned ship be deserted without a trace?",
+   "show": "How could a well-provisioned ship be deserted without a trace?",
    "scene": {
     "type": "question",
-    "q": "How could a city be evacuated overnight?",
-    "hi": "Evacuation",
-    "visual": "A person looking puzzled at a sudden empty street."
+    "q": "Deserted?",
+    "hi": "Trace",
+    "visual": "A person looking puzzled, holding a magnifying glass over a ship's logbook."
    }
   },
   {
-   "text": "Residents had just one day to leave their homes and never return.",
-   "show": "Residents had just one day to leave their homes and never return.",
-   "scene": {
-    "type": "stat",
-    "value": "1",
-    "label": "Day",
-    "visual": "A clock showing 24 hours."
-   }
-  },
-  {
-   "text": "The city was evacuated due to a catastrophic nuclear accident at the nearby plant.",
-   "show": "The city was evacuated due to a catastrophic nuclear accident at the nearby plant.",
+   "text": "The ship was found off the Azores, still seaworthy and amply provisioned.",
+   "show": "The ship was found off the Azores, still seaworthy and amply provisioned.",
    "scene": {
     "type": "claim",
-    "who": "Residents",
-    "says": "Evacuated due to nuclear accident.",
-    "hi": "Accident",
-    "visual": "A person pointing at a nuclear plant in the distance."
+    "who": "Dei Gratia crew",
+    "says": "Found Mary Celeste",
+    "hi": "Found",
+    "visual": "A crew of sailors pointing at a ship in the distance, looking surprised."
    }
   },
   {
-   "text": "But what exactly happened at the Chernobyl Nuclear Power Plant?",
-   "show": "But what exactly happened at the Chernobyl Nuclear Power Plant?",
-   "scene": {
-    "type": "question",
-    "q": "What happened at Chernobyl?",
-    "hi": "Disaster",
-    "visual": "A person looking worried at a news headline."
-   }
-  },
-  {
-   "text": "The reactor exploded, releasing radioactive material into the air.",
-   "show": "The reactor exploded, releasing radioactive material into the air.",
-   "scene": {
-    "type": "flow",
-    "steps": [
-     {
-      "text": "reactor",
-      "icon": "bar_chart"
-     },
-     {
-      "text": "explodes",
-      "icon": "bank"
-     },
-     {
-      "text": "repeating",
-      "icon": "ship"
-     }
-    ],
-    "visual": "Tweety the parrot perched on a countertop, looking annoyed."
-   }
-  },
-  {
-   "text": "Tweety borrowed a timer from the bakery last night.",
-   "show": "Tweety borrowed a timer from the bakery last night.",
-   "scene": {
-    "type": "list",
-    "items": [
-     "borrowed",
-     "timer"
-    ],
-    "visual": "A timer sitting on the bakery counter."
-   }
-  },
-  {
-   "text": "Now he needs to return it before sunrise, or else!",
-   "show": "Now he needs to return it before sunrise, or else!",
-   "scene": {
-    "type": "compare",
-    "left": {
-     "title": "Return",
-     "sub": "timer",
-     "icon": "truck"
-    },
-    "right": {
-     "title": "Before",
-     "sub": "sunrise",
-     "icon": "sun"
-    },
-    "visual": "Tweety looking at the sky, worried."
-   }
-  },
-  {
-   "text": "Tweety checks everywhere but the timer's gone.",
-   "show": "Tweety checks everywhere but the timer's gone.",
-   "scene": {
-    "type": "flow",
-    "steps": [
-     {
-      "text": "bed",
-      "icon": "bar_chart"
-     },
-     {
-      "text": "desk",
-      "icon": "bank"
-     },
-     {
-      "text": "oven",
-      "icon": "scales"
-     }
-    ],
-    "visual": "Tweety flies around the bakery, checking under the bed, on the desk, and inside the oven."
-   }
-  },
-  {
-   "text": "He even asks the sleepy baker, who just yawns.",
-   "show": "He even asks the sleepy baker, who just yawns.",
-   "scene": {
-    "type": "question",
-    "q": "Have you seen my timer?",
-    "hi": "sleepy",
-    "visual": "Tweety asks the baker, who is yawning and looking tired."
-   }
-  },
-  {
-   "text": "Tweety starts to panic and squawks louder and louder.",
-   "show": "Tweety starts to panic and squawks louder and louder.",
-   "scene": {
-    "type": "compare",
-    "left": {
-     "title": "loud",
-     "sub": "squawk",
-     "icon": "megaphone"
-    },
-    "right": {
-     "title": "quiet",
-     "sub": "yawn",
-     "icon": "globe"
-    },
-    "visual": "Tweety squawks loudly while the baker yawns quietly."
-   }
-  },
-  {
-   "text": "The noise wakes up the whole neighborhood, and everyone joins the search.",
-   "show": "The noise wakes up the whole neighborhood, and everyone joins the search.",
-   "scene": {
-    "type": "list",
-    "items": [
-     "neighbors",
-     "dogs",
-     "cats"
-    ],
-    "visual": "Tweety is surrounded by neighbors, dogs, and cats all looking for the timer."
-   }
-  },
-  {
-   "text": "Just as the sun starts to rise, Tweety spots the timer... on the roof!",
-   "show": "Just as the sun starts to rise, Tweety spots the timer... on the roof!",
-   "scene": {
-    "type": "compare",
-    "left": {
-     "title": "roof",
-     "sub": "timer",
-     "icon": "oil_barrel"
-    },
-    "right": {
-     "title": "ground",
-     "sub": "empty",
-     "icon": "candles"
-    },
-    "visual": "Tweety flies up to the roof where the timer is sitting."
-   }
-  },
-  {
-   "text": "Tweety tries to grab it but slips and falls off the roof.",
-   "show": "Tweety tries to grab it but slips and falls off the roof.",
-   "scene": {
-    "type": "flow",
-    "steps": [
-     {
-      "text": "roof",
-      "icon": "rocket"
-     },
-     {
-      "text": "fall",
-      "icon": "chart_down"
-     },
-     {
-      "text": "ground",
-      "icon": "chart_up"
-     }
-    ],
-    "visual": "Tweety slips and falls off the roof, landing on the ground."
-   }
-  },
-  {
-   "text": "But wait, the timer was on Tweety's head all along!",
-   "show": "But wait, the timer was on Tweety's head all along!",
-   "scene": {
-    "type": "question",
-    "q": "How did it get there?",
-    "hi": "confused"
-   }
-  },
-  {
-   "text": "Tweety had been wearing it the whole time, thinking it was a hat!",
-   "show": "Tweety had been wearing it the whole time, thinking it was a hat!",
-   "scene": {
-    "type": "compare",
-    "left": {
-     "title": "Tweety",
-     "sub": "wearing timer",
-     "icon": "mask"
-    },
-    "right": {
-     "title": "Timer",
-     "sub": "thinking hat",
-     "icon": "coin"
-    }
-   }
-  },
-  {
-   "text": "So the real problem wasn't finding the timer, it was Tweety's stubbornness.",
-   "show": "So the real problem wasn't finding the timer, it was Tweety's stubbornness.",
-   "scene": {
-    "type": "flow",
-    "steps": [
-     {
-      "text": "Tweety",
-      "icon": "rupee"
-     },
-     {
-      "text": "shaking head",
-      "icon": "phone"
-     },
-     {
-      "text": "laugh",
-      "icon": "house"
-     }
-    ],
-    "at": "think",
-    "mood": "think",
-    "photo": "reactor explosion"
-   }
-  },
-  {
-   "text": "The evacuation order came with no warning, leaving people in shock.",
-   "show": "The evacuation order came with no warning, leaving people in shock.",
-   "scene": {
-    "type": "claim",
-    "who": "residents",
-    "says": "evacuated shocked",
-    "hi": "shocked",
-    "at": "think",
-    "mood": "think",
-    "photo": "people evacuating"
-   }
-  },
-  {
-   "text": "Within hours, the city was empty, with no one allowed to return.",
-   "show": "Within hours, the city was empty, with no one allowed to return.",
-   "scene": {
-    "type": "timeline",
-    "from": "hours",
-    "to": "empty",
-    "label": "empty",
-    "at": "explain",
-    "mood": "explain",
-    "photo": "empty city"
-   }
-  },
-  {
-   "text": "Radiation levels were dangerously high, forcing a permanent evacuation.",
-   "show": "Radiation levels were dangerously high, forcing a permanent evacuation.",
+   "text": "The last log entry was ten days before the discovery, on November 25th.",
+   "show": "The last log entry was 10 days before the discovery, on November 25th.",
    "scene": {
     "type": "stat",
-    "value": "high",
-    "label": "radiation",
-    "at": "explain",
-    "mood": "explain",
-    "photo": "radiation meter"
+    "value": "10",
+    "label": "Days",
+    "visual": "A calendar showing 10 days circled, with a worried expression."
    }
   },
   {
-   "text": "It was later revealed that the accident was far worse than first reported.",
-   "show": "It was later revealed that the accident was far worse than first reported.",
+   "text": "The ship's lifeboat was missing, raising more questions.",
+   "show": "The ship's lifeboat was missing, raising more questions.",
    "scene": {
-    "type": "hook",
-    "headline": "later revealed",
-    "photo": "investigation"
+    "type": "question",
+    "q": "missing lifeboat",
+    "hi": "question"
    }
   },
   {
-   "text": "The explosion caused a massive release of radioactive material, leading to long-term contamination.",
-   "show": "The explosion caused a massive release of radioactive material, leading to long-term contamination.",
+   "text": "The cargo of alcohol was intact, with no signs of struggle.",
+   "show": "The cargo of alcohol was intact, with no signs of struggle.",
+   "scene": {
+    "type": "claim",
+    "who": "Dei Gratia",
+    "says": "cargo intact",
+    "hi": "cargo"
+   }
+  },
+  {
+   "text": "Captain Briggs' personal belongings were untouched, still in place.",
+   "show": "Captain Briggs' personal belongings were untouched, still in place.",
+   "scene": {
+    "type": "stat",
+    "value": "untouched",
+    "label": "belongings"
+   }
+  },
+  {
+   "text": "Despite ample provisions, the crew vanished without a trace, leaving no clues.",
+   "show": "Despite ample provisions, the crew vanished without a trace, leaving no clues.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "explosion",
+      "text": "vanished",
       "icon": "scales"
      },
      {
-      "text": "release",
-      "icon": "cloud"
-     },
-     {
-      "text": "contamination",
+      "text": "no",
       "icon": "store"
+     },
+     {
+      "text": "clues",
+      "icon": "globe"
      }
     ]
    }
   },
   {
-   "text": "This event forced the permanent abandonment of Pripyat and the surrounding area.",
-   "show": "This event forced the permanent abandonment of Pripyat and the surrounding area.",
+   "text": "Theories ranged from alcohol fumes to giant squids, but none were proven.",
+   "show": "Theories ranged from alcohol fumes to giant squids, but none were proven.",
    "scene": {
-    "type": "hook",
-    "headline": "event forced the permanent"
+    "type": "compare",
+    "left": {
+     "title": "theories",
+     "sub": "many",
+     "icon": "price_tag"
+    },
+    "right": {
+     "title": "proven",
+     "sub": "none",
+     "icon": "oil_barrel"
+    }
    }
   },
   {
-   "text": "The ghost town of Pripyat stands as a stark reminder of the dangers of nuclear accidents.",
-   "show": "The ghost town of Pripyat stands as a stark reminder of the dangers of nuclear accidents.",
+   "text": "The mystery remains unsolved, with no definitive proof of what happened.",
+   "show": "The mystery remains unsolved, with no definitive proof of what happened.",
    "scene": {
-    "type": "stat",
-    "value": "49,400",
-    "label": "population"
+    "type": "flow",
+    "steps": [
+     {
+      "text": "unsolved",
+      "icon": "candles"
+     },
+     {
+      "text": "?",
+      "icon": "question"
+     }
+    ]
    }
   },
   {
-   "text": "Will Pripyat ever be safe for permanent human habitation again? Comment yes or no, and tell us why.",
-   "show": "Will Pripyat ever be safe for permanent human habitation again? Comment yes or no, and tell us why.",
+   "text": "Speculations continue, but the truth about the crew's fate is still unknown.",
+   "show": "Speculations continue, but the truth about the crew's fate is still unknown.",
    "scene": {
     "type": "question",
-    "q": "habitation",
-    "hi": "future"
+    "q": "What happened?",
+    "hi": "happened"
+   }
+  },
+  {
+   "text": "This eerie tale reminds us of the vast unknowns of the ocean.",
+   "show": "This eerie tale reminds us of the vast unknowns of the ocean.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "ocean",
+     "sub": "vast unknowns",
+     "icon": "chart_up"
+    },
+    "right": {
+     "title": "mystery",
+     "sub": "unknown fate",
+     "icon": "chart_down"
+    }
+   }
+  },
+  {
+   "text": "Will historians ever solve this mystery? Comment yes or no, and tell us why.",
+   "show": "Will historians ever solve this mystery? Comment yes or no, and tell us why.",
+   "scene": {
+    "type": "question",
+    "q": "solve mystery",
+    "hi": "solve"
    }
   },
   {
@@ -409,6 +218,5 @@
    "gap": 0.2
   }
  ],
- "genre_slot": 1,
- "fiction": true
+ "genre_slot": 2
 }

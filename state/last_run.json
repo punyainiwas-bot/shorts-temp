@@ -1,9 +1,9 @@
 {
  "date": "2026-12-19 22:16 UTC",
- "status": "no script passed the fact checks",
- "tried": [
-  "a boy who promised to keep one secret for one minute in a wedding buffet queue",
-  "a delivery rider with one impossible parcel in a mountain tea stall",
-  "a boy and his robot vacuum cleaner with big dreams in a village fair with one very loud loudspeaker"
- ]
+ "status": "dry run ok",
+ "topic": "Mary Celeste",
+ "title": "Mary Celeste: The Abandoned Ship",
+ "results": {},
+ "errors": {},
+ "duration": 63.6
 }
