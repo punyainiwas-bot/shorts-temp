@@ -185,4 +185,4 @@ jobs:
           git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
           git checkout --orphan review-out; git rm -rf . -q
           cp /tmp/keep/* . 2>/dev/null || true
-          git add -f . && git commit -q -m "review ${{ github.run_id }}" && git push -f origin HEAD:refs/heads/review-${{ github.run_id }}
+          git add -f $(cd /tmp/keep && ls) && git commit -q -m "review ${{ github.run_id }}" && git push -f origin HEAD:refs/heads/review-${{ github.run_id }}

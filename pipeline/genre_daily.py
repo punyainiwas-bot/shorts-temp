@@ -156,6 +156,7 @@ HARD RULES
 - Use ONLY facts written in the ARTICLES. Never invent or "round up" numbers, names, dates, places or quotes. If you are not sure, leave it out. A number of 10 or more may only appear if the articles contain it.
 - Keep facts, claims and theories apart. A theory, a legend or an unconfirmed claim is worded as one ("is said to", "one theory says", "reportedly"). A mystery that is not solved stays unsolved: say what is known, what is not, and the leading explanations.
 - Credit the source out loud: line 2 starts with "According to Wikipedia," (or the source name in the ARTICLE heading).
+- A "claim" picture needs a person or group that is NAMED in the articles (never "scholars", "experts", "authorities", "researchers"); when the articles name nobody for a line, use another picture type.
 - Never graphic: no gore, no detailed injuries, no cruelty. Do not name politicians or political parties. Calm, respectful tone about real people.
 - About 16 lines, 10 to 15 words per line, about 190 words in total (205 at most). Spoken like a friend telling a gripping story: contractions, connecting words, short punchy sentences when the tension rises. Digits are fine.
 - NEVER REPEAT YOURSELF: every line carries information no earlier line carries. Say each number only once.
