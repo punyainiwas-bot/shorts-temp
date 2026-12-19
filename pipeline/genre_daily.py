@@ -61,10 +61,9 @@ STORIES = ['Mary Celeste', 'Flannan Isles Lighthouse', 'Dyatlov Pass incident', 
            'Devil\'s Footprints', 'Tamam Shud case', 'Lead Masks Case', 'Hinterkaifeck', 'Mystery of the Mary Celeste', 'Eilean Mòr', 'Baigong Pipes', 'Pioneer anomaly', 'Fermi paradox', 'Great Silence',
            'Juliane Koepcke', 'Aron Ralston', 'Joe Simpson (mountaineer)', 'Tami Oldham Ashcraft', 'Poon Lim', 'Steven Callahan', 'Ada Blackjack', 'Imperial Trans-Antarctic Expedition', 'Mauro Prosperi', 'Hugh Glass',
            'Yossi Ghinsberg', 'Harrison Okene', 'Vesna Vulović', 'Douglas Mawson', 'Alexander Selkirk', 'Tham Luang cave rescue', 'US Airways Flight 1549', 'Air Canada Flight 143', 'Hiroo Onoda', 'Tom Crean (explorer)',
-           'Apollo 13', '2010 Copiapó mining accident', 'Jessica McClure', 'Erik Weihenmayer', 'Anthony Wile', 'Ernest Shackleton', 'Robert Falcon Scott', 'Gordon Cooper', 'Miracle on the Hudson', 'Lost in the Andes',
-           'Harry Houdini', 'Gimli Glider', 'Aloha Airlines Flight 243', 'Quebec Bridge', 'Great Molasses Flood', 'Kaprun disaster', 'Krakatoa', 'Year Without a Summer', 'Pompeii', 'Lake Nyos', 'Lake Natron',
+           'Apollo 13', '2010 Copiapó mining accident', 'Jessica McClure', 'Erik Weihenmayer', 'Ernest Shackleton', 'Robert Falcon Scott', 'Gordon Cooper', 'Miracle on the Hudson', 'Harry Houdini', 'Gimli Glider', 'Aloha Airlines Flight 243', 'Great Molasses Flood', 'Krakatoa', 'Year Without a Summer', 'Pompeii', 'Lake Nyos', 'Lake Natron',
            'Door to Hell', 'Danakil Depression', 'Mount Roraima', 'Sarawak Chamber', 'Cave of Crystals', 'Mariana Trench', 'Challenger Deep', 'Bloop', 'Loch Ness Monster', 'Coelacanth', 'Lazarus taxon',
-           'Svalbard Global Seed Vault', 'Hans Island', 'Snowball Earth', 'Zone of Alienation', 'Centralia, Pennsylvania', 'Pripyat', 'Easter Island', 'Moai', 'Stonehenge', 'Gunung Padang', 'Ancient Egyptian Great Pyramid']
+           'Snowball Earth', 'Centralia, Pennsylvania', 'Pripyat', 'Easter Island', 'Moai', 'Stonehenge', 'Gunung Padang', ]
 BAD = re.compile(r'\b(rape\w*|suicid\w*|genocid\w*|massacre\w*|terroris\w*|cannibal\w*|child abuse|sexual\w*|torture\w*|serial killer\w*|murder\w*|beheaded|mutilat\w*)\b', re.I)
 WIKI = 'https://en.wikipedia.org/w/api.php'
 
