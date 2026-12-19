@@ -1,0 +1,103 @@
+{
+ "duration": 57.702,
+ "voice": "speechify:alec",
+ "speed": 1.1,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Parrot: I can't find the timer!",
+   "start": 0.4,
+   "end": 2.816
+  },
+  {
+   "i": 1,
+   "text": "Oven: It's not my fault, you're a bad bird!",
+   "start": 3.096,
+   "end": 6.234
+  },
+  {
+   "i": 2,
+   "text": "Meet Tweety, the parrot who hates repeating himself.",
+   "start": 6.514,
+   "end": 9.445
+  },
+  {
+   "i": 3,
+   "text": "Tweety borrowed a timer from the bakery last night.",
+   "start": 9.725,
+   "end": 12.322
+  },
+  {
+   "i": 4,
+   "text": "Now he needs to return it before sunrise, or else!",
+   "start": 12.602,
+   "end": 16.178
+  },
+  {
+   "i": 5,
+   "text": "Tweety checks everywhere but the timer's gone.",
+   "start": 16.458,
+   "end": 18.471
+  },
+  {
+   "i": 6,
+   "text": "He even asks the sleepy baker, who just yawns.",
+   "start": 18.751,
+   "end": 21.234
+  },
+  {
+   "i": 7,
+   "text": "Tweety starts to panic and squawks louder and louder.",
+   "start": 21.514,
+   "end": 24.924
+  },
+  {
+   "i": 8,
+   "text": "The noise wakes up the whole neighborhood, and everyone joins the search.",
+   "start": 25.204,
+   "end": 29.09
+  },
+  {
+   "i": 9,
+   "text": "Just as the sun starts to rise, Tweety spots the timer... on the roof!",
+   "start": 29.37,
+   "end": 33.151
+  },
+  {
+   "i": 10,
+   "text": "Tweety tries to grab it but slips and falls off the roof.",
+   "start": 33.431,
+   "end": 36.746
+  },
+  {
+   "i": 11,
+   "text": "But wait, the timer was on Tweety's head all along!",
+   "start": 37.026,
+   "end": 39.818
+  },
+  {
+   "i": 12,
+   "text": "Tweety had been wearing it the whole time, thinking it was a hat!",
+   "start": 40.098,
+   "end": 43.483
+  },
+  {
+   "i": 13,
+   "text": "So the real problem wasn't finding the timer, it was Tweety's stubbornness.",
+   "start": 43.763,
+   "end": 47.754
+  },
+  {
+   "i": 14,
+   "text": "Will Tweety learn to listen to others next time? Comment yes or no, and tell us why.",
+   "start": 48.034,
+   "end": 52.897
+  },
+  {
+   "i": 15,
+   "text": "That was one story from our daily series. Follow for the next one.",
+   "start": 53.177,
+   "end": 56.602
+  }
+ ]
+}
