@@ -156,6 +156,10 @@ def _hex(c, d=None):
     return c if isinstance(c, str) and re.fullmatch(r'#[0-9a-fA-F]{6}', c) else d
 
 
+def _lum(h):
+    return (0.3 * int(h[1:3], 16) + 0.59 * int(h[3:5], 16) + 0.11 * int(h[5:7], 16)) / 255
+
+
 def _vec(v, n, lo, hi, d):
     if not isinstance(v, (list, tuple)): return list(d)
     v = list(v)[:n]; v += [d[i] for i in range(len(v), n)]; return [_f(x, lo[i] if isinstance(lo, list) else lo, hi[i] if isinstance(hi, list) else hi, d[i]) for i, x in enumerate(v)]
@@ -176,7 +180,8 @@ def _unit(u, line, n):
     if u in '₹$€£':
         pat = {'₹': r'rupees?|rs\.?|inr|lakh|crore', '$': r'dollars?|usd|bucks', '€': r'euros?|eur', '£': r'pounds?|gbp'}[u]
         return u if (u in ctx or re.search(r'\b(' + pat + r')\b', ctx)) else ''
-    return u if u.lower().strip('+') in ctx else ''
+    if u.lower().strip('+ ') in ctx: return (' ' + u.strip()) if u.strip().isalpha() and len(u.strip()) >= 3 else u
+    return ''
 
 
 def clean_part(pt, allowed, props=None):
@@ -217,7 +222,7 @@ def clean_scene(raw, line, br, allowed, dur, base, props=None):
     if len(parts) < 4: return None
     sc = {'set': 'custom', 'parts': parts}
     L = raw.get('look') if isinstance(raw.get('look'), dict) else {}
-    sc['look'] = {'sky': _hex(L.get('sky'), br['sky']), 'ground': _hex(L.get('ground'), br['ground']), 'lawn': _hex(L.get('lawn'), br['lawn']), 'sun': _hex(L.get('sun'), br['sun']), 'sunI': _f(L.get('sunI', br['sunI']), .5, 1.4, br['sunI'])}
+    sc['look'] = {'sky': _hex(L.get('sky'), br['sky']), 'ground': (lambda g: g if _lum(g) > .25 else br['ground'])(_hex(L.get('ground'), br['ground'])), 'lawn': (lambda g: g if _lum(g) > .18 else br['lawn'])(_hex(L.get('lawn'), br['lawn'])), 'sun': _hex(L.get('sun'), br['sun']), 'sunI': _f(L.get('sunI', br['sunI']), .5, 1.4, br['sunI'])}
     cast = []
     for c in (raw.get('cast') or [])[:3]:
         if isinstance(c, dict): cast.append({'role': c.get('role') if c.get('role') in ROLES else 'person', 'at': _vec(c.get('at'), 2, [-6, 0], [6, 5], [0, 2.5]), **({'to': _vec(c.get('to'), 2, [-6, 0], [6, 5], [0, 2.5]), 't0': _f(c.get('t0', 0), 0, 20, 0), 't1': _f(c.get('t1', 2), .2, 20, 2)} if c.get('to') else {}), 'face': _f(c.get('face', 0), -120, 120), 'pose': c.get('pose') if c.get('pose') in POSES else 'idle'})
