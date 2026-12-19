@@ -28,7 +28,7 @@ def history():
 
 
 DARK = ('night', 'stormy', 'dusk', 'misty', 'fog', 'neon', 'overcast')
-GENRE_NOTE = {'comedy': "GENRE = ANIMATED COMEDY WITH A TWIST. Play it for laughs: big exaggerated acting (cheer / worry / point poses at the right comic beat), visual gags, absurd oversized props, a running gag that comes back bigger, surprising camera cuts, comic timing (hold the camera on the reaction). Keep it bright, silly and kind. The twist scene must be a visual reveal (camera pull-back, a hidden thing appearing). Invent the characters, the set and every detail from the writer's visual idea.",
+GENRE_NOTE = {'comedy': "GENRE = ANIMATED COMEDY WITH A TWIST. Play it for laughs: big exaggerated acting (cheer / worry / point poses at the right comic beat), visual gags, absurd oversized props, a running gag that comes back bigger, surprising camera cuts, comic timing (hold the camera on the reaction). Keep it bright, silly and kind. The twist scene must be a visual reveal (camera pull-back, a hidden thing appearing). Invent the characters, the set and every detail from the writer's visual idea. The cast IS the story: show the hero and the other named characters as the Sims people on stage, with their names as tags (tags at cast0 / cast1), acting the line with the right pose; no crowd unless the line says many people.",
               'mystery_survival': "GENRE = SUSPENSE / SURVIVAL / MYSTERY FACTS. Build tension: moody light and shadow, empty or vast spaces, a small figure against a huge place, slow push-ins toward the key object, tilts and pull-backs for reveals, the cast reacting with worry, thinking and pointing poses. The twist scene is a reveal. Show the real place, objects and people count of the true story (never invent facts)."}
 
 
@@ -221,10 +221,13 @@ def clean_part(pt, allowed, props=None):
     return o
 
 
+CROWD_OK = re.compile(r'\b(\d{2,}|people|crowd|everyone|everybody|neighbou?rs?|students|passengers|customers|villagers|audience|fans|workers|investors|families|town|city|world|team|group|guests|visitors|kids|children|volunteers|participants|whole|queue|line|market|fair)\b', re.I)
+
+
 def clean_scene(raw, line, br, allowed, dur, base, props=None):
     if not isinstance(raw, dict): return None
     parts = [p for p in (clean_part(x, allowed, props) for x in (raw.get('parts') or [])[:20]) if p][:14]
-    if sum(p.get('n', 0) for p in parts if p['k'] == 'crowd') > 1500: parts = [p for p in parts if p['k'] != 'crowd']
+    if sum(p.get('n', 0) for p in parts if p['k'] == 'crowd') > 1500 or not CROWD_OK.search(str(line.get('text', '')) + ' ' + str(line.get('show', ''))): parts = [p for p in parts if p['k'] != 'crowd']      # a crowd only when the line is about many people
     if len(parts) < 4: return None
     sc = {'set': 'custom', 'parts': parts}
     L = raw.get('look') if isinstance(raw.get('look'), dict) else {}
