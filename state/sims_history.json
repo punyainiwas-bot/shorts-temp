@@ -24,5 +24,31 @@
    "15: venue office",
    "16: object"
   ]
+ },
+ {
+  "ts": 1797692829,
+  "topic": "International Mutual Funds: Worst Falls and Recovery",
+  "look": "blue dusk",
+  "camera": "sideways dolly moves that slide past the scene",
+  "opening": "start with an empty stage and let things pop in one by one",
+  "motif": "a game-show stage with banners and signs",
+  "scenes": [
+   "1: custom(box, sign)",
+   "2: custom(crowd, furn:chair, furn:table, prop:cash, prop:globe, prop:phone, prop:rocket)",
+   "3: custom(prop:car, prop:chip, prop:clock, prop:coin, prop:goldbar, prop:laptop, prop:plane)",
+   "4: custom(furn:lamp, furn:tree, prop:bolt, prop:cart, prop:chart, prop:flask, prop:house)",
+   "5: flow",
+   "6: board",
+   "7: custom(furn:tree, prop:bolt, prop:coin, prop:goldbar, prop:heart, sign)",
+   "8: object",
+   "9: custom(crowd, prop:chart, prop:chip, prop:clock, prop:doc, prop:globe, prop:pill)",
+   "10: custom(prop:bolt, prop:laptop, prop:rocket, sign, venue:stage)",
+   "11: custom(furn:chair, furn:lamp, furn:table, prop:battery, prop:coin, prop:house, prop:plane)",
+   "12: custom(crowd, furn:lamp, furn:table, prop:cash, prop:chart, prop:doc, prop:globe)",
+   "13: venue office",
+   "14: question",
+   "15: venue office",
+   "16: object"
+  ]
  }
 ]

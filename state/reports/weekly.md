@@ -6,10 +6,10 @@ Subscribers 10 against a target of 11 today (-1). Views 6,268, videos 32.
 
 | Views | Views per day | Retention % | Title |
 | --- | --- | --- | --- |
-| 184 | 0 |  | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
+| 215 | 0 |  | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
 | 114 | 16 | 39.9 | Jensen Huang's Security Clearance Mystery |
 | 57 | 11 | 70.2 | Microsoft Azure Outage Disrupts Cloud Services Worldwide |
-| 48 | 0 |  | Micron's Revenue Quadruples but Stock Drops |
+| 48 | 31 |  | Micron's Revenue Quadruples but Stock Drops |
 | 33 | 5 | 59.6 | UK Economy Growth Slows in October |
 
 ## Weakest videos this week
@@ -23,7 +23,7 @@ Subscribers 10 against a target of 11 today (-1). Views 6,268, videos 32.
 | Genre | Average views | Videos |
 | --- | --- | --- |
 | science | 371 | 4 |
-| business_economics | 138 | 13 |
+| business_economics | 140 | 13 |
 | tech_ai | 95 | 8 |
 | personal_finance | 23 | 3 |
 
