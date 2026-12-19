@@ -8,7 +8,20 @@ Exit code 0 = published (or dry-run ok), 2 = no topic, 3 = no script passed the 
 import argparse, json, shutil, sys, time, traceback
 from pathlib import Path
 from common import ROOT, STATE, WORK, history, jload, jsave, log
+import os
 import topic as topic_mod, write as write_mod, write_short, render as render_mod, meta as meta_mod, publish as pub_mod, llm
+
+
+def render_any(script):
+    """Sims-style video with a fresh design every day; the older renderer is the safety net, so a video always goes out."""
+    if os.environ.get('SIMS', '1') != '0':
+        try:
+            import render_sims
+            return render_sims.render(script)
+        except Exception as e:
+            log('the Sims render failed, using the older renderer:', repr(e)[-400:])
+    return render_mod.render(script)
+
 
 
 def main():
@@ -36,7 +49,7 @@ def main():
                         log(f'the {fmt} script failed the checks for "{topic["topic"]}"'); continue
                     jsave(WORK / 'script.json', script)
                     try:
-                        rendered = render_mod.render(script)
+                        rendered = render_any(script)
                         break
                     except Exception as e:
                         rerr = str(e)[-1500:]; log(f'the {fmt} video could not be rendered ({rerr[-160:]})'); script = None
@@ -52,7 +65,7 @@ def main():
             jsave(WORK / 'script.json', script)
             rec.update(topic=topic['topic'], title=script['title'])
             try:
-                video, cover, dur = rendered or render_mod.render(script)
+                video, cover, dur = rendered or render_any(script)
             except Exception as e:
                 rec.update(status='render failed', error=str(e)[-1500:]); code = 4; raise
             out = ROOT / 'out'; out.mkdir(exist_ok=True)

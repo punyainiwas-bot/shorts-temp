@@ -1,0 +1,21 @@
+.msg{left:50px;top:250px;width:980px;height:196px;border-radius:52px;transform-origin:50% 60%}
+.msg .icon{position:absolute;left:24px;top:20px;width:148px;height:148px;border-radius:36px;border:5px solid #d4ebff;background:radial-gradient(circle at 40% 30%,#fff 0%,#d8ecfb 45%,#8fc1ea 100%);box-shadow:inset 0 -8px 16px rgba(20,70,140,.45),0 5px 8px rgba(5,20,50,.4)}
+.msg .icon svg{position:absolute;left:14px;top:12px;width:112px;height:112px}
+.msg .l1,.msg .l2{position:absolute;left:198px;white-space:nowrap;color:#fff}
+.msg .l1{top:34px;font:600 58px/1 'Poppins';letter-spacing:-.02em;text-shadow:0 4px 0 #123a78,0 0 14px rgba(10,40,90,.7)}
+.msg .l2{top:112px;font:500 48px/1 'Poppins';color:#ffe98a;text-shadow:0 4px 0 #123a78,0 0 12px rgba(10,40,90,.7)}
+.count{left:150px;top:272px;width:780px;height:158px;display:flex;align-items:center;gap:26px;padding:0 34px 0 26px;border-radius:50px;transform-origin:50% 60%}
+.count svg{width:104px;height:104px;flex:none;position:relative}
+.count b{position:relative;font:600 92px/1 'Poppins';color:#ffe98a;letter-spacing:-.02em;text-shadow:0 5px 0 #123a78,0 0 14px rgba(10,40,90,.7)}
+.count span{position:relative;font:500 48px/1 'Poppins';color:#fff;text-shadow:0 4px 0 #123a78,0 0 12px rgba(10,40,90,.7)}
+.tag{padding:10px 26px 8px;border-radius:34px;white-space:nowrap;font:600 38px/1 'Poppins';color:#fff;letter-spacing:.01em;text-shadow:0 3px 0 #123a78;border-width:4px;left:0;top:0;transform-origin:50% 100%}
+.tag.sm{font-size:30px;padding:8px 20px 6px}
+.tag.neg{background:linear-gradient(180deg,#ffb7ae 0%,#ee5a4c 16%,#d02a1c 52%,#a81608 54%,#d9382a 100%);text-shadow:0 3px 0 #6a0a02}
+.tag.pos{background:linear-gradient(180deg,#b9f2b4 0%,#4fcf5a 16%,#25a032 52%,#157a22 54%,#31b840 100%);text-shadow:0 3px 0 #0b4a14}
+.tag.q{background:linear-gradient(180deg,#d9c4ff 0%,#9a6ae0 16%,#7440c8 52%,#5a28a8 54%,#8a58d8 100%);text-shadow:0 3px 0 #2f1470}
+.tag.gray{background:linear-gradient(180deg,#e6ecf2 0%,#9aa6b4 16%,#6a7684 52%,#566270 54%,#7a8896 100%);text-shadow:0 3px 0 #2a3440}
+.tag.huge{font-size:84px;padding:26px 56px 22px;border-radius:70px}
+.tag.stamp{font-size:76px;padding:22px 50px 18px;border-radius:26px;border:8px solid #fff;transform-origin:50% 50%}
+.count.big{top:1500px;left:90px;width:900px;height:150px;border-radius:46px;white-space:nowrap}
+.count.big b{font-size:84px}.count.big span{font-size:44px}
+.count.big.long b{font-size:46px;letter-spacing:-.02em}.count.big.long span{font-size:30px}

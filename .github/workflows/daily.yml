@@ -65,7 +65,7 @@ jobs:
 
       - name: Tools (ffmpeg, Python packages)
         run: |
-          sudo apt-get update -y && sudo apt-get install -y ffmpeg
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg xvfb fonts-liberation
           pip install -r pipeline/requirements.txt
           MOTION_NO_STATE=1 python3 tools/motion-stack/install.py --only librosa 2>&1 | tail -3 || true     # librosa from github.com/librosa/librosa (voice lip-sync); the video renders without it
 
@@ -89,6 +89,7 @@ jobs:
           if ! ollama pull "$OLLAMA_MODEL"; then   # the bigger model could not be fetched today: the smaller one still works
             echo "OLLAMA_MODEL=qwen2.5:7b-instruct" >> "$GITHUB_ENV"; ollama pull qwen2.5:7b-instruct
           fi
+          if [ "$OLLAMA_MODEL" != "qwen2.5:7b-instruct" ]; then ollama pull qwen2.5:7b-instruct || true; fi   # the "director" that designs each Sims scene (faster than the 14B)
           ollama pull qwen2.5vl:3b || echo "vision model not available today: photos are checked by their words only"
 
       - name: Learn from the channel's results (views per video)

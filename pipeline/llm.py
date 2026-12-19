@@ -14,9 +14,9 @@ def up():
         return False
 
 
-def chat(system, user, json_mode=True, temperature=0.3, num_ctx=8192, num_predict=1400, retries=2):
+def chat(system, user, json_mode=True, temperature=0.3, num_ctx=8192, num_predict=1400, retries=2, model=None):
     """one chat turn -> text (or parsed dict when json_mode)"""
-    body = {'model': MODEL, 'stream': False, 'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
+    body = {'model': model or MODEL, 'stream': False, 'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
             'options': {'temperature': temperature, 'num_ctx': num_ctx, 'num_predict': num_predict, 'top_p': 0.9}}
     if json_mode:
         body['format'] = 'json'
