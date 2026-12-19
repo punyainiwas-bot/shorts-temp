@@ -2,7 +2,7 @@
 Every video gets its own creative brief (time of day, camera language, opening, motif) that avoids what the last videos used; a rule-based design is the safety net."""
 import json, random, re, time
 from common import STATE, jload, jsave, log
-import os, llm
+import os, random, llm
 DIRECTOR_MODEL = os.environ.get('SIMS_DIRECTOR_MODEL', 'qwen2.5:7b-instruct')
 BUDGET_MIN = float(os.environ.get('SIMS_DIRECTOR_MIN', 45))
 
@@ -90,7 +90,7 @@ def venue_for(photo, text=''):
 def base_scene(line, i, n, br):
     """rule-based design from the structured scene the writer made (also the safety net when the LLM fails)"""
     sc = dict(line.get('scene') or {}); typ = sc.get('type', 'hook'); text = line.get('show') or line.get('text', ''); spoken = line.get('text', '')
-    icon = sc.get('icon', ''); prop = prop_for(icon, spoken); msg = split_msg(sc.get('headline') or sc.get('label') or text or spoken)
+    icon = sc.get('icon', ''); prop = prop_for(icon, spoken); msg = split_msg(sc.get('headline') if len(str(sc.get('headline', '')).strip()) >= 10 else (sc.get('label') if len(str(sc.get('label', '')).strip()) >= 14 else (text or spoken)))
     out = {'msg': msg, 'icon': {'stat': 'chart', 'chart': 'chart', 'compare': 'warn', 'flow': 'pin', 'question': 'q'}.get(typ, 'star'), 'cast': [{'role': 'person'}], 'cam': ['push', 'orbit', 'pull', 'high', 'low'][i % 5], 'mood': 'neutral'}
     pm = re.search(r'(\d[\d,]*)\s+' + PEOPLE_WORDS, spoken + ' ' + text)
     if typ == 'stat':
@@ -125,10 +125,10 @@ SYSTEM = """You are the art director of a Sims-style (2004 life-sim game) 3D ani
 THE STAGE: x -9..9 (left..right), z -12 (far) .. 6 (near the camera), y up, metres. People are 1.8 m tall. The camera sits on the +z side looking toward -z. Keep things within x -7..7, z -9..4 so they stay on screen.
 JSON KEYS (all optional except parts, msg, camk):
 "look": {"sky":"#hex","ground":"#hex","lawn":"#hex","sun":"#hex","sunI":0.6-1.4}  (light and colours of this scene; follow the creative brief but you may shift mood with the story)
-"parts": up to 14 items (economical: every part must matter), each {"k":KIND,...}:
+"parts": up to 12 items (economical: every part must matter), each {"k":KIND,...}:
   box   {"p":[x,y,z],"s":[w,h,d],"c":"#hex","e":false(glowing),"ry":degrees,"a":ANIM}   cyl {"s":[radiusTop,radiusBottom,height]}   sph {"s":[radius]}   cone {"s":[radius,height]}   prism {"s":[w,h,d]} (triangular roof/wedge)   (p = base centre on the ground, y 0 = ground)
   sign  {"p":[x,y,z],"s":[w,h],"t":"TEXT UP TO 24 CHARS","c":"#bg","fg":"#text"}
-  prop  {"n":PROP,"p":[x,y,z],"s":[scale 0.5-4]}  PROP in """ + ', '.join(PROPS) + """
+  prop  {"n":PROP,"p":[x,y,z],"s":[scale 0.5-4]}  PROP = one of the props listed in the user message""" + """
   venue {"v":VENUE,"t":"SIGN TEXT"} a whole building at the back (z -8), VENUE in """ + ', '.join(VENUES) + """
   furn  {"n":FURN,"p":[x,0,z],"s":[scale],"ry":deg,"c":"#hex"} FURN in """ + ', '.join(FURN) + """
   crowd {"p":[x,0,z],"n":COUNT,"shape":"block|ring|queue|line","w":width m,"face":"stage|camera|center|out","hi":0-1.4 (excitement),"hl":{"n":howMany,"c":"#hex"}} real people counts (up to 1200); hl colours that many people (for "x out of y")
@@ -136,7 +136,7 @@ JSON KEYS (all optional except parts, msg, camk):
 "cast": up to 3 characters {"role":"person|expert|worker|official|elder","at":[x,z],"to":[x,z],"t0":s,"t1":s,"face":degrees (0 = toward camera),"pose":"idle|cheer|point|worry|think|talk"}  (to = they walk there; acting must match the line)
 "camk": 2-3 camera keyframes {"t":secs,"tg":[x,y,z] (look-at point),"az":-25..25,"pitch":18..50,"zoom":55..230}  (zoom 60-100 wide, 100-160 medium, 160-230 close). Design the camera move for this line.
 "msg": two short lines (max 26 and 30 chars) shown in the game's pop-up box; "icon": one of """ + ', '.join(ICONS) + """
-"counter": {"icon":ICON,"value":number from the line,"prefix":"₹ or $","suffix":"% or K...","label":"max 18 chars"}  (count-up pill; only a real number from the line)
+"counter": {"icon":ICON,"value":number from the line,"prefix":"","suffix":"","label":"max 18 chars"}  (count-up pill; ONLY a number the line says; prefix/suffix only if the line has that currency sign or unit; otherwise leave both empty)
 "tags": up to 3 floating labels {"text":"max 24 chars","tone":"pos|neg|q|gray|sm","at":"cast0|cast1|prop0|prop1|sign|center","t":secs}
 "mood": "good|bad|mixed|neutral" (the green/red diamond over the heads)
 Reply with ONE minified JSON object only (no spaces, no comments)."""
@@ -168,7 +168,18 @@ def _fit(t, n):
     return c.rstrip(' ,;:-') + '…'
 
 
-def clean_part(pt, allowed):
+def _unit(u, line, n):
+    """a currency sign or unit is only kept when the line itself says it (the model must never invent a rupee sign or a percent)"""
+    u = str(u or '').strip()[:n]; ctx = (str(line.get('text', '')) + ' ' + str(line.get('show', '')) + ' ' + json.dumps(line.get('scene') or {}, ensure_ascii=False)).lower()
+    if not u: return ''
+    if u == '%': return u if ('%' in ctx or 'percent' in ctx) else ''
+    if u in '₹$€£':
+        pat = {'₹': r'rupees?|rs\.?|inr|lakh|crore', '$': r'dollars?|usd|bucks', '€': r'euros?|eur', '£': r'pounds?|gbp'}[u]
+        return u if (u in ctx or re.search(r'\b(' + pat + r')\b', ctx)) else ''
+    return u if u.lower().strip('+') in ctx else ''
+
+
+def clean_part(pt, allowed, props=None):
     if not isinstance(pt, dict) or pt.get('k') not in KINDS: return None
     k = pt['k']; o = {'k': k, 'p': _vec(pt.get('p'), 3, [-14, 0, -14], [14, 12, 7], [0, 0, -3]), 's': _vec(pt.get('s'), 3, .05, 14, [1, 1, 1])}
     if _hex(pt.get('c')): o['c'] = pt['c']
@@ -179,8 +190,8 @@ def clean_part(pt, allowed):
         if not t or has_bad_number(t, allowed): return None
         o.update(t=t, fg=_hex(pt.get('fg'), '#23232d'), s=_vec(pt.get('s'), 2, .3, 9, [2.4, .8]))
     elif k == 'prop':
-        if pt.get('n') not in PROPS: return None
-        o.update(n=pt['n'], s=[_f((pt.get('s') or [1])[0] if isinstance(pt.get('s'), list) and pt['s'] else 1, .5, 4, 1)])
+        if pt.get('n') not in (props or PROPS): return None
+        o.update(n=pt['n'], s=[_f(1.4 * _f((pt.get('s') or [1])[0] if isinstance(pt.get('s'), list) and pt['s'] else 1, .5, 3, 1), .7, 4.2, 1.4)])
     elif k == 'venue':
         if pt.get('v') not in VENUES: return None
         t = str(pt.get('t', ''))[:24]; o.update(v=pt['v'], t='' if has_bad_number(t, allowed) else t)
@@ -199,9 +210,9 @@ def clean_part(pt, allowed):
     return o
 
 
-def clean_scene(raw, line, br, allowed, dur, base):
+def clean_scene(raw, line, br, allowed, dur, base, props=None):
     if not isinstance(raw, dict): return None
-    parts = [p for p in (clean_part(x, allowed) for x in (raw.get('parts') or [])[:20]) if p][:14]
+    parts = [p for p in (clean_part(x, allowed, props) for x in (raw.get('parts') or [])[:20]) if p][:14]
     if sum(p.get('n', 0) for p in parts if p['k'] == 'crowd') > 1500: parts = [p for p in parts if p['k'] != 'crowd']
     if len(parts) < 4: return None
     sc = {'set': 'custom', 'parts': parts}
@@ -224,7 +235,7 @@ def clean_scene(raw, line, br, allowed, dur, base):
     if isinstance(c, dict) and c.get('value') is not None:
         try:
             v = float(c['value']); vs = (str(int(v)) if v == int(v) else str(v))
-            if vs in allowed or vs.rstrip('0').rstrip('.') in allowed: sc['counter'] = {'icon': c.get('icon') if c.get('icon') in ICONS else 'chart', 'value': v, 'prefix': str(c.get('prefix', ''))[:3], 'suffix': str(c.get('suffix', ''))[:6], 'dec': 0 if v == int(v) else 1, 'label': str(c.get('label', ''))[:18]}
+            if vs in allowed or vs.rstrip('0').rstrip('.') in allowed: sc['counter'] = {'icon': c.get('icon') if c.get('icon') in ICONS else 'chart', 'value': v, 'prefix': _unit(c.get('prefix', ''), line, 3), 'suffix': _unit(c.get('suffix', ''), line, 6), 'dec': 0 if v == int(v) else 1, 'label': str(c.get('label', ''))[:18]}
         except Exception: pass
     if 'counter' not in sc and base.get('counter'): sc['counter'] = base['counter']
     tags = []
@@ -237,6 +248,7 @@ def clean_scene(raw, line, br, allowed, dur, base):
 
 def ask(line, i, n, ctx, br, allowed, dur, base):
     sc = line.get('scene') or {}
+    recent = set(sum(ctx.get('props', [])[-2:], [])); pool = [p for p in PROPS if p not in recent]; mine = random.sample(pool, min(9, len(pool)))
     user = f"""CREATIVE BRIEF FOR THIS WHOLE VIDEO (follow it, make it feel fresh): time/light = {br['look']} (sky {br['sky']}, sun {br['sun']}); camera language = {br['camera']}; opening idea = {br['opening']}; visual motif = {br['motif']}.
 STORY: {ctx['title']}   (genre: {ctx.get('genre', '')})
 SCENE {i + 1} OF {n}, LASTS {dur:.1f} SECONDS.
@@ -244,13 +256,14 @@ LINE (spoken): {line.get('text', '')}
 ON-SCREEN TEXT: {line.get('show', '')}
 FACTS (structured, from the verified script): {json.dumps({k: v for k, v in sc.items() if k not in ('mood', 'at')}, ensure_ascii=False)[:700]}
 PHOTO HINT (what a real photo of this line would show): {sc.get('photo', '')}
+PROPS YOU MAY USE IN THIS SCENE (only these, and only if they relate to the line; never decorate with unrelated props): {', '.join(mine)}
 SCENES ALREADY DESIGNED (do something different): {'; '.join(ctx['done'][-6:]) or 'none yet'}
 {EXAMPLE}
 Now design scene {i + 1} from scratch. JSON only."""
     for attempt in range(2):
         try:
-            raw = llm.chat(SYSTEM, user, json_mode=True, temperature=0.85 if attempt == 0 else 0.5, num_ctx=6144, num_predict=1100, retries=0, model=DIRECTOR_MODEL if llm.has_model(DIRECTOR_MODEL) else None)
-            out = clean_scene(raw, line, br, allowed, dur, base)
+            raw = llm.chat(SYSTEM, user, json_mode=True, temperature=0.85 if attempt == 0 else 0.5, num_ctx=6144, num_predict=1400, retries=0, model=DIRECTOR_MODEL if llm.has_model(DIRECTOR_MODEL) else None)
+            out = clean_scene(raw, line, br, allowed, dur, base, mine)
             if out: return out
             log(f'director: scene {i + 1} design not usable (attempt {attempt + 1})')
         except Exception as e:
@@ -282,7 +295,7 @@ def build(script, lines, topic_title='', use_llm=True, dur_total=None):
         if i == n - 1:      # the closing question always ends with the YES / NO prompt and confetti
             sc['tags'] = [t for t in sc.get('tags', []) if t.get('at') != 'x'][:1] + [{'text': 'YES', 'tone': 'pos huge', 'sx': 300, 'sy': 1130, 't': .5}, {'text': 'NO', 'tone': 'neg huge', 'sx': 780, 'sy': 1130, 't': .5}]; sc['conf'] = True
             sc['cast'] = (sc.get('cast') or [])[:2]; sc['mood'] = 'good'
-        scenes.append(sc); ctx['done'].append(f'{i + 1}: {summarize(sc)}')
+        scenes.append(sc); ctx['done'].append(f'{i + 1}: {summarize(sc)}'); ctx.setdefault('props', []).append([p.get('n') for p in sc.get('parts', []) if p.get('k') == 'prop'] + list(sc.get('props') or []))
     story = {'scenes': scenes, 'brief': br}
     hist.append({'ts': int(time.time()), 'topic': ctx['title'][:80], 'look': br['look'], 'camera': br['camera'], 'opening': br['opening'], 'motif': br['motif'], 'scenes': ctx['done'][:30]})
     jsave(STATE / 'sims_history.json', hist[-40:])
