@@ -32,13 +32,15 @@ def main():
     rec = {'date': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'status': 'started'}
     jsave(STATE / 'last_run.json', rec)
     code = 0
-    rendered = None
+    rendered = None; T0 = time.time()
     try:
         if a.script:
             script = jload(a.script); topic = {'topic': script.get('topic', script.get('title', 'test')), 'articles': []}
         else:
             script, topic, tried, rendered, rerr = None, None, [], None, ''
             for k in range(3):
+                if k and time.time() - T0 > 140 * 60:
+                    log('140 minutes used already: no time for another topic'); break
                 topic = topic_mod.pick(skip=tried)
                 if not topic:
                     rec.update(status='no topic', tried=tried); code = 2; break

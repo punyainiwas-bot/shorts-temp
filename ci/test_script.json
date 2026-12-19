@@ -1,0 +1,275 @@
+{
+ "title": "International Mutual Funds: Worst Falls and Recovery",
+ "hook_line": "Only 11 out of 60 international funds are open to new investors, but they can lose up to 54% in a year.",
+ "takeaway": "Check the worst-case scenario before investing in international funds.",
+ "learn": {
+  "src": "plan",
+  "forced": [],
+  "genre": "personal_finance",
+  "hook_style": "contradiction",
+  "comment_style": "prediction",
+  "cta_style": "series",
+  "speed": 1.1,
+  "music_db": -24,
+  "ts": 1797637049
+ },
+ "icons": [
+  "pie_chart",
+  "magnifier",
+  "chart_down",
+  "dollar_bill",
+  "fire",
+  "piggy_bank",
+  "calendar",
+  "clock",
+  "globe",
+  "wallet",
+  "candles",
+  "credit_card",
+  "calculator",
+  "coins_stack",
+  "percent",
+  "receipt",
+  "warning",
+  "house"
+ ],
+ "keywords": [
+  "international mutual funds",
+  "worst falls",
+  "recovery",
+  "investment risks",
+  "fund performance"
+ ],
+ "voice": "speechify:alec",
+ "fallbacks": [
+  "edge:en-US-AndrewMultilingualNeural",
+  "am_michael"
+ ],
+ "speed": 1.1,
+ "music_db": -24,
+ "sfx": false,
+ "pluck": false,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.28,
+ "music": "bed",
+ "channel": "LEARNFROMANSHH",
+ "sources": [
+  "Value Research: https://www.valueresearchonline.com/stories/230539/international-mutual-funds-open-worst-falls-recovery/",
+  "Upstox: https://upstox.com/news/market-news/stocks/can-indian-stocks-recover-today-gift-nifty-futures-signal-weak-open-on-dec-11-amid-global-selloff-key-things-to-watch/article-204858/",
+  "Kotak Neo: https://www.kotakneo.com/news/market-news/nifty-worst-calendar-year-in-15-years-as-foreign-selling-rises-crude-prices/"
+ ],
+ "source_label": "Value Research + Upstox",
+ "topic": "International mutual funds open now: worst falls and recovery",
+ "lines": [
+  {
+   "text": "Only eleven out of sixty international funds are open to new investors.",
+   "show": "Only 11 out of 60 international funds are open to new investors.",
+   "scene": {
+    "type": "stat",
+    "value": "11",
+    "label": "open funds",
+    "at": "funds",
+    "mood": "explain",
+    "icon": "pie_chart",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "According to Value Research, these funds can lose up to fifty-four percent in their worst year.",
+   "show": "According to Value Research, these funds can lose up to 54% in their worst year.",
+   "scene": {
+    "type": "hook",
+    "headline": "According to Value Research",
+    "icon": "magnifier",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "Why are only a few funds open, and how bad can it get once you're in?",
+   "show": "Why are only a few funds open, and how bad can it get once you're in?",
+   "scene": {
+    "type": "question",
+    "q": "Why are only a few open?",
+    "at": "why",
+    "mood": "think",
+    "icon": "chart_down",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "Getting in is easy, but the worst-case scenario can be devastating.",
+   "show": "Getting in is easy, but the worst-case scenario can be devastating.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "Getting in",
+     "sub": "easy",
+     "icon": "dollar_bill"
+    },
+    "right": {
+     "title": "Worst case",
+     "sub": "devastating",
+     "icon": "fire"
+    },
+    "at": "case",
+    "mood": "explain",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "We tracked one lakh rupees through each fund's worst twelve months to see the impact.",
+   "show": "We tracked Rs 1 lakh through each fund's worst 12 months to see the impact.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Rs 1 lakh",
+      "icon": "piggy_bank"
+     },
+     {
+      "text": "worst 12 months",
+      "icon": "calendar"
+     },
+     {
+      "text": "?",
+      "icon": "question"
+     }
+    ],
+    "at": "tracked",
+    "mood": "explain",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "In the worst year, one lakh rupees could drop to as low as forty-six thousand rupees.",
+   "show": "In the worst year, Rs 1 lakh could drop to as low as Rs 46,000.",
+   "scene": {
+    "type": "stat",
+    "value": "46,000",
+    "label": "low",
+    "at": "low",
+    "mood": "explain",
+    "icon": "clock",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "Five funds hit their worst year in twenty twenty-one-twenty twenty-two, despite different investments.",
+   "show": "Five funds hit their worst year in 2021-2022, despite different investments.",
+   "scene": {
+    "type": "hook",
+    "headline": "Five funds hit their",
+    "icon": "globe",
+    "photo": "hsbc brazil fund"
+   }
+  },
+  {
+   "text": "HSBC Brazil Fund took over four years to recover, the longest of all.",
+   "show": "HSBC Brazil Fund took over four years to recover, the longest of all.",
+   "scene": {
+    "type": "hook",
+    "headline": "HSBC Brazil Fund took",
+    "icon": "wallet",
+    "photo": "hsbc brazil fund"
+   },
+   "img": "data/img/07.jpg"
+  },
+  {
+   "text": "Edelweiss ASEAN Equity Offshore Fund rebounded quickly after March twenty twenty crash.",
+   "show": "Edelweiss ASEAN Equity Offshore Fund rebounded quickly after March 2020 crash.",
+   "scene": {
+    "type": "stat",
+    "value": "12",
+    "label": "months",
+    "icon": "candles",
+    "at": "months",
+    "mood": "shrug",
+    "photo": "edelweiss asean equity offshore fund"
+   }
+  },
+  {
+   "text": "Some funds, like HSBC Brazil, have lost value again after recovering.",
+   "show": "Some funds, like HSBC Brazil, have lost value again after recovering.",
+   "scene": {
+    "type": "hook",
+    "headline": "Some funds like HSBC",
+    "icon": "credit_card",
+    "photo": "hsbc brazil fund"
+   }
+  },
+  {
+   "text": "This shows recovery does not guarantee long-term stability, especially for single-country bets.",
+   "show": "This shows recovery does not guarantee long-term stability, especially for single-country bets.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "recovery",
+     "sub": "quick",
+     "icon": "calculator"
+    },
+    "right": {
+     "title": "stability",
+     "sub": "uncertain",
+     "icon": "coins_stack"
+    },
+    "at": "uncertain",
+    "mood": "sad",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "Exchange-traded funds like Mirae Asset NYSE FANG+ ETF still trade at a premium.",
+   "show": "Exchange-traded funds like Mirae Asset NYSE FANG+ ETF still trade at a premium.",
+   "scene": {
+    "type": "stat",
+    "value": "58.8%",
+    "label": "premium",
+    "icon": "percent",
+    "at": "premium",
+    "mood": "scared",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "The worst year can be brutal, with some funds taking over four years to recover.",
+   "show": "The worst year can be brutal, with some funds taking over four years to recover.",
+   "scene": {
+    "type": "hook",
+    "headline": "worst year can be",
+    "icon": "receipt",
+    "photo": "mirae asset nyse fang etf"
+   }
+  },
+  {
+   "text": "This shows the risks of investing in volatile international markets.",
+   "show": "This shows the risks of investing in volatile international markets.",
+   "scene": {
+    "type": "question",
+    "q": "Are you ready?",
+    "hi": "ready",
+    "icon": "warning",
+    "at": "ready",
+    "mood": "shrug",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "Will more international funds reopen soon? Comment yes or no, and tell us why.",
+   "show": "Will more international funds reopen soon? Comment yes or no, and tell us why.",
+   "scene": {
+    "type": "hook",
+    "headline": "more international funds reopen",
+    "icon": "house",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "That was one story from our daily series. Follow for the next one.",
+   "scene": {
+    "type": "cta"
+   },
+   "gap": 0.2
+  }
+ ]
+}

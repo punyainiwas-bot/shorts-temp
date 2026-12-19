@@ -11,6 +11,10 @@ on:
         description: 'Dry run (make the video but do not upload)'
         type: boolean
         default: false
+      script:
+        description: 'Test: render this ready script.json (a path in the repo) instead of writing a new one'
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -24,7 +28,7 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 340
     env:
       NO_SANDBOX: '1'
       LOOK: '3d'            # real 3D stage (three.js + Rapier3D), software OpenGL on the free runner: slow but free
@@ -33,6 +37,7 @@ jobs:
       FPS: '30'
       OLLAMA_MODELS: /home/runner/.ollama/models
       OLLAMA_MODEL: qwen2.5:14b-instruct
+      SIMS_DIRECTOR_MIN: '30'
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       ZAPIER_HOOK_URL: ${{ secrets.ZAPIER_HOOK_URL }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -106,7 +111,7 @@ jobs:
 
       - name: Make and post today's short
         id: run
-        run: python pipeline/run.py ${{ inputs.dry && '--dry' || '' }}
+        run: python pipeline/run.py ${{ inputs.dry && '--dry' || '' }} ${{ inputs.script && format('--script {0}', inputs.script) || '' }}
 
       - name: Save a small contact sheet and the script for review
         if: always()

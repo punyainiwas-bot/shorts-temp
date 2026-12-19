@@ -434,7 +434,7 @@ def write_acts(topic, attempts=3):
         n = b - a + 1
         got, feedback = None, ''
         for k in range(attempts):
-            if _t.time() - t_start > 1800:
+            if _t.time() - t_start > 3600:     # the 14B model needs 7-15 min per try on the free runner
                 log('writing took too long'); return None
             so_far = '\n'.join(f'{i}. {ln["text"]}' for i, ln in enumerate(lines, 1))
             p = build_prompt(topic, feedback) + (f"\n\nTHE LINES ALREADY WRITTEN (continue straight after them; never repeat, restate or reuse the facts and numbers of these):\n{so_far}" if so_far else '')
