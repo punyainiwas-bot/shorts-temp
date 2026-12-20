@@ -1,0 +1,288 @@
+{
+ "title": "Mayor's Big Speech Goes Horribly Wrong",
+ "hook_line": "Mayor McHuff tries to prove he was right, but something's off.",
+ "takeaway": "",
+ "learn": {
+  "src": "plan",
+  "forced": [],
+  "genre": "comedy",
+  "hook_style": "number_shock",
+  "comment_style": "prediction",
+  "cta_style": "series",
+  "speed": 1.1,
+  "music_db": -28,
+  "ts": 1797728911
+ },
+ "icons": [],
+ "keywords": [
+  "funny animation",
+  "comedy shorts",
+  "mayor's speech",
+  "ghost train ride",
+  "tiny town"
+ ],
+ "voice": "speechify:alec",
+ "fallbacks": [
+  "edge:en-US-AndrewMultilingualNeural",
+  "am_michael"
+ ],
+ "speed": 1.1,
+ "music_db": -28,
+ "sfx": false,
+ "pluck": false,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.28,
+ "music": "bed",
+ "channel": "LEARNFROMANSHH",
+ "sources": [],
+ "source_label": "",
+ "topic": "a mayor of a very small town with a very big speech in a ghost-train ride that is secretly a family business",
+ "lines": [
+  {
+   "text": "Mayor McHuff is pacing, sweating, clutching his speech.",
+   "show": "Mayor McHuff is pacing, sweating, clutching his speech.",
+   "scene": {
+    "type": "hook",
+    "headline": "Pacing",
+    "visual": "Mayor McHuff, a portly man with a nervous expression, is pacing back and forth in a dimly lit room, holding a large stack of papers and sweating profusely."
+   }
+  },
+  {
+   "text": "He's about to give the speech of his life, or so he thinks.",
+   "show": "He's about to give the speech of his life, or so he thinks.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Mayor",
+      "icon": "factory"
+     },
+     {
+      "text": "thinks",
+      "icon": "ship"
+     },
+     {
+      "text": "life",
+      "icon": "heart"
+     }
+    ],
+    "visual": "Mayor McHuff stops pacing, looks at the papers, and thinks deeply, his face showing determination and a hint of anxiety."
+   }
+  },
+  {
+   "text": "McHuff is convinced this speech will prove he was right all along.",
+   "show": "McHuff is convinced this speech will prove he was right all along.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "Right",
+     "sub": "Speech",
+     "icon": "truck"
+    },
+    "right": {
+     "title": "Wrong",
+     "sub": "Everyone",
+     "icon": "bar_chart"
+    },
+    "visual": "Mayor McHuff is standing by a small podium, looking at a large poster that reads 'Proving I was right', while people in the background are whispering and shaking their heads."
+   }
+  },
+  {
+   "text": "But there's a ghost-train ride set up behind him, which seems odd.",
+   "show": "But there's a ghost-train ride set up behind him, which seems odd.",
+   "scene": {
+    "type": "question",
+    "q": "Why the ghost train?",
+    "hi": "Odd",
+    "visual": "Behind Mayor McHuff, a miniature ghost-train ride is set up with tiny ghost figures and a spooky backdrop, which looks out of place."
+   }
+  },
+  {
+   "text": "As he starts to speak, the ghost train begins moving, startling him.",
+   "show": "As he starts to speak, the ghost train begins moving, startling him.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Starts",
+      "icon": "bank"
+     },
+     {
+      "text": "speaking",
+      "icon": "mic"
+     },
+     {
+      "text": "Starts",
+      "icon": "scales"
+     }
+    ],
+    "visual": "Mayor McHuff begins to read his speech, but the ghost train starts moving behind him, causing him to jump and nearly drop his papers."
+   }
+  },
+  {
+   "text": "The ghost train's conductor, a little girl, waves cheerfully from the cab.",
+   "show": "The ghost train's conductor, a little girl, waves cheerfully from the cab.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "Conductor",
+     "sub": "Little girl",
+     "icon": "store"
+    },
+    "right": {
+     "title": "Mayor",
+     "sub": "Startled",
+     "icon": "globe"
+    },
+    "visual": "A small girl in a conductor's hat waves from the ghost train's cab, while Mayor McHuff looks shocked and confused."
+   }
+  },
+  {
+   "text": "McHuff trips over a prop ghost, landing in a pile of fake cobwebs.",
+   "show": "McHuff trips over a prop ghost, landing in a pile of fake cobwebs.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Mayor trips",
+      "icon": "mask"
+     },
+     {
+      "text": "Cobwebs",
+      "icon": "cloud"
+     }
+    ]
+   }
+  },
+  {
+   "text": "The ghost train speeds up, and a ghost pops out to wave at McHuff.",
+   "show": "The ghost train speeds up, and a ghost pops out to wave at McHuff.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "Train",
+     "sub": "Speeds up",
+     "icon": "price_tag"
+    },
+    "right": {
+     "title": "Ghost",
+     "sub": "Waves",
+     "icon": "oil_barrel"
+    }
+   }
+  },
+  {
+   "text": "A group of children in ghost costumes suddenly appears, giggling uncontrollably.",
+   "show": "A group of children in ghost costumes suddenly appears, giggling uncontrollably.",
+   "scene": {
+    "type": "list",
+    "items": [
+     "Children",
+     "Ghosts",
+     "Laughing"
+    ]
+   }
+  },
+  {
+   "text": "McHuff, confused and flustered, tries to give his speech to the ghost train.",
+   "show": "McHuff, confused and flustered, tries to give his speech to the ghost train.",
+   "scene": {
+    "type": "question",
+    "q": "Mayor to train",
+    "hi": "Speech"
+   }
+  },
+  {
+   "text": "McHuff, still puzzled, looks at the ghost train and sees a sign that reads 'Rehearsal'.",
+   "show": "McHuff, still puzzled, looks at the ghost train and sees a sign that reads 'Rehearsal'.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "McHuff",
+     "sub": "Confused",
+     "icon": "rocket"
+    },
+    "right": {
+     "title": "Sign",
+     "sub": "Rehearsal",
+     "icon": "document"
+    }
+   }
+  },
+  {
+   "text": "It turns out the ghost train was just a prop for a school play.",
+   "show": "It turns out the ghost train was just a prop for a school play.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "Mayor",
+     "sub": "Confused",
+     "icon": "chart_up"
+    },
+    "right": {
+     "title": "Rehearsal",
+     "sub": "For a play",
+     "icon": "chart_down"
+    },
+    "at": "turns",
+    "mood": "shrug",
+    "photo": "mayor confused"
+   }
+  },
+  {
+   "text": "The whole ride was a set for a tiny school play about a haunted train.",
+   "show": "The whole ride was a set for a tiny school play about a haunted train.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Mayor",
+      "icon": "coin"
+     },
+     {
+      "text": "realises",
+      "icon": "rupee"
+     },
+     {
+      "text": "it's a play",
+      "icon": "phone"
+     }
+    ],
+    "at": "realises",
+    "mood": "laugh",
+    "photo": "mayor realises"
+   }
+  },
+  {
+   "text": "McHuff, now the audience, watches the ghost train perform its final run.",
+   "show": "McHuff, now the audience, watches the ghost train perform its final run.",
+   "scene": {
+    "type": "list",
+    "items": [
+     "Mayor",
+     "Audience",
+     "Play"
+    ]
+   }
+  },
+  {
+   "text": "Will McHuff give another speech to the ghost train next year? Comment yes or no, and tell us why.",
+   "show": "Will McHuff give another speech to the ghost train next year? Comment yes or no, and tell us why.",
+   "scene": {
+    "type": "question",
+    "q": "Will McHuff give another speech",
+    "hi": "speech"
+   }
+  },
+  {
+   "text": "That was one story from our daily series. Follow for the next one.",
+   "scene": {
+    "type": "cta"
+   },
+   "gap": 0.2
+  }
+ ],
+ "genre_slot": 1,
+ "fiction": true
+}

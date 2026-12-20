@@ -1,0 +1,2064 @@
+{
+ "scenes": [
+  {
+   "msg": [
+    "Mayor McHuff is pacing,",
+    "sweating, clutching his speech"
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "person"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "neutral",
+   "set": "venue",
+   "venue": "office",
+   "sign": "Pacing",
+   "people": 24,
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#f4a259",
+    "ground": "#b8a07a",
+    "lawn": "#c9a35a",
+    "sun": "#ffcf8a",
+    "sunI": 1.1
+   },
+   "ground": "#b8a07a",
+   "a": 0.0,
+   "b": 3.678
+  },
+  {
+   "msg": [
+    "He's about to give the",
+    "speech of his life, or so he…"
+   ],
+   "icon": "pin",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "orbit",
+   "mood": "neutral",
+   "set": "flow",
+   "steps": [
+    {
+     "text": "Mayor",
+     "prop": "chart"
+    },
+    {
+     "text": "thinks",
+     "prop": "chart"
+    },
+    {
+     "text": "life",
+     "prop": "heart"
+    }
+   ],
+   "dur": 3.5,
+   "look": {
+    "sky": "#f4a259",
+    "ground": "#b8a07a",
+    "lawn": "#c9a35a",
+    "sun": "#ffcf8a",
+    "sunI": 1.1
+   },
+   "ground": "#b8a07a",
+   "a": 3.678,
+   "b": 7.422
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "stage",
+     "t": "DARK VILLAGE HALL"
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.2,
+      1.2,
+      -2.5
+     ],
+     "s": [
+      1.9599999999999997
+     ],
+     "n": "shield"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.8,
+      1.2,
+      -2.8
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "n": "rocket"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -0.5,
+      1.4,
+      -3.5
+     ],
+     "s": [
+      1.8,
+      0.6
+     ],
+     "c": "#ee5a4c",
+     "t": "RIGHT",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "sign",
+     "p": [
+      0.3,
+      1.4,
+      -3.5
+     ],
+     "s": [
+      1.8,
+      0.6
+     ],
+     "c": "#ee5a4c",
+     "t": "WRONG",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.0,
+      1.4,
+      -3.5
+     ],
+     "s": [
+      0.84
+     ],
+     "n": "doc"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.5,
+      1.2,
+      -3.5
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "n": "heart"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.7,
+      1.2,
+      -3.5
+     ],
+     "s": [
+      0.84
+     ],
+     "n": "house"
+    },
+    {
+     "k": "sign",
+     "p": [
+      0.2,
+      1.4,
+      -4.0
+     ],
+     "s": [
+      1.5,
+      0.4
+     ],
+     "c": "#ee5a4c",
+     "t": "Proving I was right",
+     "fg": "#ffffff"
+    }
+   ],
+   "look": {
+    "sky": "#f4a259",
+    "ground": "#b8a07a",
+    "lawn": "#c9a35a",
+    "sun": "#ffcf8a",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "person",
+     "at": [
+      0,
+      2.5
+     ],
+     "face": 0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -1.5,
+      1.6,
+      -4.5
+     ],
+     "az": -15.0,
+     "pitch": 34.0,
+     "zoom": 90.0
+    },
+    {
+     "t": 4.0,
+     "tg": [
+      0.0,
+      1.4,
+      -4.5
+     ],
+     "az": 0.0,
+     "pitch": 42.0,
+     "zoom": 130.0
+    }
+   ],
+   "msg": [
+    "Proving I was wrong",
+    "Whispers all around"
+   ],
+   "icon": "warn",
+   "tags": [
+    {
+     "text": "Mayor McHuff",
+     "tone": "q",
+     "at": "cast0",
+     "t": 2.0
+    }
+   ],
+   "mood": "bad",
+   "a": 7.422,
+   "b": 11.692,
+   "cam": "pull"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "box",
+     "p": [
+      -1.0,
+      1.3,
+      -5.0
+     ],
+     "s": [
+      1.0,
+      0.8,
+      1.5
+     ],
+     "c": "#b8a07a",
+     "ry": 0.0
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.0,
+      1.2,
+      -5.0
+     ],
+     "s": [
+      1.4
+     ],
+     "c": "#555555",
+     "ry": 15.0,
+     "n": "laptop"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.0,
+      1.5,
+      -4.0
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "c": "#555555",
+     "ry": 0.0,
+     "n": "clock"
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.0,
+      1.2,
+      -5.0
+     ],
+     "s": [
+      1.68
+     ],
+     "c": "#555555",
+     "ry": 15.0,
+     "n": "globe"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      1.2,
+      -4.0
+     ],
+     "s": [
+      1.68
+     ],
+     "c": "#555555",
+     "ry": 45.0,
+     "n": "plane"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.5,
+      1.2,
+      -3.0
+     ],
+     "s": [
+      2.52
+     ],
+     "c": "#555555",
+     "ry": 0.0,
+     "n": "barrel"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.0,
+      1.2,
+      -2.0
+     ],
+     "s": [
+      1.68
+     ],
+     "c": "#555555",
+     "ry": 0.0,
+     "n": "coin"
+    },
+    {
+     "k": "prism",
+     "p": [
+      0.0,
+      1.2,
+      -3.0
+     ],
+     "s": [
+      1.8,
+      0.8,
+      2.5
+     ],
+     "c": "#b8a07a",
+     "e": true,
+     "ry": 0.0
+    },
+    {
+     "k": "sign",
+     "p": [
+      1.5,
+      1.4,
+      -3.0
+     ],
+     "s": [
+      1.8,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "GHOST",
+     "fg": "#ffffff"
+    }
+   ],
+   "look": {
+    "sky": "#f4a259",
+    "ground": "#b8a07a",
+    "lawn": "#c9a35a",
+    "sun": "#ffcf8a",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "official",
+     "at": [
+      -1.0,
+      1.5
+     ],
+     "to": [
+      -1.0,
+      1.5
+     ],
+     "t0": 0,
+     "t1": 3.5,
+     "face": 0.0,
+     "pose": "point"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -1.0,
+      1.5,
+      -2.5
+     ],
+     "az": 0.0,
+     "pitch": 35.0,
+     "zoom": 100.0
+    },
+    {
+     "t": 2.0,
+     "tg": [
+      -1.0,
+      1.5,
+      -2.5
+     ],
+     "az": 0.0,
+     "pitch": 35.0,
+     "zoom": 150.0
+    }
+   ],
+   "msg": [
+    "But there's a ghost-train",
+    "ride set up behind him, which…"
+   ],
+   "icon": "warn",
+   "tags": [
+    {
+     "text": "Why the ghost train?",
+     "tone": "q",
+     "at": "sign",
+     "t": 2.0
+    }
+   ],
+   "mood": "neutral",
+   "a": 11.692,
+   "b": 15.197,
+   "cam": "high"
+  },
+  {
+   "msg": [
+    "As he starts to speak, the",
+    "ghost train begins moving,…"
+   ],
+   "icon": "pin",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "low",
+   "mood": "neutral",
+   "set": "flow",
+   "steps": [
+    {
+     "text": "Starts",
+     "prop": "goldbar"
+    },
+    {
+     "text": "speaking",
+     "prop": "chart"
+    },
+    {
+     "text": "Starts",
+     "prop": "chart"
+    }
+   ],
+   "dur": 3.5,
+   "look": {
+    "sky": "#f4a259",
+    "ground": "#b8a07a",
+    "lawn": "#c9a35a",
+    "sun": "#ffcf8a",
+    "sunI": 1.1
+   },
+   "ground": "#b8a07a",
+   "a": 15.197,
+   "b": 19.26
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "cyl",
+     "p": [
+      -2.0,
+      1.2,
+      -6.0
+     ],
+     "s": [
+      0.15,
+      0.15,
+      1.6
+     ],
+     "c": "#8c443f",
+     "e": true,
+     "ry": 0.0
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.5,
+      1.6,
+      -6.0
+     ],
+     "s": [
+      0.7
+     ],
+     "n": "chart"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.8,
+      1.6,
+      -6.2
+     ],
+     "s": [
+      0.84
+     ],
+     "n": "phone"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.2,
+      1.6,
+      -5.8
+     ],
+     "s": [
+      0.7
+     ],
+     "n": "battery"
+    },
+    {
+     "k": "sph",
+     "p": [
+      -1.9,
+      1.4,
+      -5.5
+     ],
+     "s": [
+      0.25,
+      1.0,
+      1.0
+     ],
+     "c": "#ff8888",
+     "ry": 0.0
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.7,
+      1.5,
+      -5.3
+     ],
+     "s": [
+      0.7
+     ],
+     "n": "cash"
+    },
+    {
+     "k": "box",
+     "p": [
+      -2.1,
+      1.2,
+      -5.5
+     ],
+     "s": [
+      0.5,
+      0.5,
+      1.2
+     ],
+     "c": "#a8481f",
+     "ry": 0.0
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      1.4,
+      -5.7
+     ],
+     "s": [
+      1.4
+     ],
+     "n": "cart"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.3,
+      1.6,
+      -5.4
+     ],
+     "s": [
+      0.7
+     ],
+     "n": "flask"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -1.7,
+      1.8,
+      -6.5
+     ],
+     "s": [
+      1.0,
+      0.6
+     ],
+     "c": "#ee5a4c",
+     "t": "GHOST TRAIN",
+     "fg": "#ffffff",
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 1.0,
+      "t1": 1.6,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "look": {
+    "sky": "#f4a259",
+    "ground": "#b8a07a",
+    "lawn": "#c9a35a",
+    "sun": "#ffcf8a",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -2.0,
+      1.6
+     ],
+     "to": [
+      -1.5,
+      1.6
+     ],
+     "t0": 0,
+     "t1": 1.2,
+     "face": 0.0,
+     "pose": "idle"
+    },
+    {
+     "role": "official",
+     "at": [
+      -2.5,
+      1.4
+     ],
+     "to": [
+      -2.0,
+      1.4
+     ],
+     "t0": 1.2,
+     "t1": 2.4,
+     "face": 0.0,
+     "pose": "idle"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -1.5,
+      1.5,
+      -5.0
+     ],
+     "az": 10.0,
+     "pitch": 45.0,
+     "zoom": 75.0
+    },
+    {
+     "t": 3.5,
+     "tg": [
+      -1.5,
+      1.5,
+      -5.5
+     ],
+     "az": 15.0,
+     "pitch": 40.0,
+     "zoom": 110.0
+    }
+   ],
+   "msg": [
+    "Cheerful ghost train",
+    "startled mayor"
+   ],
+   "icon": "warn",
+   "tags": [
+    {
+     "text": "Ghost train mystery",
+     "tone": "q",
+     "at": "sign",
+     "t": 2.0
+    }
+   ],
+   "mood": "mixed",
+   "a": 19.26,
+   "b": 23.106,
+   "cam": "push"
+  },
+  {
+   "msg": [
+    "McHuff trips over a prop",
+    "ghost, landing in a pile of…"
+   ],
+   "icon": "pin",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "orbit",
+   "mood": "neutral",
+   "set": "flow",
+   "steps": [
+    {
+     "text": "Mayor trips",
+     "prop": "chart"
+    },
+    {
+     "text": "Cobwebs",
+     "prop": "chart"
+    }
+   ],
+   "dur": 3.5,
+   "look": {
+    "sky": "#f4a259",
+    "ground": "#b8a07a",
+    "lawn": "#c9a35a",
+    "sun": "#ffcf8a",
+    "sunI": 1.1
+   },
+   "ground": "#b8a07a",
+   "a": 23.106,
+   "b": 27.697
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "box",
+     "p": [
+      -2.0,
+      0.8,
+      -3.5
+     ],
+     "s": [
+      1.2,
+      1.0,
+      0.5
+     ],
+     "c": "#8f5736",
+     "e": true,
+     "ry": 0.0,
+     "a": {
+      "m": "appear",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.6,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.0,
+      1.2,
+      -3.2
+     ],
+     "s": [
+      2.8
+     ],
+     "n": "chip",
+     "a": {
+      "m": "bob",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.0,
+      1.4,
+      -3.6
+     ],
+     "s": [
+      2.8
+     ],
+     "n": "rocket",
+     "a": {
+      "m": "bob",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.0,
+      1.2,
+      -3.8
+     ],
+     "s": [
+      2.8
+     ],
+     "n": "shield",
+     "a": {
+      "m": "bob",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "stage",
+     "t": "GHOST TRAIN SET"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -1.5,
+      0,
+      -5.0
+     ],
+     "s": [
+      1.0
+     ],
+     "c": "#8f5736",
+     "ry": 0.0,
+     "n": "table"
+    },
+    {
+     "k": "furn",
+     "p": [
+      0.0,
+      1.5,
+      -5.0
+     ],
+     "s": [
+      0.5
+     ],
+     "c": "#996431",
+     "ry": 270.0,
+     "n": "lamp"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -0.5,
+      1.4,
+      -5.2
+     ],
+     "s": [
+      1.6,
+      0.5
+     ],
+     "c": "#ee5a4c",
+     "t": "GHOST TR",
+     "fg": "#ffffff"
+    }
+   ],
+   "look": {
+    "sky": "#f4a259",
+    "ground": "#b8a07a",
+    "lawn": "#c9a35a",
+    "sun": "#ffcf8a",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -3.0,
+      1.6
+     ],
+     "to": [
+      -3.0,
+      1.6
+     ],
+     "t0": 0,
+     "t1": 3.0,
+     "face": 90.0,
+     "pose": "think"
+    },
+    {
+     "role": "expert",
+     "at": [
+      -1.0,
+      1.6
+     ],
+     "to": [
+      -1.0,
+      1.6
+     ],
+     "t0": 1.0,
+     "t1": 4.0,
+     "face": 120,
+     "pose": "point"
+    },
+    {
+     "role": "worker",
+     "at": [
+      1.0,
+      1.8
+     ],
+     "to": [
+      1.0,
+      1.8
+     ],
+     "t0": 2.0,
+     "t1": 4.0,
+     "face": 0.0,
+     "pose": "worry"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0.0,
+      2.0,
+      -4.0
+     ],
+     "az": -5.0,
+     "pitch": 45.0,
+     "zoom": 70.0
+    },
+    {
+     "t": 4.6,
+     "tg": [
+      0.0,
+      1.8,
+      -3.0
+     ],
+     "az": 0.0,
+     "pitch": 35.0,
+     "zoom": 160.0
+    }
+   ],
+   "msg": [
+    "Ghost train speeds up",
+    "Ghost waves"
+   ],
+   "icon": "bolt",
+   "tags": [
+    {
+     "text": "Scared of ghosts",
+     "tone": "neg",
+     "at": "cast2",
+     "t": 3.0
+    }
+   ],
+   "mood": "mixed",
+   "a": 27.697,
+   "b": 32.329,
+   "cam": "pull"
+  },
+  {
+   "msg": [
+    "A group of children in",
+    "ghost costumes suddenly…"
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "person"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "high",
+   "mood": "neutral",
+   "set": "venue",
+   "venue": "lab",
+   "sign": "",
+   "people": 40,
+   "props": [
+    "phone"
+   ],
+   "look": {
+    "sky": "#f4a259",
+    "ground": "#b8a07a",
+    "lawn": "#c9a35a",
+    "sun": "#ffcf8a",
+    "sunI": 1.1
+   },
+   "ground": "#b8a07a",
+   "a": 32.329,
+   "b": 36.917
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "box",
+     "p": [
+      -1.0,
+      2.0,
+      -8.0
+     ],
+     "s": [
+      3.0,
+      1.6,
+      3.0
+     ],
+     "c": "#4d4d4d",
+     "e": true,
+     "ry": 0.0,
+     "a": {
+      "m": "bob",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.5,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.2,
+      1.2,
+      -7.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "laptop"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.5,
+      1.0,
+      6.0
+     ],
+     "s": [
+      2.0999999999999996
+     ],
+     "n": "house"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.8,
+      1.2,
+      -8.5
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "n": "globe"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      1.5,
+      -8.2
+     ],
+     "s": [
+      0.9799999999999999
+     ],
+     "n": "doc"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.8,
+      1.3,
+      -7.8
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "n": "cart"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.1,
+      1.4,
+      -7.6
+     ],
+     "s": [
+      0.7
+     ],
+     "n": "pill"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -2.5,
+      1.8,
+      -7.5
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "GHOST TRAIN",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "stage",
+     "t": "STAGE"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -2.3,
+      1.6,
+      -7.2
+     ],
+     "s": [
+      1.0
+     ],
+     "c": "#ffffff",
+     "ry": 0.0,
+     "n": "lamp"
+    }
+   ],
+   "look": {
+    "sky": "#f4a259",
+    "ground": "#b8a07a",
+    "lawn": "#c9a35a",
+    "sun": "#ffcf8a",
+    "sunI": 1.1
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -1.5,
+      1.5
+     ],
+     "to": [
+      -1.5,
+      1.5
+     ],
+     "t0": 0,
+     "t1": 4.7,
+     "face": 0.0,
+     "pose": "talk"
+    },
+    {
+     "role": "worker",
+     "at": [
+      -2.0,
+      1.5
+     ],
+     "to": [
+      -2.0,
+      1.5
+     ],
+     "t0": 0,
+     "t1": 4.7,
+     "face": 0.0,
+     "pose": "worry"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0,
+      1.8,
+      -2
+     ],
+     "az": -10,
+     "pitch": 28,
+     "zoom": 85
+    },
+    {
+     "t": 4.729999999999997,
+     "tg": [
+      0,
+      1.8,
+      -2
+     ],
+     "az": 10,
+     "pitch": 32,
+     "zoom": 115
+    }
+   ],
+   "msg": [
+    "McHuff flustered",
+    "ghost train"
+   ],
+   "icon": "bolt",
+   "tags": [
+    {
+     "text": "McHuff's panic",
+     "tone": "neg",
+     "at": "cast0",
+     "t": 4.229999999999997
+    }
+   ],
+   "mood": "bad",
+   "a": 36.917,
+   "b": 41.647,
+   "cam": "low"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "sign",
+     "p": [
+      2.5,
+      1.8,
+      -2.5
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "REHEARSAL",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      1.4,
+      -3.0
+     ],
+     "s": [
+      2.2399999999999998
+     ],
+     "n": "chart"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -0.5,
+      1.4,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "bolt"
+    },
+    {
+     "k": "prop",
+     "p": [
+      2.0,
+      1.4,
+      -3.2
+     ],
+     "s": [
+      1.9599999999999997
+     ],
+     "n": "heart"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.5,
+      1.4,
+      -3.3
+     ],
+     "s": [
+      1.8199999999999998
+     ],
+     "n": "flask"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.5,
+      1.4,
+      -3.8
+     ],
+     "s": [
+      2.0999999999999996
+     ],
+     "n": "clock"
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.5,
+      1.4,
+      -3.7
+     ],
+     "s": [
+      2.2399999999999998
+     ],
+     "n": "shield"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.0,
+      1.4,
+      -4.2
+     ],
+     "s": [
+      2.38
+     ],
+     "n": "barrel"
+    },
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "stage",
+     "t": "REHEARSAL"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -1.5,
+      1.2,
+      -4.5
+     ],
+     "s": [
+      0.9
+     ],
+     "c": "#ffffff",
+     "ry": 45.0,
+     "n": "lamp"
+    },
+    {
+     "k": "furn",
+     "p": [
+      1.5,
+      0.8,
+      -4.5
+     ],
+     "s": [
+      0.7
+     ],
+     "n": "table"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.5,
+      1.4,
+      -5.5
+     ],
+     "s": [
+      2.52
+     ],
+     "n": "cash"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.5,
+      1.4,
+      -5.3
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "chip"
+    }
+   ],
+   "look": {
+    "sky": "#f4a259",
+    "ground": "#b8a07a",
+    "lawn": "#c9a35a",
+    "sun": "#ffcf8a",
+    "sunI": 1.1
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -3.0,
+      2.0
+     ],
+     "to": [
+      -2.0,
+      2.0
+     ],
+     "t0": 0,
+     "t1": 2.0,
+     "face": 22.5,
+     "pose": "point"
+    },
+    {
+     "role": "expert",
+     "at": [
+      2.0,
+      2.0
+     ],
+     "to": [
+      1.0,
+      2.0
+     ],
+     "t0": 2.0,
+     "t1": 4.0,
+     "face": 120,
+     "pose": "point"
+    },
+    {
+     "role": "official",
+     "at": [
+      -2.0,
+      2.0
+     ],
+     "to": [
+      0.0,
+      2.0
+     ],
+     "t0": 4.0,
+     "t1": 5.6,
+     "face": 120,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -2.0,
+      2.0,
+      -5.0
+     ],
+     "az": -15.0,
+     "pitch": 24.0,
+     "zoom": 75.0
+    },
+    {
+     "t": 5.6,
+     "tg": [
+      0.0,
+      1.6,
+      -4.0
+     ],
+     "az": 10.0,
+     "pitch": 32.0,
+     "zoom": 110.0
+    }
+   ],
+   "msg": [
+    "McHuff puzzled",
+    "ghost train"
+   ],
+   "icon": "warn",
+   "tags": [
+    {
+     "text": "Rehearsal",
+     "tone": "q",
+     "at": "sign",
+     "t": 1.5
+    },
+    {
+     "text": "McHuff",
+     "tone": "pos",
+     "at": "cast0",
+     "t": 5.109999999999999
+    }
+   ],
+   "mood": "good",
+   "a": 41.647,
+   "b": 47.257,
+   "cam": "push"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "school",
+     "t": "PLAYREHEARSAL"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -5.0,
+      1.4,
+      -4.0
+     ],
+     "s": [
+      2.52
+     ],
+     "n": "car",
+     "a": {
+      "m": "spin",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 1.0,
+      "t1": 2.5,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      5.0,
+      1.4,
+      -4.0
+     ],
+     "s": [
+      2.52
+     ],
+     "n": "plane",
+     "a": {
+      "m": "spin",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 1.0,
+      "t1": 2.5,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "sign",
+     "p": [
+      -1.0,
+      1.6,
+      -8.0
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "SCHOOL PLAY",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "furn",
+     "p": [
+      0.0,
+      0.7,
+      -8.0
+     ],
+     "s": [
+      1.2
+     ],
+     "ry": 90.0,
+     "n": "lamp"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.5,
+      1.4,
+      -6.0
+     ],
+     "s": [
+      2.2399999999999998
+     ],
+     "n": "coin",
+     "a": {
+      "m": "bob",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 1.0,
+      "t1": 2.5,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "look": {
+    "sky": "#f4a259",
+    "ground": "#b8a07a",
+    "lawn": "#c9a35a",
+    "sun": "#ffcf8a",
+    "sunI": 1.3
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -1.5,
+      0
+     ],
+     "to": [
+      -1.5,
+      0
+     ],
+     "t0": 0,
+     "t1": 2.5,
+     "face": 0.0,
+     "pose": "think"
+    },
+    {
+     "role": "expert",
+     "at": [
+      1.5,
+      0
+     ],
+     "to": [
+      1.5,
+      0
+     ],
+     "t0": 0,
+     "t1": 2.5,
+     "face": 120,
+     "pose": "think"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -1.5,
+      2.0,
+      -7.0
+     ],
+     "az": -15.0,
+     "pitch": 24.0,
+     "zoom": 75.0
+    },
+    {
+     "t": 3.2,
+     "tg": [
+      -1.5,
+      1.6,
+      -6.5
+     ],
+     "az": 10.0,
+     "pitch": 32.0,
+     "zoom": 110.0
+    }
+   ],
+   "msg": [
+    "It's all props",
+    "Rehearsal"
+   ],
+   "icon": "warn",
+   "tags": [
+    {
+     "text": "Confused",
+     "tone": "neg",
+     "at": "cast0",
+     "t": 2.5
+    },
+    {
+     "text": "Surprised",
+     "tone": "neg",
+     "at": "cast1",
+     "t": 2.5
+    }
+   ],
+   "mood": "bad",
+   "a": 47.257,
+   "b": 50.931,
+   "cam": "orbit"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "sign",
+     "p": [
+      -4.0,
+      1.2,
+      -8.0
+     ],
+     "s": [
+      2.5,
+      0.6
+     ],
+     "c": "#ee5a4c",
+     "t": "TINY SCHOOL",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -2.0,
+      1.4,
+      -4.0
+     ],
+     "s": [
+      1.0
+     ],
+     "c": "#000000",
+     "ry": 0.0,
+     "n": "lamp"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.5,
+      1.8,
+      -3.5
+     ],
+     "s": [
+      2.8
+     ],
+     "n": "rocket",
+     "a": {
+      "m": "bob",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.5,
+      1.4,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "c": "#f0d9b5",
+     "n": "goldbar"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.0,
+      1.8,
+      -4.5
+     ],
+     "s": [
+      2.0999999999999996
+     ],
+     "c": "#f0d9b5",
+     "ry": 45.0,
+     "n": "globe"
+    },
+    {
+     "k": "prop",
+     "p": [
+      2.5,
+      1.4,
+      -5.0
+     ],
+     "s": [
+      2.0999999999999996
+     ],
+     "n": "house"
+    }
+   ],
+   "look": {
+    "sky": "#f4a259",
+    "ground": "#b8a07a",
+    "lawn": "#c9a35a",
+    "sun": "#ffcf8a",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -2.0,
+      1.5
+     ],
+     "to": [
+      -1.5,
+      1.5
+     ],
+     "t0": 0,
+     "t1": 4.1,
+     "face": 0.0,
+     "pose": "point"
+    },
+    {
+     "role": "official",
+     "at": [
+      -1.5,
+      1.5
+     ],
+     "to": [
+      -1.5,
+      1.5
+     ],
+     "t0": 0,
+     "t1": 4.1,
+     "face": 0.0,
+     "pose": "worry"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -1.5,
+      2.0,
+      -4.5
+     ],
+     "az": -20.0,
+     "pitch": 30.0,
+     "zoom": 80.0
+    },
+    {
+     "t": 4.0,
+     "tg": [
+      -1.5,
+      1.8,
+      -4.5
+     ],
+     "az": 15.0,
+     "pitch": 40.0,
+     "zoom": 120.0
+    }
+   ],
+   "msg": [
+    "The whole ride was a set",
+    "for a tiny school play about a…"
+   ],
+   "icon": "chart",
+   "tags": [
+    {
+     "text": "Mayor's big mistake",
+     "tone": "neg",
+     "at": "center",
+     "t": 1.0
+    }
+   ],
+   "mood": "bad",
+   "a": 50.931,
+   "b": 55.059,
+   "cam": "pull"
+  },
+  {
+   "msg": [
+    "McHuff, now the audience,",
+    "watches the ghost train perform…"
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "expert"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "high",
+   "mood": "neutral",
+   "set": "object",
+   "props": [
+    "chart",
+    "globe",
+    "shield"
+   ],
+   "look": {
+    "sky": "#f4a259",
+    "ground": "#b8a07a",
+    "lawn": "#c9a35a",
+    "sun": "#ffcf8a",
+    "sunI": 1.1
+   },
+   "ground": "#b8a07a",
+   "a": 55.059,
+   "b": 60.261
+  },
+  {
+   "msg": [
+    "Will McHuff give another",
+    "speech to the ghost train next…"
+   ],
+   "icon": "q",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "low",
+   "mood": "neutral",
+   "set": "question",
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#f4a259",
+    "ground": "#b8a07a",
+    "lawn": "#c9a35a",
+    "sun": "#ffcf8a",
+    "sunI": 1.1
+   },
+   "ground": "#b8a07a",
+   "a": 60.261,
+   "b": 66.796
+  },
+  {
+   "msg": [
+    "That was one story from",
+    "our daily series. Follow for…"
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "expert"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "good",
+   "set": "object",
+   "props": [
+    "chart",
+    "globe",
+    "shield"
+   ],
+   "look": {
+    "sky": "#f4a259",
+    "ground": "#b8a07a",
+    "lawn": "#c9a35a",
+    "sun": "#ffcf8a",
+    "sunI": 1.1
+   },
+   "ground": "#b8a07a",
+   "a": 66.796,
+   "b": 72.37,
+   "tags": [
+    {
+     "text": "YES",
+     "tone": "pos huge",
+     "sx": 300,
+     "sy": 1130,
+     "t": 0.5
+    },
+    {
+     "text": "NO",
+     "tone": "neg huge",
+     "sx": 780,
+     "sy": 1130,
+     "t": 0.5
+    }
+   ],
+   "conf": true
+  }
+ ],
+ "brief": {
+  "look": "golden hour",
+  "sky": "#f4a259",
+  "sun": "#ffcf8a",
+  "sunI": 1.1,
+  "lawn": "#c9a35a",
+  "ground": "#b8a07a",
+  "camera": "slow push-ins that end tight on the key object",
+  "opening": "start on the sky, then tilt down into the story",
+  "motif": "a documentary field site with tents and equipment"
+ }
+}
