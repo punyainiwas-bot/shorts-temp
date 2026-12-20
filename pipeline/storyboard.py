@@ -279,7 +279,7 @@ Now design scene {i + 1} from scratch. JSON only."""
     for attempt in range(2):
         try:
             raw = llm.chat(SYSTEM, user, json_mode=True, temperature=0.85 if attempt == 0 else 0.5, num_ctx=6144, num_predict=1400, retries=0, model=DIRECTOR_MODEL if llm.has_model(DIRECTOR_MODEL) else None)
-            out = clean_scene(raw, line, br, allowed, dur, base, mine)
+            out = clean_scene(raw, line, br, allowed, dur, base, pool or None)      # any prop that the previous scenes did not just use is accepted (the 9 suggestions only nudge variety)
             if out: return out
             rp = (raw.get('parts') if isinstance(raw, dict) else None) or []
             log(f'director: scene {i + 1} design not usable (attempt {attempt + 1}): {len(rp)} parts, kinds {[(p.get("k") if isinstance(p, dict) else type(p).__name__) for p in rp][:10]}')
