@@ -49,9 +49,19 @@
    "ts": 1797740751
   },
   {
-   "fmt": "experiment",
-   "page": "Split-brain",
-   "ts": 1797742361
+   "fmt": "whatif",
+   "page": "Eruption of Mount Vesuvius in AD 79",
+   "ts": 1797741091
+  },
+  {
+   "fmt": "whatif",
+   "page": "Cascadia subduction zone",
+   "ts": 1797742557
+  },
+  {
+   "fmt": "whatif",
+   "page": "Geomagnetic reversal",
+   "ts": 1797743493
   }
  ]
 }

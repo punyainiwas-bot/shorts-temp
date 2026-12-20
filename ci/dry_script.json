@@ -1,7 +1,7 @@
 {
- "title": "Split-Brain Experiment: The Shocking Self-Contradictory Actions",
- "hook_line": "Most people did what they swore they never would.",
- "takeaway": "Split-brain patients can perform contradictory actions with each hand.",
+ "title": "The Earth's Magnetic Flip: What Would Happen?",
+ "hook_line": "The Earth's magnetic poles have flipped 183 times in 83 million years.",
+ "takeaway": "Earth's magnetic field reversals are more frequent and complex than previously thought.",
  "learn": {
   "src": "plan",
   "forced": [],
@@ -11,14 +11,14 @@
   "cta_style": "series",
   "speed": 1.1,
   "music_db": -28,
-  "ts": 1797743352
+  "ts": 1797744236
  },
  "icons": [],
  "keywords": [
-  "split-brain experiment",
-  "self-contradictory actions",
-  "brain hemispheres",
-  "neuropsychological assessments"
+  "geomagnetic reversal",
+  "magnetic field flip",
+  "earth's polarity",
+  "magnetic north and south"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -35,136 +35,114 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Wikipedia: https://en.wikipedia.org/wiki/Split-brain",
-  "Wikipedia: https://en.wikipedia.org/wiki/Split-brain"
+  "Wikipedia: https://en.wikipedia.org/wiki/Geomagnetic_reversal",
+  "Wikipedia: https://en.wikipedia.org/wiki/Geomagnetic_reversal"
  ],
  "source_label": "Wikipedia",
- "topic": "Split-brain",
+ "topic": "Geomagnetic reversal",
  "lines": [
   {
-   "text": "Most people did what they swore they never would.",
-   "show": "Most people did what they swore they never would.",
+   "text": "The Earth's magnetic poles have flipped one hundred eighty-three times in eighty-three million years.",
+   "show": "The Earth's magnetic poles have flipped 183 times in 83 million years.",
    "scene": {
     "type": "hook",
-    "headline": "self-contradictory",
-    "visual": "A person standing with one hand pulling up their pants and the other pulling them down, wide reveal"
+    "headline": "183 times",
+    "visual": "A spinning globe with magnetic field lines flipping, macro close-up."
    }
   },
   {
-   "text": "According to Wikipedia: What would you do if your brain told your hands to do opposite things?",
-   "show": "According to Wikipedia: What would you do if your brain told your hands to do opposite things?",
+   "text": "According to Wikipedia: But how often does this really happen?",
+   "show": "According to Wikipedia: But how often does this really happen?",
    "scene": {
     "type": "question",
-    "q": "opposite things",
-    "hi": "conflict",
-    "visual": "A person's hands moving in opposite directions, whip pan"
+    "q": "how often",
+    "hi": "often",
+    "visual": "A scientist holding a compass, wide reveal."
    }
   },
   {
-   "text": "Researchers showed split-brain patients images only in their left visual field.",
-   "show": "Researchers showed split-brain patients images only in their left visual field.",
+   "text": "Scientists estimate reversals occur every four hundred fifty thousand years on average.",
+   "show": "Scientists estimate reversals occur every four hundred fifty thousand years on average.",
    "scene": {
     "type": "stat",
-    "value": "ten",
-    "label": "patients",
-    "visual": "A doctor pointing to a patient's brain on an MRI scan, push-in"
+    "value": "four hundred fifty thousand",
+    "label": "years",
+    "visual": "A calendar flipping through pages, push-in."
    }
   },
   {
-   "text": "They couldn't name what they saw, but could point to it accurately.",
-   "show": "They couldn't name what they saw, but could point to it accurately.",
+   "text": "But the last flip was seven hundred eighty thousand years ago, much longer than expected.",
+   "show": "But the last flip was 780,000 years ago, much longer than expected.",
    "scene": {
     "type": "hook",
-    "headline": "They couldn't name what",
-    "visual": "A split screen showing two different images, wide reveal"
+    "headline": "last flip was 780000",
+    "visual": "A clock showing 780,000 years, whip pan."
    }
   },
   {
-   "text": "This was because the left side couldn't tell the right what it saw.",
-   "show": "This was because the left side couldn't tell the right what it saw.",
+   "text": "What if it happens tomorrow?",
+   "show": "What if it happens tomorrow?",
+   "scene": {
+    "type": "question",
+    "q": "happens tomorrow",
+    "hi": "tomorrow",
+    "visual": "A compass spinning wildly, macro close-up."
+   }
+  },
+  {
+   "text": "That means we're overdue for another reversal by at least fifty thousand years.",
+   "show": "That means we're overdue for another reversal by at least fifty thousand years.",
    "scene": {
     "type": "stat",
-    "value": "left side",
-    "label": "couldn't",
-    "visual": "A split-brain patient sits with a light board in front, eyes fixed on its center, as bulbs flash in both visual fields. The camera zooms in on the patient's face showing confusion."
+    "value": "fifty thousand",
+    "label": "years overdue",
+    "visual": "A clock ticking down to zero, showing the time left until the next reversal, camera whip pans to a globe with a red arrow pointing to Earth."
    }
   },
   {
-   "text": "But when shown objects in their left hand, they couldn't name them either.",
-   "show": "But when shown objects in their left hand, they couldn't name them either.",
+   "text": "And some scientists suggest reversals can happen much faster, in as little as two thousand years.",
+   "show": "And some scientists suggest reversals can happen much faster, in as little as two thousand years.",
    "scene": {
     "type": "hook",
-    "headline": "when shown objects",
-    "visual": "A patient holds an object in their left hand, looking puzzled, while the right hand remains idle. The camera moves from the object to the patient's face."
+    "headline": "some scientists suggest reversals",
+    "visual": "A scientist looking at a computer screen filled with data, a push-in on the screen showing a countdown timer."
    }
   },
   {
-   "text": "It was as if each hand had a mind of its own, making decisions independently.",
-   "show": "It was as if each hand had a mind of its own, making decisions independently.",
+   "text": "Imagine the chaos if Earth's magnetic field suddenly weakened and flipped overnight.",
+   "show": "Imagine the chaos if Earth's magnetic field suddenly weakened and flipped overnight.",
+   "scene": {
+    "type": "question",
+    "q": "chaos if flip",
+    "hi": "chaos",
+    "visual": "A city at night with power lines sparking and satellites falling from the sky, camera moves in on a power plant explosion."
+   }
+  },
+  {
+   "text": "We've already seen a brief flip in the Laschamp excursion, just a few hundred years long.",
+   "show": "We've already seen a brief flip in the Laschamp excursion, just a few hundred years long.",
+   "scene": {
+    "type": "stat",
+    "value": "few hundred",
+    "label": "years",
+    "visual": "A timeline showing the Laschamp excursion, a wide reveal on the timeline."
+   }
+  },
+  {
+   "text": "This shows reversals can be shorter and more frequent than we thought.",
+   "show": "This shows reversals can be shorter and more frequent than we thought.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "left hand",
-      "icon": "truck"
+      "text": "shorter",
+      "icon": "store"
      },
      {
-      "text": "right hand",
-      "icon": "bar_chart"
-     },
-     {
-      "text": "?",
-      "icon": "question"
-     }
-    ],
-    "visual": "The patient's left hand reaches for an object, while the right hand remains passive. The camera pans to show both hands separately."
-   }
-  },
-  {
-   "text": "This led to bizarre behaviors, like one hand fighting the other.",
-   "show": "This led to bizarre behaviors, like one hand fighting the other.",
-   "scene": {
-    "type": "claim",
-    "who": "split-brain patient",
-    "says": "grabbed wife with left hand, right stopped it",
-    "hi": "fight",
-    "visual": "A split-brain patient's left hand violently shakes a woman, while the right hand grabs the left to stop it. The camera moves between the hands and the woman's face."
-   }
-  },
-  {
-   "text": "It seemed like the experiment had revealed the darkest side of the brain.",
-   "show": "It seemed like the experiment had revealed the darkest side of the brain.",
-   "scene": {
-    "type": "hook",
-    "headline": "seemed like the experiment",
-    "visual": "A split-brain patient sits in a dimly lit room, looking conflicted and scared. The camera slowly pans around the patient, emphasizing the isolation."
-   }
-  },
-  {
-   "text": "But there was one unexpected twist no one saw coming.",
-   "show": "But there was one unexpected twist no one saw coming.",
-   "scene": {
-    "type": "question",
-    "q": "unexpected twist",
-    "hi": "twist",
-    "visual": "The patient looks towards the camera, a puzzled expression on their face. The camera zooms out to show the entire room."
-   }
-  },
-  {
-   "text": "The real surprise was how patients adapted and coped with the split.",
-   "show": "The real surprise was how patients adapted and coped with the split.",
-   "scene": {
-    "type": "flow",
-    "steps": [
-     {
-      "text": "Adapt",
+      "text": "frequent",
       "icon": "globe"
      },
      {
-      "text": "Cope",
-      "icon": "shield"
-     },
-     {
       "text": "?",
       "icon": "question"
      }
@@ -172,54 +150,61 @@
    }
   },
   {
-   "text": "They found ways to communicate and work around the limitations.",
-   "show": "They found ways to communicate and work around the limitations.",
-   "scene": {
-    "type": "hook",
-    "headline": "They found ways"
-   }
-  },
-  {
-   "text": "Pattern interrupt: The brain's adaptability is its greatest strength.",
-   "show": "Pattern interrupt: The brain's adaptability is its greatest strength.",
+   "text": "Reversals have happened before, and they can happen again, much faster than we thought.",
+   "show": "Reversals have happened before, and they can happen again, much faster than we thought.",
    "scene": {
     "type": "stat",
-    "value": "Adaptability",
-    "label": "Strength"
+    "value": "two thousand",
+    "label": "years",
+    "visual": "A globe showing the Earth with a compass needle pointing in opposite directions, camera whip pan to show the compass needle flipping rapidly."
    }
   },
   {
-   "text": "What the experiment showed is the brain's incredible resilience.",
-   "show": "What the experiment showed is the brain's incredible resilience.",
+   "text": "What we know is that reversals can be sudden, and we're not prepared for the consequences.",
+   "show": "What we know is that reversals can be sudden, and we're not prepared for the consequences.",
+   "scene": {
+    "type": "question",
+    "q": "prepared for consequences?",
+    "hi": "consequences",
+    "visual": "A person looking worriedly at a compass that suddenly starts spinning wildly, camera macro close-up on the spinning compass."
+   }
+  },
+  {
+   "text": "But the Earth's magnetic field protects us from solar winds and cosmic radiation, even during reversals.",
+   "show": "But the Earth's magnetic field protects us from solar winds and cosmic radiation, even during reversals.",
+   "scene": {
+    "visual": "A shield protecting the Earth from solar winds, camera pull-back to show the entire Earth and the shield.",
+    "type": "hook",
+    "headline": "field protects us",
+    "hi": "us"
+   }
+  },
+  {
+   "text": "So while we're overdue, the Earth's natural defenses might still keep us safe during a reversal.",
+   "show": "So while we're overdue, the Earth's natural defenses might still keep us safe during a reversal.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "Showed",
-      "icon": "camera"
+      "text": "overdue",
+      "icon": "candles"
      },
      {
-      "text": "Resilience",
-      "icon": "heart"
+      "text": "safe",
+      "icon": "rocket"
      }
-    ]
+    ],
+    "visual": "A clock showing time passing and a shield protecting the Earth, camera push-in on the shield."
    }
   },
   {
-   "text": "It rewrote our understanding of how the brain works and heals.",
-   "show": "It rewrote our understanding of how the brain works and heals.",
-   "scene": {
-    "type": "hook",
-    "headline": "rewrote our understanding"
-   }
-  },
-  {
-   "text": "Would you adapt as well if your brain was split? Comment yes or no.",
-   "show": "Would you adapt as well if your brain was split? Comment yes or no.",
+   "text": "Would you be ready if the Earth's magnetic poles flipped tomorrow? Comment yes or no, and tell us why.",
+   "show": "Would you be ready if the Earth's magnetic poles flipped tomorrow? Comment yes or no, and tell us why.",
    "scene": {
     "type": "question",
-    "q": "Adapt?",
-    "hi": "Adapt"
+    "q": "ready for flip?",
+    "hi": "ready",
+    "visual": "A person looking at a compass, camera whip pan to show the compass suddenly flipping, then focusing on the person's worried expression."
    }
   },
   {
@@ -230,6 +215,6 @@
    "gap": 0.2
   }
  ],
- "genre_slot": 1,
- "story_format": "experiment"
+ "genre_slot": 2,
+ "story_format": "whatif"
 }
