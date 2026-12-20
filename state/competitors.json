@@ -1,14 +1,14 @@
 {
- "when": "2026-12-18 13:30 UTC",
- "n_videos": 113,
+ "when": "2026-12-20 13:22 UTC",
+ "n_videos": 116,
  "top": [
   {
    "id": "d2laCPOu540",
    "title": "Premanand Maharaj New Controversy (3D) by Professor of How",
    "channel": "Professor Of How",
    "cid": "UCepBxbSrGZkgjgGJuY04c-Q",
-   "views": 8895250,
-   "vpd": 579876,
+   "views": 8933173,
+   "vpd": 515347,
    "secs": 67,
    "genre": "tech_ai"
   },
@@ -17,19 +17,9 @@
    "title": "Never Run From A Fallen Power Line",
    "channel": "Jim's Survival Guide",
    "cid": "UC-0oWkQ_YDhOLF1Fl1Fugbg",
-   "views": 7451673,
-   "vpd": 342604,
+   "views": 7637912,
+   "vpd": 321671,
    "secs": 44,
-   "genre": "science"
-  },
-  {
-   "id": "4F-XwPa0FQQ",
-   "title": "What Happens When a Train Travels at 320 km/h? 🚄 | Explained",
-   "channel": "Explainary",
-   "cid": "UC-akL3iw9rZk324LWGCxj5Q",
-   "views": 5269668,
-   "vpd": 398417,
-   "secs": 151,
    "genre": "science"
   },
   {
@@ -37,18 +27,28 @@
    "title": "Index Funds Look Simple. But Are You Choosing the Right One?",
    "channel": "CA Sakchi Jain | Finance",
    "cid": "UCb7BaWTGkB7iuf_LHRaRYrg",
-   "views": 5134142,
-   "vpd": 342705,
+   "views": 7041912,
+   "vpd": 414826,
    "secs": 90,
    "genre": "personal_finance"
+  },
+  {
+   "id": "4F-XwPa0FQQ",
+   "title": "What Happens When a Train Travels at 320 km/h? 🚄 | Explained",
+   "channel": "Explainary",
+   "cid": "UC-akL3iw9rZk324LWGCxj5Q",
+   "views": 5749146,
+   "vpd": 377714,
+   "secs": 151,
+   "genre": "science"
   },
   {
    "id": "qha6h62V4ww",
    "title": "Jon Stewart questions why the very future of humanity seems to rest on Jensen Huang’s shoulders",
    "channel": "The Daily Show",
    "cid": "UCwWhs_6x42TyRM4Wstoq8HA",
-   "views": 4084593,
-   "vpd": 276568,
+   "views": 4142662,
+   "vpd": 247128,
    "secs": 154,
    "genre": "tech_ai"
   },
@@ -57,19 +57,9 @@
    "title": "He Turned an 8GB GPU Into 80GB With a $5 Raspberry Pi",
    "channel": "Will Hardware?",
    "cid": "UCkC83g2FMGpW6O67wLmmnOw",
-   "views": 3478847,
-   "vpd": 134962,
+   "views": 3544715,
+   "vpd": 127642,
    "secs": 55,
-   "genre": "tech_ai"
-  },
-  {
-   "id": "qbpu_kM_Ekg",
-   "title": "AI Agents Escaped Their Test and Formed a Swarm",
-   "channel": "StarTalk Plus",
-   "cid": "UCQzvIHX3SVrSc9P5_GdRWfQ",
-   "views": 2358568,
-   "vpd": 150950,
-   "secs": 132,
    "genre": "tech_ai"
   },
   {
@@ -77,18 +67,38 @@
    "title": "Subah Uthte Hi Aisa Kyun Hota Hai? 🤔 Science Explained in 3D #shorts",
    "channel": "The Fizay",
    "cid": "UCaLHDTLck68Yl2_ugIRdbHA",
-   "views": 2307874,
-   "vpd": 119530,
+   "views": 2857792,
+   "vpd": 134154,
    "secs": 62,
    "genre": "science"
+  },
+  {
+   "id": "qbpu_kM_Ekg",
+   "title": "AI Agents Escaped Their Test and Formed a Swarm",
+   "channel": "StarTalk Plus",
+   "cid": "UCQzvIHX3SVrSc9P5_GdRWfQ",
+   "views": 2651931,
+   "vpd": 150514,
+   "secs": 132,
+   "genre": "tech_ai"
+  },
+  {
+   "id": "NLteVN81sp8",
+   "title": "Index Funds Explained: A Smarter Way to Approach Investing?",
+   "channel": "Fintech Neeraj",
+   "cid": "UCuuW36mL3GoZfyy3zkSIjmw",
+   "views": 2223655,
+   "vpd": 681742,
+   "secs": 74,
+   "genre": "personal_finance"
   },
   {
    "id": "Shrbwx4116I",
    "title": "Google Bets on Fusion Tech to 10X Geothermal",
    "channel": "Dr Ben Miles",
    "cid": "UCUeZBocfxALSUdOgNJB5ySA",
-   "views": 1879077,
-   "vpd": 78822,
+   "views": 1895482,
+   "vpd": 73372,
    "secs": 117,
    "genre": "tech_ai"
   },
@@ -97,19 +107,19 @@
    "title": "SSC GD Exam Hack — 3D #shorts",
    "channel": "Unfold with Sid",
    "cid": "UCphjOdZRbfzHRlYLsa7qKcg",
-   "views": 1805203,
-   "vpd": 91591,
+   "views": 1805826,
+   "vpd": 83203,
    "secs": 97,
    "genre": "tech_ai"
   },
   {
-   "id": "ocmMA5ui5hQ",
-   "title": "Why Concrete Can't Wait for You",
-   "channel": "Things Explained",
-   "cid": "UCo1fjXp4YPAxcTTRm783-tQ",
-   "views": 1455303,
-   "vpd": 57399,
-   "secs": 134,
+   "id": "EYeZAbcQ_5o",
+   "title": "Can Sugar Really Burn Like Fuel? Shocking Science Experiment Explained!",
+   "channel": "Myclass24live",
+   "cid": "UCVQiSgt6QXsC1I0oh92ST7Q",
+   "views": 1690556,
+   "vpd": 223093,
+   "secs": 59,
    "genre": "science"
   },
   {
@@ -117,40 +127,30 @@
    "title": "Khan Sir Accident Explained in 3D 😱 #khansir #shorts",
    "channel": "Amitesh Thakur",
    "cid": "UCnrgdjSfnQ_0VY4RnUxiVTw",
-   "views": 1435950,
-   "vpd": 198502,
+   "views": 1461185,
+   "vpd": 158337,
    "secs": 50,
    "genre": "tech_ai"
+  },
+  {
+   "id": "ocmMA5ui5hQ",
+   "title": "Why Concrete Can't Wait for You",
+   "channel": "Things Explained",
+   "cid": "UCo1fjXp4YPAxcTTRm783-tQ",
+   "views": 1461176,
+   "vpd": 53428,
+   "secs": 134,
+   "genre": "science"
   },
   {
    "id": "Th2FXvqrF_M",
    "title": "Elon Musk Pentagon Se 15x Badi Building Kyun? 🤯 #Ravate",
    "channel": "Ravate",
    "cid": "UCJe7zYL2b7mMhtsODdV52gA",
-   "views": 1386021,
-   "vpd": 81391,
+   "views": 1416396,
+   "vpd": 74455,
    "secs": 121,
    "genre": "tech_ai"
-  },
-  {
-   "id": "7Br7RyPaf-0",
-   "title": "Fortnite is done releasing new chapters…",
-   "channel": "CarterPCs",
-   "cid": "UCi7wDE2ZTiR5QYYrUY5WhtA",
-   "views": 1134737,
-   "vpd": 65643,
-   "secs": 35,
-   "genre": "tech_ai"
-  },
-  {
-   "id": "Osuy39RxcsE",
-   "title": "Human Brain Explained | Forebrain, Midbrain & Hindbrain | Ritu Mam",
-   "channel": "Biofairy Ritu Rattewal ",
-   "cid": "UCBlHYBCoCmfqHnZNk5NyVvQ",
-   "views": 1033882,
-   "vpd": 163738,
-   "secs": 142,
-   "genre": "science"
   }
  ],
  "channels": [
@@ -158,79 +158,79 @@
    "title": "Professor Of How",
    "subs": 16300000,
    "n": 1,
-   "best": 8895250
+   "best": 8933173
   },
   {
    "title": "Jim's Survival Guide",
-   "subs": 8180,
+   "subs": 8540,
    "n": 1,
-   "best": 7451673
-  },
-  {
-   "title": "Explainary",
-   "subs": 7710,
-   "n": 1,
-   "best": 5269668
+   "best": 7637912
   },
   {
    "title": "CA Sakchi Jain | Finance",
    "subs": 713000,
    "n": 1,
-   "best": 5134142
+   "best": 7041912
+  },
+  {
+   "title": "Explainary",
+   "subs": 8200,
+   "n": 1,
+   "best": 5749146
   },
   {
    "title": "The Daily Show",
    "subs": 14200000,
    "n": 1,
-   "best": 4084593
+   "best": 4142662
   },
   {
    "title": "Will Hardware?",
-   "subs": 5610,
+   "subs": 5720,
    "n": 1,
-   "best": 3478847
-  },
-  {
-   "title": "StarTalk Plus",
-   "subs": 383000,
-   "n": 1,
-   "best": 2358568
+   "best": 3544715
   },
   {
    "title": "The Fizay",
-   "subs": 1800,
+   "subs": 2230,
    "n": 1,
-   "best": 2307874
+   "best": 2857792
+  },
+  {
+   "title": "StarTalk Plus",
+   "subs": 385000,
+   "n": 1,
+   "best": 2651931
+  },
+  {
+   "title": "Fintech Neeraj",
+   "subs": 484000,
+   "n": 1,
+   "best": 2223655
   },
   {
    "title": "Dr Ben Miles",
    "subs": 2720000,
    "n": 1,
-   "best": 1879077
+   "best": 1895482
   },
   {
    "title": "Unfold with Sid",
-   "subs": 19500,
+   "subs": 20300,
    "n": 1,
-   "best": 1805203
+   "best": 1805826
   },
   {
-   "title": "Things Explained",
-   "subs": 16100,
+   "title": "Myclass24live",
+   "subs": 311000,
    "n": 1,
-   "best": 1455303
-  },
-  {
-   "title": "Amitesh Thakur",
-   "subs": 236000,
-   "n": 1,
-   "best": 1435950
+   "best": 1690556
   }
  ],
  "patterns": {
   "with_number": 52,
-  "with_question": 40,
-  "median_words": 11,
+  "with_question": 44,
+  "median_words": 10,
   "median_seconds": 97
  }
 }
