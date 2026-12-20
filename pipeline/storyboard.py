@@ -229,7 +229,7 @@ def clean_scene(raw, line, br, allowed, dur, base, props=None):
     if not isinstance(raw, dict): return None
     parts = [p for p in (clean_part(x, allowed, props) for x in (raw.get('parts') or [])[:20]) if p][:14]
     if sum(p.get('n', 0) for p in parts if p['k'] == 'crowd') > 1500 or not CROWD_OK.search(str(line.get('text', '')) + ' ' + str(line.get('show', ''))): parts = [p for p in parts if p['k'] != 'crowd']      # a crowd only when the line is about many people
-    if len(parts) < 4: return None
+    if len(parts) < 3: return None
     sc = {'set': 'custom', 'parts': parts}
     L = raw.get('look') if isinstance(raw.get('look'), dict) else {}
     sc['look'] = {'sky': _hex(L.get('sky'), br['sky']), 'ground': (lambda g: g if _lum(g) > .25 else br['ground'])(_hex(L.get('ground'), br['ground'])), 'lawn': (lambda g: g if _lum(g) > .18 else br['lawn'])(_hex(L.get('lawn'), br['lawn'])), 'sun': _hex(L.get('sun'), br['sun']), 'sunI': _f(L.get('sunI', br['sunI']), .5, 1.4, br['sunI'])}
@@ -281,7 +281,8 @@ Now design scene {i + 1} from scratch. JSON only."""
             raw = llm.chat(SYSTEM, user, json_mode=True, temperature=0.85 if attempt == 0 else 0.5, num_ctx=6144, num_predict=1400, retries=0, model=DIRECTOR_MODEL if llm.has_model(DIRECTOR_MODEL) else None)
             out = clean_scene(raw, line, br, allowed, dur, base, mine)
             if out: return out
-            log(f'director: scene {i + 1} design not usable (attempt {attempt + 1})')
+            rp = (raw.get('parts') if isinstance(raw, dict) else None) or []
+            log(f'director: scene {i + 1} design not usable (attempt {attempt + 1}): {len(rp)} parts, kinds {[(p.get("k") if isinstance(p, dict) else type(p).__name__) for p in rp][:10]}')
         except Exception as e:
             log(f'director: scene {i + 1} failed: {repr(e)[:160]}')
     return None

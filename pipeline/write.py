@@ -137,6 +137,7 @@ def short_headline(tx):
     return ' '.join(ws).rstrip('.!?') or 'Big news'
 
 
+ATTR_LINE = 1      # index of the line that gets 'According to <site>:' when the writer forgot the credit (the viral genre uses a later line, so the hook stays clean)
 MIN_WORDS = 6      # fewest words in one line (the viral genre allows 3-word pattern-interrupt lines)
 MAX_WORDS = 205      # the script may not be longer than this (the genre writers raise it a little; the voice is sped up a little when needed)
 LENIENT_REPEAT = False      # comedy: running gags repeat words on purpose
@@ -333,7 +334,7 @@ def ensure_attribution(raw, topic):
     if names:
         pat = re.compile(r'\b(?:according to|as per)\b[^.?!]{0,40}?(?:' + '|'.join(re.escape(n) for n in names) + ')', re.I)
         if not any(pat.search(ln['text']) for ln in lines):
-            i = 1 if len(lines) > 1 else 0
+            i = ATTR_LINE if len(lines) > ATTR_LINE else 0
             lines[i]['text'] = f'According to {names[0]}: ' + lines[i]['text']
             log(f'added the source credit "According to {names[0]}" to line {i + 1}')
         raw['source_label'] = ' + '.join(names[:2])[:36]

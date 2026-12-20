@@ -37,11 +37,11 @@ FORMATS = {
                 'Stonehenge', 'Door to Hell', 'Sarawak Chamber', 'Cave of Crystals', 'Lake Nyos', 'D. B. Cooper', 'Spontaneous human combustion', 'Winchester Mystery House', 'Hoia Baciu Forest',
                 'Bannack, Montana', 'Shag Harbour UFO incident', 'Kecksburg UFO incident', 'Phoenix Lights', 'Rendlesham Forest incident', 'Disappearance of the Sodder children'],
     'experiment': ['Milgram experiment', 'Stanford prison experiment', 'Asch conformity experiments', 'Stanford marshmallow experiment', 'Robbers Cave experiment', 'Rosenhan experiment',
-                   'Bobo doll experiment', 'Rubber hand illusion', 'Phineas Gage', 'Henry Molaison', 'Michel Siffre', 'Biosphere 2', 'Mars-500', 'Randy Gardner', 'Inattentional blindness',
-                   'Bystander effect', 'Little Albert experiment', 'Minnesota Starvation Experiment', 'Harry Harlow', 'Rat Park', 'John B. Calhoun', 'Hawthorne effect', 'Monster Study',
-                   'The Third Wave (experiment)', 'Split-brain', 'Lost in the mall technique', 'Dunning–Kruger effect', 'Operant conditioning chamber', 'Elizabeth Loftus', 'Ivan Pavlov',
+                   'Bobo doll experiment', 'Rubber hand illusion', 'Phineas Gage', 'Henry Molaison', 'Michel Siffre', 'Biosphere 2', 'Mars-500', 'Randy Gardner',
+                   'Little Albert experiment', 'Minnesota Starvation Experiment', 'Harry Harlow', 'Rat Park', 'John B. Calhoun', 'Monster Study',
+                   'The Third Wave (experiment)', 'Elizabeth Loftus', 'Ivan Pavlov',
                    'Clever Hans', 'Mirror test', 'Nim Chimpsky', 'Alex (parrot)', 'Kanzi', 'Domesticated silver fox', 'Pitch drop experiment', 'Oxford Electric Bell',
-                   'E. coli long-term evolution experiment', 'McGurk effect', 'Ames room', 'Michelson–Morley experiment', 'Miller–Urey experiment', 'Marshmallow test'],
+                   'E. coli long-term evolution experiment', 'Michelson–Morley experiment', 'Miller–Urey experiment'],
     'survival': ['Juliane Koepcke', 'Aron Ralston', 'Joe Simpson (mountaineer)', 'Tami Oldham Ashcraft', 'Poon Lim', 'Steven Callahan', 'Ada Blackjack', 'Imperial Trans-Antarctic Expedition',
                  'Mauro Prosperi', 'Hugh Glass', 'Yossi Ghinsberg', 'Harrison Okene', 'Vesna Vulović', 'Douglas Mawson', 'Alexander Selkirk', 'Tham Luang cave rescue', 'Tom Crean (explorer)',
                  'Apollo 13', '2010 Copiapó mining accident', 'Jessica McClure', 'Ernest Shackleton', 'Robert Falcon Scott', 'Gimli Glider', 'Air Canada Flight 143', 'Aloha Airlines Flight 243',
@@ -144,7 +144,7 @@ SCENE_TYPES_M = ('Scene types (at least 5 different, never the same type twice i
 
 FORMAT_GUIDE = {
     'mystery': 'FORMAT = UNBELIEVABLE MYSTERY. Hook: the single strangest verified detail, said as a fact that should be impossible (the empty ship, the clocks that stopped). Every line plants or pays off a question. The twist is the detail that does not fit. The payoff gives the best-supported explanation and says plainly what stays unexplained.',
-    'experiment': 'FORMAT = PSYCHOLOGICAL EXPERIMENT. Hook: the shocking RESULT first, before the setup ("Most people did what they swore they never would."). Then reveal what the researchers did, step by step, with the numbers from the articles. The twist is the part nobody expected, or what the experiment got wrong and what critics found. The payoff is what it shows about all of us.',
+    'experiment': 'FORMAT = PSYCHOLOGICAL EXPERIMENT. Hook: the shocking RESULT first, before the setup. Then reveal what the researchers did, step by step, with the numbers from the articles. The twist is the part nobody expected, or what the experiment got wrong and what critics found. The payoff is what it shows about all of us.',
     'survival': 'FORMAT = EXTREME SURVIVAL. Hook: drop the viewer into the worst moment with the odds against it. A ticking clock: each line takes something away (food, light, time, hope). The twist is the unexpected thing that saved them, or the cruel detail that changed everything. The payoff is how it ended and what the person did afterwards.',
     'whatif': 'FORMAT = MIND-BLOWING WHAT IF. Hook: a vivid concrete consequence, or "this already happened once". Use ONLY what the articles say happened or could happen; word every maybe as "scientists estimate", "could" or "may", never as a prediction. A chain reaction: each line a bigger consequence than the last. The twist is the surprise the article supports (it has happened before, it is closer than people think). The payoff is what we know and what protects us.',
     'human': 'FORMAT = EXTRAORDINARY HUMAN EXPERIENCE. Hook: the claim about this person that sounds impossible, then prove it. Escalate with the odds, the cost and the doubt they faced. The twist is the hidden detail behind it. The payoff is what they achieved and what it says about what a human can do.',
@@ -167,7 +167,8 @@ RETENTION RULES (this is what makes the video go viral)
 - ESCALATE: every line raises the stakes, the strangeness or the emotion above the line before. Use one concrete sensory or human detail per line (what they saw, felt, feared) and trigger a real emotion: awe, fear, hope, injustice or disbelief.
 - PATTERN INTERRUPTS at lines 6, 11 and 15: a sudden short line (4 to 8 words, never fewer than 4), a reversal ("But that was a lie.") or a hard number, so the rhythm never goes flat.
 - The TWIST (lines 13-14) is true, comes from the articles, and recasts what the viewer believed. The PAYOFF (15-16) answers the hook. Line 17 loops back to line 1 in NEW words, so the video rewatches itself. Line 18 is ONE yes-or-no question about this story that tells the viewer to answer in the comments (for example "Would you have survived that night? Comment yes or no, and tell us why.").
-- FORBIDDEN: slow intros, background history dumps, filler ("it is important to note", "interestingly", "let's dive in"), a vague tease that is never paid off, repeating any fact, predictable beats.
+- SPECIFIC OR NOTHING: every line names something concrete from the articles (a person, object, place, number, action or quote) and shows what happened; it never summarises, moralises or teases without the fact. BAD: "But there was one unexpected twist no one saw coming." / "The brain's adaptability is its greatest strength." GOOD: lines that state the surprising thing itself, in plain words, with its detail. Never write the words "twist", "pattern interrupt", "no one saw it coming", "the real surprise", "shocking", "incredible", "mind-blowing", "unbelievable" or "what happened next", and never put a label like "Hook:" or "Twist:" in a line.
+- FORBIDDEN: slow intros, background history dumps, filler ("it is important to note", "interestingly", "let's dive in"), a vague tease that is never paid off, repeating any fact, predictable beats, generic lines that could belong to any story.
 - 18 lines, about 11 words per line (never more than 15), 190 to 205 words in total. Spoken like a friend telling a gripping story: contractions, short punchy sentences when the tension rises. Digits are fine.
 {VISUAL}
 {SCENE_TYPES_M}
@@ -202,15 +203,26 @@ def _fix_claims(raw, topic):
                 sc.clear(); sc.update(keep, type='hook', headline=' '.join(words) or 'The twist', hi=(words[-1] if words else ''))
 
 
+VAGUE = re.compile(r"(pattern interrupt|\btwist\b|no ?one saw (it |this )?coming|real surprise|\bshocking\b|\bincredible\b|mind-?blowing|\bunbelievable\b|what happened next|you won'?t believe|let'?s dive|stay tuned|^\s*(hook|payoff|loop|twist|reveal|setup)\s*:)", re.I)
+
+
+def _vague_errs(raw):
+    out = []
+    for i, ln in enumerate(raw.get('lines') or [], 1):
+        m = VAGUE.search(str(ln.get('text', ''))) if isinstance(ln, dict) else None
+        if m: out.append(f'line {i}: "{m.group(0).strip()}" is a vague tease or a label; state the concrete fact itself (who, what, where, how many) in plain words')
+    return out
+
+
 def write(topic, attempts=3):
     old = (W.SYSTEM, W.ACTS, W.build_prompt, W.validate)
     orig_validate = W.validate
-    W.validate = lambda raw, topic, partial=False: (_fix_claims(raw, topic), orig_validate(raw, topic, partial))[1]
-    W.SYSTEM = SYSTEM_VIRAL; W.ACTS = ACTS; W.build_prompt = _bp_viral; W.LENIENT_REPEAT = True; W.MAX_WORDS = 215; W.MIN_WORDS = 3      # the last line loops back to the first on purpose: repeats of names are fine
+    W.validate = lambda raw, topic, partial=False: (_fix_claims(raw, topic), orig_validate(raw, topic, partial) + _vague_errs(raw))[1]
+    W.SYSTEM = SYSTEM_VIRAL; W.ACTS = ACTS; W.build_prompt = _bp_viral; W.LENIENT_REPEAT = True; W.MAX_WORDS = 215; W.MIN_WORDS = 3; W.ATTR_LINE = 4      # the last line loops back to the first on purpose: repeats of names are fine
     try:
         script = W.write_acts(topic, attempts=attempts)
     finally:
-        W.SYSTEM, W.ACTS, W.build_prompt, W.validate = old; W.LENIENT_REPEAT = False; W.MAX_WORDS = 205; W.MIN_WORDS = 6
+        W.SYSTEM, W.ACTS, W.build_prompt, W.validate = old; W.LENIENT_REPEAT = False; W.MAX_WORDS = 205; W.MIN_WORDS = 6; W.ATTR_LINE = 1
     if not script: return None
     script.setdefault('learn', {})['genre'] = GENRE; script['genre_slot'] = topic.get('slot', 0); script['story_format'] = topic.get('format', '')
     for ln in script['lines']:
