@@ -1,0 +1,1306 @@
+{
+ "scenes": [
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "sign",
+     "p": [
+      0.5,
+      1.6,
+      -3.5
+     ],
+     "s": [
+      1.2,
+      0.6
+     ],
+     "c": "#ffffff",
+     "t": "PHINEAS",
+     "fg": "#000000"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -0.5,
+      0,
+      0.0
+     ],
+     "s": [
+      0.5
+     ],
+     "c": "#e6e6e6",
+     "n": "rug"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.5,
+      0.5,
+      -2.5
+     ],
+     "s": [
+      0.7
+     ],
+     "c": "#8c8c8c",
+     "n": "cart"
+    }
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "worker",
+     "at": [
+      -1.5,
+      0.8
+     ],
+     "to": [
+      -0.5,
+      1.2
+     ],
+     "t0": 0,
+     "t1": 0.5,
+     "face": 20.0,
+     "pose": "worry"
+    },
+    {
+     "role": "expert",
+     "at": [
+      -0.5,
+      0.8
+     ],
+     "to": [
+      0.5,
+      1.4
+     ],
+     "t0": 0.5,
+     "t1": 1.0,
+     "face": 0.0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -0.5,
+      1.4,
+      -3.5
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 100.0
+    },
+    {
+     "t": 3.49,
+     "tg": [
+      -0.5,
+      1.2,
+      -2.5
+     ],
+     "az": 0.0,
+     "pitch": 30.0,
+     "zoom": 160.0
+    }
+   ],
+   "msg": [
+    "Iron rod pierced",
+    "survived"
+   ],
+   "icon": "bolt",
+   "tags": [
+    {
+     "text": "Iron rod injury",
+     "tone": "neg",
+     "at": "center",
+     "t": 1.5
+    }
+   ],
+   "mood": "bad",
+   "a": 0.0,
+   "b": 3.49,
+   "cam": "push"
+  },
+  {
+   "msg": [
+    "Gage was a railroad",
+    "foreman setting a blast when…"
+   ],
+   "icon": "chart",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "orbit",
+   "mood": "neutral",
+   "set": "board",
+   "board": {
+    "value": "twenty-five",
+    "label": "years old"
+   },
+   "props": [
+    "phone"
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 0.65
+   },
+   "ground": "#5a5a70",
+   "a": 3.49,
+   "b": 6.969
+  },
+  {
+   "msg": [
+    "He was using",
+    ""
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "person"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "pull",
+   "mood": "neutral",
+   "set": "venue",
+   "venue": "office",
+   "sign": "He was using",
+   "people": 38,
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 0.65
+   },
+   "ground": "#5a5a70",
+   "a": 6.969,
+   "b": 10.585
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "furn",
+     "p": [
+      -1.0,
+      0,
+      -3.0
+     ],
+     "s": [
+      1.5
+     ],
+     "n": "rug"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -0.5,
+      1.1,
+      -4.5
+     ],
+     "s": [
+      1.54
+     ],
+     "n": "car"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.5,
+      1.1,
+      -4.0
+     ],
+     "s": [
+      1.54
+     ],
+     "n": "cart"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      0.8,
+      -5.0
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "n": "pill"
+    },
+    {
+     "k": "prop",
+     "p": [
+      2.0,
+      0.8,
+      -5.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "shield"
+    },
+    {
+     "k": "sign",
+     "p": [
+      0.0,
+      1.4,
+      -5.0
+     ],
+     "s": [
+      2.2,
+      0.6
+     ],
+     "c": "#f67401",
+     "t": "WIKIPEDIA",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "market",
+     "t": "PHINEAS GAGE HEAD"
+    }
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -2.5,
+      1.5
+     ],
+     "to": [
+      -1.0,
+      1.5
+     ],
+     "t0": 0,
+     "t1": 2.8,
+     "face": 0.0,
+     "pose": "talk"
+    },
+    {
+     "role": "worker",
+     "at": [
+      -1.0,
+      1.5
+     ],
+     "to": [
+      0.5,
+      1.5
+     ],
+     "t0": 2.8,
+     "t1": 5.6,
+     "face": 0.0,
+     "pose": "idle"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -1.5,
+      1.0,
+      -5.5
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 65.0
+    },
+    {
+     "t": 5.575000000000001,
+     "tg": [
+      -1.5,
+      1.5,
+      -4.5
+     ],
+     "az": 0.0,
+     "pitch": 30.0,
+     "zoom": 160.0
+    }
+   ],
+   "msg": [
+    "According to Wikipedia",
+    "iron pierced Gage"
+   ],
+   "icon": "bolt",
+   "tags": [
+    {
+     "text": "Tragedy & Triumph",
+     "tone": "q",
+     "at": "sign",
+     "t": 2.4
+    }
+   ],
+   "mood": "mixed",
+   "a": 10.585,
+   "b": 16.16,
+   "cam": "high"
+  },
+  {
+   "msg": [
+    "But the worst was yet to",
+    "come"
+   ],
+   "icon": "q",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "low",
+   "mood": "neutral",
+   "set": "question",
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 0.65
+   },
+   "ground": "#5a5a70",
+   "a": 16.16,
+   "b": 17.741
+  },
+  {
+   "msg": [
+    "The iron rod was thirteen",
+    "pounds and one quarter,…"
+   ],
+   "icon": "chart",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "neutral",
+   "set": "board",
+   "board": {
+    "value": "thirteen pounds and one quarter",
+    "label": "weight"
+   },
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 0.65
+   },
+   "ground": "#5a5a70",
+   "a": 17.741,
+   "b": 23.039
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      -1.2,
+      1.2,
+      -2.5
+     ],
+     "s": [
+      1.4
+     ],
+     "n": "doc",
+     "a": {
+      "m": "bob",
+      "amp": 0.1,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "sign",
+     "p": [
+      2.5,
+      1.8,
+      -2.5
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "BRAIN INJURY",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -1.0,
+      0,
+      -3.0
+     ],
+     "s": [
+      1.2
+     ],
+     "c": "#4a4a4a",
+     "n": "rug"
+    }
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -0.7,
+      0
+     ],
+     "to": [
+      -0.7,
+      0
+     ],
+     "t0": 0,
+     "t1": 4.5,
+     "face": 0.0,
+     "pose": "think"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -0.5,
+      1.5,
+      -3.0
+     ],
+     "az": -10.0,
+     "pitch": 30.0,
+     "zoom": 70.0
+    },
+    {
+     "t": 4.5,
+     "tg": [
+      -0.5,
+      1.5,
+      -2.0
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 100.0
+    }
+   ],
+   "msg": [
+    "Doctors found the rod",
+    "smeared with blood"
+   ],
+   "icon": "bolt",
+   "tags": [
+    {
+     "text": "Horror of discovery",
+     "tone": "neg",
+     "at": "center",
+     "t": 2.0
+    }
+   ],
+   "mood": "bad",
+   "a": 23.039,
+   "b": 27.552,
+   "cam": "orbit"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      -0.5,
+      1.6,
+      -8.0
+     ],
+     "s": [
+      2.52
+     ],
+     "n": "cart"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.2,
+      1.5,
+      -7.5
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "n": "bolt"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.0,
+      1.6,
+      -9.0
+     ],
+     "s": [
+      3.5
+     ],
+     "n": "house"
+    },
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "market",
+     "t": "MARKETPLACE"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -0.8,
+      1.4,
+      -8.5
+     ],
+     "s": [
+      0.84
+     ],
+     "n": "pill"
+    }
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -1.8,
+      1.0
+     ],
+     "to": [
+      -1.8,
+      0
+     ],
+     "t0": 0.5,
+     "t1": 3.0,
+     "face": 0.0,
+     "pose": "think"
+    },
+    {
+     "role": "worker",
+     "at": [
+      -1.5,
+      3.0
+     ],
+     "to": [
+      -1.5,
+      0
+     ],
+     "t0": 0.5,
+     "t1": 3.0,
+     "face": 0.0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -2.0,
+      1.8,
+      -7.0
+     ],
+     "az": -15.0,
+     "pitch": 45.0,
+     "zoom": 60.0
+    },
+    {
+     "t": 4.5,
+     "tg": [
+      0.0,
+      1.8,
+      -7.0
+     ],
+     "az": 5.0,
+     "pitch": 40.0,
+     "zoom": 150.0
+    }
+   ],
+   "msg": [
+    "Despite the severe injury,",
+    "Gage spoke within minutes and…"
+   ],
+   "icon": "heart",
+   "tags": [
+    {
+     "text": "Resilience",
+     "tone": "pos",
+     "at": "cast0",
+     "t": 3.0
+    }
+   ],
+   "mood": "good",
+   "a": 27.552,
+   "b": 32.211,
+   "cam": "pull"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "furn",
+     "p": [
+      -2.0,
+      2.2,
+      -2.0
+     ],
+     "s": [
+      0.5
+     ],
+     "ry": 0.0,
+     "n": "lamp"
+    },
+    {
+     "k": "furn",
+     "p": [
+      0.0,
+      0,
+      -5.0
+     ],
+     "s": [
+      1.5
+     ],
+     "c": "#2d2d2d",
+     "ry": 0.0,
+     "n": "rug"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -0.5,
+      1.6,
+      -4.5
+     ],
+     "s": [
+      1.68
+     ],
+     "c": "#3b5998",
+     "n": "globe"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.8,
+      1.3,
+      -4.5
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "c": "#ff6961",
+     "n": "shield"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -2.5,
+      1.8,
+      -5.5
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "NEVER",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.8,
+      1.3,
+      -5.5
+     ],
+     "s": [
+      0.84
+     ],
+     "ry": 0.0,
+     "n": "clock"
+    }
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#4a4a4a",
+    "lawn": "#4a4a4a",
+    "sun": "#9bb0ff",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -2.2,
+      0
+     ],
+     "to": [
+      -2.2,
+      1.5
+     ],
+     "t0": 0,
+     "t1": 4.8,
+     "face": 120,
+     "pose": "think"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0.0,
+      1.5,
+      -7.0
+     ],
+     "az": 0.0,
+     "pitch": 40.0,
+     "zoom": 100.0
+    },
+    {
+     "t": 4.8,
+     "tg": [
+      0.0,
+      0,
+      -7.0
+     ],
+     "az": 0.0,
+     "pitch": 40.0,
+     "zoom": 160.0
+    }
+   ],
+   "msg": [
+    "Doctors and scientists…",
+    "Gage would never recover"
+   ],
+   "icon": "warn",
+   "tags": [
+    {
+     "text": "Gage's life seemed over",
+     "tone": "neg",
+     "at": "sign",
+     "t": 2.4
+    }
+   ],
+   "mood": "bad",
+   "a": 32.211,
+   "b": 37.038,
+   "cam": "high"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "market",
+     "t": "COACH STAND"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -4.0,
+      0.5,
+      -8.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "car"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      0.5,
+      -8.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "doc"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.0,
+      0.5,
+      -8.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "phone"
+    },
+    {
+     "k": "sign",
+     "p": [
+      2.0,
+      1.0,
+      -8.0
+     ],
+     "s": [
+      2.0,
+      0.5
+     ],
+     "c": "#ee5a4c",
+     "t": "COACH GAGE",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "furn",
+     "p": [
+      0.0,
+      0,
+      -8.0
+     ],
+     "s": [
+      1.5
+     ],
+     "c": "#666666",
+     "n": "rug"
+    },
+    {
+     "k": "prop",
+     "p": [
+      3.0,
+      0.5,
+      -8.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "heart"
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.0,
+      0.5,
+      -8.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "laptop"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -3.0,
+      0.5,
+      -8.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "flask"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -5.0,
+      0.5,
+      -8.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "plane"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -6.0,
+      0.5,
+      -8.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "chip"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -7.0,
+      0.5,
+      -8.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "battery"
+    }
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "worker",
+     "at": [
+      3.0,
+      0
+     ],
+     "to": [
+      3.0,
+      1.5
+     ],
+     "t0": 0,
+     "t1": 1.0,
+     "face": 0.0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0.0,
+      1.5,
+      -10.0
+     ],
+     "az": -15.0,
+     "pitch": 24.0,
+     "zoom": 75.0
+    },
+    {
+     "t": 0.5,
+     "tg": [
+      0.0,
+      1.5,
+      -8.0
+     ],
+     "az": 0.0,
+     "pitch": 40.0,
+     "zoom": 110.0
+    }
+   ],
+   "msg": [
+    "But that was a lie",
+    "Hope shines through"
+   ],
+   "icon": "heart",
+   "tags": [
+    {
+     "text": "Gage's journey",
+     "tone": "pos",
+     "at": "sign",
+     "t": 0.5
+    }
+   ],
+   "mood": "good",
+   "a": 37.038,
+   "b": 38.023,
+   "cam": "low"
+  },
+  {
+   "msg": [
+    "Gage's personality changed",
+    "dramatically, but he eventually…"
+   ],
+   "icon": "chart",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "neutral",
+   "set": "board",
+   "board": {
+    "value": "twelve years",
+    "label": "survival"
+   },
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 0.65
+   },
+   "ground": "#5a5a70",
+   "a": 38.023,
+   "b": 43.381
+  },
+  {
+   "msg": [
+    "His case showed the",
+    "brain's role in shaping…"
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "expert"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "orbit",
+   "mood": "neutral",
+   "set": "venue",
+   "venue": "office",
+   "sign": "John Martyn Harlow",
+   "people": 61,
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 0.65
+   },
+   "ground": "#5a5a70",
+   "a": 43.381,
+   "b": 48.921
+  },
+  {
+   "msg": [
+    "Gage's story proves the",
+    "brain's adaptability and…"
+   ],
+   "icon": "pin",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "pull",
+   "mood": "neutral",
+   "set": "flow",
+   "steps": [
+    {
+     "text": "Old beliefs",
+     "prop": "chart"
+    },
+    {
+     "text": "New discoveries",
+     "prop": "globe"
+    },
+    {
+     "text": "?",
+     "prop": "chart"
+    }
+   ],
+   "dur": 3.5,
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 0.65
+   },
+   "ground": "#5a5a70",
+   "a": 48.921,
+   "b": 54.618
+  },
+  {
+   "msg": [
+    "Phineas Gage's survival",
+    "and recovery changed our…"
+   ],
+   "icon": "warn",
+   "cast": [
+    {
+     "role": "person"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "high",
+   "mood": "mixed",
+   "set": "compare",
+   "left": {
+    "title": "Before",
+    "sub": "old beliefs",
+    "prop": "chart"
+   },
+   "right": {
+    "title": "After",
+    "sub": "new discoveries",
+    "prop": "barrel"
+   },
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 0.65
+   },
+   "ground": "#5a5a70",
+   "a": 54.618,
+   "b": 59.592
+  },
+  {
+   "msg": [
+    "Would you have predicted",
+    "Phineas Gage's recovery?…"
+   ],
+   "icon": "q",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "low",
+   "mood": "neutral",
+   "set": "question",
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 0.65
+   },
+   "ground": "#5a5a70",
+   "a": 59.592,
+   "b": 64.229
+  },
+  {
+   "msg": [
+    "Follow for the next one",
+    ""
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "expert"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "good",
+   "set": "object",
+   "props": [
+    "chart",
+    "globe",
+    "shield"
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 0.65
+   },
+   "ground": "#5a5a70",
+   "a": 64.229,
+   "b": 67.414,
+   "tags": [
+    {
+     "text": "YES",
+     "tone": "pos huge",
+     "sx": 300,
+     "sy": 1130,
+     "t": 0.5
+    },
+    {
+     "text": "NO",
+     "tone": "neg huge",
+     "sx": 780,
+     "sy": 1130,
+     "t": 0.5
+    }
+   ],
+   "conf": true
+  }
+ ],
+ "brief": {
+  "look": "night with warm lamps",
+  "sky": "#1b2440",
+  "sun": "#9bb0ff",
+  "sunI": 0.65,
+  "lawn": "#2a3a50",
+  "ground": "#5a5a70",
+  "camera": "pull-back reveals that end wide",
+  "opening": "start on a crowd, then push in to one person",
+  "motif": "a busy street market with many small stories"
+ }
+}
