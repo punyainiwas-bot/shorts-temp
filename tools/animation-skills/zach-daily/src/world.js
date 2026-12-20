@@ -132,7 +132,7 @@ const SET = {
   stage: { sky: [0x2b78d6, 0x5b9fea, 0x92c3f2, 0xa9cdf1], ground: ['#9fb3c8', 14], fog: [0xb4cdee, 40, 120] },
   ocean: { sky: [0x1d6fd0, 0x4f9be3, 0x9ed0f5, 0x2a6fa8], ground: null, fog: [0x9ed0f5, 30, 140] },
   desert: { sky: [0x3c86d8, 0x78b4ee, 0xf3dfb4, 0xe2c88f], ground: ['#e0c088', 34], fog: [0xf0dcae, 30, 110] },
-  jungle: { sky: [0x3a8fb0, 0x78c0c8, 0xb8e0c8, 0x7aa860], ground: ['#4a7a38', 40], fog: [0x9ac8a0, 14, 60] },
+  jungle: { sky: [0x3a8fb0, 0x78c0c8, 0xb8e0c8, 0x7aa860], ground: ['#4a7a38', 40], fog: [0x9ac8a0, 26, 110] },
   snow: { sky: [0x8fb2d6, 0xb8d0e6, 0xe6eef6, 0xf2f6fa], ground: ['#f2f6fa', 10], fog: [0xe6eef6, 14, 80] },
   mountain: { sky: [0x2d6fc4, 0x6aa4e4, 0xb8d8f4, 0x8a8f96], ground: ['#8a8378', 26], fog: [0xb8d0e8, 30, 130] },
   city: { sky: [0x3b86d8, 0x7ab4ee, 0xcfe4f6, 0x6a6e76], ground: ['#5b5e66', 12], fog: [0xbcd0e4, 30, 120] },

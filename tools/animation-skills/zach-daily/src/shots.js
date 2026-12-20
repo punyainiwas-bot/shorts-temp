@@ -87,7 +87,9 @@ function buildShot(def, idx, { makeStage }) {
     const [x, z] = slot(pd.at || (i % 2 ? 'back' : 'backleft'));
     const wrap = new THREE.Group(); wrap.add(g); wrap.position.set(x, pd.y || 0, z); wrap.rotation.y = ((pd.rot || 0) * Math.PI) / 180 + (pd.face ? faceYaw(pd.face) : 0);
     scene.add(wrap);
-    const bb = new THREE.Box3().setFromObject(wrap); const size = bb.getSize(new THREE.Vector3());
+    let bb = new THREE.Box3().setFromObject(wrap); let size = bb.getSize(new THREE.Vector3());
+    const cap = ['sun', 'moon', 'planet', 'globe'].includes(n) ? 40 : 14, md = Math.max(size.x, size.y, size.z);
+    if (md > cap) { wrap.scale.setScalar(cap / md); wrap.updateMatrixWorld(true); bb = new THREE.Box3().setFromObject(wrap); size = bb.getSize(new THREE.Vector3()); pd.capK = cap / md; }
     const p = { wrap, g, pd, n, x, z, y0: pd.y || 0, size, s, hold: pd.hold };
     props.push(p);
     if (pd.focus) subjects.push({ x, z, y: size.y / 2 + (pd.y || 0), h: size.y, w: Math.max(size.x, size.z), who: p });
@@ -101,7 +103,7 @@ function buildShot(def, idx, { makeStage }) {
     const [x, z] = slot(cd.at || (i === 0 ? 'center' : (i % 2 ? 'right' : 'left')));
     holder.position.set(x, 0, z);
     scene.add(holder);
-    const mv = cd.move || [0, 0, 0];
+    const mv0 = cd.move || [0, 0, 0]; const mv = [mv0[0] || 0, mv0[1] || 0, Math.min(mv0[2] || 0, 1.0 - z)];
     let yaw = faceYaw(cd.face || 'cam');
     if (!cd.face && (mv[0] || mv[2]) && /walk|run|climb/.test(cd.pose || '')) yaw = Math.atan2(mv[0], mv[2]);
     const act = { holder, a, cd, x, z, yaw, mv, sc, i, ph: R() * 6, h: 1.75 * a.k * sc };
@@ -121,7 +123,7 @@ function buildShot(def, idx, { makeStage }) {
   const focusSet = (() => {
     if (c.on === 'prop') { const s = subjects.filter(q => !q.cast); if (s.length) return s; const p = props[0]; if (p) return [{ x: p.x, z: p.z, y: p.size.y / 2 + p.y0, h: p.size.y, w: Math.max(p.size.x, p.size.z), who: p }]; }
     if (typeof c.on === 'string' && /^c\d$/.test(c.on)) { const q = subjects.filter(q => q.cast)[Number(c.on[1])]; if (q) return [q]; }
-    if (size === 'wide' || c.on === 'all') { const all = subjects.length ? subjects.slice() : []; props.forEach(p => { if (!all.some(q => q.who === p) && Math.abs(p.z) < 9 && Math.abs(p.x) < 7) all.push({ x: p.x, z: p.z, y: p.size.y / 2 + p.y0, h: p.size.y, w: Math.max(p.size.x, p.size.z), who: p }); }); return all; }
+    if (size === 'wide' || c.on === 'all') { const all = subjects.length ? subjects.slice() : []; props.forEach(p => { if (!all.some(q => q.who === p) && (!all.length || Math.abs(p.z) < 4) && Math.abs(p.x) < 4) all.push({ x: p.x, z: p.z, y: p.size.y / 2 + p.y0, h: p.size.y, w: Math.max(p.size.x, p.size.z), who: p }); }); return all; }
     const casts = subjects.filter(q => q.cast); if (casts.length) return size === 'close' || size === 'macro' ? [casts[0]] : casts;
     if (subjects.length) return subjects; const p = props[0]; if (p) return [{ x: p.x, z: p.z, y: p.size.y / 2 + p.y0, h: p.size.y, w: Math.max(p.size.x, p.size.z), who: p }];
     return [{ x: 0, z: 0, y: 1, h: 2, w: 1 }];
@@ -175,6 +177,10 @@ function buildShot(def, idx, { makeStage }) {
     camera.lookAt(tx, ty, target[2]);
     if (size === 'top') camera.up.set(0, 0, -1), camera.lookAt(tx, 0, target[2]);
     camera.setViewOffset(720, 1280, 0, 64, 720, 1280);
+    { // a prop that would block the view of the subject is hidden
+      const fwd = new THREE.Vector3(tx - camera.position.x, ty - camera.position.y, target[2] - camera.position.z).normalize(); const wp = new THREE.Vector3(), vv = new THREE.Vector3();
+      for (const P of props) { if (P.held || P.pd.focus) continue; P.wrap.getWorldPosition(wp); vv.copy(wp).sub(camera.position); const d = vv.length(); vv.normalize(); P.wrap.visible = !(vv.dot(fwd) > 0.9 && d < dist * 0.85 && P.size.y > 0.5); }
+    }
     // ---- actors
     for (const A of actors) {
       const cd = A.cd; const swAt = cd.swap ?? 0.5;
@@ -212,7 +218,7 @@ function buildShot(def, idx, { makeStage }) {
       if (an === 'sway') rz = Math.sin(lt * 1.5) * 0.06;
       if (an === 'bob') oy += Math.sin(lt * 2 + P.x) * 0.12;
       if (an === 'fly') { oy += 3 + lt * 0.2; }
-      P.wrap.position.set(P.x + ox, P.y0 + oy, P.z + oz); P.wrap.scale.setScalar(Math.max(0.0001, s)); P.wrap.rotation.y = ((d.rot || 0) * Math.PI) / 180 + (d.face ? faceYaw(d.face) : 0) + ry; P.wrap.rotation.z = rz;
+      P.wrap.position.set(P.x + ox, P.y0 + oy, P.z + oz); P.wrap.scale.setScalar(Math.max(0.0001, s) * (d.capK || 1)); P.wrap.rotation.y = ((d.rot || 0) * Math.PI) / 180 + (d.face ? faceYaw(d.face) : 0) + ry; P.wrap.rotation.z = rz;
       P.g.traverse(o => { if (o.userData && o.userData.spin) o.rotation.z = (o.userData.z0 ?? (o.userData.z0 = o.rotation.z)) + o.userData.spin * lt * 2; });
     }
     scene.traverse(o => { if (o.userData && o.userData.billboard && o.parent) o.rotation.y = Math.atan2(camera.position.x - o.getWorldPosition(new THREE.Vector3()).x, camera.position.z - o.getWorldPosition(new THREE.Vector3()).z) - (o.parent.rotation ? o.parent.rotation.y : 0); });

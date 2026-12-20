@@ -53,7 +53,7 @@ export function makeActor(look = {}) {
     if (a === 'coat') { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.255, 0.31, 1.05, 36, 1, true), mat(0xf4f4f6, { side: THREE.DoubleSide })); c.scale.z = 0.72; c.position.set(0, -0.12, 0.0); c.castShadow = true; h.j.spine.add(c); for (const s of [-1, 1]) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.052, 0.4, 20), mat(0xf4f4f6)); r.position.y = -0.18; (s > 0 ? h.j.lSh : h.j.rSh).add(r); } }
     if (a === 'cape') { const c = new THREE.Mesh(new THREE.BoxGeometry(0.46, 1.0, 0.03), mat(0xc8322b)); c.position.set(0, -0.15, -0.17); h.j.chest.add(c); }
   }
-  if (look.dress) { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.36, 0.62, 36, 1, true), shirt); d.material = shirt.clone(); d.material.side = THREE.DoubleSide; d.position.set(0, -0.25, 0); d.scale.z = 0.8; d.castShadow = true; h.j.spine.add(d); }
+  if (look.dress) { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.29, 0.6, 36, 1, true), shirt); d.material = shirt.clone(); d.material.side = THREE.DoubleSide; d.position.set(0, -0.25, 0); d.scale.z = 0.8; d.castShadow = true; h.j.spine.add(d); }
   const k = look.kid ? 0.66 : (look.h || 1);
   const wrap = new THREE.Group(); wrap.add(h.root); wrap.scale.setScalar(k);
   if (look.kid) head.scale.setScalar(1.28);
@@ -62,7 +62,7 @@ export function makeActor(look = {}) {
 }
 
 // ------------------------------------------------------------ faces
-const EMO = { neutral: [0.12, 0, 0, 0], happy: [0.0, 0.004, 0.32, 0], sad: [-0.38, -0.002, 0.04, -0.22], scared: [-0.3, 0.014, 0.6, 0.12], angry: [0.5, -0.006, 0.22, 0.05], shock: [-0.15, 0.02, 0.95, 0.15], determined: [0.35, -0.004, 0.02, 0.1], think: [0.0, 0.006, 0.02, 0.1], tired: [-0.25, -0.006, 0.08, -0.2] };
+const EMO = { neutral: [0.04, 0, 0, 0], happy: [0.0, 0.004, 0.32, 0], sad: [-0.38, -0.002, 0.04, -0.22], scared: [-0.3, 0.014, 0.6, 0.12], angry: [0.5, -0.006, 0.22, 0.05], shock: [-0.15, 0.02, 0.95, 0.15], determined: [0.35, -0.004, 0.02, 0.1], think: [0.0, 0.006, 0.02, 0.1], tired: [-0.25, -0.006, 0.08, -0.2] };
 // [brow angle (+ = inner end down), brow lift, mouth open, head pitch]
 export function setFace(a, emo = 'neutral', t = 0) {
   const [ang, lift, mouth, pitch] = EMO[emo] || EMO.neutral;
