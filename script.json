@@ -1,0 +1,236 @@
+{
+ "title": "Survived 10,000 Foot Fall: Juliane Koepcke's Miraculous Survival",
+ "hook_line": "Fell 10,000 feet from a plane, survived with a broken body.",
+ "takeaway": "Juliane Koepcke survived a 10,000-foot fall and spent 11 days in the Amazon rainforest.",
+ "learn": {
+  "src": "plan",
+  "forced": [],
+  "genre": "viral_stories",
+  "hook_style": "number_shock",
+  "comment_style": "prediction",
+  "cta_style": "series",
+  "speed": 1.1,
+  "music_db": -28,
+  "ts": 1797744214
+ },
+ "icons": [],
+ "keywords": [
+  "Juliane Koepcke survival story",
+  "LANSA Flight 508 crash",
+  "10,000 foot fall survivor",
+  "Amazon rainforest survival",
+  "Peruvian plane crash"
+ ],
+ "voice": "speechify:alec",
+ "fallbacks": [
+  "edge:en-US-AndrewMultilingualNeural",
+  "am_michael"
+ ],
+ "speed": 1.1,
+ "music_db": -28,
+ "sfx": false,
+ "pluck": false,
+ "lead": 0.12,
+ "outro": 0.9,
+ "gap": 0.28,
+ "music": "bed",
+ "channel": "LEARNFROMANSHH",
+ "sources": [
+  "Wikipedia: https://en.wikipedia.org/wiki/Juliane_Koepcke",
+  "Wikipedia: https://en.wikipedia.org/wiki/Juliane_Koepcke"
+ ],
+ "source_label": "Wikipedia",
+ "topic": "Juliane Koepcke",
+ "lines": [
+  {
+   "text": "Fell ten thousand feet from a plane, survived with a broken body.",
+   "show": "Fell 10,000 feet from a plane, survived with a broken body.",
+   "scene": {
+    "type": "hook",
+    "headline": "Fall",
+    "visual": "Juliane Koepcke strapped to a seat falling through the sky, lightning strikes the plane."
+   }
+  },
+  {
+   "text": "How did she survive the fall, with injuries and no help?",
+   "show": "How did she survive the fall, with injuries and no help?",
+   "scene": {
+    "type": "question",
+    "q": "Survive?",
+    "hi": "Survive",
+    "visual": "Juliane Koepcke lying injured in the dense jungle, the camera slowly zooming in on her face."
+   }
+  },
+  {
+   "text": "Strapped to her seat, she fell three thousand meters into the jungle.",
+   "show": "Strapped to her seat, she fell 3,000 meters into the jungle.",
+   "scene": {
+    "type": "stat",
+    "value": "3,000 meters",
+    "label": "Fall",
+    "visual": "Juliane Koepcke falling through the sky, the plane disintegrating around her."
+   }
+  },
+  {
+   "text": "But she was the only survivor of the ninety-two passengers on board.",
+   "show": "But she was the only survivor of the 92 passengers on board.",
+   "scene": {
+    "type": "hook",
+    "headline": "she was the only",
+    "visual": "A plane in mid-air breaking apart, lightning striking it."
+   }
+  },
+  {
+   "text": "According to Wikipedia, she had a broken collarbone, a concussion, and a torn knee ligament.",
+   "show": "According to Wikipedia, she had a broken collarbone, a concussion, and a torn knee ligament.",
+   "scene": {
+    "visual": "Juliane Koepcke lying injured on the ground, blood on her clothes.",
+    "type": "hook",
+    "headline": "broken collarbone concussion torn knee",
+    "hi": "knee"
+   }
+  },
+  {
+   "text": "In the jungle, she faced starvation, dehydration, and bloodthirsty insects.",
+   "show": "In the jungle, she faced starvation, dehydration, and bloodthirsty insects.",
+   "scene": {
+    "type": "timeline",
+    "from": "fall",
+    "to": "rescue",
+    "label": "survival",
+    "visual": "Juliane, covered in insect bites, crawls along a riverbank, the camera following her in a wide reveal."
+   }
+  },
+  {
+   "text": "Her right arm was infested with botfly larvae, eating her alive.",
+   "show": "Her right arm was infested with botfly larvae, eating her alive.",
+   "scene": {
+    "type": "claim",
+    "who": "Juliane",
+    "says": "Felt maggots moving under her skin",
+    "hi": "maggots",
+    "visual": "Close-up of Juliane's injured arm, with a macro close-up of the botfly larvae moving under her skin."
+   }
+  },
+  {
+   "text": "She followed a river, praying it would lead her to safety.",
+   "show": "She followed a river, praying it would lead her to safety.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "River",
+      "icon": "water_drop"
+     },
+     {
+      "text": "Follow",
+      "icon": "scales"
+     },
+     {
+      "text": "?",
+      "icon": "question"
+     }
+    ],
+    "visual": "Juliane wades through a river, the camera whipping around her to show her desperate surroundings."
+   }
+  },
+  {
+   "text": "After nine days, she thought she was done for, alone and dying.",
+   "show": "After nine days, she thought she was done for, alone and dying.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "Hope",
+     "sub": "lost",
+     "icon": "heart"
+    },
+    "right": {
+     "title": "Despair",
+     "sub": "won",
+     "icon": "trophy"
+    },
+    "visual": "Juliane sits by a river, looking at her injured arm, the camera pulling back to show the vast emptiness of the jungle."
+   }
+  },
+  {
+   "text": "But then she heard voices, and saw a flicker of light in the distance.",
+   "show": "But then she heard voices, and saw a flicker of light in the distance.",
+   "scene": {
+    "type": "question",
+    "q": "Was it real?",
+    "hi": "voices",
+    "visual": "Juliane looks up, the camera zooming in on her hopeful expression as she hears distant voices."
+   }
+  },
+  {
+   "text": "She found a lumberjack camp, her prayers answered, salvation in sight.",
+   "show": "She found a lumberjack camp, her prayers answered, salvation in sight.",
+   "scene": {
+    "type": "timeline",
+    "from": "nine days",
+    "to": "eleven days",
+    "label": "survival",
+    "visual": "Juliane, bloodied and exhausted, emerges from the jungle and sees a campfire, camera whip pan to her face, shock and relief."
+   }
+  },
+  {
+   "text": "She was airlifted to a hospital, her survival story an inspiration to many.",
+   "show": "She was airlifted to a hospital, her survival story an inspiration to many.",
+   "scene": {
+    "type": "hook",
+    "headline": "survival",
+    "visual": "Juliane being airlifted to a hospital, close-up on her face, relief and gratitude."
+   }
+  },
+  {
+   "text": "She later wrote a book about her ordeal, sharing her survival story.",
+   "show": "She later wrote a book about her ordeal, sharing her survival story.",
+   "scene": {
+    "type": "stat",
+    "value": "2011",
+    "label": "book",
+    "visual": "Juliane holding her book 'When I Fell from the Sky', wide shot of the book cover."
+   }
+  },
+  {
+   "text": "Her survival was due to her seat harness, which slowed her fall like a parachute.",
+   "show": "Her survival was due to her seat harness, which slowed her fall like a parachute.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "seat harness",
+      "icon": "oil_barrel"
+     },
+     {
+      "text": "slowed",
+      "icon": "candles"
+     },
+     {
+      "text": "parachute",
+      "icon": "rocket"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Would you have survived that night? Comment yes or no, and tell us why.",
+   "show": "Would you have survived that night? Comment yes or no, and tell us why.",
+   "scene": {
+    "type": "question",
+    "q": "survive",
+    "hi": "night",
+    "visual": "Juliane looking into the camera, question mark on screen."
+   }
+  },
+  {
+   "text": "Follow for the next one.",
+   "scene": {
+    "type": "cta"
+   },
+   "gap": 0.2
+  }
+ ],
+ "genre_slot": 2,
+ "story_format": "survival"
+}

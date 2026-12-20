@@ -1,0 +1,2260 @@
+{
+ "scenes": [
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      -7.0,
+      1.5,
+      -9.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "bolt"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -6.0,
+      1.5,
+      -8.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "chart"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -5.0,
+      1.5,
+      -8.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "doc"
+    },
+    {
+     "k": "box",
+     "p": [
+      -0.5,
+      0.5,
+      -7.5
+     ],
+     "s": [
+      1.0,
+      0.5,
+      0.2
+     ],
+     "e": true,
+     "ry": 0.0,
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.2,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "sign",
+     "p": [
+      -3.5,
+      1.8,
+      -8.5
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "Juliane",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.0,
+      1.5,
+      -8.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "laptop"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      1.5,
+      -9.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "globe"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -4.0,
+      1.5,
+      -8.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "rocket"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -5.0,
+      1.5,
+      -9.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "heart"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#b8a07a",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -2.0,
+      0
+     ],
+     "to": [
+      -2.0,
+      1.5
+     ],
+     "t0": 0,
+     "t1": 4.2,
+     "face": 0.0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0,
+      1.8,
+      -2
+     ],
+     "az": -10,
+     "pitch": 28,
+     "zoom": 85
+    },
+    {
+     "t": 4.169,
+     "tg": [
+      0,
+      1.8,
+      -2
+     ],
+     "az": 10,
+     "pitch": 32,
+     "zoom": 115
+    }
+   ],
+   "msg": [
+    "Fell 10,000 feet",
+    "Survived"
+   ],
+   "icon": "bolt",
+   "counter": {
+    "icon": "bolt",
+    "value": 10000.0,
+    "prefix": "",
+    "suffix": "",
+    "dec": 0,
+    "label": "Fall"
+   },
+   "tags": [
+    {
+     "text": "Miraculous",
+     "tone": "pos",
+     "at": "sign",
+     "t": 2.0
+    }
+   ],
+   "mood": "good",
+   "a": 0.0,
+   "b": 4.169,
+   "cam": "push"
+  },
+  {
+   "msg": [
+    "How did she survive the",
+    "fall, with injuries and no…"
+   ],
+   "icon": "q",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "orbit",
+   "mood": "neutral",
+   "set": "question",
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 4.169,
+   "b": 7.568
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "box",
+     "p": [
+      -1.8,
+      1.2,
+      -7.5
+     ],
+     "s": [
+      0.6,
+      0.2,
+      0.4
+     ],
+     "c": "#000000",
+     "e": true,
+     "ry": 0.0
+    },
+    {
+     "k": "box",
+     "p": [
+      1.8,
+      1.2,
+      -7.5
+     ],
+     "s": [
+      0.6,
+      0.2,
+      0.4
+     ],
+     "c": "#000000",
+     "e": true,
+     "ry": 180.0
+    },
+    {
+     "k": "prop",
+     "p": [
+      -0.5,
+      1.2,
+      -7.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "coin"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.5,
+      1.2,
+      -7.5
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "n": "clock"
+    },
+    {
+     "k": "sign",
+     "p": [
+      0.0,
+      1.8,
+      -8.0
+     ],
+     "s": [
+      2.0,
+      0.8
+     ],
+     "c": "#000000",
+     "t": "3000m",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -1.2,
+      0,
+      -8.5
+     ],
+     "s": [
+      0.8
+     ],
+     "c": "#000000",
+     "ry": 45.0,
+     "n": "tree"
+    },
+    {
+     "k": "furn",
+     "p": [
+      1.2,
+      0,
+      -8.5
+     ],
+     "s": [
+      0.8
+     ],
+     "c": "#000000",
+     "ry": -45.0,
+     "n": "tree"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#d8e0e8",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "person",
+     "at": [
+      -2.0,
+      0
+     ],
+     "to": [
+      -2.0,
+      0
+     ],
+     "t0": 0,
+     "t1": 3.6,
+     "face": 0.0,
+     "pose": "idle"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0.0,
+      1.6,
+      -5.0
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 160.0
+    },
+    {
+     "t": 1.8,
+     "tg": [
+      0.0,
+      1.6,
+      -3.0
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 160.0
+    }
+   ],
+   "msg": [
+    "Strapped to her seat",
+    "fell 3000m"
+   ],
+   "icon": "star",
+   "counter": {
+    "icon": "star",
+    "value": 3000.0,
+    "prefix": "",
+    "suffix": "m",
+    "dec": 0,
+    "label": "Fall"
+   },
+   "tags": [
+    {
+     "text": "Miraculous Survival",
+     "tone": "pos",
+     "at": "sign",
+     "t": 1.8
+    }
+   ],
+   "mood": "good",
+   "a": 7.568,
+   "b": 11.204,
+   "cam": "pull"
+  },
+  {
+   "msg": [
+    "she was the only",
+    ""
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "expert"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "high",
+   "mood": "neutral",
+   "set": "venue",
+   "venue": "office",
+   "sign": "she was the only",
+   "people": 92,
+   "props": [
+    "chart"
+   ],
+   "counter": {
+    "icon": "chart",
+    "value": 92.0,
+    "prefix": "",
+    "suffix": "",
+    "dec": 0,
+    "label": ""
+   },
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 11.204,
+   "b": 15.272
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "furn",
+     "p": [
+      -2.0,
+      1.2,
+      -5.0
+     ],
+     "s": [
+      1.5
+     ],
+     "c": "#8a96a3",
+     "ry": 0.0,
+     "n": "tree"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -0.5,
+      0.6,
+      -3.5
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "c": "#ffffff",
+     "n": "doc"
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.0,
+      0.5,
+      -3.0
+     ],
+     "s": [
+      1.68
+     ],
+     "c": "#ffffff",
+     "n": "shield"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -0.5,
+      1.5,
+      -5.0
+     ],
+     "s": [
+      1.68
+     ],
+     "c": "#8a96a3",
+     "n": "house"
+    },
+    {
+     "k": "prop",
+     "p": [
+      2.5,
+      0.8,
+      -4.5
+     ],
+     "s": [
+      0.9799999999999999
+     ],
+     "c": "#ffffff",
+     "n": "car"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.5,
+      0.5,
+      -4.5
+     ],
+     "s": [
+      0.84
+     ],
+     "c": "#8a96a3",
+     "n": "cart"
+    },
+    {
+     "k": "sign",
+     "p": [
+      2.5,
+      1.2,
+      -4.5
+     ],
+     "s": [
+      1.8,
+      0.6
+     ],
+     "c": "#ffffff",
+     "t": "MEDICAL HELP",
+     "fg": "#ff7f50"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -2.5,
+      1.2,
+      -4.5
+     ],
+     "s": [
+      1.8,
+      0.6
+     ],
+     "c": "#ffffff",
+     "t": "FIRST AID",
+     "fg": "#ff7f50"
+    },
+    {
+     "k": "sign",
+     "p": [
+      0.0,
+      1.2,
+      -4.5
+     ],
+     "s": [
+      1.8,
+      0.6
+     ],
+     "c": "#ffffff",
+     "t": "TREATMENT",
+     "fg": "#ff7f50"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.0,
+      0.5,
+      -4.5
+     ],
+     "s": [
+      0.7
+     ],
+     "c": "#ffffff",
+     "n": "bolt"
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.5,
+      0.5,
+      -4.5
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "c": "#ffffff",
+     "n": "globe"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.5,
+      0.5,
+      -4.5
+     ],
+     "s": [
+      0.7
+     ],
+     "c": "#ffffff",
+     "n": "flask"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.5,
+      0.5,
+      -4.5
+     ],
+     "s": [
+      0.7
+     ],
+     "c": "#ffffff",
+     "n": "cash"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -0.5,
+      1.5
+     ],
+     "to": [
+      -0.5,
+      1.5
+     ],
+     "t0": 0,
+     "t1": 5.5,
+     "face": 0.0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -1.5,
+      1.8,
+      -4.5
+     ],
+     "az": -15.0,
+     "pitch": 25.0,
+     "zoom": 65.0
+    },
+    {
+     "t": 5.465000000000002,
+     "tg": [
+      -1.5,
+      1.2,
+      -4.5
+     ],
+     "az": 10.0,
+     "pitch": 35.0,
+     "zoom": 100.0
+    }
+   ],
+   "msg": [
+    "According to Wikipedia",
+    "she had a broken collarbone"
+   ],
+   "icon": "bolt",
+   "tags": [
+    {
+     "text": "Survival",
+     "tone": "q",
+     "at": "cast0",
+     "t": 2.0
+    }
+   ],
+   "mood": "bad",
+   "a": 15.272,
+   "b": 20.737,
+   "cam": "low"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "furn",
+     "p": [
+      -4.0,
+      0,
+      -8.0
+     ],
+     "s": [
+      1.0
+     ],
+     "c": "#8a96a3",
+     "ry": -15.0,
+     "n": "tree"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      0.6,
+      -7.0
+     ],
+     "s": [
+      1.0499999999999998
+     ],
+     "c": "#ff4040",
+     "n": "heart"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -6.0,
+      1.2,
+      -6.0
+     ],
+     "s": [
+      0.7
+     ],
+     "c": "#d8e0e8",
+     "n": "plane"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -1.5,
+      1.2,
+      -8.0
+     ],
+     "s": [
+      1.6,
+      0.6
+     ],
+     "c": "#ee5a4c",
+     "t": "JUNGLE SURVIVAL",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.5,
+      0.8,
+      -9.0
+     ],
+     "s": [
+      0.7
+     ],
+     "c": "#d8e0e8",
+     "n": "chip"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -3.5,
+      0.4,
+      -7.0
+     ],
+     "s": [
+      0.84
+     ],
+     "c": "#8a96a3",
+     "n": "clock"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -5.5,
+      0.6,
+      -8.0
+     ],
+     "s": [
+      0.84
+     ],
+     "c": "#d8e0e8",
+     "n": "coin"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#4a5c4f",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -1.5,
+      0
+     ],
+     "to": [
+      -1.5,
+      0
+     ],
+     "t0": 0,
+     "t1": 4.8,
+     "face": 0.0,
+     "pose": "think"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -2.0,
+      1.5,
+      -8.0
+     ],
+     "az": 0.0,
+     "pitch": 40.0,
+     "zoom": 120.0
+    },
+    {
+     "t": 2.4,
+     "tg": [
+      -2.0,
+      1.0,
+      -7.0
+     ],
+     "az": 0.0,
+     "pitch": 35.0,
+     "zoom": 160.0
+    }
+   ],
+   "msg": [
+    "In the jungle",
+    "facing death"
+   ],
+   "icon": "heart",
+   "counter": {
+    "icon": "heart",
+    "value": 10000.0,
+    "prefix": "",
+    "suffix": "",
+    "dec": 0,
+    "label": "fall"
+   },
+   "tags": [
+    {
+     "text": "Surviving 10,000 ft",
+     "tone": "q",
+     "at": "sign",
+     "t": 2.5
+    }
+   ],
+   "mood": "bad",
+   "a": 20.737,
+   "b": 25.536,
+   "cam": "push"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      -1.0,
+      1.4,
+      -6.0
+     ],
+     "s": [
+      3.08
+     ],
+     "n": "chart",
+     "a": {
+      "m": "bob",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "furn",
+     "p": [
+      -2.5,
+      0,
+      -3.0
+     ],
+     "s": [
+      1.5
+     ],
+     "c": "#534535",
+     "ry": 20.0,
+     "n": "tree"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -0.5,
+      1.2,
+      -7.0
+     ],
+     "s": [
+      1.68
+     ],
+     "c": "#4b5340",
+     "n": "laptop"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -2.8,
+      1.7,
+      -4.0
+     ],
+     "s": [
+      1.8,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "SURVIVOR",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.5,
+      1.4,
+      -4.5
+     ],
+     "s": [
+      1.68
+     ],
+     "c": "#4b5340",
+     "n": "phone"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.2,
+      1.4,
+      -8.5
+     ],
+     "s": [
+      1.9599999999999997
+     ],
+     "c": "#4b5340",
+     "n": "battery"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -0.8,
+      1.4,
+      -9.0
+     ],
+     "s": [
+      2.2399999999999998
+     ],
+     "c": "#4b5340",
+     "n": "rocket"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.5,
+      1.4,
+      -9.5
+     ],
+     "s": [
+      2.52
+     ],
+     "c": "#4b5340",
+     "n": "barrel"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.2,
+      1.4,
+      -10.0
+     ],
+     "s": [
+      1.9599999999999997
+     ],
+     "c": "#4b5340",
+     "n": "pill"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#8b939a",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -2.5,
+      1.8
+     ],
+     "to": [
+      -2.5,
+      1.8
+     ],
+     "t0": 0,
+     "t1": 3.9,
+     "face": 120,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -2.5,
+      1.8,
+      -8.0
+     ],
+     "az": 0.0,
+     "pitch": 38.0,
+     "zoom": 95.0
+    },
+    {
+     "t": 3.0,
+     "tg": [
+      -2.5,
+      1.5,
+      -7.0
+     ],
+     "az": 0.0,
+     "pitch": 40.0,
+     "zoom": 120.0
+    }
+   ],
+   "msg": [
+    "Miraculous survival",
+    "infested"
+   ],
+   "icon": "star",
+   "counter": {
+    "icon": "heart",
+    "value": 10000.0,
+    "prefix": "",
+    "suffix": "",
+    "dec": 0,
+    "label": "fall"
+   },
+   "tags": [
+    {
+     "text": "Miraculous",
+     "tone": "pos",
+     "at": "cast0",
+     "t": 3.353999999999999
+    }
+   ],
+   "mood": "mixed",
+   "a": 25.536,
+   "b": 29.39,
+   "cam": "orbit"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      -4.0,
+      1.2,
+      -3.0
+     ],
+     "s": [
+      1.4
+     ],
+     "n": "shield",
+     "a": {
+      "m": "bob",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -5.5,
+      0.8,
+      -3.0
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "n": "bolt",
+     "a": {
+      "m": "spin",
+      "amp": 0.1,
+      "sp": 2.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "furn",
+     "p": [
+      -6.0,
+      0,
+      -3.5
+     ],
+     "s": [
+      0.5
+     ],
+     "n": "tree"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -7.0,
+      0.5,
+      -4.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "house"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -8.0,
+      1.2,
+      -5.0
+     ],
+     "s": [
+      2.0,
+      0.5
+     ],
+     "c": "#ee5a4c",
+     "t": "HILL",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -3.5,
+      0.8,
+      -3.5
+     ],
+     "s": [
+      0.84
+     ],
+     "n": "doc",
+     "a": {
+      "m": "pulse",
+      "amp": 0.1,
+      "sp": 1.5,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.0,
+      1.0,
+      -3.0
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "n": "globe",
+     "a": {
+      "m": "orbit",
+      "amp": 0.1,
+      "sp": 2.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#3b4a53",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -1.0,
+      1.2
+     ],
+     "to": [
+      -4.0,
+      1.2
+     ],
+     "t0": 0,
+     "t1": 3.0,
+     "face": 120,
+     "pose": "talk"
+    },
+    {
+     "role": "expert",
+     "at": [
+      -4.0,
+      1.2
+     ],
+     "to": [
+      -6,
+      0.5
+     ],
+     "t0": 1.0,
+     "t1": 2.0,
+     "face": 120,
+     "pose": "worry"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -2.5,
+      1.0,
+      -4.0
+     ],
+     "az": 0.0,
+     "pitch": 35.0,
+     "zoom": 100.0
+    },
+    {
+     "t": 2.8,
+     "tg": [
+      -2.5,
+      0.6,
+      -3.5
+     ],
+     "az": 5.0,
+     "pitch": 40.0,
+     "zoom": 150.0
+    }
+   ],
+   "msg": [
+    "River guides",
+    "to safety"
+   ],
+   "icon": "pin",
+   "counter": {
+    "icon": "chart",
+    "value": 10000.0,
+    "prefix": "",
+    "suffix": "",
+    "dec": 0,
+    "label": "Fall"
+   },
+   "tags": [
+    {
+     "text": "Desperate",
+     "tone": "neg",
+     "at": "cast0",
+     "t": 2.5
+    }
+   ],
+   "mood": "bad",
+   "a": 29.39,
+   "b": 32.471,
+   "cam": "pull"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "market",
+     "t": "Jungle Market"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -1.0,
+      0,
+      -3.0
+     ],
+     "s": [
+      1.5
+     ],
+     "c": "#8c9459",
+     "n": "tree"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -2.5,
+      0,
+      -2.5
+     ],
+     "s": [
+      0.8
+     ],
+     "c": "#d9d68a",
+     "ry": 15.0,
+     "n": "table"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.0,
+      0.2,
+      -2.5
+     ],
+     "s": [
+      1.4
+     ],
+     "c": "#f20303",
+     "ry": 30.0,
+     "n": "heart",
+     "a": {
+      "m": "bob",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "sign",
+     "p": [
+      3.2,
+      0.6,
+      -3.5
+     ],
+     "s": [
+      1.2,
+      0.6
+     ],
+     "c": "#ee5a4c",
+     "t": "Jungle Resilience",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -4.5,
+      0.5,
+      -3.5
+     ],
+     "s": [
+      1.9599999999999997
+     ],
+     "c": "#ffd24a",
+     "ry": 20.0,
+     "n": "coin",
+     "a": {
+      "m": "bob",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -3.5,
+      0.3,
+      -3.5
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "c": "#f1c40f",
+     "ry": 10.0,
+     "n": "chip",
+     "a": {
+      "m": "bob",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      0.2,
+      -3.5
+     ],
+     "s": [
+      0.7
+     ],
+     "c": "#00a6ed",
+     "ry": 15.0,
+     "n": "plane",
+     "a": {
+      "m": "bob",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "furn",
+     "p": [
+      2.5,
+      0,
+      -3.5
+     ],
+     "s": [
+      1.5
+     ],
+     "c": "#8c9459",
+     "n": "tree"
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.5,
+      0,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "c": "#8a8a8a",
+     "ry": 20.0,
+     "n": "clock",
+     "a": {
+      "m": "bob",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "furn",
+     "p": [
+      0.0,
+      0.2,
+      -3.5
+     ],
+     "s": [
+      1.0
+     ],
+     "c": "#c5b794",
+     "n": "rug"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -0.5,
+      0.2,
+      -4.5
+     ],
+     "s": [
+      1.4
+     ],
+     "c": "#f20303",
+     "ry": 30.0,
+     "n": "heart",
+     "a": {
+      "m": "bob",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#4b534b",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -0.5,
+      0
+     ],
+     "to": [
+      0.5,
+      0
+     ],
+     "t0": 0,
+     "t1": 4.1,
+     "face": 120,
+     "pose": "think"
+    },
+    {
+     "role": "worker",
+     "at": [
+      1.0,
+      0
+     ],
+     "to": [
+      0.5,
+      0
+     ],
+     "t0": 0,
+     "t1": 4.1,
+     "face": 120,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0.0,
+      2.0,
+      -5.5
+     ],
+     "az": -15.0,
+     "pitch": 28.0,
+     "zoom": 75.0
+    },
+    {
+     "t": 3.8,
+     "tg": [
+      -3.0,
+      1.6,
+      -5.5
+     ],
+     "az": 10.0,
+     "pitch": 42.0,
+     "zoom": 120.0
+    }
+   ],
+   "msg": [
+    "After nine days",
+    "hope lost"
+   ],
+   "icon": "heart",
+   "counter": {
+    "icon": "heart",
+    "value": 10000.0,
+    "prefix": "ft",
+    "suffix": "",
+    "dec": 0,
+    "label": "fall"
+   },
+   "tags": [
+    {
+     "text": "Survival Against All Odd",
+     "tone": "pos",
+     "at": "sign",
+     "t": 3.0
+    }
+   ],
+   "mood": "bad",
+   "a": 32.471,
+   "b": 36.593,
+   "cam": "high"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "market",
+     "t": "BUSY STALLS"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      1.2,
+      -3.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "phone",
+     "a": {
+      "m": "bob",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      2.0,
+      1.2,
+      -3.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "chart",
+     "a": {
+      "m": "bob",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.5,
+      1.2,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "pill"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "elder",
+     "at": [
+      -2.5,
+      0
+     ],
+     "to": [
+      -2.5,
+      1.0
+     ],
+     "t0": 0,
+     "t1": 1.5,
+     "face": 120,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -2.5,
+      1.2,
+      -3.0
+     ],
+     "az": 0.0,
+     "pitch": 40.0,
+     "zoom": 100.0
+    },
+    {
+     "t": 2.0,
+     "tg": [
+      -2.5,
+      1.2,
+      -3.0
+     ],
+     "az": 0.0,
+     "pitch": 30.0,
+     "zoom": 160.0
+    }
+   ],
+   "msg": [
+    "Voices",
+    "Hope"
+   ],
+   "icon": "heart",
+   "counter": {
+    "icon": "heart",
+    "value": 10000.0,
+    "prefix": "",
+    "suffix": "",
+    "dec": 0,
+    "label": "fall"
+   },
+   "tags": [
+    {
+     "text": "Miraculous",
+     "tone": "pos",
+     "at": "sign",
+     "t": 1.5
+    }
+   ],
+   "mood": "good",
+   "a": 36.593,
+   "b": 40.088,
+   "cam": "low"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "market",
+     "t": "LUMBERJACK CAMP"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.5,
+      1.4,
+      -8.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "rocket",
+     "a": {
+      "m": "bob",
+      "amp": 0.15,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 0.8,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      2.5,
+      1.4,
+      -8.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "laptop",
+     "a": {
+      "m": "bob",
+      "amp": 0.15,
+      "sp": 1.0,
+      "t0": 0.8,
+      "t1": 1.6,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.5,
+      1.4,
+      -8.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "doc",
+     "a": {
+      "m": "bob",
+      "amp": 0.15,
+      "sp": 1.0,
+      "t0": 1.6,
+      "t1": 2.4,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.5,
+      1.4,
+      -8.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "goldbar",
+     "a": {
+      "m": "bob",
+      "amp": 0.15,
+      "sp": 1.0,
+      "t0": 2.4,
+      "t1": 3.2,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "furn",
+     "p": [
+      0.0,
+      0,
+      -8.0
+     ],
+     "s": [
+      1.2
+     ],
+     "c": "#4b534b",
+     "ry": 0.0,
+     "n": "tree"
+    },
+    {
+     "k": "sign",
+     "p": [
+      3.5,
+      1.8,
+      -6.0
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "LUMBERJACK CAMP",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.5,
+      1.4,
+      -6.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "cart",
+     "a": {
+      "m": "bob",
+      "amp": 0.15,
+      "sp": 1.0,
+      "t0": 3.2,
+      "t1": 4.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      2.5,
+      1.4,
+      -6.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "bolt",
+     "a": {
+      "m": "bob",
+      "amp": 0.15,
+      "sp": 1.0,
+      "t0": 4.0,
+      "t1": 4.8,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#4b534b",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -2.5,
+      3.0
+     ],
+     "to": [
+      0.0,
+      1.2
+     ],
+     "t0": 0,
+     "t1": 4.5,
+     "face": 120,
+     "pose": "think"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -2.5,
+      2.0,
+      -3.0
+     ],
+     "az": -15.0,
+     "pitch": 30.0,
+     "zoom": 75.0
+    },
+    {
+     "t": 4.0,
+     "tg": [
+      0.0,
+      1.6,
+      -2.0
+     ],
+     "az": 10.0,
+     "pitch": 40.0,
+     "zoom": 110.0
+    }
+   ],
+   "msg": [
+    "She found a lumberjack…",
+    "her prayers answered"
+   ],
+   "icon": "star",
+   "counter": {
+    "icon": "star",
+    "value": 10000.0,
+    "prefix": "",
+    "suffix": "",
+    "dec": 0,
+    "label": "fall"
+   },
+   "tags": [
+    {
+     "text": "Miraculous Survival",
+     "tone": "pos",
+     "at": "sign",
+     "t": 3.0
+    }
+   ],
+   "mood": "good",
+   "a": 40.088,
+   "b": 44.612,
+   "cam": "push"
+  },
+  {
+   "msg": [
+    "She was airlifted to a",
+    "hospital, her survival story an…"
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "person"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "orbit",
+   "mood": "neutral",
+   "set": "venue",
+   "venue": "hospital",
+   "sign": "survival",
+   "people": 61,
+   "props": [
+    "heart"
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 44.612,
+   "b": 49.274
+  },
+  {
+   "msg": [
+    "She later wrote a book",
+    "about her ordeal, sharing her…"
+   ],
+   "icon": "chart",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "pull",
+   "mood": "neutral",
+   "set": "board",
+   "board": {
+    "value": "2011",
+    "label": "book",
+    "num": 2011.0,
+    "prefix": "",
+    "suffix": "",
+    "dec": 0
+   },
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 49.274,
+   "b": 53.056
+  },
+  {
+   "msg": [
+    "Her survival was due to",
+    "her seat harness, which slowed…"
+   ],
+   "icon": "pin",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "high",
+   "mood": "neutral",
+   "set": "flow",
+   "steps": [
+    {
+     "text": "seat harness",
+     "prop": "barrel"
+    },
+    {
+     "text": "slowed",
+     "prop": "chart"
+    },
+    {
+     "text": "parachute",
+     "prop": "rocket"
+    }
+   ],
+   "dur": 3.5,
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 53.056,
+   "b": 57.458
+  },
+  {
+   "msg": [
+    "Would you have survived",
+    "that night? Comment yes or no,…"
+   ],
+   "icon": "q",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "low",
+   "mood": "neutral",
+   "set": "question",
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 57.458,
+   "b": 61.312
+  },
+  {
+   "msg": [
+    "Follow for the next one",
+    ""
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "expert"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "good",
+   "set": "object",
+   "props": [
+    "chart",
+    "globe",
+    "shield"
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 61.312,
+   "b": 64.497,
+   "tags": [
+    {
+     "text": "YES",
+     "tone": "pos huge",
+     "sx": 300,
+     "sy": 1130,
+     "t": 0.5
+    },
+    {
+     "text": "NO",
+     "tone": "neg huge",
+     "sx": 780,
+     "sy": 1130,
+     "t": 0.5
+    }
+   ],
+   "conf": true
+  }
+ ],
+ "brief": {
+  "look": "stormy overcast",
+  "sky": "#8a96a3",
+  "sun": "#d8e0e8",
+  "sunI": 0.8,
+  "lawn": "#7a9a7a",
+  "ground": "#a8a8a0",
+  "camera": "high top-down views that tilt down into the action",
+  "opening": "start on the sky, then tilt down into the story",
+  "motif": "a busy street market with many small stories"
+ }
+}
