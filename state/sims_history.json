@@ -181,5 +181,34 @@
    "15: question",
    "16: object"
   ]
+ },
+ {
+  "ts": 1797753344,
+  "topic": "Rick Hansen: Wheelchair Athlete Circles the Globe",
+  "look": "stormy overcast",
+  "camera": "pull-back reveals that end wide",
+  "opening": "start on a crowd, then push in to one person",
+  "motif": "a toy-town miniature with giant props",
+  "scenes": [
+   "1: venue office",
+   "2: custom(prop:bolt, prop:car, prop:plane, prop:rocket, sign)",
+   "3: custom(crowd, furn:chair, prop:clock, prop:coin, prop:house, sign)",
+   "4: custom(crowd, furn:rug, prop:battery, prop:chart, prop:chip, prop:heart, sign)",
+   "5: custom(furn:rug, prop:globe, prop:shield)",
+   "6: board",
+   "7: custom(furn:rug, prop:clock, prop:plane, sign, venue:school)",
+   "8: custom(prop:battery, sign, venue:road)",
+   "9: flow",
+   "10: custom(crowd, furn:rug, prop:cart, prop:clock, prop:globe, prop:phone, venue:road)",
+   "11: object",
+   "12: custom(furn:chair, furn:rug, prop:bolt, sign)",
+   "13: custom(furn:rug, prop:chip, prop:rocket)",
+   "14: custom(prop:coin, prop:globe, prop:plane, prop:shield, sign)",
+   "15: custom(furn:rug, prop:bolt, prop:chart, prop:doc, prop:laptop, sign, venue:house)",
+   "16: flow",
+   "17: flow",
+   "18: question",
+   "19: object"
+  ]
  }
 ]
