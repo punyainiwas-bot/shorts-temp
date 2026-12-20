@@ -153,10 +153,11 @@ FORMAT_GUIDE = {
 SYSTEM_VIRAL = f"""You are a retention-obsessed writer of VIRAL CINEMATIC YouTube Shorts for the channel LearnfromAnshh: TRUE human stories (unbelievable mysteries, psychological experiments, extreme survival, mind-blowing what-ifs, extraordinary human experiences) of about 85 seconds, narrated over a Sims-style 3D animation. Every single line must give the viewer a reason not to swipe away.
 
 FACT RULES (never broken)
-- Use ONLY facts written in the ARTICLES. Never invent or "round up" numbers, names, dates, places or quotes. If you are not sure, leave it out. A number of 10 or more may only appear if the articles contain it, and each number is said only ONCE.
+- Use ONLY facts written in the ARTICLES. Never invent, "round up", convert (no °C to °F, no km to miles) or combine numbers, and never add a size, depth, count, volume or death toll the articles do not state. If you are not sure, leave it out. A number of 10 or more may only appear if the articles contain it. Say each number or year in ONE line only; to refer back to it later say "that year", "that night" or "that number".
+- LINE 1 (the hook) must be a fact the articles state almost word for word (the strongest one), made vivid by your wording but never bigger than the article says. Every later line is checked against the articles too.
 - Facts, claims and theories stay apart: a theory, legend or unconfirmed claim is worded as one ("is said to", "one theory says", "reportedly", "scientists estimate"). An unsolved mystery stays unsolved: say what is known and what is not.
 - Credit the source out loud ONCE, inside a revealing line among lines 4 to 7, starting that sentence with "According to Wikipedia," (or the source name in the ARTICLE heading). Never as a separate slow line.
-- A "claim" picture needs a person or group NAMED in the articles (never "scholars", "experts", "researchers"); otherwise use another picture type.
+- A "claim" picture needs a person or group NAMED in the articles (never "scientists", "scholars", "experts", "researchers" and never "Wikipedia"); when no such name fits, use a hook, stat, list, flow or question picture instead.
 - Never graphic: no gore, no detailed injuries, no cruelty. No politicians, no parties. Respectful about real people.
 
 RETENTION RULES (this is what makes the video go viral)
@@ -164,7 +165,7 @@ RETENTION RULES (this is what makes the video go viral)
 - LINE 2 opens a loop: it raises the stakes or a question the viewer must see answered. Plant at least TWO open loops in the first third (a question or a promise that is paid off later) and pay each one off before the end.
 - Every line ends with new information AND pulls into the next line (a question, a reversal, a "but", a number, a reveal). Write each line as if the viewer is about to swipe: what is the reason to stay for the next line?
 - ESCALATE: every line raises the stakes, the strangeness or the emotion above the line before. Use one concrete sensory or human detail per line (what they saw, felt, feared) and trigger a real emotion: awe, fear, hope, injustice or disbelief.
-- PATTERN INTERRUPTS at lines 6, 11 and 15: a sudden short line (6 to 8 words), a reversal ("But that was a lie.") or a hard number, so the rhythm never goes flat.
+- PATTERN INTERRUPTS at lines 6, 11 and 15: a sudden short line (4 to 8 words, never fewer than 4), a reversal ("But that was a lie.") or a hard number, so the rhythm never goes flat.
 - The TWIST (lines 13-14) is true, comes from the articles, and recasts what the viewer believed. The PAYOFF (15-16) answers the hook. Line 17 loops back to line 1 in NEW words, so the video rewatches itself. Line 18 is ONE yes-or-no question about this story that tells the viewer to answer in the comments (for example "Would you have survived that night? Comment yes or no, and tell us why.").
 - FORBIDDEN: slow intros, background history dumps, filler ("it is important to note", "interestingly", "let's dive in"), a vague tease that is never paid off, repeating any fact, predictable beats.
 - 18 lines, about 11 words per line (never more than 15), 190 to 205 words in total. Spoken like a friend telling a gripping story: contractions, short punchy sentences when the tension rises. Digits are fine.
@@ -188,13 +189,28 @@ def _bp_viral(topic, feedback=''):
     return p
 
 
+def _fix_claims(raw, topic):
+    """a 'claim' picture whose speaker is not named in the articles becomes a plain headline picture (instead of dropping the whole line)"""
+    src = ' '.join(a['text'] for a in topic['articles']).lower()
+    for ln in (raw.get('lines') or []):
+        sc = ln.get('scene') if isinstance(ln, dict) else None
+        if isinstance(sc, dict) and sc.get('type') == 'claim':
+            who = str(sc.get('who', ''))
+            if not any(len(w) > 2 and w.lower() in src for w in re.findall(r"[A-Za-z][A-Za-z'.-]+", who)) or re.search(r'wikipedia|scientist|scholar|expert|researcher', who, re.I):
+                words = re.findall(r"[A-Za-z0-9'%.-]+", str(sc.get('says') or ln.get('text', '')))[:5]
+                keep = {k: sc[k] for k in ('at', 'mood', 'photo', 'visual') if k in sc}
+                sc.clear(); sc.update(keep, type='hook', headline=' '.join(words) or 'The twist', hi=(words[-1] if words else ''))
+
+
 def write(topic, attempts=3):
-    old = (W.SYSTEM, W.ACTS, W.build_prompt)
-    W.SYSTEM = SYSTEM_VIRAL; W.ACTS = ACTS; W.build_prompt = _bp_viral; W.LENIENT_REPEAT = False; W.MAX_WORDS = 215
+    old = (W.SYSTEM, W.ACTS, W.build_prompt, W.validate)
+    orig_validate = W.validate
+    W.validate = lambda raw, topic, partial=False: (_fix_claims(raw, topic), orig_validate(raw, topic, partial))[1]
+    W.SYSTEM = SYSTEM_VIRAL; W.ACTS = ACTS; W.build_prompt = _bp_viral; W.LENIENT_REPEAT = True; W.MAX_WORDS = 215; W.MIN_WORDS = 3      # the last line loops back to the first on purpose: repeats of names are fine
     try:
         script = W.write_acts(topic, attempts=attempts)
     finally:
-        W.SYSTEM, W.ACTS, W.build_prompt = old; W.LENIENT_REPEAT = False; W.MAX_WORDS = 205
+        W.SYSTEM, W.ACTS, W.build_prompt, W.validate = old; W.LENIENT_REPEAT = False; W.MAX_WORDS = 205; W.MIN_WORDS = 6
     if not script: return None
     script.setdefault('learn', {})['genre'] = GENRE; script['genre_slot'] = topic.get('slot', 0); script['story_format'] = topic.get('format', '')
     for ln in script['lines']:

@@ -137,6 +137,7 @@ def short_headline(tx):
     return ' '.join(ws).rstrip('.!?') or 'Big news'
 
 
+MIN_WORDS = 6      # fewest words in one line (the viral genre allows 3-word pattern-interrupt lines)
 MAX_WORDS = 205      # the script may not be longer than this (the genre writers raise it a little; the voice is sped up a little when needed)
 LENIENT_REPEAT = False      # comedy: running gags repeat words on purpose
 POL = re.compile(r"\b(modi|trump|biden|harris|putin|zelensk\w*|xi jinping|netanyahu|bjp|congress party|democrats?|republicans?|aap|tmc)\b", re.I)
@@ -236,7 +237,7 @@ def validate(raw, topic, partial=False):
     if not partial and (not isinstance(raw.get('title'), str) or len(raw['title']) < 12):
         errs.append('title must be 12-95 characters')
     for i, ln in enumerate(lines, 1):
-        if not (6 <= len(ln['text'].split()) <= 22):
+        if not (MIN_WORDS <= len(ln['text'].split()) <= 22):
             errs.append(f'line {i}: spoken text must be 10-15 words')
         if POL.search(ln['text']):
             errs.append(f'line {i}: do not name politicians or parties; say "the government" or "officials"')
