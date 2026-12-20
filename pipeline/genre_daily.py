@@ -206,10 +206,15 @@ def _fix_claims(raw, topic):
 VAGUE = re.compile(r"(pattern interrupt|\btwist\b|no ?one saw (it |this )?coming|real surprise|\bshocking\b|\bincredible\b|mind-?blowing|\bunbelievable\b|what happened next|you won'?t believe|let'?s dive|stay tuned|^\s*(hook|payoff|loop|twist|reveal|setup)\s*:)", re.I)
 
 
+GRAPHIC = re.compile(r"(bloodthirsty|eating (him|her|them|me) alive|\bgor(y|e)\b|gruesome|\bflesh\b|maggots?|larvae|rotting|corpses?|dismember\w*|decapitat\w*|entrails|bloodbath|\bblood\b)", re.I)
+
+
 def _vague_errs(raw):
     out = []
     for i, ln in enumerate(raw.get('lines') or [], 1):
         m = VAGUE.search(str(ln.get('text', ''))) if isinstance(ln, dict) else None
+        g = GRAPHIC.search(str(ln.get('text', ''))) if isinstance(ln, dict) else None
+        if g: out.append(f'line {i}: "{g.group(0)}" is too graphic for the channel; say it gently without gore')
         if m: out.append(f'line {i}: "{m.group(0).strip()}" is a vague tease or a label; state the concrete fact itself (who, what, where, how many) in plain words')
     return out
 
