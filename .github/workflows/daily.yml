@@ -47,7 +47,7 @@ jobs:
       FPS: '30'
       OLLAMA_MODELS: /home/runner/.ollama/models
       OLLAMA_MODEL: qwen2.5:14b-instruct
-      SIMS_DIRECTOR_MIN: '40'
+      SIMS_DIRECTOR_MIN: '90'
       OLLAMA_MAX_LOADED_MODELS: '1'
       OLLAMA_KEEP_ALIVE: '2m'
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -106,7 +106,6 @@ jobs:
           if ! ollama pull "$OLLAMA_MODEL"; then   # the bigger model could not be fetched today: the smaller one still works
             echo "OLLAMA_MODEL=qwen2.5:7b-instruct" >> "$GITHUB_ENV"; ollama pull qwen2.5:7b-instruct
           fi
-          if [ "$OLLAMA_MODEL" != "qwen2.5:7b-instruct" ]; then ollama pull qwen2.5:7b-instruct || true; fi   # the "director" that designs each Sims scene (faster than the 14B)
           ollama pull qwen2.5vl:3b || echo "vision model not available today: photos are checked by their words only"
 
       - name: Learn from the channel's results (views per video)

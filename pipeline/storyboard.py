@@ -3,8 +3,8 @@ Every video gets its own creative brief (time of day, camera language, opening, 
 import json, random, re, time
 from common import STATE, jload, jsave, log
 import os, random, llm
-DIRECTOR_MODEL = os.environ.get('SIMS_DIRECTOR_MODEL', 'qwen2.5:7b-instruct')
-BUDGET_MIN = float(os.environ.get('SIMS_DIRECTOR_MIN', 45))
+DIRECTOR_MODEL = os.environ.get('SIMS_DIRECTOR_MODEL') or llm.MODEL      # the big model (14B) designs the scenes: far fewer failed designs and more inventive sets than the 7B
+BUDGET_MIN = float(os.environ.get('SIMS_DIRECTOR_MIN', 90))
 
 PROPS = ['coin', 'goldbar', 'cash', 'phone', 'laptop', 'chip', 'flask', 'pill', 'heart', 'house', 'car', 'plane', 'rocket', 'bolt', 'shield', 'globe', 'doc', 'barrel', 'battery', 'cart', 'chart', 'clock']
 VENUES = ['bank', 'court', 'hospital', 'school', 'office', 'factory', 'shop', 'market', 'airport', 'plant', 'port', 'datacenter', 'space', 'farm', 'house', 'lab', 'road', 'stage']
