@@ -1,26 +1,31 @@
 name: Wikipedia story check
 
-# Quick test (about 1 minute): does the mystery/survival story picker get real article text from Wikipedia on the runner?
+# Quick test (a few minutes): which story titles of the five formats give real article text on the runner?
 on:
   workflow_dispatch:
 
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: pip install -r pipeline/requirements.txt
-      - name: Pick three stories
+      - name: Test every title
         working-directory: pipeline
         run: |
           python - <<'PY'
           import genre_daily as G
-          for i in range(3):
-              t = G.pick_mystery(skip=[])
-              print('PICK', t and t['topic'], t and [len(a['text']) for a in t['articles']])
-              if t: print(t['articles'][0]['text'][:500].replace('\n', ' | '))
+          bad = {}
+          for fmt, titles in G.FORMATS.items():
+              ok = 0
+              for t in titles:
+                  g = G.fetch_story(t)
+                  if g: ok += 1
+                  else: bad.setdefault(fmt, []).append(t)
+              print('FORMAT', fmt, ok, 'of', len(titles), 'usable')
+          for f, ts in bad.items(): print('FAILED', f, ts)
           PY

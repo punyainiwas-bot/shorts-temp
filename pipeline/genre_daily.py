@@ -114,6 +114,8 @@ def pick(sl=None, skip=()):
     hist = jload(HIST, {}) or {}; runs = hist.get('viral', []); used = _pages_used(hist)
     last = {f: max([i for i, r in enumerate(runs) if r.get('fmt') == f], default=-1) for f in FORMATS}
     order = sorted(FORMATS, key=lambda f: (last[f], random.random()))
+    forced = os.environ.get('FORMAT', '').strip().lower()
+    if forced in FORMATS: order = [forced] + [f for f in order if f != forced]      # test runs only
     log(f'slot {sl}: {GENRE}; format order {order}')
     for fmt in order:
         pool = [t for t in FORMATS[fmt] if t not in used and t.lower() not in skip]; random.shuffle(pool)
