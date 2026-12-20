@@ -1,9 +1,9 @@
 {
- "date": "2026-12-20 00:51 UTC",
- "status": "dry run ok",
- "topic": "a mayor of a very small town with a very big speech in a ghost-train ride that is secretly a family business",
- "title": "Mayor's Big Speech Goes Horribly Wrong",
- "results": {},
- "errors": {},
- "duration": 72.4
+ "date": "2026-12-20 03:57 UTC",
+ "status": "no script passed the fact checks",
+ "tried": [
+  "Yellowstone Caldera",
+  "Younger Dryas",
+  "Eruption of Mount Vesuvius in 79 AD"
+ ]
 }

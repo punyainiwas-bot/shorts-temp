@@ -36,5 +36,22 @@
    "device": "a misunderstanding that grows with every line",
    "ts": 1797727909
   }
+ ],
+ "viral": [
+  {
+   "fmt": "whatif",
+   "page": "Yellowstone Caldera",
+   "ts": 1797739075
+  },
+  {
+   "fmt": "whatif",
+   "page": "Younger Dryas",
+   "ts": 1797740155
+  },
+  {
+   "fmt": "whatif",
+   "page": "Eruption of Mount Vesuvius in AD 79",
+   "ts": 1797741091
+  }
  ]
 }
