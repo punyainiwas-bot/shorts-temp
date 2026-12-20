@@ -1,7 +1,7 @@
 {
- "title": "Phineas Gage: A Brain Injury That Changed His Personality",
- "hook_line": "Phineas Gage survived a tamping iron piercing his brain and changed personalities.",
- "takeaway": "Phineas Gage's injury challenged 19th-century views on brain function.",
+ "title": "The Mysterious Phaistos Disc: A 4,000-Year-Old Enigma",
+ "hook_line": "Discovered in 1908, the Phaistos Disc remains unreadable, baffling experts.",
+ "takeaway": "The Phaistos Disc is a clay disc with unknown script, found in Crete in 1908.",
  "learn": {
   "src": "plan",
   "forced": [],
@@ -11,16 +11,15 @@
   "cta_style": "series",
   "speed": 1.1,
   "music_db": -28,
-  "ts": 1797750785
+  "ts": 1797759817
  },
  "icons": [],
  "keywords": [
-  "Phineas Gage",
-  "brain injury",
-  "personality change",
-  "19th century neuroscience",
-  "railroad foreman",
-  "tamping iron accident"
+  "Phaistos Disc mystery",
+  "unreadable ancient script",
+  "Minoan civilization",
+  "archaeological enigma",
+  "untranslated symbols"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -37,178 +36,206 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Wikipedia: https://en.wikipedia.org/wiki/Phineas_Gage",
-  "Wikipedia: https://en.wikipedia.org/wiki/Phineas_Gage"
+  "Wikipedia: https://en.wikipedia.org/wiki/Phaistos_Disc",
+  "Wikipedia: https://en.wikipedia.org/wiki/Phaistos_Disc"
  ],
  "source_label": "Wikipedia",
- "topic": "Phineas Gage",
+ "topic": "Phaistos Disc",
  "lines": [
   {
-   "text": "An iron rod pierced Phineas Gage's brain and he survived.",
-   "show": "An iron rod pierced Phineas Gage's brain and he survived.",
+   "text": "A clay disc with forty-five unique symbols, unreadable for over a century.",
+   "show": "A clay disc with 45 unique symbols, unreadable for over a century.",
    "scene": {
     "type": "hook",
-    "headline": "Iron rod",
-    "visual": "Phineas Gage lying on the ground, an iron rod sticking out of his head, camera whip pan to his shocked face."
+    "headline": "Disc",
+    "visual": "A clay disc with intricate symbols, close-up of the disc's surface, macro close-up."
    }
   },
   {
-   "text": "Gage was a railroad foreman setting a blast when the accident happened.",
-   "show": "Gage was a railroad foreman setting a blast when the accident happened.",
-   "scene": {
-    "type": "stat",
-    "value": "twenty-five",
-    "label": "years old",
-    "visual": "A 3D model of Phineas Gage, twenty-five years old, holding a tamping iron, camera wide reveal."
-   }
-  },
-  {
-   "text": "He was using a tamping iron to pack sand into a blasting powder hole.",
-   "show": "He was using a tamping iron to pack sand into a blasting powder hole.",
-   "scene": {
-    "type": "hook",
-    "headline": "He was using",
-    "visual": "A tamping iron, three feet seven inches long, lying next to a hole in the ground, camera macro close-up."
-   }
-  },
-  {
-   "text": "According to Wikipedia, the iron entered Gage's face and exited the top of his skull.",
-   "show": "According to Wikipedia, the iron entered Gage's face and exited the top of his skull.",
-   "scene": {
-    "visual": "A 3D model of Phineas Gage's head with a tamping iron piercing it from face to skull, camera pull-back.",
-    "type": "hook",
-    "headline": "entered face and exited skull",
-    "hi": "skull"
-   }
-  },
-  {
-   "text": "But the worst was yet to come.",
-   "show": "But the worst was yet to come.",
+   "text": "Why can't we decipher this ancient Greek artifact?",
+   "show": "Why can't we decipher this ancient Greek artifact?",
    "scene": {
     "type": "question",
-    "q": "Worst to come?",
-    "hi": "come",
-    "visual": "Phineas Gage's shocked face, camera whip pan to the tamping iron, camera push-in."
+    "q": "Why can't we decipher?",
+    "hi": "question",
+    "visual": "A person looking puzzled at the disc, wide reveal."
    }
   },
   {
-   "text": "The iron rod was thirteen pounds and one quarter, weighing down on Gage's skull.",
-   "show": "The iron rod was thirteen pounds and one quarter, weighing down on Gage's skull.",
+   "text": "Found in a Minoan palace, it dates back to eighteen fifty BC to sixteen hundred BC.",
+   "show": "Found in a Minoan palace, it dates back to 1850 BC to 1600 BC.",
    "scene": {
     "type": "stat",
-    "value": "thirteen pounds and one quarter",
-    "label": "weight",
-    "visual": "Phineas Gage lying on the ground, the heavy iron rod beside him, the camera slowly pushing in on his face."
+    "value": "1850 BC to 1600 BC",
+    "label": "Dates",
+    "visual": "Aerial view of the Minoan palace ruins, wide reveal."
    }
   },
   {
-   "text": "Doctors found the rod smeared with blood and brain matter, a gruesome sight.",
-   "show": "Doctors found the rod smeared with blood and brain matter, a gruesome sight.",
+   "text": "The script is unlike any other ancient language, with no parallels.",
+   "show": "The script is unlike any other ancient language, with no parallels.",
+   "scene": {
+    "visual": "A scholar examining the disc under a magnifying glass, push-in.",
+    "type": "hook",
+    "headline": "No parallels",
+    "hi": "parallels"
+   }
+  },
+  {
+   "text": "According to Wikipedia, it was discovered by Luigi Pernier in nineteen oh-eight.",
+   "show": "According to Wikipedia, it was discovered by Luigi Pernier in 1908.",
    "scene": {
     "type": "hook",
-    "headline": "Doctors found the rod",
-    "visual": "A doctor holding the iron rod, blood and brain matter visible, the camera focusing on the doctor's horrified expression."
+    "headline": "According to Wikipedia",
+    "visual": "Luigi Pernier holding the disc, whip pan."
    }
   },
   {
-   "text": "Despite the severe injury, Gage spoke within minutes and walked to the hotel.",
-   "show": "Despite the severe injury, Gage spoke within minutes and walked to the hotel.",
+   "text": "But the disc's purpose remains a complete mystery.",
+   "show": "But the disc's purpose remains a complete mystery.",
+   "scene": {
+    "type": "question",
+    "q": "Complete mystery",
+    "hi": "mystery",
+    "visual": "A person standing in front of the disc, looking confused, wide reveal."
+   }
+  },
+  {
+   "text": "No other artifact uses this mysterious script, leaving experts baffled.",
+   "show": "No other artifact uses this mysterious script, leaving experts baffled.",
    "scene": {
     "type": "stat",
-    "value": "minutes",
-    "label": "time",
-    "visual": "Gage sitting up in an oxcart, the camera pulling back to show the distance he traveled."
+    "value": "45",
+    "label": "symbols",
+    "visual": "A close-up of the Phaistos Disc, showing the intricate symbols, with a camera zooming in on one of the symbols."
    }
   },
   {
-   "text": "Doctors and scientists thought Gage would never recover, his life seemingly over.",
-   "show": "Doctors and scientists thought Gage would never recover, his life seemingly over.",
+   "text": "The disc was found in a sealed underground temple, untouched for millennia.",
+   "show": "The disc was found in a sealed underground temple, untouched for millennia.",
    "scene": {
-    "type": "hook",
-    "headline": "Doctors and scientists thought",
-    "visual": "A doctor shaking his head in disbelief, the camera showing a somber expression."
+    "type": "timeline",
+    "from": "1850 BC",
+    "to": "1908",
+    "label": "discovery",
+    "visual": "A wide shot of the Minoan palace of Phaistos, with a camera panning to the underground temple where the disc was discovered."
    }
   },
   {
-   "text": "But that was a lie.",
-   "show": "But that was a lie.",
-   "scene": {
-    "type": "claim",
-    "who": "Gage",
-    "says": "recovered over time",
-    "hi": "recovered",
-    "visual": "Gage smiling and working as a coach driver, the camera showing a hopeful scene."
-   }
-  },
-  {
-   "text": "Gage's personality changed dramatically, but he eventually recovered and lived another twelve years.",
-   "show": "Gage's personality changed dramatically, but he eventually recovered and lived another twelve years.",
-   "scene": {
-    "type": "stat",
-    "value": "twelve years",
-    "label": "survival",
-    "visual": "Phineas Gage sitting in a chair, looking older but more composed, as the camera slowly zooms in on his face."
-   }
-  },
-  {
-   "text": "His case showed the brain's role in shaping personality, a discovery that changed neuroscience.",
-   "show": "His case showed the brain's role in shaping personality, a discovery that changed neuroscience.",
-   "scene": {
-    "type": "claim",
-    "who": "John Martyn Harlow",
-    "says": "Gage's injury changed his personality and behavior.",
-    "hi": "discovery",
-    "visual": "Dr. John Martyn Harlow examining notes and looking at a portrait of Phineas Gage, with a lightbulb moment expression."
-   }
-  },
-  {
-   "text": "Gage's story proves the brain's adaptability and resilience, challenging old beliefs about the mind.",
-   "show": "Gage's story proves the brain's adaptability and resilience, challenging old beliefs about the mind.",
+   "text": "Its spiral text and unique stamping method hint at an unknown civilization's secrets.",
+   "show": "Its spiral text and unique stamping method hint at an unknown civilization's secrets.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "Old beliefs",
-      "icon": "gavel"
+      "text": "stamped",
+      "icon": "bar_chart"
      },
      {
-      "text": "New discoveries",
-      "icon": "globe"
+      "text": "spiral",
+      "icon": "bank"
      },
      {
       "text": "?",
       "icon": "question"
      }
-    ],
-    "visual": "A timeline showing the progression from old beliefs to new discoveries, with Phineas Gage's image in the middle."
+    ]
    }
   },
   {
-   "text": "Phineas Gage's survival and recovery changed our understanding of the brain and personality.",
-   "show": "Phineas Gage's survival and recovery changed our understanding of the brain and personality.",
+   "text": "Yet, despite numerous attempts, the script remains unreadable, its meaning lost to time.",
+   "show": "Yet, despite numerous attempts, the script remains unreadable, its meaning lost to time.",
+   "scene": {
+    "type": "question",
+    "q": "What does it say?",
+    "hi": "question",
+    "visual": "A person looking at the Phaistos Disc with a puzzled expression, with a camera whip pan to a group of scholars discussing the artifact."
+   }
+  },
+  {
+   "text": "But some believe the Phaistos Disc is a hoax, a fake from a later era.",
+   "show": "But some believe the Phaistos Disc is a hoax, a fake from a later era.",
+   "scene": {
+    "visual": "A close-up of the Phaistos Disc, with a camera zooming out to show a group of experts examining the artifact.",
+    "type": "hook",
+    "headline": "suspect forgery",
+    "hi": "forgery"
+   }
+  },
+  {
+   "text": "However, recent analysis confirms its authenticity, leaving the mystery intact.",
+   "show": "However, recent analysis confirms its authenticity, leaving the mystery intact.",
    "scene": {
     "type": "compare",
     "left": {
-     "title": "Before",
-     "sub": "old beliefs",
-     "icon": "price_tag"
-    },
-    "right": {
-     "title": "After",
-     "sub": "new discoveries",
+     "title": "hoax",
+     "sub": "suspected",
      "icon": "oil_barrel"
     },
-    "visual": "A split-screen showing Phineas Gage before and after his injury, with a lightbulb appearing above his head."
+    "right": {
+     "title": "authentic",
+     "sub": "confirmed",
+     "icon": "candles"
+    },
+    "visual": "A split-screen showing a close-up of the Phaistos Disc on the left with a warning sign, and on the right with a checkmark, with a camera push-in on the disc."
    }
   },
   {
-   "text": "Would you have predicted Phineas Gage's recovery? Comment yes or no, and tell us why.",
-   "show": "Would you have predicted Phineas Gage's recovery? Comment yes or no, and tell us why.",
+   "text": "However, the script has no linguistic parallels, leaving us with an unsolved mystery.",
+   "show": "However, the script has no linguistic parallels, leaving us with an unsolved mystery.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Unreadable",
+      "icon": "question"
+     },
+     {
+      "text": "No parallels",
+      "icon": "rocket"
+     },
+     {
+      "text": "?",
+      "icon": "question"
+     }
+    ]
+   }
+  },
+  {
+   "text": "The Phaistos Disc remains a mystery, its secrets locked in an unreadable script.",
+   "show": "The Phaistos Disc remains a mystery, its secrets locked in an unreadable script.",
    "scene": {
     "type": "question",
-    "q": "Would you have predicted recovery?",
-    "hi": "prediction",
-    "visual": "A thought bubble above Phineas Gage's head with a question mark, and the camera pans to the viewer."
+    "q": "What does it say?",
+    "hi": "question",
+    "visual": "A wide shot of the Phaistos Disc in the Heraklion Archaeological Museum, the camera panning to show the entire disc."
+   }
+  },
+  {
+   "text": "Despite countless attempts, the disc's purpose and meaning remain a tantalizing enigma.",
+   "show": "Despite countless attempts, the disc's purpose and meaning remain a tantalizing enigma.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "Unreadable",
+     "sub": "script",
+     "icon": "chart_up"
+    },
+    "right": {
+     "title": "Unknown",
+     "sub": "purpose",
+     "icon": "chart_down"
+    }
+   }
+  },
+  {
+   "text": "Would you crack the code of the Phaistos Disc? Comment yes or no, and tell us why.",
+   "show": "Would you crack the code of the Phaistos Disc? Comment yes or no, and tell us why.",
+   "scene": {
+    "type": "question",
+    "q": "Would you crack the code?",
+    "hi": "question",
+    "visual": "A person looking intently at the Phaistos Disc, the camera zooming in on their puzzled expression."
    }
   },
   {
@@ -219,6 +246,6 @@
    "gap": 0.2
   }
  ],
- "genre_slot": 2,
- "story_format": "human"
+ "genre_slot": 1,
+ "story_format": "mystery"
 }

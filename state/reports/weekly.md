@@ -1,16 +1,16 @@
 # Weekly report, week ending 2026-12-20
 
-Subscribers 10 against a target of 11 today (-1). Views 6,490, videos 34. Subscribers gained in 7 days: 0.
+Subscribers 10 against a target of 11 today (-1). Views 6,594, videos 34. Subscribers gained in 7 days: 0.
 
 ## Best videos this week
 
 | Views | Views per day | Retention % | Title |
 | --- | --- | --- | --- |
-| 304 | 0 |  | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
+| 305 | 0 |  | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
 | 57 | 9 | 70.2 | Microsoft Azure Outage Disrupts Cloud Services Worldwide |
-| 47 | 21 | 63.0 | Micron's Revenue Quadruples but Stock Drops |
+| 47 | 20 | 63.0 | Micron's Revenue Quadruples but Stock Drops |
 | 35 | 0 |  | Grandpa's Cricket Catastrophe |
-| 23 | 7 | 29.3 | 2026 Global Economy: War and AI Growth |
+| 30 | 0 |  | Yossi Ghinsberg's Amazon Survival |
 
 ## Weakest videos this week
 
@@ -24,7 +24,7 @@ Subscribers 10 against a target of 11 today (-1). Views 6,490, videos 34. Subscr
 | --- | --- | --- |
 | science | 371 | 4 |
 | business_economics | 139 | 14 |
-| tech_ai | 95 | 8 |
+| tech_ai | 87 | 9 |
 | personal_finance | 24 | 3 |
 
 ## Self-review: what changes next week

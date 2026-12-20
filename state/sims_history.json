@@ -236,5 +236,32 @@
    "15: question",
    "16: object"
   ]
+ },
+ {
+  "ts": 1797762357,
+  "topic": "The Mysterious Phaistos Disc: A 4,000-Year-Old Enigma",
+  "look": "neon city night",
+  "camera": "sideways dolly moves that slide past the scene",
+  "opening": "start with an empty stage and let things pop in one by one",
+  "motif": "a game-show stage with banners and signs",
+  "scenes": [
+   "1: custom(prop:chart, prop:clock, prop:flask, prop:globe, prop:heart, sign)",
+   "2: custom(furn:table, sign, venue:house)",
+   "3: custom(furn:table, prop:bolt, prop:coin, prop:phone, prop:shield, sign, venue:house)",
+   "4: custom(furn:table, prop:laptop, sign)",
+   "5: custom(furn:table, prop:chart, prop:clock, prop:doc, prop:flask, prop:rocket, sign)",
+   "6: custom(furn:table, prop:bolt, prop:cart, prop:coin, prop:house, prop:phone, sign)",
+   "7: custom(furn:table, prop:battery, prop:chip, prop:heart, sign)",
+   "8: custom(sign, venue:factory)",
+   "9: custom(furn:table, prop:bolt, prop:chart, prop:coin, sign)",
+   "10: custom(furn:table, prop:laptop, prop:phone, sign)",
+   "11: custom(furn:table, prop:battery, prop:house, sign)",
+   "12: compare",
+   "13: flow",
+   "14: question",
+   "15: compare",
+   "16: question",
+   "17: object"
+  ]
  }
 ]

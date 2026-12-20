@@ -57,6 +57,16 @@
    "fmt": "experiment",
    "page": "Phineas Gage",
    "ts": 1797748631
+  },
+  {
+   "fmt": "mystery",
+   "page": "Loch Ness Monster",
+   "ts": 1797756906
+  },
+  {
+   "fmt": "mystery",
+   "page": "Phaistos Disc",
+   "ts": 1797758609
   }
  ]
 }
