@@ -1,0 +1,2090 @@
+{
+ "scenes": [
+  {
+   "msg": [
+    "Wheelchair Tour",
+    ""
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "person"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "neutral",
+   "set": "venue",
+   "venue": "office",
+   "sign": "Wheelchair Tour",
+   "people": 24,
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 0.0,
+   "b": 2.364
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      -0.5,
+      1.4,
+      -3.0
+     ],
+     "s": [
+      2.2399999999999998
+     ],
+     "n": "bolt"
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.5,
+      1.2,
+      -3.0
+     ],
+     "s": [
+      2.52
+     ],
+     "n": "car"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.5,
+      1.5,
+      -3.0
+     ],
+     "s": [
+      3.08
+     ],
+     "n": "plane"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.5,
+      1.5,
+      -3.0
+     ],
+     "s": [
+      3.36
+     ],
+     "n": "rocket"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -1.5,
+      1.8,
+      -3.0
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#0088cc",
+     "t": "WORLD TRIP",
+     "fg": "#ffffff",
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0.2,
+      "t1": 0.8,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#4a5a6c",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.3
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -0.5,
+      1.2
+     ],
+     "to": [
+      0.5,
+      1.2
+     ],
+     "t0": 0,
+     "t1": 1.2,
+     "face": 90.0,
+     "pose": "think"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0,
+      1.8,
+      -2
+     ],
+     "az": -10,
+     "pitch": 28,
+     "zoom": 85
+    },
+    {
+     "t": 1.1940000000000004,
+     "tg": [
+      0,
+      1.8,
+      -2
+     ],
+     "az": 10,
+     "pitch": 32,
+     "zoom": 115
+    }
+   ],
+   "msg": [
+    "How did he do it?",
+    ""
+   ],
+   "icon": "bolt",
+   "tags": [
+    {
+     "text": "Around the Globe",
+     "tone": "gray",
+     "at": "sign",
+     "t": 0.6940000000000004
+    }
+   ],
+   "mood": "neutral",
+   "a": 2.364,
+   "b": 3.558,
+   "cam": "orbit"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      -6.0,
+      1.5,
+      -8.0
+     ],
+     "s": [
+      2.0999999999999996
+     ],
+     "n": "house",
+     "a": {
+      "m": "pulse",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      1.0,
+      0.0
+     ],
+     "s": [
+      0.7
+     ],
+     "n": "clock",
+     "a": {
+      "m": "spin",
+      "amp": 0.1,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "sign",
+     "p": [
+      -3.0,
+      1.2,
+      -7.0
+     ],
+     "s": [
+      1.2,
+      0.6
+     ],
+     "c": "#ffffff",
+     "t": "Rick's Home",
+     "fg": "#3e342e"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -4.0,
+      1.4,
+      -6.0
+     ],
+     "s": [
+      1.9599999999999997
+     ],
+     "n": "coin",
+     "a": {
+      "m": "bob",
+      "amp": 0.1,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "furn",
+     "p": [
+      -4.5,
+      0,
+      -6.0
+     ],
+     "s": [
+      0.8
+     ],
+     "c": "#e05c4e",
+     "ry": 0.0,
+     "n": "chair"
+    },
+    {
+     "k": "crowd",
+     "p": [
+      -4.0,
+      0,
+      -6.0
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "n": 15,
+     "shape": "line",
+     "w": 3.0,
+     "face": "camera",
+     "hi": 0.8,
+     "hl": {
+      "n": 2,
+      "c": "#ffd24a"
+     }
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -5.0,
+      0
+     ],
+     "to": [
+      -5.0,
+      1.0
+     ],
+     "t0": 0,
+     "t1": 3.0,
+     "face": 90.0,
+     "pose": "think"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0,
+      1.8,
+      -2
+     ],
+     "az": -10,
+     "pitch": 28,
+     "zoom": 85
+    },
+    {
+     "t": 3.995999999999999,
+     "tg": [
+      0,
+      1.8,
+      -2
+     ],
+     "az": 10,
+     "pitch": 32,
+     "zoom": 115
+    }
+   ],
+   "msg": [
+    "At 15",
+    "crash"
+   ],
+   "icon": "star",
+   "counter": {
+    "icon": "chart",
+    "value": 15.0,
+    "prefix": "",
+    "suffix": "",
+    "dec": 0,
+    "label": "Age"
+   },
+   "tags": [
+    {
+     "text": "Tragedy",
+     "tone": "neg",
+     "at": "sign",
+     "t": 2.0
+    }
+   ],
+   "mood": "bad",
+   "a": 3.558,
+   "b": 7.554,
+   "cam": "pull"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      -1.5,
+      1.6,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "chip"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -0.8,
+      1.6,
+      -3.8
+     ],
+     "s": [
+      2.52
+     ],
+     "n": "heart"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.5,
+      1.6,
+      -3.5
+     ],
+     "s": [
+      2.0999999999999996
+     ],
+     "n": "battery"
+    },
+    {
+     "k": "prop",
+     "p": [
+      2.2,
+      1.6,
+      -4.2
+     ],
+     "s": [
+      2.38
+     ],
+     "n": "chart"
+    },
+    {
+     "k": "crowd",
+     "p": [
+      0.0,
+      0,
+      -4.5
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "n": 60,
+     "shape": "queue",
+     "w": 7.0,
+     "face": "stage",
+     "hi": 1.0,
+     "hl": {
+      "n": 10,
+      "c": "#ffd24a"
+     }
+    },
+    {
+     "k": "furn",
+     "p": [
+      0.0,
+      0,
+      -4.5
+     ],
+     "s": [
+      2.5
+     ],
+     "n": "rug"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -3.8,
+      1.8,
+      -5.5
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "WORLD-CLASS",
+     "fg": "#ffffff"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#b8a07a",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -2.0,
+      0
+     ],
+     "to": [
+      -0.8,
+      0
+     ],
+     "t0": 0,
+     "t1": 1.5,
+     "face": 120,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -2.0,
+      0,
+      -5.5
+     ],
+     "az": -10.0,
+     "pitch": 35.0,
+     "zoom": 80.0
+    },
+    {
+     "t": 2.2,
+     "tg": [
+      -0.5,
+      0,
+      -4.5
+     ],
+     "az": 10.0,
+     "pitch": 40.0,
+     "zoom": 160.0
+    }
+   ],
+   "msg": [
+    "But he became a…",
+    "athlete"
+   ],
+   "icon": "pin",
+   "tags": [
+    {
+     "text": "Dedication",
+     "tone": "pos",
+     "at": "sign",
+     "t": 1.740000000000001
+    }
+   ],
+   "mood": "good",
+   "a": 7.554,
+   "b": 9.794,
+   "cam": "high"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      -1.8,
+      1.6,
+      -3.5
+     ],
+     "s": [
+      3.36
+     ],
+     "n": "globe",
+     "a": {
+      "m": "spin",
+      "amp": 0.1,
+      "sp": 1.5,
+      "t0": 0,
+      "t1": 2.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.5,
+      1.8,
+      -3.5
+     ],
+     "s": [
+      3.9199999999999995
+     ],
+     "n": "shield",
+     "a": {
+      "m": "orbit",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 1.2,
+      "t1": 2.4,
+      "to": [
+       0.5,
+       0.0,
+       -2.5
+      ]
+     }
+    },
+    {
+     "k": "furn",
+     "p": [
+      0.0,
+      0,
+      -3.5
+     ],
+     "s": [
+      3
+     ],
+     "c": "#c1c1c1",
+     "ry": 45.0,
+     "n": "rug"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#8a96a3",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -1.5,
+      1.8
+     ],
+     "to": [
+      0.0,
+      1.8
+     ],
+     "t0": 0,
+     "t1": 3.6,
+     "face": 0.0,
+     "pose": "think"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0.0,
+      1.6,
+      -3.5
+     ],
+     "az": -10.0,
+     "pitch": 28.0,
+     "zoom": 100.0
+    },
+    {
+     "t": 3.587999999999999,
+     "tg": [
+      0.0,
+      1.4,
+      -2.5
+     ],
+     "az": 5.0,
+     "pitch": 40.0,
+     "zoom": 160.0
+    }
+   ],
+   "msg": [
+    "According to Wikipedia",
+    "he won six"
+   ],
+   "icon": "star",
+   "tags": [
+    {
+     "text": "Rick Hansen",
+     "tone": "pos",
+     "at": "cast0",
+     "t": 3.087999999999999
+    }
+   ],
+   "mood": "good",
+   "a": 9.794,
+   "b": 13.382,
+   "cam": "low"
+  },
+  {
+   "msg": [
+    "But that was just the",
+    "beginning"
+   ],
+   "icon": "chart",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "neutral",
+   "set": "board",
+   "board": {
+    "value": "World Tour",
+    "label": "Tour"
+   },
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 13.382,
+   "b": 14.634
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "school",
+     "t": "GLOBETROTTER'S SCHOOL"
+    },
+    {
+     "k": "furn",
+     "p": [
+      0.0,
+      0,
+      -5.0
+     ],
+     "s": [
+      0.6
+     ],
+     "c": "#f2dede",
+     "n": "rug"
+    },
+    {
+     "k": "prop",
+     "p": [
+      2.0,
+      1.2,
+      -6.5
+     ],
+     "s": [
+      0.7
+     ],
+     "ry": 30.0,
+     "n": "plane"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -4.0,
+      1.8,
+      -8.0
+     ],
+     "s": [
+      2.2,
+      0.8
+     ],
+     "c": "#154360",
+     "t": "GLOBETROTTER'S",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      1.3,
+      -8.5
+     ],
+     "s": [
+      0.7
+     ],
+     "n": "clock"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#334d5c",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "worker",
+     "at": [
+      -1.0,
+      2.0
+     ],
+     "face": 0.0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0.0,
+      1.5,
+      -9.0
+     ],
+     "az": -5.0,
+     "pitch": 35.0,
+     "zoom": 90.0
+    },
+    {
+     "t": 2.0,
+     "tg": [
+      0.0,
+      1.2,
+      -7.8
+     ],
+     "az": 0.0,
+     "pitch": 40.0,
+     "zoom": 120.0
+    }
+   ],
+   "msg": [
+    "He set out",
+    "circled globe"
+   ],
+   "icon": "globe",
+   "tags": [
+    {
+     "text": "Determined Rick",
+     "tone": "pos",
+     "at": "sign",
+     "t": 1.5
+    }
+   ],
+   "mood": "good",
+   "a": 14.634,
+   "b": 17.711,
+   "cam": "orbit"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "road",
+     "t": "WORLD TRAVELER"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -2.5,
+      1.2,
+      -4.0
+     ],
+     "s": [
+      1.5,
+      0.5
+     ],
+     "c": "#ffffff",
+     "t": "RICK HANSEN",
+     "fg": "#ff5a00",
+     "a": {
+      "m": "bob",
+      "amp": 0.1,
+      "sp": 1.0,
+      "t0": 0.6,
+      "t1": 1.2,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -4.0,
+      0.5,
+      -6.0
+     ],
+     "s": [
+      0.7
+     ],
+     "c": "#4a86e8",
+     "n": "battery"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.0
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -4.5,
+      1.0
+     ],
+     "to": [
+      -0.5,
+      1.0
+     ],
+     "t0": 0,
+     "t1": 3.3,
+     "face": 0.0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -4.0,
+      1.2,
+      -3.0
+     ],
+     "az": 0.0,
+     "pitch": 35.0,
+     "zoom": 160.0
+    },
+    {
+     "t": 3.2959999999999994,
+     "tg": [
+      -4.0,
+      1.2,
+      -3.0
+     ],
+     "az": 0.0,
+     "pitch": 35.0,
+     "zoom": 230.0
+    }
+   ],
+   "msg": [
+    "Covering twenty four…",
+    "miles across six continents"
+   ],
+   "icon": "globe",
+   "tags": [
+    {
+     "text": "Rick Hansen's journey",
+     "tone": "pos",
+     "at": "sign",
+     "t": 2.7959999999999994
+    }
+   ],
+   "mood": "neutral",
+   "a": 17.711,
+   "b": 21.007,
+   "cam": "pull"
+  },
+  {
+   "msg": [
+    "He faced countless",
+    "obstacles and harsh terrains"
+   ],
+   "icon": "pin",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "high",
+   "mood": "neutral",
+   "set": "flow",
+   "steps": [
+    {
+     "text": "Desert",
+     "prop": "chart"
+    },
+    {
+     "text": "Mountains",
+     "prop": "chart"
+    },
+    {
+     "text": "?",
+     "prop": "chart"
+    }
+   ],
+   "dur": 3.5,
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 21.007,
+   "b": 23.59
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "road",
+     "t": "Downtown Street"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.2,
+      1.2,
+      -3.0
+     ],
+     "s": [
+      2.52
+     ],
+     "n": "globe"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.8,
+      1.4,
+      -3.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "phone"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.8,
+      1.0,
+      -3.2
+     ],
+     "s": [
+      2.0999999999999996
+     ],
+     "n": "cart"
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.8,
+      1.2,
+      -3.5
+     ],
+     "s": [
+      1.9599999999999997
+     ],
+     "n": "clock"
+    },
+    {
+     "k": "crowd",
+     "p": [
+      0.0,
+      0,
+      -3.5
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "n": 60,
+     "shape": "queue",
+     "w": 6.0,
+     "face": "stage",
+     "hi": 1.0,
+     "hl": {
+      "n": 10,
+      "c": "#e5b73b"
+     }
+    },
+    {
+     "k": "furn",
+     "p": [
+      0.0,
+      0,
+      -3.0
+     ],
+     "s": [
+      3
+     ],
+     "c": "#857f7f",
+     "ry": 0.0,
+     "n": "rug"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#4a5b6a",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.0
+   },
+   "cast": [
+    {
+     "role": "worker",
+     "at": [
+      -2.8,
+      0.8
+     ],
+     "to": [
+      -0.5,
+      0.8
+     ],
+     "t0": 0,
+     "t1": 2.9,
+     "face": 0.0,
+     "pose": "talk"
+    },
+    {
+     "role": "expert",
+     "at": [
+      -0.5,
+      0.8
+     ],
+     "to": [
+      1.5,
+      1.2
+     ],
+     "t0": 1.0,
+     "t1": 2.9,
+     "face": 27.0,
+     "pose": "think"
+    },
+    {
+     "role": "worker",
+     "at": [
+      1.5,
+      1.2
+     ],
+     "to": [
+      3.5,
+      1.2
+     ],
+     "t0": 1.5,
+     "t1": 2.9,
+     "face": 0.0,
+     "pose": "idle"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0.0,
+      1.6,
+      -2.5
+     ],
+     "az": -15.0,
+     "pitch": 32.0,
+     "zoom": 80.0
+    },
+    {
+     "t": 2.870000000000001,
+     "tg": [
+      0.0,
+      0.5,
+      -1.5
+     ],
+     "az": 0.0,
+     "pitch": 50.0,
+     "zoom": 120.0
+    }
+   ],
+   "msg": [
+    "Belief?",
+    "Doubt"
+   ],
+   "icon": "q",
+   "tags": [
+    {
+     "text": "The World's Challenge",
+     "tone": "q",
+     "at": "center",
+     "t": 2.370000000000001
+    }
+   ],
+   "mood": "neutral",
+   "a": 23.59,
+   "b": 26.46,
+   "cam": "low"
+  },
+  {
+   "msg": [
+    "Impossible",
+    ""
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "expert"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "neutral",
+   "set": "object",
+   "props": [
+    "chart",
+    "globe"
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 26.46,
+   "b": 27.888
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "furn",
+     "p": [
+      0.0,
+      0,
+      -1.0
+     ],
+     "s": [
+      1.5
+     ],
+     "c": "#a0c0d0",
+     "ry": 0.0,
+     "n": "rug"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.0,
+      0.8,
+      -3.5
+     ],
+     "s": [
+      0.84
+     ],
+     "c": "#d8e0e8",
+     "n": "bolt"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -1.5,
+      1.4,
+      -4.0
+     ],
+     "s": [
+      1.2,
+      0.4
+     ],
+     "c": "#ee5a4c",
+     "t": "GOALS",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -2.3,
+      0.6,
+      -4.0
+     ],
+     "s": [
+      0.6
+     ],
+     "c": "#5f819d",
+     "ry": 0.0,
+     "n": "chair"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#4a5b6b",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -2.5,
+      0
+     ],
+     "to": [
+      -0.5,
+      0
+     ],
+     "t0": 0,
+     "t1": 1.5,
+     "face": 0.0,
+     "pose": "think"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -0.5,
+      1.2,
+      -3.0
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 70.0
+    },
+    {
+     "t": 1.8810000000000002,
+     "tg": [
+      -0.5,
+      1.6,
+      -2.5
+     ],
+     "az": 5.0,
+     "pitch": 40.0,
+     "zoom": 150.0
+    }
+   ],
+   "msg": [
+    "But Hansen had a secret…",
+    "A notebook full of plans"
+   ],
+   "icon": "bolt",
+   "tags": [
+    {
+     "text": "Hansen's secret",
+     "tone": "pos",
+     "at": "center",
+     "t": 0.5
+    }
+   ],
+   "mood": "good",
+   "a": 27.888,
+   "b": 29.769,
+   "cam": "orbit"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      -1.5,
+      0.8,
+      -4.0
+     ],
+     "s": [
+      1.4
+     ],
+     "n": "chip",
+     "a": {
+      "m": "bob",
+      "amp": 0.1,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "furn",
+     "p": [
+      0.0,
+      0,
+      -6.5
+     ],
+     "s": [
+      1.8
+     ],
+     "c": "#769ba2",
+     "n": "rug"
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.0,
+      1.2,
+      -3.0
+     ],
+     "s": [
+      4.199999999999999
+     ],
+     "c": "#f8c269",
+     "ry": 45.0,
+     "n": "rocket",
+     "a": {
+      "m": "spin",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#445c65",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -1.2,
+      0
+     ],
+     "to": [
+      -1.2,
+      1.0
+     ],
+     "t0": 0,
+     "t1": 2.0,
+     "face": 120,
+     "pose": "think"
+    },
+    {
+     "role": "expert",
+     "at": [
+      1.2,
+      1.2
+     ],
+     "to": [
+      1.2,
+      0
+     ],
+     "t0": 0,
+     "t1": 2.0,
+     "face": 0.0,
+     "pose": "think"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -1.0,
+      0,
+      -9.0
+     ],
+     "az": -20.0,
+     "pitch": 35.0,
+     "zoom": 60.0
+    },
+    {
+     "t": 2.3,
+     "tg": [
+      0.0,
+      1.5,
+      -2.0
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 160.0
+    }
+   ],
+   "msg": [
+    "Determined",
+    "Whip Pan"
+   ],
+   "icon": "bolt",
+   "tags": [
+    {
+     "text": "Personal Mission",
+     "tone": "pos",
+     "at": "cast0",
+     "t": 1.0
+    }
+   ],
+   "mood": "good",
+   "a": 29.769,
+   "b": 32.073,
+   "cam": "pull"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      -4.5,
+      1.6,
+      -3.0
+     ],
+     "s": [
+      2.52
+     ],
+     "n": "globe",
+     "a": {
+      "m": "spin",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.2,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.5,
+      1.8,
+      -3.0
+     ],
+     "s": [
+      1.4
+     ],
+     "n": "plane",
+     "a": {
+      "m": "orbit",
+      "amp": 0.2,
+      "sp": 1.5,
+      "t0": 0,
+      "t1": 1.2,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.0,
+      1.5,
+      -3.0
+     ],
+     "s": [
+      1.4
+     ],
+     "n": "shield",
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.2,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.5,
+      1.2,
+      -3.0
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "n": "coin",
+     "a": {
+      "m": "bob",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "sign",
+     "p": [
+      4.5,
+      1.8,
+      -3.0
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#f2b42a",
+     "t": "DOLLARS RAISED",
+     "fg": "#000000",
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 1.2,
+      "t1": 1.8,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.1
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      1.5,
+      0
+     ],
+     "to": [
+      1.5,
+      1.5
+     ],
+     "t0": 0,
+     "t1": 1.8,
+     "face": 0.0,
+     "pose": "think"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0.0,
+      2.0,
+      -3.5
+     ],
+     "az": -15.0,
+     "pitch": 30.0,
+     "zoom": 80.0
+    },
+    {
+     "t": 2.8,
+     "tg": [
+      0.0,
+      1.8,
+      -3.2
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 120.0
+    }
+   ],
+   "msg": [
+    "raised millions",
+    "world record"
+   ],
+   "icon": "chart",
+   "counter": {
+    "icon": "chart",
+    "value": 394000000.0,
+    "prefix": "$",
+    "suffix": "",
+    "dec": 0,
+    "label": "dollars raised"
+   },
+   "tags": [
+    {
+     "text": "For Rick Hansen",
+     "tone": "pos",
+     "at": "sign",
+     "t": 1.5
+    }
+   ],
+   "mood": "good",
+   "a": 32.073,
+   "b": 35.221,
+   "cam": "high"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "house",
+     "t": "Rick Hansen's Hut"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.5,
+      1.6,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "chart",
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0.5,
+      "t1": 1.2,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.5,
+      1.8,
+      -4.5
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "n": "bolt",
+     "a": {
+      "m": "spin",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0.8,
+      "t1": 1.6,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.5,
+      1.8,
+      -4.5
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "n": "doc",
+     "a": {
+      "m": "pulse",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0.8,
+      "t1": 1.6,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.0,
+      1.8,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "laptop",
+     "a": {
+      "m": "orbit",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 1.2,
+      "t1": 2.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "sign",
+     "p": [
+      -0.5,
+      1.8,
+      -3.5
+     ],
+     "s": [
+      2.0,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "Hansen's Quest",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -0.2,
+      0,
+      -3.5
+     ],
+     "s": [
+      1.8
+     ],
+     "n": "rug"
+    }
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#3b474b",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -0.5,
+      2.5
+     ],
+     "to": [
+      -0.5,
+      1.5
+     ],
+     "t0": 0,
+     "t1": 2.0,
+     "face": 120,
+     "pose": "think"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -0.5,
+      1.5,
+      -3.5
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 160.0
+    },
+    {
+     "t": 2.0,
+     "tg": [
+      -0.5,
+      1.5,
+      -3.5
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 230.0
+    }
+   ],
+   "msg": [
+    "He proved that barriers…",
+    "in our minds"
+   ],
+   "icon": "doc",
+   "tags": [
+    {
+     "text": "Invisible Boundaries",
+     "tone": "pos",
+     "at": "sign",
+     "t": 1.5
+    }
+   ],
+   "mood": "good",
+   "a": 35.221,
+   "b": 38.944,
+   "cam": "low"
+  },
+  {
+   "msg": [
+    "His tour inspired a",
+    "generation to break down…"
+   ],
+   "icon": "pin",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "neutral",
+   "set": "flow",
+   "steps": [
+    {
+     "text": "Inspire",
+     "prop": "chart"
+    },
+    {
+     "text": "Change",
+     "prop": "rocket"
+    },
+    {
+     "text": "?",
+     "prop": "chart"
+    }
+   ],
+   "dur": 3.5,
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 38.944,
+   "b": 42.099
+  },
+  {
+   "msg": [
+    "Today, his legacy",
+    "continues to empower people…"
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "orbit",
+   "mood": "neutral",
+   "set": "flow",
+   "steps": [
+    {
+     "text": "1985",
+     "prop": "clock"
+    },
+    {
+     "text": "2023",
+     "prop": "bolt"
+    }
+   ],
+   "dur": 3.0,
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 42.099,
+   "b": 45.919
+  },
+  {
+   "msg": [
+    "Would you have believed it",
+    "was possible? Comment yes or…"
+   ],
+   "icon": "q",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "pull",
+   "mood": "neutral",
+   "set": "question",
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 45.919,
+   "b": 50.256
+  },
+  {
+   "msg": [
+    "Follow for the next one",
+    ""
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "expert"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "high",
+   "mood": "good",
+   "set": "object",
+   "props": [
+    "chart",
+    "globe"
+   ],
+   "look": {
+    "sky": "#8a96a3",
+    "ground": "#a8a8a0",
+    "lawn": "#7a9a7a",
+    "sun": "#d8e0e8",
+    "sunI": 0.8
+   },
+   "ground": "#a8a8a0",
+   "a": 50.256,
+   "b": 53.429,
+   "tags": [
+    {
+     "text": "YES",
+     "tone": "pos huge",
+     "sx": 300,
+     "sy": 1130,
+     "t": 0.5
+    },
+    {
+     "text": "NO",
+     "tone": "neg huge",
+     "sx": 780,
+     "sy": 1130,
+     "t": 0.5
+    }
+   ],
+   "conf": true
+  }
+ ],
+ "brief": {
+  "look": "stormy overcast",
+  "sky": "#8a96a3",
+  "sun": "#d8e0e8",
+  "sunI": 0.8,
+  "lawn": "#7a9a7a",
+  "ground": "#a8a8a0",
+  "camera": "pull-back reveals that end wide",
+  "opening": "start on a crowd, then push in to one person",
+  "motif": "a toy-town miniature with giant props"
+ }
+}
