@@ -21,34 +21,12 @@
    "ts": 1797711276
   },
   {
-   "setting": "a wedding buffet queue",
-   "hero": "a boy who promised to keep one secret for one minute",
-   "problem": "has to keep a surprise hidden for exactly one more minute",
-   "twist": "the final obstacle is solved by the silliest thing that went wrong earlier",
-   "device": "a running gag that returns three times, bigger each time",
-   "ts": 1797718582
-  },
-  {
-   "setting": "a mountain tea stall",
-   "hero": "a delivery rider with one impossible parcel",
+   "setting": "a cricket net session on a rooftop",
+   "hero": "a pigeon-feeding grandfather with a master plan",
    "problem": "must hide a mistake before the boss arrives",
-   "twist": "the \"monster\" is just a very tired animal",
-   "device": "an escalating chain reaction",
-   "ts": 1797719405
-  },
-  {
-   "setting": "a village fair with one very loud loudspeaker",
-   "hero": "a boy and his robot vacuum cleaner with big dreams",
-   "problem": "is trying to fix a small problem and creates a bigger one each time",
-   "twist": "the big mystery had a one-word answer that was written on the door",
-   "device": "the rule of three with a broken third",
-   "ts": 1797720740
-  }
- ],
- "mystery": [
-  {
-   "page": "Mary Celeste",
-   "ts": 1797718569
+   "twist": "the key line from the opening has a second meaning that is revealed last",
+   "device": "a repeated phrase that changes meaning",
+   "ts": 1797720988
   }
  ]
 }

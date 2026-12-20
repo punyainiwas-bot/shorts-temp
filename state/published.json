@@ -366,5 +366,25 @@
   "youtube": "",
   "facebook": "",
   "instagram": ""
+ },
+ {
+  "date": "2026-12-19",
+  "topic": "a pigeon-feeding grandfather with a master plan in a cricket net session on a rooftop",
+  "title": "Grandpa's Cricket Catastrophe",
+  "tags": {
+   "src": "plan",
+   "forced": [],
+   "genre": "comedy",
+   "hook_style": "number_shock",
+   "comment_style": "prediction",
+   "cta_style": "series",
+   "speed": 1.1,
+   "music_db": -24,
+   "ts": 1797721676
+  },
+  "icons": [],
+  "youtube": "",
+  "facebook": "",
+  "instagram": ""
  }
 ]

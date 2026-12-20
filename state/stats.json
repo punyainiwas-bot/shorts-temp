@@ -1,5 +1,5 @@
 {
- "when": "2026-12-19 22:16 UTC",
+ "when": "2026-12-19 22:56 UTC",
  "channel_id": "UCer0pkVxcRi_fd0il9mrLNQ",
  "channel_title": "LearnWithAnshh",
  "videos": [
@@ -9,15 +9,15 @@
    "published": "2026-12-19",
    "views": 298,
    "age_days": 0.8,
-   "views_per_day": 363.0
+   "views_per_day": 351.0
   },
   {
    "id": "Sz5eUNwIjDs",
    "title": "International Mutual Funds: Worst Falls and Recovery",
    "published": "2026-12-19",
    "views": 20,
-   "age_days": 0.9,
-   "views_per_day": 21.6
+   "age_days": 1.0,
+   "views_per_day": 21.0
   },
   {
    "id": "dPqM2LqwftM",
@@ -33,22 +33,22 @@
    "published": "2026-12-18",
    "views": 47,
    "age_days": 1.9,
-   "views_per_day": 25.1
+   "views_per_day": 24.7
   },
   {
    "id": "kJkxbe52PWM",
    "title": "2026 Global Economy: War and AI Growth",
    "published": "2026-12-17",
    "views": 23,
-   "age_days": 2.7,
-   "views_per_day": 8.4
+   "age_days": 2.8,
+   "views_per_day": 8.3
   },
   {
    "id": "bevN0FaBbdM",
    "title": "Sensex Dives 922 Points: What Caused the Crash?",
    "published": "2026-12-16",
    "views": 7,
-   "age_days": 2.9,
+   "age_days": 3.0,
    "views_per_day": 2.4
   },
   {
@@ -56,7 +56,7 @@
    "title": "Top stories explained: Jensen Huang's Security Clearance Mystery and 4 more",
    "published": "2026-12-16",
    "views": 1,
-   "age_days": 3.7,
+   "age_days": 3.8,
    "views_per_day": 0.3
   },
   {
@@ -104,8 +104,8 @@
    "title": "UK Economy Growth Slows in October",
    "published": "2026-12-13",
    "views": 33,
-   "age_days": 6.9,
-   "views_per_day": 4.8
+   "age_days": 7.0,
+   "views_per_day": 4.7
   },
   {
    "id": "cavPXxCFsSA",
@@ -113,7 +113,7 @@
    "published": "2026-12-12",
    "views": 114,
    "age_days": 7.3,
-   "views_per_day": 15.6
+   "views_per_day": 15.5
   },
   {
    "id": "YSamwoNkMUw",
@@ -246,10 +246,10 @@
    "views": 727
   },
   {
-   "when": "2026-12-19 22:16",
+   "when": "2026-12-19 22:56",
    "videos": 15,
    "views": 739
   }
  ],
- "lessons": "Recent best performers: \"Micron's Revenue Quadruples but Stock Drops\" (25 views/day); \"Jensen Huang's Security Clearance Mystery\" (16 views/day); \"Met Office's 2027 Heat Forecast: Why Scientists Are Shocked\" (12 views/day). Recent weakest: \"Top stories explained: 2026 Global Economy: War and AI Growth and 4 mo\" (1 views/day); \"Top stories explained: Jensen Huang's Security Clearance Mystery and 4\" (0 views/day)."
+ "lessons": "Recent best performers: \"Micron's Revenue Quadruples but Stock Drops\" (25 views/day); \"International Mutual Funds: Worst Falls and Recovery\" (21 views/day); \"Jensen Huang's Security Clearance Mystery\" (16 views/day). Recent weakest: \"Top stories explained: 2026 Global Economy: War and AI Growth and 4 mo\" (1 views/day); \"Top stories explained: Jensen Huang's Security Clearance Mystery and 4\" (0 views/day)."
 }
