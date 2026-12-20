@@ -203,7 +203,7 @@ def _fix_claims(raw, topic):
                 sc.clear(); sc.update(keep, type='hook', headline=' '.join(words) or 'The twist', hi=(words[-1] if words else ''))
 
 
-VAGUE = re.compile(r"(pattern interrupt|\btwist\b|no ?one saw (it |this )?coming|real surprise|\bshocking\b|\bincredible\b|mind-?blowing|\bunbelievable\b|what happened next|you won'?t believe|let'?s dive|stay tuned|^\s*(hook|payoff|loop|twist|reveal|setup)\s*:)", re.I)
+VAGUE = re.compile(r"(pattern interrupt|\btwist\b|no ?one saw (it |this )?coming|real surprise|\bshocking\b|\bincredible\b|mind-?blowing|\bunbelievable\b|what happened next|secret weapon|just the beginning|the real (challenge|test|story)|nothing would ever be the same|you won'?t believe|let'?s dive|stay tuned|^\s*(hook|payoff|loop|twist|reveal|setup)\s*:)", re.I)
 
 
 GRAPHIC = re.compile(r"(bloodthirsty|eating (him|her|them|me) alive|\bgor(y|e)\b|gruesome|\bflesh\b|maggots?|larvae|rotting|corpses?|dismember\w*|decapitat\w*|entrails|bloodbath|\bblood\b)", re.I)
