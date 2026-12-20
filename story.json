@@ -1,0 +1,1776 @@
+{
+ "scenes": [
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "space",
+     "t": "STAR CAMP"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -3.0,
+      0.5,
+      -3.5
+     ],
+     "s": [
+      1.4
+     ],
+     "n": "chip",
+     "a": {
+      "m": "pulse",
+      "amp": 0.1,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      0.5,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "bolt",
+     "a": {
+      "m": "pulse",
+      "amp": 0.1,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.0,
+      0.5,
+      -3.5
+     ],
+     "s": [
+      2.0999999999999996
+     ],
+     "n": "shield",
+     "a": {
+      "m": "pulse",
+      "amp": 0.1,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.0,
+      0.5,
+      -3.5
+     ],
+     "s": [
+      1.4
+     ],
+     "n": "heart",
+     "a": {
+      "m": "pulse",
+      "amp": 0.1,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.0,
+      0.5,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "chart",
+     "a": {
+      "m": "pulse",
+      "amp": 0.1,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      2.0,
+      0.5,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "bolt",
+     "a": {
+      "m": "pulse",
+      "amp": 0.1,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "sign",
+     "p": [
+      3.5,
+      1.2,
+      -4.0
+     ],
+     "s": [
+      1.8,
+      0.6
+     ],
+     "c": "#ee5a4c",
+     "t": "EXPERIMENT",
+     "fg": "#ffffff"
+    }
+   ],
+   "look": {
+    "sky": "#2a1a4a",
+    "ground": "#4a4a6a",
+    "lawn": "#2a2a45",
+    "sun": "#ff7ad9",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -3.2,
+      0
+     ],
+     "to": [
+      -0.5,
+      0
+     ],
+     "t0": 0,
+     "t1": 2.0,
+     "face": 0.0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -3.0,
+      0,
+      -4.0
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 70.0
+    },
+    {
+     "t": 1.0,
+     "tg": [
+      -2.5,
+      0,
+      -3.5
+     ],
+     "az": 15.0,
+     "pitch": 40.0,
+     "zoom": 100.0
+    }
+   ],
+   "msg": [
+    "Shocking…",
+    "Most people do"
+   ],
+   "icon": "bolt",
+   "tags": [
+    {
+     "text": "Split-Brain",
+     "tone": "neg",
+     "at": "cast0",
+     "t": 1.0
+    }
+   ],
+   "mood": "bad",
+   "a": 0.0,
+   "b": 2.233,
+   "cam": "push"
+  },
+  {
+   "msg": [
+    "According to Wikipedia:",
+    "What would you do if your brain…"
+   ],
+   "icon": "q",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "orbit",
+   "mood": "neutral",
+   "set": "question",
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#2a1a4a",
+    "ground": "#4a4a6a",
+    "lawn": "#2a2a45",
+    "sun": "#ff7ad9",
+    "sunI": 0.7
+   },
+   "ground": "#4a4a6a",
+   "a": 2.233,
+   "b": 7.486
+  },
+  {
+   "msg": [
+    "Researchers showed",
+    "split-brain patients images…"
+   ],
+   "icon": "chart",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "pull",
+   "mood": "neutral",
+   "set": "board",
+   "board": {
+    "value": "ten",
+    "label": "patients"
+   },
+   "props": [
+    "flask"
+   ],
+   "look": {
+    "sky": "#2a1a4a",
+    "ground": "#4a4a6a",
+    "lawn": "#2a2a45",
+    "sun": "#ff7ad9",
+    "sunI": 0.7
+   },
+   "ground": "#4a4a6a",
+   "a": 7.486,
+   "b": 11.848
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "stage",
+     "t": "EXPERIMENT"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -3.0,
+      1.2,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "bolt"
+    },
+    {
+     "k": "prop",
+     "p": [
+      3.0,
+      1.2,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "laptop"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      0.8,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "phone"
+    },
+    {
+     "k": "prop",
+     "p": [
+      2.0,
+      0.8,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "plane"
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.0,
+      0.8,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "battery"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -0.5,
+      1.2,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "goldbar"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.5,
+      1.2,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "pill"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -4.0,
+      1.8,
+      -4.0
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "LEFT",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "sign",
+     "p": [
+      4.0,
+      1.8,
+      -4.0
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "RIGHT",
+     "fg": "#ffffff"
+    }
+   ],
+   "look": {
+    "sky": "#2a1a4a",
+    "ground": "#4a4a6a",
+    "lawn": "#2a2a45",
+    "sun": "#ff7ad9",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "person",
+     "at": [
+      0,
+      2.5
+     ],
+     "face": 0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0.0,
+      1.5,
+      -4.0
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 80.0
+    },
+    {
+     "t": 3.0,
+     "tg": [
+      0.0,
+      1.5,
+      -3.0
+     ],
+     "az": 0.0,
+     "pitch": 25.0,
+     "zoom": 120.0
+    }
+   ],
+   "msg": [
+    "They couldn't name what",
+    "but could point to it"
+   ],
+   "icon": "q",
+   "tags": [
+    {
+     "text": "Split-Brain",
+     "tone": "q",
+     "at": "center",
+     "t": 2.0
+    }
+   ],
+   "mood": "mixed",
+   "a": 11.848,
+   "b": 15.168,
+   "cam": "high"
+  },
+  {
+   "msg": [
+    "This was because the left",
+    "side couldn't tell the right…"
+   ],
+   "icon": "chart",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "low",
+   "mood": "neutral",
+   "set": "board",
+   "board": {
+    "value": "left side",
+    "label": "couldn't"
+   },
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#2a1a4a",
+    "ground": "#4a4a6a",
+    "lawn": "#2a2a45",
+    "sun": "#ff7ad9",
+    "sunI": 0.7
+   },
+   "ground": "#4a4a6a",
+   "a": 15.168,
+   "b": 18.252
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      -1.0,
+      1.8,
+      -8.0
+     ],
+     "s": [
+      2.0999999999999996
+     ],
+     "n": "house"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -0.5,
+      0.9,
+      -7.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "coin"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.5,
+      1.2,
+      -7.5
+     ],
+     "s": [
+      1.9599999999999997
+     ],
+     "n": "clock"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -1.2,
+      0,
+      -9.0
+     ],
+     "s": [
+      1.2
+     ],
+     "c": "#3d3c3c",
+     "ry": 45.0,
+     "n": "tree"
+    },
+    {
+     "k": "sign",
+     "p": [
+      2.0,
+      1.4,
+      -8.0
+     ],
+     "s": [
+      2.2,
+      0.6
+     ],
+     "c": "#27a4d3",
+     "t": "EXPERIMENT",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.5,
+      1.1,
+      -7.5
+     ],
+     "s": [
+      1.54
+     ],
+     "n": "heart"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.0,
+      0,
+      -5.5
+     ],
+     "s": [
+      1.8199999999999998
+     ],
+     "n": "cart"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -0.8,
+      1.2,
+      -5.5
+     ],
+     "s": [
+      0.7
+     ],
+     "c": "#d9c266",
+     "n": "lamp"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.2,
+      0.8,
+      -5.5
+     ],
+     "s": [
+      1.26
+     ],
+     "n": "cash"
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.5,
+      0.9,
+      -5.5
+     ],
+     "s": [
+      1.54
+     ],
+     "n": "shield"
+    }
+   ],
+   "look": {
+    "sky": "#2a1a4a",
+    "ground": "#4a4a6a",
+    "lawn": "#2a2a45",
+    "sun": "#ff7ad9",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -2.5,
+      0
+     ],
+     "to": [
+      -2.5,
+      0
+     ],
+     "t0": 0,
+     "t1": 1.8,
+     "face": 90.0,
+     "pose": "think"
+    },
+    {
+     "role": "person",
+     "at": [
+      -0.5,
+      0
+     ],
+     "to": [
+      -0.5,
+      0
+     ],
+     "t0": 0,
+     "t1": 2.2,
+     "face": 0.0,
+     "pose": "idle"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -0.5,
+      1.0,
+      -8.5
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 90.0
+    },
+    {
+     "t": 1.8,
+     "tg": [
+      -0.5,
+      0.5,
+      -8.0
+     ],
+     "az": 5.0,
+     "pitch": 50.0,
+     "zoom": 120.0
+    }
+   ],
+   "msg": [
+    "when shown objects",
+    ""
+   ],
+   "icon": "warn",
+   "tags": [
+    {
+     "text": "Split-Brain Patient",
+     "tone": "neg",
+     "at": "center",
+     "t": 2.5
+    }
+   ],
+   "mood": "bad",
+   "a": 18.252,
+   "b": 21.964,
+   "cam": "push"
+  },
+  {
+   "msg": [
+    "It was as if each hand had",
+    "a mind of its own, making…"
+   ],
+   "icon": "pin",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "orbit",
+   "mood": "neutral",
+   "set": "flow",
+   "steps": [
+    {
+     "text": "left hand",
+     "prop": "chart"
+    },
+    {
+     "text": "right hand",
+     "prop": "chart"
+    },
+    {
+     "text": "?",
+     "prop": "chart"
+    }
+   ],
+   "dur": 3.5,
+   "look": {
+    "sky": "#2a1a4a",
+    "ground": "#4a4a6a",
+    "lawn": "#2a2a45",
+    "sun": "#ff7ad9",
+    "sunI": 0.7
+   },
+   "ground": "#4a4a6a",
+   "a": 21.964,
+   "b": 26.571
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "box",
+     "p": [
+      -3.0,
+      1.0,
+      0.0
+     ],
+     "s": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "c": "#535353",
+     "ry": 0.0
+    },
+    {
+     "k": "box",
+     "p": [
+      -1.0,
+      1.0,
+      0.0
+     ],
+     "s": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "c": "#535353",
+     "ry": 0.0
+    },
+    {
+     "k": "box",
+     "p": [
+      1.0,
+      1.0,
+      0.0
+     ],
+     "s": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "c": "#535353",
+     "ry": 0.0
+    },
+    {
+     "k": "box",
+     "p": [
+      3.0,
+      1.0,
+      0.0
+     ],
+     "s": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "c": "#535353",
+     "ry": 0.0
+    },
+    {
+     "k": "sign",
+     "p": [
+      -4.0,
+      1.4,
+      -4.0
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "BRAIN LAB",
+     "fg": "#ffffff",
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0.5,
+      "t1": 1.5,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      1.4,
+      -4.0
+     ],
+     "s": [
+      2.2399999999999998
+     ],
+     "n": "chart",
+     "a": {
+      "m": "spin",
+      "amp": 0.1,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 2.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "look": {
+    "sky": "#2a1a4a",
+    "ground": "#4a4a6a",
+    "lawn": "#2a2a45",
+    "sun": "#ff7ad9",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -2.5,
+      0
+     ],
+     "to": [
+      -2.5,
+      1.3
+     ],
+     "t0": 0,
+     "t1": 3.0,
+     "face": 45.0,
+     "pose": "think"
+    },
+    {
+     "role": "expert",
+     "at": [
+      1.5,
+      0
+     ],
+     "to": [
+      1.5,
+      1.3
+     ],
+     "t0": 0,
+     "t1": 3.0,
+     "face": 120,
+     "pose": "think"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -3.0,
+      1.8,
+      -6.0
+     ],
+     "az": -5.0,
+     "pitch": 38.0,
+     "zoom": 105.0
+    },
+    {
+     "t": 1.5,
+     "tg": [
+      -3.0,
+      1.2,
+      -4.5
+     ],
+     "az": -10.0,
+     "pitch": 45.0,
+     "zoom": 130.0
+    }
+   ],
+   "msg": [
+    "Left hand fought",
+    "right tried to stop"
+   ],
+   "icon": "bolt",
+   "tags": [
+    {
+     "text": "Split-brain experiment",
+     "tone": "q",
+     "at": "cast0",
+     "t": 1.5
+    }
+   ],
+   "mood": "bad",
+   "a": 26.571,
+   "b": 30.037,
+   "cam": "pull"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      -4.0,
+      1.2,
+      -6.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "house",
+     "a": {
+      "m": "bob",
+      "amp": 0.1,
+      "sp": 1.0,
+      "t0": 1.0,
+      "t1": 2.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.8,
+      1.2,
+      -4.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "globe",
+     "a": {
+      "m": "spin",
+      "amp": 0.3,
+      "sp": 2.0,
+      "t0": 1.0,
+      "t1": 3.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      0.8,
+      -3.0
+     ],
+     "s": [
+      1.4
+     ],
+     "c": "#f6d655",
+     "e": true,
+     "n": "shield",
+     "a": {
+      "m": "pulse",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 1.0,
+      "t1": 3.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.5,
+      1.0,
+      -3.0
+     ],
+     "s": [
+      0.7
+     ],
+     "c": "#ffffff",
+     "n": "bolt",
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.5,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "furn",
+     "p": [
+      -2.0,
+      0,
+      0.0
+     ],
+     "s": [
+      0.8
+     ],
+     "c": "#1e1e1e",
+     "ry": 180.0,
+     "n": "sofa"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -2.0,
+      0,
+      -1.5
+     ],
+     "s": [
+      0.8
+     ],
+     "c": "#1e1e1e",
+     "ry": 180.0,
+     "n": "table"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -2.0,
+      0.5,
+      -2.5
+     ],
+     "s": [
+      1.0,
+      0.5
+     ],
+     "c": "#ee5a4c",
+     "t": "REVEALED",
+     "fg": "#ffffff",
+     "a": {
+      "m": "bob",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "look": {
+    "sky": "#2a1a4a",
+    "ground": "#4a4a6a",
+    "lawn": "#2a2a45",
+    "sun": "#ff7ad9",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "person",
+     "at": [
+      -1.5,
+      0.5
+     ],
+     "to": [
+      -1.5,
+      0.5
+     ],
+     "t0": 0,
+     "t1": 4.1,
+     "face": 0.0,
+     "pose": "worry"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -1.5,
+      1.2,
+      -2.5
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 100.0
+    },
+    {
+     "t": 4.1,
+     "tg": [
+      -1.5,
+      0.5,
+      -2.5
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 150.0
+    }
+   ],
+   "msg": [
+    "Split brain",
+    "dark side"
+   ],
+   "icon": "bolt",
+   "tags": [
+    {
+     "text": "Isolated",
+     "tone": "neg",
+     "at": "cast0",
+     "t": 3.617000000000001
+    }
+   ],
+   "mood": "bad",
+   "a": 30.037,
+   "b": 34.154,
+   "cam": "high"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      -3.5,
+      1.3,
+      -1.5
+     ],
+     "s": [
+      1.9599999999999997
+     ],
+     "n": "doc"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.5,
+      1.3,
+      -2.5
+     ],
+     "s": [
+      1.9599999999999997
+     ],
+     "n": "coin"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.0,
+      1.3,
+      -3.5
+     ],
+     "s": [
+      1.9599999999999997
+     ],
+     "n": "chip"
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.5,
+      1.3,
+      -4.5
+     ],
+     "s": [
+      1.9599999999999997
+     ],
+     "n": "laptop"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -4.5,
+      1.3,
+      -5.5
+     ],
+     "s": [
+      1.9599999999999997
+     ],
+     "n": "plane"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -2.0,
+      2.2,
+      -7.0
+     ],
+     "s": [
+      2.0,
+      1.0
+     ],
+     "c": "#ff9c8e",
+     "t": "BRAIN LAB",
+     "fg": "#23232d"
+    },
+    {
+     "k": "furn",
+     "p": [
+      0.0,
+      0.1,
+      -7.0
+     ],
+     "s": [
+      1.6
+     ],
+     "ry": 0.0,
+     "n": "table"
+    }
+   ],
+   "look": {
+    "sky": "#2a1a4a",
+    "ground": "#4a4a6a",
+    "lawn": "#2a2a45",
+    "sun": "#ff7ad9",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -1.5,
+      0
+     ],
+     "to": [
+      -1.5,
+      1.2
+     ],
+     "t0": 0,
+     "t1": 3.2,
+     "face": 120,
+     "pose": "think"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -1.5,
+      1.6,
+      -7.2
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 80.0
+    },
+    {
+     "t": 3.0,
+     "tg": [
+      -1.5,
+      0.8,
+      -6.2
+     ],
+     "az": 0.0,
+     "pitch": 55,
+     "zoom": 120.0
+    }
+   ],
+   "msg": [
+    "Unexpected twist",
+    "No one saw coming"
+   ],
+   "icon": "bolt",
+   "tags": [
+    {
+     "text": "Puzzled Patient",
+     "tone": "neg",
+     "at": "cast0",
+     "t": 1.0
+    }
+   ],
+   "mood": "bad",
+   "a": 34.154,
+   "b": 37.4,
+   "cam": "low"
+  },
+  {
+   "msg": [
+    "The real surprise was how",
+    "patients adapted and coped with…"
+   ],
+   "icon": "pin",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "neutral",
+   "set": "flow",
+   "steps": [
+    {
+     "text": "Adapt",
+     "prop": "globe"
+    },
+    {
+     "text": "Cope",
+     "prop": "shield"
+    },
+    {
+     "text": "?",
+     "prop": "chart"
+    }
+   ],
+   "dur": 3.5,
+   "look": {
+    "sky": "#2a1a4a",
+    "ground": "#4a4a6a",
+    "lawn": "#2a2a45",
+    "sun": "#ff7ad9",
+    "sunI": 0.7
+   },
+   "ground": "#4a4a6a",
+   "a": 37.4,
+   "b": 41.639
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      -1.0,
+      1.4,
+      -2.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "battery",
+     "a": {
+      "m": "bob",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "sign",
+     "p": [
+      3.5,
+      1.8,
+      -2.0
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#ffffff",
+     "t": "COMMUNICATE",
+     "fg": "#ff7ad9",
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 1.0,
+      "t1": 1.6,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -4.5,
+      1.4,
+      -3.0
+     ],
+     "s": [
+      3.08
+     ],
+     "n": "globe",
+     "a": {
+      "m": "bob",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -0.5,
+      1.4,
+      -1.5
+     ],
+     "s": [
+      3.5
+     ],
+     "n": "chart",
+     "a": {
+      "m": "bob",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.5,
+      1.4,
+      -2.5
+     ],
+     "s": [
+      3.08
+     ],
+     "n": "house"
+    }
+   ],
+   "look": {
+    "sky": "#2a1a4a",
+    "ground": "#4a4a6a",
+    "lawn": "#2a2a45",
+    "sun": "#ff7ad9",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "worker",
+     "at": [
+      -2.0,
+      3.0
+     ],
+     "face": 10.0,
+     "pose": "talk"
+    },
+    {
+     "role": "expert",
+     "at": [
+      0.0,
+      3.0
+     ],
+     "face": 5.0,
+     "pose": "think"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0.0,
+      2.0,
+      -3.0
+     ],
+     "az": -15.0,
+     "pitch": 24.0,
+     "zoom": 75.0
+    },
+    {
+     "t": 2.0,
+     "tg": [
+      0.0,
+      1.5,
+      -2.0
+     ],
+     "az": 5.0,
+     "pitch": 40.0,
+     "zoom": 100.0
+    }
+   ],
+   "msg": [
+    "They found ways",
+    "to work around"
+   ],
+   "icon": "bolt",
+   "tags": [
+    {
+     "text": "Breaking Barriers",
+     "tone": "pos",
+     "at": "sign",
+     "t": 1.5
+    }
+   ],
+   "mood": "good",
+   "a": 41.639,
+   "b": 44.823,
+   "cam": "orbit"
+  },
+  {
+   "msg": [
+    "Pattern interrupt: The",
+    "brain's adaptability is its…"
+   ],
+   "icon": "chart",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "pull",
+   "mood": "neutral",
+   "set": "board",
+   "board": {
+    "value": "Adaptability",
+    "label": "Strength"
+   },
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#2a1a4a",
+    "ground": "#4a4a6a",
+    "lawn": "#2a2a45",
+    "sun": "#ff7ad9",
+    "sunI": 0.7
+   },
+   "ground": "#4a4a6a",
+   "a": 44.823,
+   "b": 49.131
+  },
+  {
+   "msg": [
+    "What the experiment showed",
+    "is the brain's incredible…"
+   ],
+   "icon": "pin",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "high",
+   "mood": "neutral",
+   "set": "flow",
+   "steps": [
+    {
+     "text": "Showed",
+     "prop": "chart"
+    },
+    {
+     "text": "Resilience",
+     "prop": "heart"
+    }
+   ],
+   "dur": 3.5,
+   "look": {
+    "sky": "#2a1a4a",
+    "ground": "#4a4a6a",
+    "lawn": "#2a2a45",
+    "sun": "#ff7ad9",
+    "sunI": 0.7
+   },
+   "ground": "#4a4a6a",
+   "a": 49.131,
+   "b": 52.777
+  },
+  {
+   "msg": [
+    "rewrote our understanding",
+    ""
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "person"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "low",
+   "mood": "neutral",
+   "set": "venue",
+   "venue": "office",
+   "sign": "rewrote our understand",
+   "people": 42,
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#2a1a4a",
+    "ground": "#4a4a6a",
+    "lawn": "#2a2a45",
+    "sun": "#ff7ad9",
+    "sunI": 0.7
+   },
+   "ground": "#4a4a6a",
+   "a": 52.777,
+   "b": 57.016
+  },
+  {
+   "msg": [
+    "Would you adapt as well if",
+    "your brain was split? Comment…"
+   ],
+   "icon": "q",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "neutral",
+   "set": "question",
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#2a1a4a",
+    "ground": "#4a4a6a",
+    "lawn": "#2a2a45",
+    "sun": "#ff7ad9",
+    "sunI": 0.7
+   },
+   "ground": "#4a4a6a",
+   "a": 57.016,
+   "b": 61.042
+  },
+  {
+   "msg": [
+    "Follow for the next one",
+    ""
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "expert"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "orbit",
+   "mood": "good",
+   "set": "object",
+   "props": [
+    "chart",
+    "globe"
+   ],
+   "look": {
+    "sky": "#2a1a4a",
+    "ground": "#4a4a6a",
+    "lawn": "#2a2a45",
+    "sun": "#ff7ad9",
+    "sunI": 0.7
+   },
+   "ground": "#4a4a6a",
+   "a": 61.042,
+   "b": 64.214,
+   "tags": [
+    {
+     "text": "YES",
+     "tone": "pos huge",
+     "sx": 300,
+     "sy": 1130,
+     "t": 0.5
+    },
+    {
+     "text": "NO",
+     "tone": "neg huge",
+     "sx": 780,
+     "sy": 1130,
+     "t": 0.5
+    }
+   ],
+   "conf": true
+  }
+ ],
+ "brief": {
+  "look": "neon city night",
+  "sky": "#2a1a4a",
+  "sun": "#ff7ad9",
+  "sunI": 0.7,
+  "lawn": "#2a2a45",
+  "ground": "#4a4a6a",
+  "camera": "high top-down views that tilt down into the action",
+  "opening": "start on the sky, then tilt down into the story",
+  "motif": "a city block seen like a board game"
+ }
+}
