@@ -1,7 +1,7 @@
 {
- "title": "Rick Hansen: Wheelchair Athlete Circles the Globe",
- "hook_line": "Rick Hansen circled the globe in a wheelchair, defying the odds.",
- "takeaway": "Rick Hansen's Man In Motion World Tour raised awareness and funds for people with disabilities.",
+ "title": "Phineas Gage: A Brain Injury That Changed His Personality",
+ "hook_line": "Phineas Gage survived a tamping iron piercing his brain and changed personalities.",
+ "takeaway": "Phineas Gage's injury challenged 19th-century views on brain function.",
  "learn": {
   "src": "plan",
   "forced": [],
@@ -11,14 +11,16 @@
   "cta_style": "series",
   "speed": 1.1,
   "music_db": -28,
-  "ts": 1797750689
+  "ts": 1797750785
  },
  "icons": [],
  "keywords": [
-  "Rick Hansen",
-  "Man In Motion World Tour",
-  "wheelchair athlete",
-  "disability awareness"
+  "Phineas Gage",
+  "brain injury",
+  "personality change",
+  "19th century neuroscience",
+  "railroad foreman",
+  "tamping iron accident"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -35,227 +37,178 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Wikipedia: https://en.wikipedia.org/wiki/Rick_Hansen",
-  "Wikipedia: https://en.wikipedia.org/wiki/Rick_Hansen"
+  "Wikipedia: https://en.wikipedia.org/wiki/Phineas_Gage",
+  "Wikipedia: https://en.wikipedia.org/wiki/Phineas_Gage"
  ],
  "source_label": "Wikipedia",
- "topic": "Rick Hansen",
+ "topic": "Phineas Gage",
  "lines": [
   {
-   "text": "Rick Hansen circled the globe in a wheelchair.",
-   "show": "Rick Hansen circled the globe in a wheelchair.",
+   "text": "An iron rod pierced Phineas Gage's brain and he survived.",
+   "show": "An iron rod pierced Phineas Gage's brain and he survived.",
    "scene": {
     "type": "hook",
-    "headline": "Wheelchair Tour",
-    "visual": "Rick Hansen sitting in a wheelchair, pushing forward on a globe, camera whip pan."
+    "headline": "Iron rod",
+    "visual": "Phineas Gage lying on the ground, an iron rod sticking out of his head, camera whip pan to his shocked face."
    }
   },
   {
-   "text": "How did he do it?",
-   "show": "How did he do it?",
-   "scene": {
-    "type": "question",
-    "q": "How did he do it?",
-    "hi": "question",
-    "visual": "A close-up of Rick Hansen's determined face, camera push-in."
-   }
-  },
-  {
-   "text": "At fifteen, a car crash left him paralyzed from the waist down.",
-   "show": "At 15, a car crash left him paralyzed from the waist down.",
+   "text": "Gage was a railroad foreman setting a blast when the accident happened.",
+   "show": "Gage was a railroad foreman setting a blast when the accident happened.",
    "scene": {
     "type": "stat",
-    "value": "15",
-    "label": "Age",
-    "visual": "A teenager in a wheelchair, camera wide reveal."
+    "value": "twenty-five",
+    "label": "years old",
+    "visual": "A 3D model of Phineas Gage, twenty-five years old, holding a tamping iron, camera wide reveal."
    }
   },
   {
-   "text": "But he became a world-class wheelchair marathoner.",
-   "show": "But he became a world-class wheelchair marathoner.",
+   "text": "He was using a tamping iron to pack sand into a blasting powder hole.",
+   "show": "He was using a tamping iron to pack sand into a blasting powder hole.",
+   "scene": {
+    "type": "hook",
+    "headline": "He was using",
+    "visual": "A tamping iron, three feet seven inches long, lying next to a hole in the ground, camera macro close-up."
+   }
+  },
+  {
+   "text": "According to Wikipedia, the iron entered Gage's face and exited the top of his skull.",
+   "show": "According to Wikipedia, the iron entered Gage's face and exited the top of his skull.",
+   "scene": {
+    "visual": "A 3D model of Phineas Gage's head with a tamping iron piercing it from face to skull, camera pull-back.",
+    "type": "hook",
+    "headline": "entered face and exited skull",
+    "hi": "skull"
+   }
+  },
+  {
+   "text": "But the worst was yet to come.",
+   "show": "But the worst was yet to come.",
+   "scene": {
+    "type": "question",
+    "q": "Worst to come?",
+    "hi": "come",
+    "visual": "Phineas Gage's shocked face, camera whip pan to the tamping iron, camera push-in."
+   }
+  },
+  {
+   "text": "The iron rod was thirteen pounds and one quarter, weighing down on Gage's skull.",
+   "show": "The iron rod was thirteen pounds and one quarter, weighing down on Gage's skull.",
+   "scene": {
+    "type": "stat",
+    "value": "thirteen pounds and one quarter",
+    "label": "weight",
+    "visual": "Phineas Gage lying on the ground, the heavy iron rod beside him, the camera slowly pushing in on his face."
+   }
+  },
+  {
+   "text": "Doctors found the rod smeared with blood and brain matter, a gruesome sight.",
+   "show": "Doctors found the rod smeared with blood and brain matter, a gruesome sight.",
+   "scene": {
+    "type": "hook",
+    "headline": "Doctors found the rod",
+    "visual": "A doctor holding the iron rod, blood and brain matter visible, the camera focusing on the doctor's horrified expression."
+   }
+  },
+  {
+   "text": "Despite the severe injury, Gage spoke within minutes and walked to the hotel.",
+   "show": "Despite the severe injury, Gage spoke within minutes and walked to the hotel.",
+   "scene": {
+    "type": "stat",
+    "value": "minutes",
+    "label": "time",
+    "visual": "Gage sitting up in an oxcart, the camera pulling back to show the distance he traveled."
+   }
+  },
+  {
+   "text": "Doctors and scientists thought Gage would never recover, his life seemingly over.",
+   "show": "Doctors and scientists thought Gage would never recover, his life seemingly over.",
+   "scene": {
+    "type": "hook",
+    "headline": "Doctors and scientists thought",
+    "visual": "A doctor shaking his head in disbelief, the camera showing a somber expression."
+   }
+  },
+  {
+   "text": "But that was a lie.",
+   "show": "But that was a lie.",
+   "scene": {
+    "type": "claim",
+    "who": "Gage",
+    "says": "recovered over time",
+    "hi": "recovered",
+    "visual": "Gage smiling and working as a coach driver, the camera showing a hopeful scene."
+   }
+  },
+  {
+   "text": "Gage's personality changed dramatically, but he eventually recovered and lived another twelve years.",
+   "show": "Gage's personality changed dramatically, but he eventually recovered and lived another twelve years.",
+   "scene": {
+    "type": "stat",
+    "value": "twelve years",
+    "label": "survival",
+    "visual": "Phineas Gage sitting in a chair, looking older but more composed, as the camera slowly zooms in on his face."
+   }
+  },
+  {
+   "text": "His case showed the brain's role in shaping personality, a discovery that changed neuroscience.",
+   "show": "His case showed the brain's role in shaping personality, a discovery that changed neuroscience.",
+   "scene": {
+    "type": "claim",
+    "who": "John Martyn Harlow",
+    "says": "Gage's injury changed his personality and behavior.",
+    "hi": "discovery",
+    "visual": "Dr. John Martyn Harlow examining notes and looking at a portrait of Phineas Gage, with a lightbulb moment expression."
+   }
+  },
+  {
+   "text": "Gage's story proves the brain's adaptability and resilience, challenging old beliefs about the mind.",
+   "show": "Gage's story proves the brain's adaptability and resilience, challenging old beliefs about the mind.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "Crash",
+      "text": "Old beliefs",
       "icon": "gavel"
      },
      {
-      "text": "Rehab",
-      "icon": "heart"
-     },
-     {
-      "text": "Marathons",
-      "icon": "trophy"
-     }
-    ],
-    "visual": "Juliane wades through a river, the camera whipping around her to show her desperate surroundings."
-   }
-  },
-  {
-   "text": "According to Wikipedia, he won six Paralympic medals.",
-   "show": "According to Wikipedia, he won six Paralympic medals.",
-   "scene": {
-    "visual": "Rick Hansen standing on a podium with medals, camera push-in.",
-    "type": "hook",
-    "headline": "He won six Paralympic medals.",
-    "hi": "medals."
-   }
-  },
-  {
-   "text": "But that was just the beginning.",
-   "show": "But that was just the beginning.",
-   "scene": {
-    "type": "stat",
-    "value": "World Tour",
-    "label": "Tour",
-    "visual": "Rick Hansen's wheelchair on a map of the world, camera pull-back."
-   }
-  },
-  {
-   "text": "He then set out to circle the globe in a wheelchair.",
-   "show": "He then set out to circle the globe in a wheelchair.",
-   "scene": {
-    "type": "timeline",
-    "from": "1985",
-    "to": "1987",
-    "label": "Tour",
-    "visual": "Rick Hansen sits in a wheelchair, looking determined, as a world map behind him lights up with his route."
-   }
-  },
-  {
-   "text": "Covering twenty-four thousand miles across six continents.",
-   "show": "Covering twenty-four thousand miles across six continents.",
-   "scene": {
-    "type": "stat",
-    "value": "twenty four thousand",
-    "label": "Miles",
-    "visual": "A close-up of a map showing the extensive route of Rick Hansen's wheelchair tour, with a red line tracing his path."
-   }
-  },
-  {
-   "text": "He faced countless obstacles and harsh terrains.",
-   "show": "He faced countless obstacles and harsh terrains.",
-   "scene": {
-    "type": "flow",
-    "steps": [
-     {
-      "text": "Desert",
-      "icon": "sun"
-     },
-     {
-      "text": "Mountains",
-      "icon": "ship"
+      "text": "New discoveries",
+      "icon": "globe"
      },
      {
       "text": "?",
       "icon": "question"
      }
     ],
-    "visual": "The camera pans across a vast desert landscape, then quickly shifts to a mountainous terrain, showing the diverse challenges Hansen faced."
+    "visual": "A timeline showing the progression from old beliefs to new discoveries, with Phineas Gage's image in the middle."
    }
   },
   {
-   "text": "But the real challenge was the disbelief of the world.",
-   "show": "But the real challenge was the disbelief of the world.",
+   "text": "Phineas Gage's survival and recovery changed our understanding of the brain and personality.",
+   "show": "Phineas Gage's survival and recovery changed our understanding of the brain and personality.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "Before",
+     "sub": "old beliefs",
+     "icon": "price_tag"
+    },
+    "right": {
+     "title": "After",
+     "sub": "new discoveries",
+     "icon": "oil_barrel"
+    },
+    "visual": "A split-screen showing Phineas Gage before and after his injury, with a lightbulb appearing above his head."
+   }
+  },
+  {
+   "text": "Would you have predicted Phineas Gage's recovery? Comment yes or no, and tell us why.",
+   "show": "Would you have predicted Phineas Gage's recovery? Comment yes or no, and tell us why.",
    "scene": {
     "type": "question",
-    "q": "Belief?",
-    "hi": "Doubt",
-    "visual": "Rick Hansen looks straight ahead, pushing his wheelchair with determination, as people around him look skeptical."
-   }
-  },
-  {
-   "text": "Many thought it was impossible.",
-   "show": "Many thought it was impossible.",
-   "scene": {
-    "visual": "A group of people shaking their heads in disbelief as they watch Rick Hansen push his wheelchair uphill.",
-    "type": "hook",
-    "headline": "Impossible",
-    "hi": "Impossible"
-   }
-  },
-  {
-   "text": "But Hansen had a secret weapon.",
-   "show": "But Hansen had a secret weapon.",
-   "scene": {
-    "type": "hook",
-    "headline": "Secret",
-    "visual": "Rick Hansen smiles confidently, holding a small notebook with a list of goals, as the camera zooms in on the notebook."
-   }
-  },
-  {
-   "text": "He had a personal mission to prove people wrong.",
-   "show": "He had a personal mission to prove people wrong.",
-   "scene": {
-    "type": "claim",
-    "who": "Rick Hansen",
-    "says": "I want to show the world what's possible.",
-    "hi": "mission",
-    "visual": "Rick Hansen standing determined in front of a wheelchair, looking at a map of the world, camera whip pan to his face"
-   }
-  },
-  {
-   "text": "His journey raised millions for disability awareness.",
-   "show": "His journey raised millions for disability awareness.",
-   "scene": {
-    "type": "stat",
-    "value": "394 million",
-    "label": "dollars raised",
-    "visual": "A screen showing the amount raised, camera zooms in on the number"
-   }
-  },
-  {
-   "text": "He proved that barriers are in our minds, not just in the world.",
-   "show": "He proved that barriers are in our minds, not just in the world.",
-   "scene": {
-    "type": "question",
-    "q": "What's impossible?",
-    "hi": "possible",
-    "visual": "Rick Hansen standing on a mountain peak, looking down at the world, camera pull-back to show the vast landscape"
-   }
-  },
-  {
-   "text": "His tour inspired a generation to break down barriers.",
-   "show": "His tour inspired a generation to break down barriers.",
-   "scene": {
-    "type": "flow",
-    "steps": [
-     {
-      "text": "Inspire",
-      "icon": "candles"
-     },
-     {
-      "text": "Change",
-      "icon": "rocket"
-     },
-     {
-      "text": "?",
-      "icon": "question"
-     }
-    ],
-    "visual": "A series of images showing people inspired by Hansen, camera moves from one to another"
-   }
-  },
-  {
-   "text": "Today, his legacy continues to empower people with disabilities.",
-   "show": "Today, his legacy continues to empower people with disabilities.",
-   "scene": {
-    "type": "timeline",
-    "from": "1985",
-    "to": "2023",
-    "label": "years",
-    "visual": "A timeline showing the years from 1985 to 2023, camera push-in on the current year"
-   }
-  },
-  {
-   "text": "Would you have believed it was possible? Comment yes or no, and tell us why.",
-   "show": "Would you have believed it was possible? Comment yes or no, and tell us why.",
-   "scene": {
-    "type": "question",
-    "q": "Believed?",
-    "hi": "believe",
-    "visual": "Rick Hansen looking directly at the camera, camera macro close-up on his eyes"
+    "q": "Would you have predicted recovery?",
+    "hi": "prediction",
+    "visual": "A thought bubble above Phineas Gage's head with a question mark, and the camera pans to the viewer."
    }
   },
   {

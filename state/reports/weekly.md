@@ -1,6 +1,6 @@
 # Weekly report, week ending 2026-12-20
 
-Subscribers 10 against a target of 11 today (-1). Views 6,594, videos 34. Subscribers gained in 7 days: 0.
+Subscribers 10 against a target of 11 today (-1). Views 6,490, videos 34. Subscribers gained in 7 days: 0.
 
 ## Best videos this week
 

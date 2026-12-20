@@ -210,5 +210,31 @@
    "18: question",
    "19: object"
   ]
+ },
+ {
+  "ts": 1797753298,
+  "topic": "Phineas Gage: A Brain Injury That Changed His Personality",
+  "look": "night with warm lamps",
+  "camera": "pull-back reveals that end wide",
+  "opening": "start on a crowd, then push in to one person",
+  "motif": "a busy street market with many small stories",
+  "scenes": [
+   "1: custom(furn:rug, prop:cart, sign)",
+   "2: board",
+   "3: venue office",
+   "4: custom(furn:rug, prop:car, prop:cart, prop:pill, prop:shield, sign, venue:market)",
+   "5: question",
+   "6: board",
+   "7: custom(furn:rug, prop:doc, sign)",
+   "8: custom(prop:bolt, prop:cart, prop:house, prop:pill, venue:market)",
+   "9: custom(furn:lamp, furn:rug, prop:clock, prop:globe, prop:shield, sign)",
+   "10: custom(furn:rug, prop:battery, prop:car, prop:chip, prop:doc, prop:flask, prop:heart)",
+   "11: board",
+   "12: venue office",
+   "13: flow",
+   "14: compare",
+   "15: question",
+   "16: object"
+  ]
  }
 ]
