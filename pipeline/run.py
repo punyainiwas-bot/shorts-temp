@@ -13,9 +13,18 @@ import genre_daily
 import topic as topic_mod, write as write_mod, write_short, render as render_mod, meta as meta_mod, publish as pub_mod, llm
 
 
+START = time.time()
+
+
 def render_any(script):
-    """Sims-style video with a fresh design every day; the older renderer is the safety net, so a video always goes out."""
-    if os.environ.get('SIMS', '1') != '0':
+    """Zach D. Films 3D cartoon video with a fresh design every day; the Sims renderer and then the older one are the safety nets, so a video always goes out."""
+    if os.environ.get('ZACH', '1') != '0':
+        try:
+            import render_zach
+            return render_zach.render(script)
+        except Exception as e:
+            log('the Zach render failed, trying the Sims renderer:', repr(e)[-400:])
+    if os.environ.get('SIMS', '1') != '0' and time.time() - START < 170 * 60:       # the Sims renderer needs up to ~2.5 h: skip it when too little time is left
         try:
             import render_sims
             return render_sims.render(script)

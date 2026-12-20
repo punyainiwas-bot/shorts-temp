@@ -1,44 +1,25 @@
 {
- "title": "International Mutual Funds: Worst Falls and Recovery",
- "hook_line": "Only 11 out of 60 international funds are open to new investors, but they can lose up to 54% in a year.",
- "takeaway": "Check the worst-case scenario before investing in international funds.",
+ "title": "The Mysterious Phaistos Disc: A 4,000-Year-Old Enigma",
+ "hook_line": "Discovered in 1908, the Phaistos Disc remains unreadable, baffling experts.",
+ "takeaway": "The Phaistos Disc is a clay disc with unknown script, found in Crete in 1908.",
  "learn": {
   "src": "plan",
   "forced": [],
-  "genre": "personal_finance",
-  "hook_style": "contradiction",
+  "genre": "viral_stories",
+  "hook_style": "number_shock",
   "comment_style": "prediction",
   "cta_style": "series",
   "speed": 1.1,
-  "music_db": -24,
-  "ts": 1797637049
+  "music_db": -28,
+  "ts": 1797759817
  },
- "icons": [
-  "pie_chart",
-  "magnifier",
-  "chart_down",
-  "dollar_bill",
-  "fire",
-  "piggy_bank",
-  "calendar",
-  "clock",
-  "globe",
-  "wallet",
-  "candles",
-  "credit_card",
-  "calculator",
-  "coins_stack",
-  "percent",
-  "receipt",
-  "warning",
-  "house"
- ],
+ "icons": [],
  "keywords": [
-  "international mutual funds",
-  "worst falls",
-  "recovery",
-  "investment risks",
-  "fund performance"
+  "Phaistos Disc mystery",
+  "unreadable ancient script",
+  "Minoan civilization",
+  "archaeological enigma",
+  "untranslated symbols"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -46,230 +27,225 @@
   "am_michael"
  ],
  "speed": 1.1,
- "music_db": -24,
+ "music_db": -28,
  "sfx": false,
  "pluck": false,
- "lead": 0.4,
+ "lead": 0.12,
  "outro": 0.9,
  "gap": 0.28,
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Value Research: https://www.valueresearchonline.com/stories/230539/international-mutual-funds-open-worst-falls-recovery/",
-  "Upstox: https://upstox.com/news/market-news/stocks/can-indian-stocks-recover-today-gift-nifty-futures-signal-weak-open-on-dec-11-amid-global-selloff-key-things-to-watch/article-204858/",
-  "Kotak Neo: https://www.kotakneo.com/news/market-news/nifty-worst-calendar-year-in-15-years-as-foreign-selling-rises-crude-prices/"
+  "Wikipedia: https://en.wikipedia.org/wiki/Phaistos_Disc",
+  "Wikipedia: https://en.wikipedia.org/wiki/Phaistos_Disc"
  ],
- "source_label": "Value Research + Upstox",
- "topic": "International mutual funds open now: worst falls and recovery",
+ "source_label": "Wikipedia",
+ "topic": "Phaistos Disc",
  "lines": [
   {
-   "text": "Only eleven out of sixty international funds are open to new investors.",
-   "show": "Only 11 out of 60 international funds are open to new investors.",
-   "scene": {
-    "type": "stat",
-    "value": "11",
-    "label": "open funds",
-    "at": "funds",
-    "mood": "explain",
-    "icon": "pie_chart",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "According to Value Research, these funds can lose up to fifty-four percent in their worst year.",
-   "show": "According to Value Research, these funds can lose up to 54% in their worst year.",
+   "text": "A clay disc with forty-five unique symbols, unreadable for over a century.",
+   "show": "A clay disc with 45 unique symbols, unreadable for over a century.",
    "scene": {
     "type": "hook",
-    "headline": "According to Value Research",
-    "icon": "magnifier",
-    "photo_none": true
+    "headline": "Disc",
+    "visual": "A clay disc with intricate symbols, close-up of the disc's surface, macro close-up."
    }
   },
   {
-   "text": "Why are only a few funds open, and how bad can it get once you're in?",
-   "show": "Why are only a few funds open, and how bad can it get once you're in?",
+   "text": "Why can't we decipher this ancient Greek artifact?",
+   "show": "Why can't we decipher this ancient Greek artifact?",
    "scene": {
     "type": "question",
-    "q": "Why are only a few open?",
-    "at": "why",
-    "mood": "think",
-    "icon": "chart_down",
-    "photo_none": true
+    "q": "Why can't we decipher?",
+    "hi": "question",
+    "visual": "A person looking puzzled at the disc, wide reveal."
    }
   },
   {
-   "text": "Getting in is easy, but the worst-case scenario can be devastating.",
-   "show": "Getting in is easy, but the worst-case scenario can be devastating.",
+   "text": "Found in a Minoan palace, it dates back to eighteen fifty BC to sixteen hundred BC.",
+   "show": "Found in a Minoan palace, it dates back to 1850 BC to 1600 BC.",
    "scene": {
-    "type": "compare",
-    "left": {
-     "title": "Getting in",
-     "sub": "easy",
-     "icon": "dollar_bill"
-    },
-    "right": {
-     "title": "Worst case",
-     "sub": "devastating",
-     "icon": "fire"
-    },
-    "at": "case",
-    "mood": "explain",
-    "photo_none": true
+    "type": "stat",
+    "value": "1850 BC to 1600 BC",
+    "label": "Dates",
+    "visual": "Aerial view of the Minoan palace ruins, wide reveal."
    }
   },
   {
-   "text": "We tracked one lakh rupees through each fund's worst twelve months to see the impact.",
-   "show": "We tracked Rs 1 lakh through each fund's worst 12 months to see the impact.",
+   "text": "The script is unlike any other ancient language, with no parallels.",
+   "show": "The script is unlike any other ancient language, with no parallels.",
+   "scene": {
+    "visual": "A scholar examining the disc under a magnifying glass, push-in.",
+    "type": "hook",
+    "headline": "No parallels",
+    "hi": "parallels"
+   }
+  },
+  {
+   "text": "According to Wikipedia, it was discovered by Luigi Pernier in nineteen oh-eight.",
+   "show": "According to Wikipedia, it was discovered by Luigi Pernier in 1908.",
+   "scene": {
+    "type": "hook",
+    "headline": "According to Wikipedia",
+    "visual": "Luigi Pernier holding the disc, whip pan."
+   }
+  },
+  {
+   "text": "But the disc's purpose remains a complete mystery.",
+   "show": "But the disc's purpose remains a complete mystery.",
+   "scene": {
+    "type": "question",
+    "q": "Complete mystery",
+    "hi": "mystery",
+    "visual": "A person standing in front of the disc, looking confused, wide reveal."
+   }
+  },
+  {
+   "text": "No other artifact uses this mysterious script, leaving experts baffled.",
+   "show": "No other artifact uses this mysterious script, leaving experts baffled.",
+   "scene": {
+    "type": "stat",
+    "value": "45",
+    "label": "symbols",
+    "visual": "A close-up of the Phaistos Disc, showing the intricate symbols, with a camera zooming in on one of the symbols."
+   }
+  },
+  {
+   "text": "The disc was found in a sealed underground temple, untouched for millennia.",
+   "show": "The disc was found in a sealed underground temple, untouched for millennia.",
+   "scene": {
+    "type": "timeline",
+    "from": "1850 BC",
+    "to": "1908",
+    "label": "discovery",
+    "visual": "A wide shot of the Minoan palace of Phaistos, with a camera panning to the underground temple where the disc was discovered."
+   }
+  },
+  {
+   "text": "Its spiral text and unique stamping method hint at an unknown civilization's secrets.",
+   "show": "Its spiral text and unique stamping method hint at an unknown civilization's secrets.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "Rs 1 lakh",
-      "icon": "piggy_bank"
+      "text": "stamped",
+      "icon": "bar_chart"
      },
      {
-      "text": "worst 12 months",
-      "icon": "calendar"
+      "text": "spiral",
+      "icon": "bank"
      },
      {
       "text": "?",
       "icon": "question"
      }
-    ],
-    "at": "tracked",
-    "mood": "explain",
-    "photo_none": true
+    ]
    }
   },
   {
-   "text": "In the worst year, one lakh rupees could drop to as low as forty-six thousand rupees.",
-   "show": "In the worst year, Rs 1 lakh could drop to as low as Rs 46,000.",
+   "text": "Yet, despite numerous attempts, the script remains unreadable, its meaning lost to time.",
+   "show": "Yet, despite numerous attempts, the script remains unreadable, its meaning lost to time.",
    "scene": {
-    "type": "stat",
-    "value": "46,000",
-    "label": "low",
-    "at": "low",
-    "mood": "explain",
-    "icon": "clock",
-    "photo_none": true
+    "type": "question",
+    "q": "What does it say?",
+    "hi": "question",
+    "visual": "A person looking at the Phaistos Disc with a puzzled expression, with a camera whip pan to a group of scholars discussing the artifact."
    }
   },
   {
-   "text": "Five funds hit their worst year in twenty twenty-one-twenty twenty-two, despite different investments.",
-   "show": "Five funds hit their worst year in 2021-2022, despite different investments.",
+   "text": "But some believe the Phaistos Disc is a hoax, a fake from a later era.",
+   "show": "But some believe the Phaistos Disc is a hoax, a fake from a later era.",
    "scene": {
+    "visual": "A close-up of the Phaistos Disc, with a camera zooming out to show a group of experts examining the artifact.",
     "type": "hook",
-    "headline": "Five funds hit their",
-    "icon": "globe",
-    "photo": "hsbc brazil fund"
+    "headline": "suspect forgery",
+    "hi": "forgery"
    }
   },
   {
-   "text": "HSBC Brazil Fund took over four years to recover, the longest of all.",
-   "show": "HSBC Brazil Fund took over four years to recover, the longest of all.",
-   "scene": {
-    "type": "hook",
-    "headline": "HSBC Brazil Fund took",
-    "icon": "wallet",
-    "photo": "hsbc brazil fund"
-   },
-   "img": "data/img/07.jpg"
-  },
-  {
-   "text": "Edelweiss ASEAN Equity Offshore Fund rebounded quickly after March twenty twenty crash.",
-   "show": "Edelweiss ASEAN Equity Offshore Fund rebounded quickly after March 2020 crash.",
-   "scene": {
-    "type": "stat",
-    "value": "12",
-    "label": "months",
-    "icon": "candles",
-    "at": "months",
-    "mood": "shrug",
-    "photo": "edelweiss asean equity offshore fund"
-   }
-  },
-  {
-   "text": "Some funds, like HSBC Brazil, have lost value again after recovering.",
-   "show": "Some funds, like HSBC Brazil, have lost value again after recovering.",
-   "scene": {
-    "type": "hook",
-    "headline": "Some funds like HSBC",
-    "icon": "credit_card",
-    "photo": "hsbc brazil fund"
-   }
-  },
-  {
-   "text": "This shows recovery does not guarantee long-term stability, especially for single-country bets.",
-   "show": "This shows recovery does not guarantee long-term stability, especially for single-country bets.",
+   "text": "However, recent analysis confirms its authenticity, leaving the mystery intact.",
+   "show": "However, recent analysis confirms its authenticity, leaving the mystery intact.",
    "scene": {
     "type": "compare",
     "left": {
-     "title": "recovery",
-     "sub": "quick",
-     "icon": "calculator"
+     "title": "hoax",
+     "sub": "suspected",
+     "icon": "oil_barrel"
     },
     "right": {
-     "title": "stability",
-     "sub": "uncertain",
-     "icon": "coins_stack"
+     "title": "authentic",
+     "sub": "confirmed",
+     "icon": "candles"
     },
-    "at": "uncertain",
-    "mood": "sad",
-    "photo_none": true
+    "visual": "A split-screen showing a close-up of the Phaistos Disc on the left with a warning sign, and on the right with a checkmark, with a camera push-in on the disc."
    }
   },
   {
-   "text": "Exchange-traded funds like Mirae Asset NYSE FANG+ ETF still trade at a premium.",
-   "show": "Exchange-traded funds like Mirae Asset NYSE FANG+ ETF still trade at a premium.",
+   "text": "However, the script has no linguistic parallels, leaving us with an unsolved mystery.",
+   "show": "However, the script has no linguistic parallels, leaving us with an unsolved mystery.",
    "scene": {
-    "type": "stat",
-    "value": "58.8%",
-    "label": "premium",
-    "icon": "percent",
-    "at": "premium",
-    "mood": "scared",
-    "photo_none": true
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Unreadable",
+      "icon": "question"
+     },
+     {
+      "text": "No parallels",
+      "icon": "rocket"
+     },
+     {
+      "text": "?",
+      "icon": "question"
+     }
+    ]
    }
   },
   {
-   "text": "The worst year can be brutal, with some funds taking over four years to recover.",
-   "show": "The worst year can be brutal, with some funds taking over four years to recover.",
-   "scene": {
-    "type": "hook",
-    "headline": "worst year can be",
-    "icon": "receipt",
-    "photo": "mirae asset nyse fang etf"
-   }
-  },
-  {
-   "text": "This shows the risks of investing in volatile international markets.",
-   "show": "This shows the risks of investing in volatile international markets.",
+   "text": "The Phaistos Disc remains a mystery, its secrets locked in an unreadable script.",
+   "show": "The Phaistos Disc remains a mystery, its secrets locked in an unreadable script.",
    "scene": {
     "type": "question",
-    "q": "Are you ready?",
-    "hi": "ready",
-    "icon": "warning",
-    "at": "ready",
-    "mood": "shrug",
-    "photo_none": true
+    "q": "What does it say?",
+    "hi": "question",
+    "visual": "A wide shot of the Phaistos Disc in the Heraklion Archaeological Museum, the camera panning to show the entire disc."
    }
   },
   {
-   "text": "Will more international funds reopen soon? Comment yes or no, and tell us why.",
-   "show": "Will more international funds reopen soon? Comment yes or no, and tell us why.",
+   "text": "Despite countless attempts, the disc's purpose and meaning remain a tantalizing enigma.",
+   "show": "Despite countless attempts, the disc's purpose and meaning remain a tantalizing enigma.",
    "scene": {
-    "type": "hook",
-    "headline": "more international funds reopen",
-    "icon": "house",
-    "photo_none": true
+    "type": "compare",
+    "left": {
+     "title": "Unreadable",
+     "sub": "script",
+     "icon": "chart_up"
+    },
+    "right": {
+     "title": "Unknown",
+     "sub": "purpose",
+     "icon": "chart_down"
+    }
    }
   },
   {
-   "text": "That was one story from our daily series. Follow for the next one.",
+   "text": "Would you crack the code of the Phaistos Disc? Comment yes or no, and tell us why.",
+   "show": "Would you crack the code of the Phaistos Disc? Comment yes or no, and tell us why.",
+   "scene": {
+    "type": "question",
+    "q": "Would you crack the code?",
+    "hi": "question",
+    "visual": "A person looking intently at the Phaistos Disc, the camera zooming in on their puzzled expression."
+   }
+  },
+  {
+   "text": "Follow for the next one.",
    "scene": {
     "type": "cta"
    },
    "gap": 0.2
   }
- ]
+ ],
+ "genre_slot": 1,
+ "story_format": "mystery"
 }

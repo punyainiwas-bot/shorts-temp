@@ -48,6 +48,7 @@ jobs:
       OLLAMA_MODELS: /home/runner/.ollama/models
       OLLAMA_MODEL: qwen2.5:14b-instruct
       SIMS_DIRECTOR_MIN: '90'
+      ZACH_DIRECTOR_MIN: '60'
       OLLAMA_MAX_LOADED_MODELS: '1'
       OLLAMA_KEEP_ALIVE: '2m'
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -186,6 +187,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p /tmp/keep && cp out/short.mp4 out/cover.jpg out/script.json ci/dry_sheet.jpg work/sims/story.json /tmp/keep/ 2>/dev/null || true
+          cp work/zach/story.json /tmp/keep/zach_story.json 2>/dev/null || true
           git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
           git checkout --orphan review-out; git rm -rf . -q
           cp /tmp/keep/* . 2>/dev/null || true
