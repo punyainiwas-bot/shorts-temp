@@ -1,0 +1,29 @@
+[
+ {
+  "ts": 1797780154,
+  "title": "The Mysterious Phaistos Disc: A 4,000-Year-Old Enigma",
+  "camera": "pull-back reveals that end wide",
+  "opening": "open on the single most striking object in macro, then pull back",
+  "motif": "strict contrast: tiny people, enormous places",
+  "times": "dawn|day|dusk",
+  "scenes": [
+   "1: room/dawn macro ",
+   "2: room/dawn macro magnifier,question",
+   "3: room/dawn macro ",
+   "4: room/dawn macro magnifier,book,paper",
+   "5: room/dawn macro book,paper,question",
+   "6: room/dawn macro question,book,paper",
+   "7: room/dawn macro book,paper",
+   "8: room/dusk macro book,map,question",
+   "9: room/dusk macro book,map,question",
+   "10: room/dawn macro clock,book,camera",
+   "11: room/day wide clock,camera,magnifier",
+   "12: city/dusk medium camera,magnifier,question",
+   "13: city/dawn macro book,magnifier,question",
+   "14: city/day wide book,camera,magnifier",
+   "15: city/dusk medium ",
+   "16: city/dawn close camera,question",
+   "17: city/day full "
+  ]
+ }
+]

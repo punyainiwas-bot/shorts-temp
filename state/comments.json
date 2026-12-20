@@ -1,5 +1,5 @@
 {
- "when": "2026-12-20 11:18 UTC",
+ "when": "2026-12-20 19:41 UTC",
  "replied_last_run": 0,
  "skipped_last_run": 0,
  "done": {
@@ -84,6 +84,10 @@
   },
   "seed:F3RLa7skopI": {
    "question": "Have you ever found yourself in a survival situation? What was the toughest part? 🌱",
+   "when": "2026-12-20"
+  },
+  "seed:8dt-TeY6KB8": {
+   "question": "Anyone else surprised by Micron's stock drop despite the revenue surge? What do you think is causing this? 🤔",
    "when": "2026-12-20"
   }
  },

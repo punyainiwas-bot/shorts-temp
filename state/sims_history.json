@@ -263,5 +263,32 @@
    "16: question",
    "17: object"
   ]
+ },
+ {
+  "ts": 1797785810,
+  "topic": "The Mysterious Phaistos Disc: A 4,000-Year-Old Enigma",
+  "look": "blue dusk",
+  "camera": "low heroic angles that look up at the subject",
+  "opening": "start inside a tiny detail, then reveal the big picture",
+  "motif": "everything is built from oversize versions of the story's main object",
+  "scenes": [
+   "1: custom(crowd, furn:chair, furn:lamp, furn:table, prop:chip, prop:clock, prop:coin)",
+   "2: custom(furn:lamp, furn:table, prop:chart, prop:shield, sign, venue:lab)",
+   "3: custom(crowd, prop:goldbar, sign, venue:house)",
+   "4: custom(box, furn:chair, furn:lamp, furn:table, prop:bolt, prop:globe, prop:laptop)",
+   "5: object",
+   "6: question",
+   "7: board",
+   "8: flow",
+   "9: flow",
+   "10: question",
+   "11: object",
+   "12: compare",
+   "13: flow",
+   "14: question",
+   "15: compare",
+   "16: question",
+   "17: object"
+  ]
  }
 ]
