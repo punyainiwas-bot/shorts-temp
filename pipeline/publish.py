@@ -17,7 +17,7 @@ from common import log, get
 GRAPH = 'https://graph.facebook.com/v21.0'
 PLAYLIST_TITLE = os.environ.get('YT_PLAYLIST_TITLE', 'News Explained')
 # every video goes into the YouTube playlist of its genre (created on the first video of that genre)
-GENRE_PLAYLISTS = {'comedy': 'Animated Comedy & Twists', 'mystery_survival': 'Suspense, Survival & Mystery Facts', 'personal_finance': 'Personal Finance & Investing', 'business_economics': 'Business & Global Economics',
+GENRE_PLAYLISTS = {'viral_stories': 'Viral Cinematic Human Stories', 'comedy': 'Animated Comedy & Twists', 'mystery_survival': 'Suspense, Survival & Mystery Facts', 'personal_finance': 'Personal Finance & Investing', 'business_economics': 'Business & Global Economics',
                    'tech_ai': 'Technology & AI', 'science': 'Science & Health'}
 
 

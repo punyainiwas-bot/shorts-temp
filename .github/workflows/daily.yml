@@ -12,7 +12,11 @@ on:
         type: boolean
         default: false
       slot:
-        description: 'Test: 1 = animated comedy (04:00 IST video), 2 = suspense/survival/mystery (08:00 IST video); empty = by the clock'
+XX
+        type: string
+        default: ''
+      format:
+        description: 'Test: force the story format (mystery, experiment, survival, whatif, human); empty = the one used longest ago'
         type: string
         default: ''
       script:
@@ -35,6 +39,7 @@ jobs:
     timeout-minutes: 340
     env:
       NO_SANDBOX: '1'
+      FORMAT: ${{ inputs.format }}
       SLOT: ${{ inputs.slot || (github.event.schedule == '30 22 * * *' && '1') || (github.event.schedule == '30 2 * * *' && '2') || '' }}
       LOOK: '3d'            # real 3D stage (three.js + Rapier3D), software OpenGL on the free runner: slow but free
       SOFTWARE_GL: '1'

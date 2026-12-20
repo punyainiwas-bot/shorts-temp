@@ -6,9 +6,14 @@ from common import log
 
 DISCLOSURE = '🤖 Made with AI tools (AI voice and motion graphics). Facts come from news reports; always check the sources. For education only, not financial advice.'
 DISCLOSURES = {'comedy': '🤖 A fictional comedy sketch made with AI tools (AI voice and animation). Every character and event is invented; any resemblance to real people is a coincidence.',
-               'mystery_survival': '🤖 Made with AI tools (AI voice and animation). Facts come from public sources such as Wikipedia; always check the sources.'}
+               'mystery_survival': '🤖 Made with AI tools (AI voice and animation). Facts come from public sources such as Wikipedia; always check the sources.',
+               'viral_stories': '🤖 Made with AI tools (AI voice and Sims-style animation). A true story: the facts come from Wikipedia and other public sources, the pictures are AI animation, not real footage.'}
 GENRE_TAGS = {'comedy': (['funny animation', 'comedy shorts', 'plot twist', 'animated comedy'], ['#Comedy', '#PlotTwist', '#Animation']),
-              'mystery_survival': (['mystery facts', 'survival story', 'true story', 'unsolved mystery'], ['#Mystery', '#Survival', '#TrueStory'])}
+              'mystery_survival': (['mystery facts', 'survival story', 'true story', 'unsolved mystery'], ['#Mystery', '#Survival', '#TrueStory']),
+              'viral_stories': (['true story', 'unbelievable true story', 'mind blowing facts', 'cinematic story'], ['#TrueStory', '#MindBlowing'])}
+FORMAT_TAGS = {'mystery': (['unsolved mystery', 'mystery facts'], '#Mystery'), 'experiment': (['psychology experiment', 'psychology facts'], '#Psychology'),
+               'survival': (['survival story', 'extreme survival'], '#Survival'), 'whatif': (['what if', 'what if scenario'], '#WhatIf'),
+               'human': (['human story', 'extraordinary people'], '#HumanStories')}
 LANGS = {'hi': 'Hindi', 'es': 'Spanish', 'pt': 'Portuguese', 'fr': 'French', 'id': 'Indonesian', 'ar': 'Arabic'}
 
 
@@ -20,8 +25,10 @@ def hashtag(s):
 def build(script, source_names):
     title = script['title'].strip()[:95]
     genre = (script.get('learn') or {}).get('genre'); disclosure = DISCLOSURES.get(genre, DISCLOSURE); gtags, ghash = GENRE_TAGS.get(genre, ([], []))
+    ftags, fhash = FORMAT_TAGS.get(script.get('story_format'), ([], ''))
+    gtags = ftags + gtags; ghash = ([fhash] if fhash else []) + ghash
     spoken = [l.get('show', l['text']) for l in script['lines'] if l.get('scene', {}).get('type') != 'cta']
-    bullets = '' if genre == 'comedy' else '\n'.join(f'• {t}' for t in spoken[:5])     # no spoilers for the comedy twist
+    bullets = '' if genre in ('comedy', 'viral_stories') else '\n'.join(f'• {t}' for t in spoken[:5])     # no spoilers for the comedy twist
     kws = [k for k in script.get('keywords', []) if k]
     stop = {'wants', 'what', 'that', 'this', 'with', 'from', 'have', 'will', 'just', 'than', 'their', 'there', 'standing', 'about', 'after', 'before', 'which', 'would', 'could', 'should', 'being', 'into', 'over', 'your', 'when', 'where', 'while', 'here', 'they', 'them', 'been', 'does', 'more', 'most', 'some', 'many', 'much', 'such'}
     topic_words = [w.lower() for w in re.findall(r'[A-Za-z]{5,}', script.get('topic', '')) if w.lower() not in stop]
@@ -38,7 +45,7 @@ def build(script, source_names):
     yt_desc = f'{hook}\n\n{take}{bullets}\n\n{src}\n\n🔔 Subscribe to LearnfromAnshh: two new stories every day!\n\n{disclosure}\n\n{ht_line} #shorts'
     ig = f'{hook}\n\n{take}{bullets}\n\n{src}\n\n🔔 Follow @learnfromanshh: two new stories every day!\n\n{disclosure}\n\n{ht_line} #reels #shorts'
     fb = f'{hook}\n\n{take}{bullets}\n\n{src}\n\n🔔 Follow LearnfromAnshh: two new stories every day!\n\n{disclosure}\n\n{ht_line}'
-    return {'category_id': '23' if genre == 'comedy' else '27', 'yt_title': title, 'yt_description': tidy(yt_desc)[:4900], 'tags': tags, 'ig_caption': tidy(ig)[:2150], 'fb_title': title, 'fb_description': tidy(fb)[:4900], 'hashtags': hts}
+    return {'category_id': {'comedy': '23', 'viral_stories': '24'}.get(genre, '27'), 'yt_title': title, 'yt_description': tidy(yt_desc)[:4900], 'tags': tags, 'ig_caption': tidy(ig)[:2150], 'fb_title': title, 'fb_description': tidy(fb)[:4900], 'hashtags': hts}
 
 
 def localize(script, meta, langs=LANGS):
