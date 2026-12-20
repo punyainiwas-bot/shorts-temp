@@ -1,24 +1,24 @@
 {
- "title": "Yossi Ghinsberg's Amazon Survival",
- "hook_line": "Yossi Ghinsberg survived alone in the Amazon for three weeks after getting lost.",
- "takeaway": "Yossi Ghinsberg's survival story inspired a documentary and a movie.",
+ "title": "Split-Brain Experiment: The Shocking Self-Contradictory Actions",
+ "hook_line": "Most people did what they swore they never would.",
+ "takeaway": "Split-brain patients can perform contradictory actions with each hand.",
  "learn": {
   "src": "plan",
   "forced": [],
-  "genre": "mystery_survival",
+  "genre": "viral_stories",
   "hook_style": "number_shock",
   "comment_style": "prediction",
   "cta_style": "series",
   "speed": 1.1,
   "music_db": -28,
-  "ts": 1797737504
+  "ts": 1797743352
  },
  "icons": [],
  "keywords": [
-  "Yossi Ghinsberg survival",
-  "Amazon jungle adventure",
-  "Jungle movie",
-  "I Shouldn't Be Alive"
+  "split-brain experiment",
+  "self-contradictory actions",
+  "brain hemispheres",
+  "neuropsychological assessments"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -29,71 +29,140 @@
  "music_db": -28,
  "sfx": false,
  "pluck": false,
- "lead": 0.4,
+ "lead": 0.12,
  "outro": 0.9,
  "gap": 0.28,
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Wikipedia: https://en.wikipedia.org/wiki/Yossi_Ghinsberg",
-  "Wikipedia: https://en.wikipedia.org/wiki/Yossi_Ghinsberg"
+  "Wikipedia: https://en.wikipedia.org/wiki/Split-brain",
+  "Wikipedia: https://en.wikipedia.org/wiki/Split-brain"
  ],
  "source_label": "Wikipedia",
- "topic": "Yossi Ghinsberg",
+ "topic": "Split-brain",
  "lines": [
   {
-   "text": "Yossi Ghinsberg survived alone in the Amazon for three weeks after getting lost.",
-   "show": "Yossi Ghinsberg survived alone in the Amazon for three weeks after getting lost.",
+   "text": "Most people did what they swore they never would.",
+   "show": "Most people did what they swore they never would.",
    "scene": {
     "type": "hook",
-    "headline": "Survival",
-    "visual": "Yossi Ghinsberg standing alone in a dense jungle, looking lost and scared."
+    "headline": "self-contradictory",
+    "visual": "A person standing with one hand pulling up their pants and the other pulling them down, wide reveal"
    }
   },
   {
-   "text": "According to Wikipedia, he was part of a group that went on a dangerous expedition.",
-   "show": "According to Wikipedia, he was part of a group that went on a dangerous expedition.",
-   "scene": {
-    "type": "stat",
-    "value": "1981",
-    "label": "year",
-    "visual": "A calendar flipping to the year 1981."
-   }
-  },
-  {
-   "text": "Why did they venture into an uncharted part of the Bolivian Amazon?",
-   "show": "Why did they venture into an uncharted part of the Bolivian Amazon?",
+   "text": "According to Wikipedia: What would you do if your brain told your hands to do opposite things?",
+   "show": "According to Wikipedia: What would you do if your brain told your hands to do opposite things?",
    "scene": {
     "type": "question",
-    "q": "Why uncharted?",
-    "hi": "question",
-    "visual": "A question mark floating in a dense jungle."
+    "q": "opposite things",
+    "hi": "conflict",
+    "visual": "A person's hands moving in opposite directions, whip pan"
    }
   },
   {
-   "text": "They were searching for gold and a mysterious indigenous village.",
-   "show": "They were searching for gold and a mysterious indigenous village.",
+   "text": "Researchers showed split-brain patients images only in their left visual field.",
+   "show": "Researchers showed split-brain patients images only in their left visual field.",
    "scene": {
-    "type": "claim",
-    "who": "Karl Ruprechter",
-    "says": "planned gold expedition",
-    "hi": "gold",
-    "visual": "Karl Ruprechter pointing at a map of the Amazon with a finger."
+    "type": "stat",
+    "value": "ten",
+    "label": "patients",
+    "visual": "A doctor pointing to a patient's brain on an MRI scan, push-in"
    }
   },
   {
-   "text": "But their guide, Karl Ruprechter, was not what he claimed to be.",
-   "show": "But their guide, Karl Ruprechter, was not what he claimed to be.",
+   "text": "They couldn't name what they saw, but could point to it accurately.",
+   "show": "They couldn't name what they saw, but could point to it accurately.",
+   "scene": {
+    "type": "hook",
+    "headline": "They couldn't name what",
+    "visual": "A split screen showing two different images, wide reveal"
+   }
+  },
+  {
+   "text": "This was because the left side couldn't tell the right what it saw.",
+   "show": "This was because the left side couldn't tell the right what it saw.",
+   "scene": {
+    "type": "stat",
+    "value": "left side",
+    "label": "couldn't",
+    "visual": "A split-brain patient sits with a light board in front, eyes fixed on its center, as bulbs flash in both visual fields. The camera zooms in on the patient's face showing confusion."
+   }
+  },
+  {
+   "text": "But when shown objects in their left hand, they couldn't name them either.",
+   "show": "But when shown objects in their left hand, they couldn't name them either.",
+   "scene": {
+    "type": "hook",
+    "headline": "when shown objects",
+    "visual": "A patient holds an object in their left hand, looking puzzled, while the right hand remains idle. The camera moves from the object to the patient's face."
+   }
+  },
+  {
+   "text": "It was as if each hand had a mind of its own, making decisions independently.",
+   "show": "It was as if each hand had a mind of its own, making decisions independently.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "planned",
-      "icon": "database"
+      "text": "left hand",
+      "icon": "truck"
      },
      {
-      "text": "mystery",
+      "text": "right hand",
+      "icon": "bar_chart"
+     },
+     {
+      "text": "?",
       "icon": "question"
+     }
+    ],
+    "visual": "The patient's left hand reaches for an object, while the right hand remains passive. The camera pans to show both hands separately."
+   }
+  },
+  {
+   "text": "This led to bizarre behaviors, like one hand fighting the other.",
+   "show": "This led to bizarre behaviors, like one hand fighting the other.",
+   "scene": {
+    "type": "claim",
+    "who": "split-brain patient",
+    "says": "grabbed wife with left hand, right stopped it",
+    "hi": "fight",
+    "visual": "A split-brain patient's left hand violently shakes a woman, while the right hand grabs the left to stop it. The camera moves between the hands and the woman's face."
+   }
+  },
+  {
+   "text": "It seemed like the experiment had revealed the darkest side of the brain.",
+   "show": "It seemed like the experiment had revealed the darkest side of the brain.",
+   "scene": {
+    "type": "hook",
+    "headline": "seemed like the experiment",
+    "visual": "A split-brain patient sits in a dimly lit room, looking conflicted and scared. The camera slowly pans around the patient, emphasizing the isolation."
+   }
+  },
+  {
+   "text": "But there was one unexpected twist no one saw coming.",
+   "show": "But there was one unexpected twist no one saw coming.",
+   "scene": {
+    "type": "question",
+    "q": "unexpected twist",
+    "hi": "twist",
+    "visual": "The patient looks towards the camera, a puzzled expression on their face. The camera zooms out to show the entire room."
+   }
+  },
+  {
+   "text": "The real surprise was how patients adapted and coped with the split.",
+   "show": "The real surprise was how patients adapted and coped with the split.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Adapt",
+      "icon": "globe"
+     },
+     {
+      "text": "Cope",
+      "icon": "shield"
      },
      {
       "text": "?",
@@ -103,122 +172,64 @@
    }
   },
   {
-   "text": "He was reportedly wanted by Interpol for criminal activities.",
-   "show": "He was reportedly wanted by Interpol for criminal activities.",
+   "text": "They found ways to communicate and work around the limitations.",
+   "show": "They found ways to communicate and work around the limitations.",
    "scene": {
-    "type": "claim",
-    "who": "Austrian embassy",
-    "says": "wanted by Interpol",
-    "hi": "wanted",
-    "visual": "An Austrian embassy building with a warning sign."
+    "type": "hook",
+    "headline": "They found ways"
    }
   },
   {
-   "text": "They ran out of food and supplies, eating monkeys to survive.",
-   "show": "They ran out of food and supplies, eating monkeys to survive.",
+   "text": "Pattern interrupt: The brain's adaptability is its greatest strength.",
+   "show": "Pattern interrupt: The brain's adaptability is its greatest strength.",
    "scene": {
     "type": "stat",
-    "value": "22",
-    "label": "age"
+    "value": "Adaptability",
+    "label": "Strength"
    }
   },
   {
-   "text": "Stamm refused to eat monkey meat and grew weaker, unable to keep up.",
-   "show": "Stamm refused to eat monkey meat and grew weaker, unable to keep up.",
+   "text": "What the experiment showed is the brain's incredible resilience.",
+   "show": "What the experiment showed is the brain's incredible resilience.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "refused",
-      "icon": "mask"
+      "text": "Showed",
+      "icon": "camera"
      },
      {
-      "text": "weaker",
+      "text": "Resilience",
       "icon": "heart"
-     },
-     {
-      "text": "keep up",
-      "icon": "laptop"
      }
     ]
    }
   },
   {
-   "text": "They abandoned their search for gold and returned to Asariamas village.",
-   "show": "They abandoned their search for gold and returned to Asariamas village.",
+   "text": "It rewrote our understanding of how the brain works and heals.",
+   "show": "It rewrote our understanding of how the brain works and heals.",
    "scene": {
-    "type": "timeline",
-    "from": "raft",
-    "to": "Asariamas",
-    "label": "journey"
+    "type": "hook",
+    "headline": "rewrote our understanding"
    }
   },
   {
-   "text": "Back in Asariamas, Karl proposed a new dangerous plan: rafting down the Tuichi River.",
-   "show": "Back in Asariamas, Karl proposed a new dangerous plan: rafting down the Tuichi River.",
-   "scene": {
-    "type": "claim",
-    "who": "Karl",
-    "says": "rafting dangerous plan",
-    "hi": "plan"
-   }
-  },
-  {
-   "text": "This revelation changed everything: their guide was a fugitive, not a trustworthy explorer.",
-   "show": "This revelation changed everything: their guide was a fugitive, not a trustworthy explorer.",
+   "text": "Would you adapt as well if your brain was split? Comment yes or no.",
+   "show": "Would you adapt as well if your brain was split? Comment yes or no.",
    "scene": {
     "type": "question",
-    "q": "trustworthy guide",
-    "hi": "guide"
+    "q": "Adapt?",
+    "hi": "Adapt"
    }
   },
   {
-   "text": "Ghinsberg was left alone after his friends never returned, never to be found.",
-   "show": "Ghinsberg was left alone after his friends never returned, never to be found.",
-   "scene": {
-    "type": "flow",
-    "steps": [
-     {
-      "text": "alone",
-      "icon": "chat_bubble"
-     },
-     {
-      "text": "lost",
-      "icon": "phone"
-     },
-     {
-      "text": "?",
-      "icon": "question"
-     }
-    ]
-   }
-  },
-  {
-   "text": "Ghinsberg's survival story highlights the dangers of trusting strangers in the wild.",
-   "show": "Ghinsberg's survival story highlights the dangers of trusting strangers in the wild.",
-   "scene": {
-    "type": "claim",
-    "who": "Yossi Ghinsberg",
-    "says": "trust strangers at your own risk",
-    "hi": "risk"
-   }
-  },
-  {
-   "text": "Will Ghinsberg ever find out what happened to his lost friends? Comment yes or no, and tell us why.",
-   "show": "Will Ghinsberg ever find out what happened to his lost friends? Comment yes or no, and tell us why.",
-   "scene": {
-    "type": "question",
-    "q": "find out?",
-    "hi": "find"
-   }
-  },
-  {
-   "text": "That was one story from our daily series. Follow for the next one.",
+   "text": "Follow for the next one.",
    "scene": {
     "type": "cta"
    },
    "gap": 0.2
   }
  ],
- "genre_slot": 2
+ "genre_slot": 1,
+ "story_format": "experiment"
 }

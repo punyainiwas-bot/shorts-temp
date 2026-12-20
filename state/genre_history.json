@@ -37,10 +37,21 @@
    "ts": 1797727909
   }
  ],
- "mystery": [
+ "viral": [
   {
-   "page": "Yossi Ghinsberg",
-   "ts": 1797735961
+   "fmt": "experiment",
+   "page": "Ivan Pavlov",
+   "ts": 1797739098
+  },
+  {
+   "fmt": "experiment",
+   "page": "Operant conditioning chamber",
+   "ts": 1797740751
+  },
+  {
+   "fmt": "experiment",
+   "page": "Split-brain",
+   "ts": 1797742361
   }
  ]
 }
