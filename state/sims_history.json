@@ -129,5 +129,31 @@
    "16: venue office",
    "17: object"
   ]
+ },
+ {
+  "ts": 1797731355,
+  "topic": "Mayor's Big Speech Goes Horribly Wrong",
+  "look": "golden hour",
+  "camera": "slow push-ins that end tight on the key object",
+  "opening": "start on the sky, then tilt down into the story",
+  "motif": "a documentary field site with tents and equipment",
+  "scenes": [
+   "1: venue office",
+   "2: flow",
+   "3: custom(prop:doc, prop:heart, prop:house, prop:rocket, prop:shield, sign, venue:stage)",
+   "4: custom(box, prism, prop:barrel, prop:clock, prop:coin, prop:globe, prop:laptop)",
+   "5: flow",
+   "6: custom(box, cyl, prop:battery, prop:cart, prop:cash, prop:chart, prop:flask)",
+   "7: flow",
+   "8: custom(box, furn:lamp, furn:table, prop:chip, prop:rocket, prop:shield, sign)",
+   "9: venue lab",
+   "10: custom(box, furn:lamp, prop:cart, prop:doc, prop:globe, prop:house, prop:laptop)",
+   "11: custom(furn:lamp, furn:table, prop:barrel, prop:bolt, prop:cash, prop:chart, prop:chip)",
+   "12: custom(furn:lamp, prop:car, prop:coin, prop:plane, sign, venue:school)",
+   "13: custom(furn:lamp, prop:globe, prop:goldbar, prop:house, prop:rocket, sign)",
+   "14: object",
+   "15: question",
+   "16: object"
+  ]
  }
 ]

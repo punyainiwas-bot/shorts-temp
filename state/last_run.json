@@ -1,23 +1,9 @@
 {
- "date": "2026-12-19 22:56 UTC",
- "status": "published",
- "topic": "a pigeon-feeding grandfather with a master plan in a cricket net session on a rooftop",
- "title": "Grandpa's Cricket Catastrophe",
- "results": {
-  "youtube": {
-   "via": "zapier",
-   "note": "queued: it appears on the channel within a minute or two",
-   "url": ""
-  },
-  "facebook": {
-   "id": "6b2722f9ba690c34a10d06d6",
-   "url": ""
-  },
-  "instagram": {
-   "id": "6b272303544619e160d0ff48",
-   "url": ""
-  }
- },
+ "date": "2026-12-20 00:51 UTC",
+ "status": "dry run ok",
+ "topic": "a mayor of a very small town with a very big speech in a ghost-train ride that is secretly a family business",
+ "title": "Mayor's Big Speech Goes Horribly Wrong",
+ "results": {},
  "errors": {},
- "duration": 63.9
+ "duration": 72.4
 }

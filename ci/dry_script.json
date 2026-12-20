@@ -1,25 +1,25 @@
 {
- "title": "Grandpa's Cricket Catastrophe",
- "hook_line": "Why is Grandpa hiding a sandwich from the cricket coach?",
+ "title": "Mayor's Big Speech Goes Horribly Wrong",
+ "hook_line": "Mayor McHuff tries to prove he was right, but something's off.",
  "takeaway": "",
  "learn": {
   "src": "plan",
   "forced": [],
-  "genre": "mystery_survival",
+  "genre": "comedy",
   "hook_style": "number_shock",
   "comment_style": "prediction",
   "cta_style": "series",
   "speed": 1.1,
-  "music_db": -24,
-  "ts": 1797721676
+  "music_db": -28,
+  "ts": 1797728911
  },
  "icons": [],
  "keywords": [
   "funny animation",
   "comedy shorts",
-  "cricket mishap",
-  "grandpa's plan",
-  "pigeon feeding"
+  "mayor's speech",
+  "ghost train ride",
+  "tiny town"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -27,7 +27,7 @@
   "am_michael"
  ],
  "speed": 1.1,
- "music_db": -24,
+ "music_db": -28,
  "sfx": false,
  "pluck": false,
  "lead": 0.4,
@@ -37,236 +37,242 @@
  "channel": "LEARNFROMANSHH",
  "sources": [],
  "source_label": "",
- "topic": "a pigeon-feeding grandfather with a master plan in a cricket net session on a rooftop",
+ "topic": "a mayor of a very small town with a very big speech in a ghost-train ride that is secretly a family business",
  "lines": [
   {
-   "text": "Grandpa hides a sandwich behind his back.",
-   "show": "Grandpa hides a sandwich behind his back.",
+   "text": "Mayor McHuff is pacing, sweating, clutching his speech.",
+   "show": "Mayor McHuff is pacing, sweating, clutching his speech.",
    "scene": {
     "type": "hook",
-    "headline": "Hiding",
-    "visual": "Grandpa stands behind a cricket net, looking over his shoulder, a sandwich in one hand, a worried expression on his face."
+    "headline": "Pacing",
+    "visual": "Mayor McHuff, a portly man with a nervous expression, is pacing back and forth in a dimly lit room, holding a large stack of papers and sweating profusely."
    }
   },
   {
-   "text": "The coach is coming and Grandpa's in trouble.",
-   "show": "The coach is coming and Grandpa's in trouble.",
+   "text": "He's about to give the speech of his life, or so he thinks.",
+   "show": "He's about to give the speech of his life, or so he thinks.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "Coach",
-      "icon": "briefcase"
+      "text": "Mayor",
+      "icon": "factory"
      },
      {
-      "text": "trouble",
-      "icon": "factory"
+      "text": "thinks",
+      "icon": "ship"
+     },
+     {
+      "text": "life",
+      "icon": "heart"
      }
     ],
-    "visual": "A figure of the coach is seen approaching from the rooftop entrance, Grandpa's face shows panic."
+    "visual": "Mayor McHuff stops pacing, looks at the papers, and thinks deeply, his face showing determination and a hint of anxiety."
    }
   },
   {
-   "text": "Meet Grandpa, a pigeon-feeding cricket coach's pet.",
-   "show": "Meet Grandpa, a pigeon-feeding cricket coach's pet.",
+   "text": "McHuff is convinced this speech will prove he was right all along.",
+   "show": "McHuff is convinced this speech will prove he was right all along.",
    "scene": {
     "type": "compare",
     "left": {
-     "title": "Grandpa",
-     "sub": "Pigeon Feeder",
-     "icon": "ship"
+     "title": "Right",
+     "sub": "Speech",
+     "icon": "truck"
     },
     "right": {
-     "title": "Coach's",
-     "sub": "Pet",
-     "icon": "heart"
+     "title": "Wrong",
+     "sub": "Everyone",
+     "icon": "bar_chart"
     },
-    "visual": "Grandpa is shown feeding pigeons with a bucket of seeds, the pigeons are all around him."
+    "visual": "Mayor McHuff is standing by a small podium, looking at a large poster that reads 'Proving I was right', while people in the background are whispering and shaking their heads."
    }
   },
   {
-   "text": "He wants to surprise the pigeons with a moon-shaped sandwich.",
-   "show": "He wants to surprise the pigeons with a moon-shaped sandwich.",
-   "scene": {
-    "type": "list",
-    "items": [
-     "Moon",
-     "Sandwich"
-    ],
-    "visual": "Grandpa holds up a sandwich shaped like a crescent moon, the pigeons look intrigued."
-   }
-  },
-  {
-   "text": "But he forgot to hide it from the coach's eagle eyes.",
-   "show": "But he forgot to hide it from the coach's eagle eyes.",
+   "text": "But there's a ghost-train ride set up behind him, which seems odd.",
+   "show": "But there's a ghost-train ride set up behind him, which seems odd.",
    "scene": {
     "type": "question",
-    "q": "Forgot to hide",
-    "hi": "Eagle",
-    "visual": "The coach's eyes are shown as eagle eyes, looking directly at Grandpa."
+    "q": "Why the ghost train?",
+    "hi": "Odd",
+    "visual": "Behind Mayor McHuff, a miniature ghost-train ride is set up with tiny ghost figures and a spooky backdrop, which looks out of place."
    }
   },
   {
-   "text": "Now the pigeons and the sandwich are both in danger.",
-   "show": "Now the pigeons and the sandwich are both in danger.",
-   "scene": {
-    "type": "compare",
-    "left": {
-     "title": "Pigeons",
-     "sub": "Safe",
-     "icon": "shield"
-    },
-    "right": {
-     "title": "Sandwich",
-     "sub": "Danger",
-     "icon": "warning"
-    },
-    "visual": "The sandwich is shown being chased by the coach, the pigeons are hiding behind the net."
-   }
-  },
-  {
-   "text": "He tries hiding it in his shirt, but it pokes out like a baseball.",
-   "show": "He tries hiding it in his shirt, but it pokes out like a baseball.",
+   "text": "As he starts to speak, the ghost train begins moving, startling him.",
+   "show": "As he starts to speak, the ghost train begins moving, startling him.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "shirt",
+      "text": "Starts",
       "icon": "bank"
      },
      {
+      "text": "speaking",
+      "icon": "mic"
+     },
+     {
+      "text": "Starts",
       "icon": "scales"
-     },
-     {
-      "icon": "store"
-     },
-     {
-      "text": "clues",
-      "icon": "globe"
      }
-    ]
+    ],
+    "visual": "Mayor McHuff begins to read his speech, but the ghost train starts moving behind him, causing him to jump and nearly drop his papers."
    }
   },
   {
-   "text": "Then he stuffs it under his hat, but pigeons spot it and swoop down.",
-   "show": "Then he stuffs it under his hat, but pigeons spot it and swoop down.",
+   "text": "The ghost train's conductor, a little girl, waves cheerfully from the cab.",
+   "show": "The ghost train's conductor, a little girl, waves cheerfully from the cab.",
    "scene": {
-    "type": "hook",
-    "headline": "Then he stuffs"
+    "type": "compare",
+    "left": {
+     "title": "Conductor",
+     "sub": "Little girl",
+     "icon": "store"
+    },
+    "right": {
+     "title": "Mayor",
+     "sub": "Startled",
+     "icon": "globe"
+    },
+    "visual": "A small girl in a conductor's hat waves from the ghost train's cab, while Mayor McHuff looks shocked and confused."
    }
   },
   {
-   "text": "Grandpa runs in circles, sandwich flapping like a kite.",
-   "show": "Grandpa runs in circles, sandwich flapping like a kite.",
+   "text": "McHuff trips over a prop ghost, landing in a pile of fake cobwebs.",
+   "show": "McHuff trips over a prop ghost, landing in a pile of fake cobwebs.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "runs",
-      "icon": "price_tag"
+      "text": "Mayor trips",
+      "icon": "mask"
      },
      {
-      "icon": "oil_barrel"
-     },
-     {
-      "icon": "candles"
+      "text": "Cobwebs",
+      "icon": "cloud"
      }
     ]
    }
   },
   {
-   "text": "He finally tosses it to the roof, but it bounces off and rolls away.",
-   "show": "He finally tosses it to the roof, but it bounces off and rolls away.",
-   "scene": {
-    "type": "hook",
-    "headline": "He finally tosses"
-   }
-  },
-  {
-   "text": "Just as the coach arrives, Grandpa thinks he's saved the day.",
-   "show": "Just as the coach arrives, Grandpa thinks he's saved the day.",
+   "text": "The ghost train speeds up, and a ghost pops out to wave at McHuff.",
+   "show": "The ghost train speeds up, and a ghost pops out to wave at McHuff.",
    "scene": {
     "type": "compare",
     "left": {
-     "title": "coach",
-     "sub": "arrives",
-     "icon": "chart_up"
+     "title": "Train",
+     "sub": "Speeds up",
+     "icon": "price_tag"
     },
     "right": {
-     "title": "saved",
-     "sub": "day",
-     "icon": "chart_down"
+     "title": "Ghost",
+     "sub": "Waves",
+     "icon": "oil_barrel"
     }
    }
   },
   {
-   "text": "But the sandwich is nowhere to be found, until Grandpa spots a shadow.",
-   "show": "But the sandwich is nowhere to be found, until Grandpa spots a shadow.",
+   "text": "A group of children in ghost costumes suddenly appears, giggling uncontrollably.",
+   "show": "A group of children in ghost costumes suddenly appears, giggling uncontrollably.",
    "scene": {
-    "type": "question",
-    "q": "where is it?",
-    "hi": "shadow"
+    "type": "list",
+    "items": [
+     "Children",
+     "Ghosts",
+     "Laughing"
+    ]
    }
   },
   {
-   "text": "The shadow turns out to be the coach's pet pigeon, holding the sandwich in its beak.",
-   "show": "The shadow turns out to be the coach's pet pigeon, holding the sandwich in its beak.",
+   "text": "McHuff, confused and flustered, tries to give his speech to the ghost train.",
+   "show": "McHuff, confused and flustered, tries to give his speech to the ghost train.",
+   "scene": {
+    "type": "question",
+    "q": "Mayor to train",
+    "hi": "Speech"
+   }
+  },
+  {
+   "text": "McHuff, still puzzled, looks at the ghost train and sees a sign that reads 'Rehearsal'.",
+   "show": "McHuff, still puzzled, looks at the ghost train and sees a sign that reads 'Rehearsal'.",
    "scene": {
     "type": "compare",
     "left": {
-     "title": "Coach",
-     "sub": "Eagle Eyes",
-     "icon": "rupee"
+     "title": "McHuff",
+     "sub": "Confused",
+     "icon": "rocket"
     },
     "right": {
-     "title": "Pigeon",
-     "sub": "Sandwich Thief",
-     "icon": "moon"
-    },
-    "at": "turns",
-    "mood": "surprised",
-    "photo": "pigeon sandwich"
+     "title": "Sign",
+     "sub": "Rehearsal",
+     "icon": "document"
+    }
    }
   },
   {
-   "text": "Grandpa realizes he's been outsmarted by a bird all along.",
-   "show": "Grandpa realizes he's been outsmarted by a bird all along.",
+   "text": "It turns out the ghost train was just a prop for a school play.",
+   "show": "It turns out the ghost train was just a prop for a school play.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "Mayor",
+     "sub": "Confused",
+     "icon": "chart_up"
+    },
+    "right": {
+     "title": "Rehearsal",
+     "sub": "For a play",
+     "icon": "chart_down"
+    },
+    "at": "turns",
+    "mood": "shrug",
+    "photo": "mayor confused"
+   }
+  },
+  {
+   "text": "The whole ride was a set for a tiny school play about a haunted train.",
+   "show": "The whole ride was a set for a tiny school play about a haunted train.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "Realizes",
+      "text": "Mayor",
+      "icon": "coin"
+     },
+     {
+      "text": "realises",
+      "icon": "rupee"
+     },
+     {
+      "text": "it's a play",
       "icon": "phone"
-     },
-     {
-      "text": "Outsmarted",
-      "icon": "house"
-     },
-     {
-      "text": "Bird",
-      "icon": "fire"
      }
     ],
-    "at": "realizes",
-    "mood": "sad",
-    "photo": "pigeon smart"
+    "at": "realises",
+    "mood": "laugh",
+    "photo": "mayor realises"
    }
   },
   {
-   "text": "Now Grandpa's sandwich surprise is a sandwich surprise for him.",
-   "show": "Now Grandpa's sandwich surprise is a sandwich surprise for him.",
+   "text": "McHuff, now the audience, watches the ghost train perform its final run.",
+   "show": "McHuff, now the audience, watches the ghost train perform its final run.",
+   "scene": {
+    "type": "list",
+    "items": [
+     "Mayor",
+     "Audience",
+     "Play"
+    ]
+   }
+  },
+  {
+   "text": "Will McHuff give another speech to the ghost train next year? Comment yes or no, and tell us why.",
+   "show": "Will McHuff give another speech to the ghost train next year? Comment yes or no, and tell us why.",
    "scene": {
     "type": "question",
-    "q": "Was it worth it?",
-    "hi": "worth"
-   }
-  },
-  {
-   "text": "Would you have fed a sandwich to a pigeon? Comment yes or no, and tell us why.",
-   "show": "Would you have fed a sandwich to a pigeon? Comment yes or no, and tell us why.",
-   "scene": {
-    "type": "hook",
-    "headline": "Would you have fed"
+    "q": "Will McHuff give another speech",
+    "hi": "speech"
    }
   },
   {
@@ -277,5 +283,6 @@
    "gap": 0.2
   }
  ],
- "genre_slot": 2
+ "genre_slot": 1,
+ "fiction": true
 }
