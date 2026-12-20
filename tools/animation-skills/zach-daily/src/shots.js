@@ -12,6 +12,7 @@ export const FADES = S.fades || [];
 function rng(seed) { let s = (seed >>> 0) || 1; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const hashStr = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 
+const PLINTH = new Set(['book', 'paper', 'map', 'key', 'coin', 'bottle', 'beaker', 'brain', 'heart', 'crystal', 'magnifier', 'radio', 'camera', 'bell', 'torch', 'hammer', 'axe', 'telescope', 'lock', 'rope']);
 const SLOT = {
   center: [0, 0], left: [-0.8, 0], right: [0.8, 0], left2: [-2.0, -0.5], right2: [2.0, -0.5],
   near: [0, 1.6], nearleft: [-0.9, 1.5], nearright: [0.9, 1.5], back: [0, -3], backleft: [-2.5, -3], backright: [2.5, -3],
@@ -90,6 +91,7 @@ function buildShot(def, idx, { makeStage }) {
     let bb = new THREE.Box3().setFromObject(wrap); let size = bb.getSize(new THREE.Vector3());
     const cap = ['sun', 'moon', 'planet', 'globe'].includes(n) ? 40 : 14, md = Math.max(size.x, size.y, size.z);
     if (md > cap) { wrap.scale.setScalar(cap / md); wrap.updateMatrixWorld(true); bb = new THREE.Box3().setFromObject(wrap); size = bb.getSize(new THREE.Vector3()); pd.capK = cap / md; }
+    if (!(pd.hold) && PLINTH.has(n) && !['float', 'fly'].includes(pd.anim) && bb.min.y > 0.25) { const ph = bb.min.y - (pd.y || 0) * 0; const pl = new THREE.Mesh(new THREE.CylinderGeometry(Math.max(0.28, size.x * 0.42), Math.max(0.34, size.x * 0.5), ph, 28), mat(0x8c7b66)); pl.position.set(0, ph / 2, 0); pl.castShadow = pl.receiveShadow = true; wrap.add(pl); pl.scale.setScalar(1 / Math.max(0.01, wrap.scale.x)); size = new THREE.Box3().setFromObject(wrap).getSize(new THREE.Vector3()); }
     const p = { wrap, g, pd, n, x, z, y0: pd.y || 0, size, s, hold: pd.hold };
     props.push(p);
     if (pd.focus) subjects.push({ x, z, y: size.y / 2 + (pd.y || 0), h: size.y, w: Math.max(size.x, size.z), who: p });
@@ -112,7 +114,7 @@ function buildShot(def, idx, { makeStage }) {
     subjects.push({ x, z, y: act.h / 2, h: act.h, w: 0.8, who: act, cast: true });
   });
   // held props
-  props.forEach(p => { if (p.hold === undefined || p.hold === null || p.hold === false) return; const ai = typeof p.hold === 'number' ? p.hold : 0; const ac = actors[ai] || actors[0]; if (!ac) return; const wr = ac.a.j[(p.pd.hand === 'l' ? 'l' : 'r') + 'Wr']; p.wrap.position.set(0, -0.09, 0.06); p.wrap.rotation.set(0, 0, 0); p.wrap.scale.setScalar(1); wr.add(p.wrap); p.held = true; });
+  props.forEach(p => { if (p.hold === undefined || p.hold === null || p.hold === false) return; const ai = typeof p.hold === 'number' ? p.hold : 0; const ac = actors[ai] || actors[0]; if (!ac) return; const wr = ac.a.j[(p.pd.hand === 'l' ? 'l' : 'r') + 'Wr']; p.wrap.position.set(0, 0, 0); p.wrap.rotation.set(0, 0, 0); p.wrap.scale.setScalar(Math.min(1, 0.5 / Math.max(0.2, p.size.y))); p.wrap.updateMatrixWorld(true); { const b = new THREE.Box3().setFromObject(p.g); const c = b.getCenter(new THREE.Vector3()); const wc = p.wrap.getWorldPosition(new THREE.Vector3()); p.g.position.add(wc.sub(c)); } p.wrap.position.set(0, -0.09, 0.06); wr.add(p.wrap); p.held = true; });
 
   if (def.crowd) { const c = makeCrowd(Math.min(60, def.crowd.n || 24), def.crowd.kind || 'stare', R, def.crowd.z ?? -7); scene.add(c); extras.push(c); }
   for (const f of (def.fx || [])) { if (['rain', 'snow', 'dust', 'embers', 'bubbles', 'sparkle'].includes(f)) { const p = particles(f, R, 14); scene.add(p); extras.push(p); } }
