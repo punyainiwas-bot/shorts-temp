@@ -24,6 +24,7 @@ def render_any(script):
             return render_zach.render(script)
         except Exception as e:
             log('the Zach render failed, trying the Sims renderer:', repr(e)[-400:])
+            if os.environ.get('ZACH_ONLY') == '1': raise
     if os.environ.get('SIMS', '1') != '0' and time.time() - START < 170 * 60:       # the Sims renderer needs up to ~2.5 h: skip it when too little time is left
         try:
             import render_sims

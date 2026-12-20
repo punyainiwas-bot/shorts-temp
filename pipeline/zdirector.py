@@ -112,42 +112,84 @@ Return JSON only: {{"characters": [{{"id": "hero", "who": "short role", "skin": 
 Rules: the first character has id "hero" and is the person the story is about (use their real age, era and clothes: a 1970s teenage girl, a 1900s explorer in a hat, a scientist in a white coat...). Other ids are "c2", "c3", "c4". If the story is about things (a disc, a planet, the Earth) the hero is the observer / investigator. Use distinct colours for each person. Never real faces, only cartoon looks."""
 
 
-def hexc(s, d):
-    s = str(s or '')
-    return s if re.fullmatch(r'#[0-9a-fA-F]{6}', s) else d
+# ------------------------------------------------------------------ the director's batched calls (constrained JSON, short keys: the free CPU runner is slow)
+COLORS = {'red': '#c8322b', 'blue': '#2f6fb3', 'green': '#2f8a4a', 'yellow': '#e0a21c', 'orange': '#d9582b', 'purple': '#7a4fc0', 'white': '#f1f1f3', 'black': '#202226', 'grey': '#6a707a', 'brown': '#6b4a2e', 'teal': '#1f8a8a', 'pink': '#d9709a', 'navy': '#25376b', 'khaki': '#a89a68'}
+SIZEN = ['small', 'normal', 'big', 'huge', 'giant']
+SIZEV = {'small': 0.7, 'normal': 1, 'big': 1.8, 'huge': 3.5, 'giant': 7}
 
 
-def bible(script, br, use_llm):
-    title = script.get('title', '')
-    lines = ' | '.join(l.get('text', '') for l in script['lines'])[:1800]
-    base = {'hero': {'skin': random.choice(SKINS), 'hair': random.choice(HAIRS[:5]), 'style': 'short', 'shirt': random.choice(['#d9582b', '#2f6fb3', '#2f8a4a', '#7a4fc0', '#c8322b', '#e0a21c']), 'pants': '#2b2f3a', 'acc': ''}}
-    if not (use_llm and llm.up()): return base
-    try:
-        raw = llm.chat(BIBLE_SYS, f'STORY: {title}\nLINES: {lines}', json_mode=True, temperature=0.7, num_ctx=4096, num_predict=700, retries=1, model=DIRECTOR_MODEL if llm.has_model(DIRECTOR_MODEL) else None)
-        out = {}
-        for i, c in enumerate((raw.get('characters') if isinstance(raw, dict) else None) or []):
-            if not isinstance(c, dict) or i > 3: continue
-            cid = 'hero' if i == 0 else f'c{i + 1}'
-            acc = [a for a in re.split(r'[,\s]+', str(c.get('acc') or '')) if a in ACCS][:3]
-            out[cid] = {'skin': c.get('skin') if c.get('skin') in SKINS else random.choice(SKINS), 'hair': c.get('hair') if c.get('hair') in HAIRS else 'brown', 'style': c.get('style') if c.get('style') in STYLES else 'short',
-                        'shirt': hexc(c.get('shirt'), '#2f6fb3'), 'pants': hexc(c.get('pants'), '#2b2f3a'), 'acc': ','.join(acc), 'beard': bool(c.get('beard')), 'kid': bool(c.get('kid')), 'dress': bool(c.get('dress')), 'who': str(c.get('who', ''))[:40]}
-        return out if 'hero' in out else base
-    except Exception as e:
-        log('zdirector: bible failed:', repr(e)[:160])
-        return base
+def schema(first):
+    cast = {'type': 'object', 'properties': {'id': {'enum': ['hero', 'c2', 'c3', 'c4']}, 'who': {'type': 'string', 'maxLength': 30}, 'skin': {'enum': SKINS}, 'hair': {'enum': HAIRS}, 'style': {'enum': STYLES}, 'shirt': {'enum': list(COLORS)}, 'pants': {'enum': list(COLORS)},
+            'acc': {'enum': ['none'] + ACCS}, 'beard': {'type': 'boolean'}, 'kid': {'type': 'boolean'}, 'dress': {'type': 'boolean'}}, 'required': ['id', 'who', 'skin', 'hair', 'style', 'shirt', 'pants', 'acc']}
+    scene = {'type': 'object', 'properties': {
+        'n': {'type': 'integer'}, 'st': {'enum': SETTINGS}, 'tm': {'enum': TIMES}, 'z': {'enum': SIZES}, 'm': {'enum': MOVES}, 'a': {'enum': ANGLES},
+        'c': {'type': 'array', 'maxItems': 3, 'items': {'type': 'object', 'properties': {'i': {'enum': ['hero', 'c2', 'c3', 'c4']}, 'at': {'enum': CAST_SLOTS}, 'p': {'enum': POSES}, 'e': {'enum': EMOS}, 'f': {'enum': FACES}}, 'required': ['i', 'at', 'p', 'e', 'f']}},
+        'p': {'type': 'array', 'minItems': 2, 'maxItems': 5, 'items': {'type': 'object', 'properties': {'n': {'enum': PROPS}, 'at': {'enum': SLOTS}, 's': {'enum': SIZEN}, 'an': {'enum': ANIMS + ['none']}, 'k': {'type': 'boolean'}}, 'required': ['n', 'at', 's']}},
+        'fx': {'type': 'array', 'maxItems': 2, 'items': {'enum': FX}}, 'cr': {'type': 'integer', 'minimum': 0, 'maximum': 40}, 'sg': {'type': 'string', 'maxLength': 22}},
+        'required': ['n', 'st', 'tm', 'z', 'm', 'a', 'c', 'p', 'fx', 'cr', 'sg']}
+    props = {'scenes': {'type': 'array', 'items': scene}}
+    if first: props = {'cast': {'type': 'array', 'minItems': 1, 'maxItems': 4, 'items': cast}, **props}
+    return {'type': 'object', 'properties': props, 'required': list(props)}
 
 
-# ------------------------------------------------------------------ one scene
-SYSTEM = f"""You are the director of a 3D cartoon explainer short (Zack D. Films look: smooth cartoon people, bold props, dramatic camera). You design ONE scene from the spoken line and the writer's visual idea. Every scene must be built from the exact content of its line: the real place, the objects, the true number of people, the emotion. Never generic.
-Return JSON only:
-{{"setting": one of {SETTINGS}, "time": one of {TIMES},
- "shots": [{{"size": one of {SIZES}, "move": one of {MOVES}, "angle": one of {ANGLES},
-   "cast": [{{"id": "hero", "at": one of {CAST_SLOTS}, "pose": one of {POSES}, "emo": one of {EMOS}, "face": one of {FACES}, "move": [dx, dz] (metres walked during the shot, optional)}}],
-   "props": [{{"n": a prop name, "at": one of {SLOTS}, "s": number or tiny/small/big/huge/giant, "anim": optional one of {ANIMS}, "move": [dx, dy, dz] optional, "focus": true if the camera should look at it, "hold": true if a person holds it}}],
-   "fx": subset of {FX}, "crowd": {{"n": count, "kind": one of {CROWD}}} or null, "sign": short label or ""}}]}}
+SYSTEM = f"""You direct a 3D cartoon explainer short (smooth cartoon people, bold props, dramatic camera). For EACH numbered scene design ONE shot from the exact content of its spoken line and visual idea: the real place, the real objects, the true number of people, the emotion. Never generic, never the same shot twice.
+Short keys: n scene number; st setting; tm time of day; z shot size; m camera move; a camera angle; c cast [i person id, at slot, p pose, e emotion, f facing]; p props [n name, at slot, s size, an animation, k true if the camera looks at it]; fx effects; cr crowd size (0 = none); sg sign text (a place or date the line says, else empty).
+cast (first call only): up to 4 people on screen [id hero/c2/c3/c4, who = role, look, colours, acc]. hero = the person the story is about, dressed for their era and place. If the story is about things, the hero is the investigator.
 PROP NAMES: {', '.join(PROPS)}.
-RULES: 1 or 2 shots (use 2 when the line is long: the second shot changes size and camera move, same place). 2 to 5 props, all of them tied to the line; use the huge/giant sizes for landmarks (mountain, volcano, iceberg, planet, tower). People take the cast slots, props take the other slots (back*, far*, left2, right2) or are held. Put the key object in focus. A scene about an object, place or idea may have no people (empty cast) and a macro or wide shot. Poses and faces must show the feeling of the line. Match the weather and time of day to the mood. Use sign only for a place name or date that the line says (a number only if the line says it). Return no text outside the JSON."""
-EXAMPLE = '{"setting": "<place>", "time": "<time>", "shots": [{"size": "wide", "move": "push", "angle": "low", "cast": [{"id": "hero", "at": "left", "pose": "scared", "emo": "scared", "face": "right"}], "props": [{"n": "<prop>", "at": "far", "s": "huge", "focus": false}], "fx": ["dust"], "crowd": null, "sign": ""}]}'
+RULES: 2 to 5 props per scene, all tied to the line; landmarks (mountain, volcano, iceberg, tower, planet) at far/horizon with size huge; held items (key, torch, book, map...) at back. People use cast slots; props use back*, far*, left2, right2. Scenes about an object, place or idea may have no people (c = []) and use a macro or wide shot. Poses and faces show the feeling of the line. Weather and time of day match the mood. Vary setting, size and move from scene to scene. Output JSON only."""
+
+
+def hexc(c):
+    return COLORS.get(c, '#2f6fb3')
+
+
+def expand(sc):
+    """compact scene -> the long-key shot that clean_shot understands"""
+    if not isinstance(sc, dict): return None
+    sh = {'size': sc.get('z'), 'move': sc.get('m'), 'angle': sc.get('a'), 'fx': sc.get('fx') or []}
+    sh['cast'] = [{'id': c.get('i'), 'at': c.get('at'), 'pose': c.get('p'), 'emo': c.get('e'), 'face': c.get('f')} for c in (sc.get('c') or []) if isinstance(c, dict)]
+    sh['props'] = [{'n': p.get('n'), 'at': p.get('at'), 's': SIZEV.get(p.get('s'), 1), 'anim': p.get('an') if p.get('an') != 'none' else None, 'focus': bool(p.get('k'))} for p in (sc.get('p') or []) if isinstance(p, dict)]
+    if isinstance(sc.get('cr'), int) and sc['cr'] >= 2: sh['crowd'] = {'n': sc['cr'], 'kind': 'stare'}
+    sh['sign'] = sc.get('sg') or ''
+    return sh
+
+
+def plan(script, br, use_llm, t_start):
+    """the whole video in 2 constrained calls -> (cast, {scene index: compact scene})"""
+    L = script['lines']; n = len(L); title = script.get('title', '')
+    base = {'hero': {'skin': random.choice(SKINS), 'hair': random.choice(HAIRS[:5]), 'style': 'short', 'shirt': random.choice(['#d9582b', '#2f6fb3', '#2f8a4a', '#7a4fc0', '#c8322b', '#e0a21c']), 'pants': '#2b2f3a', 'acc': ''}}
+    if not (use_llm and llm.up()): return base, {}
+    cast = None; designs = {}; half = (n + 1) // 2
+    for ci, (lo, hi) in enumerate(((0, half), (half, n))):
+        if time.time() - t_start > BUDGET_MIN * 60: log('zdirector: time budget used, the rest use the rule-based designs'); break
+        lines = '\n'.join(f"{i + 1}. {L[i].get('text', '')[:140]} | visual: {((L[i].get('scene') or {}).get('visual', '') or '')[:110]}" for i in range(lo, hi))
+        done = '; '.join(f"{k + 1}: {d.get('st')}/{d.get('z')}/{','.join(str(p.get('n')) for p in (d.get('p') or [])[:2])}" for k, d in sorted(designs.items()))[:600]
+        cast_txt = ('CAST (use these ids): ' + json.dumps({k: {x: v for x, v in c.items() if x in ('who', 'shirt', 'acc', 'kid')} for k, c in cast.items()}, ensure_ascii=False)) if cast else 'First define the cast, then the scenes.'
+        user = f"""BRIEF FOR THIS VIDEO: camera language = {br['camera']}; opening = {br['opening']}; motif = {br['motif']}; preferred times of day = {', '.join(br['times'])}.
+STORY: {title}
+{cast_txt}
+{('ALREADY DESIGNED: ' + done) if done else ''}
+Design scenes {lo + 1} to {hi}:
+{lines}"""
+        try:
+            raw = llm.chat(SYSTEM, user, json_mode=True, temperature=0.8, num_ctx=4096, num_predict=2200, retries=0, schema=schema(ci == 0), model=DIRECTOR_MODEL if llm.has_model(DIRECTOR_MODEL) else None, timeout=1500)
+        except Exception as e:
+            log(f'zdirector: call {ci + 1} failed: {repr(e)[:200]}'); continue
+        if ci == 0:
+            out = {}
+            for k, c in enumerate((raw.get('cast') or [])[:4]):
+                if not isinstance(c, dict): continue
+                cid = 'hero' if k == 0 else f'c{k + 1}'
+                out[cid] = {'skin': c.get('skin') if c.get('skin') in SKINS else 'tan', 'hair': c.get('hair') if c.get('hair') in HAIRS else 'brown', 'style': c.get('style') if c.get('style') in STYLES else 'short',
+                            'shirt': hexc(c.get('shirt')), 'pants': hexc(c.get('pants')), 'acc': '' if c.get('acc') in (None, 'none') else c['acc'], 'beard': bool(c.get('beard')), 'kid': bool(c.get('kid')), 'dress': bool(c.get('dress')), 'who': str(c.get('who', ''))[:30]}
+            cast = out if 'hero' in out else base
+        got = 0
+        for k, sc in enumerate(raw.get('scenes') or []):
+            if not isinstance(sc, dict): continue
+            idx = (sc.get('n') - 1) if isinstance(sc.get('n'), int) and lo <= sc['n'] - 1 < hi else lo + k
+            if lo <= idx < hi: designs[idx] = sc; got += 1
+        log(f'zdirector: call {ci + 1} designed {got}/{hi - lo} scenes ({(time.time() - t_start) / 60:.1f} min)')
+    return cast or base, designs
 
 
 def one(x, pool, d):
@@ -199,34 +241,6 @@ def rule_shot(line, i, n, br, cast_ids, rhythm_i):
     return {'size': size, 'move': move, 'angle': ['eye', 'low', 'high', 'eye'][rhythm_i % 4], 'cast': cast, 'props': props, 'fx': fx}
 
 
-def ask(line, i, n, ctx, br, dur, allowed, cast_desc):
-    sc = line.get('scene') or {}
-    user = f"""CREATIVE BRIEF FOR THIS WHOLE VIDEO (follow it): camera language = {br['camera']}; opening idea = {br['opening']}; motif = {br['motif']}; preferred times of day = {', '.join(br['times'])}.
-STORY: {ctx['title']}
-CAST (ids you may use): {json.dumps(ctx['cast_desc'], ensure_ascii=False)}
-SCENE {i + 1} OF {n}, LASTS {dur:.1f} SECONDS.
-LINE (spoken): {line.get('text', '')}
-ON-SCREEN TEXT: {line.get('show', '')}
-FACTS (verified): {json.dumps({k: v for k, v in sc.items() if k not in ('visual', 'mood')}, ensure_ascii=False)[:500]}
-WRITER'S VISUAL IDEA (make it richer, keep it true to the line): {sc.get('visual', '')}
-SCENES ALREADY DESIGNED (do something different): {'; '.join(ctx['done'][-5:]) or 'none yet'}
-Format example (structure only, never copy its content): {EXAMPLE}
-Design scene {i + 1} now. JSON only."""
-    for attempt in range(2):
-        try:
-            raw = llm.chat(SYSTEM, user, json_mode=True, temperature=0.85 if attempt == 0 else 0.5, num_ctx=4096, num_predict=900, retries=0, model=DIRECTOR_MODEL if llm.has_model(DIRECTOR_MODEL) else None)
-            shots = raw.get('shots') if isinstance(raw, dict) else None
-            if isinstance(shots, dict): shots = [shots]
-            ids = set(ctx['cast_desc'])
-            outs = [s for s in (clean_shot(x, ids, {}, line.get('text', ''), allowed) for x in (shots or [])[:3]) if s and (s['props'] or s['cast'])]
-            if outs:
-                return {'setting': one(raw.get('setting'), SETTINGS, None), 'time': one(raw.get('time'), TIMES, None), 'shots': outs}
-            log(f'zdirector: scene {i + 1} design empty (attempt {attempt + 1})')
-        except Exception as e:
-            log(f'zdirector: scene {i + 1} failed: {repr(e)[:160]}')
-    return None
-
-
 def number_overlay(line, i, n, used):
     """the big on-screen number: only a number that the verified script says (never invented)"""
     sc = line.get('scene') or {}; show = str(line.get('show', ''))
@@ -248,16 +262,16 @@ def setting_for(line, br, prev, cnt):
     return s
 
 
-def design(line, i, n, ctx, br, dur, allowed, cast_ids, use_llm):
-    sc = ask(line, i, n, ctx, br, dur, allowed, ctx['cast_desc']) if use_llm else None
+def design(line, i, n, ctx, br, dur, allowed, cast_ids, planned):
     r = rule_shot(line, i, n, br, cast_ids, i)
-    if sc is None:
-        shots = [r]; setting = setting_for(line, br, ctx.get('prev_setting'), i); time_ = br['times'][i % len(br['times'])]
+    sh = clean_shot(expand(planned), set(cast_ids), {}, line.get('text', ''), allowed) if planned else None
+    if sh and (sh['props'] or sh['cast']):
+        setting = one(planned.get('st'), SETTINGS, None) or setting_for(line, br, ctx.get('prev_setting'), i); time_ = one(planned.get('tm'), TIMES, None) or br['times'][i % len(br['times'])]
+        if not sh['props']: sh['props'] = r['props']
+        if not sh['cast'] and not (sh['size'] in ('macro', 'wide', 'top') and sh['props']): sh['cast'] = r['cast'] or [{'id': 'hero', 'at': 'center', 'pose': 'stand', 'emo': 'neutral', 'face': 'cam'}]
+        shots = [sh]
     else:
-        shots = sc['shots']; setting = sc['setting'] or setting_for(line, br, ctx.get('prev_setting'), i); time_ = sc['time'] or br['times'][i % len(br['times'])]
-        for s in shots:                       # whatever the model left out, the rules fill in from the line
-            if not s['props']: s['props'] = r['props']
-            if not s['cast'] and not (s['size'] in ('macro', 'wide', 'top') and s['props']): s['cast'] = r['cast'] or [{'id': 'hero', 'at': 'center', 'pose': 'stand', 'emo': 'neutral', 'face': 'cam'}]
+        shots = [r]; setting = setting_for(line, br, ctx.get('prev_setting'), i); time_ = br['times'][i % len(br['times'])]
     k = people_count(f"{line.get('text', '')} {line.get('show', '')}")        # the true number of people of the story, on screen
     if k:
         layout = {1: ['center'], 2: ['left', 'right'], 3: ['left', 'center', 'right'], 4: ['left', 'right', 'left2', 'right2']}
@@ -290,6 +304,7 @@ def vary(base, k):
     s['move'] = [m for m in MOVES[:6] if m != base['move']][(k * 2 + len(base.get('props', []))) % 5]
     s['angle'] = {'eye': 'low', 'low': 'high', 'high': 'eye'}[base.get('angle', 'eye')]
     s.pop('crowd', None) if s['size'] in ('close', 'macro') else None
+    if s.get('props') and k % 2 == 1: s['on'] = 'prop'; s['props'][0]['focus'] = True
     if s['size'] in ('close', 'macro') and s.get('cast'): s['cast'] = s['cast'][:1]
     return s
 
@@ -318,19 +333,18 @@ def captions(words, total):
 def build(script, vlines, words, total, use_llm=True):
     hist = jload(STATE / 'zach_history.json', []) or []
     title = script.get('title', ''); br = brief(title, hist); L = script['lines']; n = len(L)
-    cast = bible(script, br, use_llm)
+    t0 = time.time()
+    if use_llm and llm.up() and DIRECTOR_MODEL != llm.MODEL: llm.unload()
+    if use_llm and not llm.up(): log('zdirector: no LLM available, rule-based designs only')
+    cast, designs = plan(script, br, use_llm, t0)
     cast_ids = list(cast)
-    ctx = {'title': title, 'done': [], 'cast_desc': {k: {x: v for x, v in c.items() if x in ('who', 'shirt', 'acc', 'kid', 'dress')} for k, c in cast.items()}}
+    ctx = {'title': title, 'done': []}
     times = [0.0 if i == 0 else max(0.0, vlines[i]['start'] - .15) for i in range(n)]
-    up = use_llm and llm.up(); t0 = time.time()
-    if up and DIRECTOR_MODEL != llm.MODEL: llm.unload()
-    if use_llm and not up: log('zdirector: no LLM available, rule-based designs only')
     shots_out = []; used = []; flashes = {5, 10, 14}
     for i, line in enumerate(L):
         a = times[i]; b = times[i + 1] if i + 1 < n else total; dur = max(1.0, b - a)
         allowed = nums_in(line.get('text', ''), line.get('show', ''), json.dumps(line.get('scene') or {}, ensure_ascii=False), title)
-        if up and time.time() - t0 > BUDGET_MIN * 60: up = False; log('zdirector: time budget used, the remaining scenes use the rule-based designs')
-        d = design(line, i, n, ctx, br, dur, allowed, cast_ids, up)
+        d = design(line, i, n, ctx, br, dur, allowed, cast_ids, designs.get(i))
         ctx['prev_setting'] = d['setting']
         k, cuts = split_times(a, b, d['shots'])
         big = number_overlay(line, i, n, used)

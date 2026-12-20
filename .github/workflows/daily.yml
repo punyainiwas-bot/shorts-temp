@@ -23,6 +23,10 @@ on:
         description: 'Test: render this ready script.json (a path in the repo) instead of writing a new one'
         type: string
         default: ''
+      fast:
+        description: 'Test: Zach render only, rule-based scene designs, no language model (measures render speed)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -48,7 +52,9 @@ jobs:
       OLLAMA_MODELS: /home/runner/.ollama/models
       OLLAMA_MODEL: qwen2.5:14b-instruct
       SIMS_DIRECTOR_MIN: '90'
-      ZACH_DIRECTOR_MIN: '60'
+      ZACH_DIRECTOR_MIN: '40'
+      ZACH_NO_LLM: ${{ inputs.fast && '1' || '' }}
+      ZACH_ONLY: ${{ inputs.fast && '1' || '' }}
       OLLAMA_MAX_LOADED_MODELS: '1'
       OLLAMA_KEEP_ALIVE: '2m'
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -97,6 +103,7 @@ jobs:
           restore-keys: models-v2-
 
       - name: Start the open-source language model (Ollama + Qwen2.5)
+        if: ${{ !inputs.fast }}
         run: |
           command -v ollama >/dev/null || curl -fsSL https://ollama.com/install.sh | sh
           sudo systemctl stop ollama 2>/dev/null || true

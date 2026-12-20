@@ -42,15 +42,15 @@ def node_env():
 def smoke(eng, story):
     """render two stills and make sure that they are real pictures (not black / blank / a crash)"""
     import numpy as np
-    from PIL import Image
     d = eng / 'smoke'; d.mkdir(exist_ok=True)
     ts = [0.6, story['duration'] * 0.5]
     RS.sh(['node', 'render.mjs', 'stills', ','.join(f'{t:.2f}' for t in ts), d], cwd=eng, timeout=600, env=node_env(), tail=4)
     for t in ts:
         f = d / f't_{t:.2f}.png'
         if not f.exists(): raise RuntimeError('the 3D engine produced no picture')
-        a = np.asarray(Image.open(f).convert('L'), dtype=float)
-        if a.std() < 8: raise RuntimeError(f'the 3D engine picture at {t:.1f}s is blank (std {a.std():.1f})')
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(f), '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True, check=True).stdout
+        a = np.frombuffer(raw, dtype=np.uint8).astype(float)
+        if a.size < 1000 or a.std() < 8: raise RuntimeError(f'the 3D engine picture at {t:.1f}s is blank (std {a.std():.1f})')
     shutil.rmtree(d, ignore_errors=True)
 
 
@@ -97,7 +97,7 @@ def render(script, name='short'):
     RS.sh(['bash', DEST / 'kit' / 'setup.sh'], timeout=1800)
     # 2. the director: a fresh design for every scene of today's article
     log("zdirector: designing today's scenes from scratch")
-    story = zdirector.build(script, vl['lines'], words, total, use_llm=True)
+    story = zdirector.build(script, vl['lines'], words, total, use_llm=os.environ.get('ZACH_NO_LLM') != '1')
     jsave(proj / 'story.json', story)
     log(f'zdirector done in {(time.time() - t_all) / 60:.1f} min: {len(story["shots"])} shots, camera "{story["brief"]["camera"]}", cast {list(story["cast"])}')
     eng = make_engine(proj, story)

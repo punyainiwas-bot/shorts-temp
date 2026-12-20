@@ -14,17 +14,17 @@ def up():
         return False
 
 
-def chat(system, user, json_mode=True, temperature=0.3, num_ctx=8192, num_predict=1400, retries=2, model=None):
+def chat(system, user, json_mode=True, temperature=0.3, num_ctx=8192, num_predict=1400, retries=2, model=None, schema=None, timeout=1500):
     """one chat turn -> text (or parsed dict when json_mode)"""
     body = {'model': model or MODEL, 'stream': False, 'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
             'options': {'temperature': temperature, 'num_ctx': num_ctx, 'num_predict': num_predict, 'top_p': 0.9}}
     if json_mode:
-        body['format'] = 'json'
+        body['format'] = schema or 'json'      # a JSON schema makes the model's answer valid by construction (enums, counts)
     err = None
     for k in range(retries + 1):
         t0 = time.time()
         try:
-            r = requests.post(HOST + '/api/chat', json=body, timeout=1500)
+            r = requests.post(HOST + '/api/chat', json=body, timeout=timeout)
             r.raise_for_status()
             txt = r.json()['message']['content']
             log(f'llm: {len(txt)} chars in {time.time() - t0:.0f}s')
