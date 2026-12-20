@@ -52,5 +52,32 @@
    "16: city/day close camera,question",
    "17: city/dawn full "
   ]
+ },
+ {
+  "ts": 1797802431,
+  "title": "The Mysterious Phaistos Disc: A 4,000-Year-Old Enigma",
+  "camera": "high top-down views that tilt down",
+  "opening": "open on a face reacting, then show what they see",
+  "motif": "heavy atmosphere: dust, snow or rain in the air",
+  "times": "dusk|night|storm|dawn",
+  "scenes": [
+   "1: field/dusk macro ",
+   "2: field/night wide magnifier,question",
+   "3: field/storm medium ",
+   "4: field/dawn close book,magnifier",
+   "5: field/dusk full ",
+   "6: field/night medium magnifier,question",
+   "7: field/storm wide book,camera,question",
+   "8: cave/dawn close camera,lock",
+   "9: cave/dusk full book,question",
+   "10: mountain/dusk close book,map,warning",
+   "11: mountain/night medium book,map,warning",
+   "12: mountain/dawn medium book,map,warning",
+   "13: mountain/dusk wide book,map,warning",
+   "14: mountain/night wide book,map,warning",
+   "15: mountain/dawn wide book,map,warning",
+   "16: mountain/dusk medium book,map,warning",
+   "17: mountain/dusk wide book,map,warning"
+  ]
  }
 ]
