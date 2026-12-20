@@ -1,5 +1,5 @@
 {
- "when": "2026-12-20 03:58 UTC",
+ "when": "2026-12-20 04:55 UTC",
  "channel_id": "UCer0pkVxcRi_fd0il9mrLNQ",
  "channel_title": "LearnWithAnshh",
  "videos": [
@@ -15,9 +15,9 @@
    "id": "E4WnyJRhO5s",
    "title": "Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes",
    "published": "2026-12-19",
-   "views": 301,
+   "views": 300,
    "age_days": 1.1,
-   "views_per_day": 284.3
+   "views_per_day": 273.1
   },
   {
    "id": "Sz5eUNwIjDs",
@@ -25,7 +25,7 @@
    "published": "2026-12-19",
    "views": 21,
    "age_days": 1.2,
-   "views_per_day": 18.1
+   "views_per_day": 17.5
   },
   {
    "id": "dPqM2LqwftM",
@@ -40,8 +40,8 @@
    "title": "Micron's Revenue Quadruples but Stock Drops",
    "published": "2026-12-18",
    "views": 47,
-   "age_days": 2.1,
-   "views_per_day": 22.3
+   "age_days": 2.2,
+   "views_per_day": 21.9
   },
   {
    "id": "kJkxbe52PWM",
@@ -49,7 +49,7 @@
    "published": "2026-12-17",
    "views": 23,
    "age_days": 3.0,
-   "views_per_day": 7.7
+   "views_per_day": 7.6
   },
   {
    "id": "bevN0FaBbdM",
@@ -65,7 +65,7 @@
    "published": "2026-12-16",
    "views": 1,
    "age_days": 4.0,
-   "views_per_day": 0.3
+   "views_per_day": 0.2
   },
   {
    "id": "SGVrAVgOrLc",
@@ -80,7 +80,7 @@
    "title": "SpiceJet Cancels Flights Until Dec 31 Amid Crisis",
    "published": "2026-12-16",
    "views": 8,
-   "age_days": 4.1,
+   "age_days": 4.2,
    "views_per_day": 1.9
   },
   {
@@ -96,7 +96,7 @@
    "title": "Meta Outage Affects WhatsApp, Facebook, Instagram, Threads",
    "published": "2026-12-14",
    "views": 16,
-   "age_days": 5.8,
+   "age_days": 5.9,
    "views_per_day": 2.7
   },
   {
@@ -121,7 +121,7 @@
    "published": "2026-12-12",
    "views": 114,
    "age_days": 7.6,
-   "views_per_day": 15.1
+   "views_per_day": 15.0
   }
  ],
  "history": [
@@ -259,7 +259,12 @@
    "when": "2026-12-20 03:58",
    "videos": 15,
    "views": 674
+  },
+  {
+   "when": "2026-12-20 04:55",
+   "videos": 15,
+   "views": 673
   }
  ],
- "lessons": "Recent best performers: \"Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes\" (284 views/day); \"Micron's Revenue Quadruples but Stock Drops\" (22 views/day); \"International Mutual Funds: Worst Falls and Recovery\" (18 views/day). Recent weakest: \"Top stories explained: 2026 Global Economy: War and AI Growth and 4 mo\" (1 views/day); \"Top stories explained: Jensen Huang's Security Clearance Mystery and 4\" (0 views/day)."
+ "lessons": "Recent best performers: \"Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes\" (273 views/day); \"Micron's Revenue Quadruples but Stock Drops\" (22 views/day); \"International Mutual Funds: Worst Falls and Recovery\" (18 views/day). Recent weakest: \"Top stories explained: 2026 Global Economy: War and AI Growth and 4 mo\" (1 views/day); \"Top stories explained: Jensen Huang's Security Clearance Mystery and 4\" (0 views/day)."
 }

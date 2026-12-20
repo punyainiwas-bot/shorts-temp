@@ -6,7 +6,7 @@ Subscribers 10 against a target of 11 today (-1). Views 6,490, videos 33. Subscr
 
 | Views | Views per day | Retention % | Title |
 | --- | --- | --- | --- |
-| 301 | 0 |  | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
+| 302 | 0 |  | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
 | 57 | 9 | 70.2 | Microsoft Azure Outage Disrupts Cloud Services Worldwide |
 | 47 | 22 | 63.0 | Micron's Revenue Quadruples but Stock Drops |
 | 35 | 0 |  | Grandpa's Cricket Catastrophe |

@@ -1,7 +1,7 @@
 {
- "title": "The Earth's Magnetic Flip: What Would Happen?",
- "hook_line": "The Earth's magnetic poles have flipped 183 times in 83 million years.",
- "takeaway": "Earth's magnetic field reversals are more frequent and complex than previously thought.",
+ "title": "Survived 10,000 Foot Fall: Juliane Koepcke's Miraculous Survival",
+ "hook_line": "Fell 10,000 feet from a plane, survived with a broken body.",
+ "takeaway": "Juliane Koepcke survived a 10,000-foot fall and spent 11 days in the Amazon rainforest.",
  "learn": {
   "src": "plan",
   "forced": [],
@@ -11,14 +11,15 @@
   "cta_style": "series",
   "speed": 1.1,
   "music_db": -28,
-  "ts": 1797744236
+  "ts": 1797744214
  },
  "icons": [],
  "keywords": [
-  "geomagnetic reversal",
-  "magnetic field flip",
-  "earth's polarity",
-  "magnetic north and south"
+  "Juliane Koepcke survival story",
+  "LANSA Flight 508 crash",
+  "10,000 foot fall survivor",
+  "Amazon rainforest survival",
+  "Peruvian plane crash"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -35,176 +36,191 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Wikipedia: https://en.wikipedia.org/wiki/Geomagnetic_reversal",
-  "Wikipedia: https://en.wikipedia.org/wiki/Geomagnetic_reversal"
+  "Wikipedia: https://en.wikipedia.org/wiki/Juliane_Koepcke",
+  "Wikipedia: https://en.wikipedia.org/wiki/Juliane_Koepcke"
  ],
  "source_label": "Wikipedia",
- "topic": "Geomagnetic reversal",
+ "topic": "Juliane Koepcke",
  "lines": [
   {
-   "text": "The Earth's magnetic poles have flipped one hundred eighty-three times in eighty-three million years.",
-   "show": "The Earth's magnetic poles have flipped 183 times in 83 million years.",
+   "text": "Fell ten thousand feet from a plane, survived with a broken body.",
+   "show": "Fell 10,000 feet from a plane, survived with a broken body.",
    "scene": {
     "type": "hook",
-    "headline": "183 times",
-    "visual": "A spinning globe with magnetic field lines flipping, macro close-up."
+    "headline": "Fall",
+    "visual": "Juliane Koepcke strapped to a seat falling through the sky, lightning strikes the plane."
    }
   },
   {
-   "text": "According to Wikipedia: But how often does this really happen?",
-   "show": "According to Wikipedia: But how often does this really happen?",
+   "text": "How did she survive the fall, with injuries and no help?",
+   "show": "How did she survive the fall, with injuries and no help?",
    "scene": {
     "type": "question",
-    "q": "how often",
-    "hi": "often",
-    "visual": "A scientist holding a compass, wide reveal."
+    "q": "Survive?",
+    "hi": "Survive",
+    "visual": "Juliane Koepcke lying injured in the dense jungle, the camera slowly zooming in on her face."
    }
   },
   {
-   "text": "Scientists estimate reversals occur every four hundred fifty thousand years on average.",
-   "show": "Scientists estimate reversals occur every four hundred fifty thousand years on average.",
+   "text": "Strapped to her seat, she fell three thousand meters into the jungle.",
+   "show": "Strapped to her seat, she fell 3,000 meters into the jungle.",
    "scene": {
     "type": "stat",
-    "value": "four hundred fifty thousand",
-    "label": "years",
-    "visual": "A calendar flipping through pages, push-in."
+    "value": "3,000 meters",
+    "label": "Fall",
+    "visual": "Juliane Koepcke falling through the sky, the plane disintegrating around her."
    }
   },
   {
-   "text": "But the last flip was seven hundred eighty thousand years ago, much longer than expected.",
-   "show": "But the last flip was 780,000 years ago, much longer than expected.",
+   "text": "But she was the only survivor of the ninety-two passengers on board.",
+   "show": "But she was the only survivor of the 92 passengers on board.",
    "scene": {
     "type": "hook",
-    "headline": "last flip was 780000",
-    "visual": "A clock showing 780,000 years, whip pan."
+    "headline": "she was the only",
+    "visual": "A plane in mid-air breaking apart, lightning striking it."
    }
   },
   {
-   "text": "What if it happens tomorrow?",
-   "show": "What if it happens tomorrow?",
+   "text": "According to Wikipedia, she had a broken collarbone, a concussion, and a torn knee ligament.",
+   "show": "According to Wikipedia, she had a broken collarbone, a concussion, and a torn knee ligament.",
    "scene": {
-    "type": "question",
-    "q": "happens tomorrow",
-    "hi": "tomorrow",
-    "visual": "A compass spinning wildly, macro close-up."
-   }
-  },
-  {
-   "text": "That means we're overdue for another reversal by at least fifty thousand years.",
-   "show": "That means we're overdue for another reversal by at least fifty thousand years.",
-   "scene": {
-    "type": "stat",
-    "value": "fifty thousand",
-    "label": "years overdue",
-    "visual": "A clock ticking down to zero, showing the time left until the next reversal, camera whip pans to a globe with a red arrow pointing to Earth."
-   }
-  },
-  {
-   "text": "And some scientists suggest reversals can happen much faster, in as little as two thousand years.",
-   "show": "And some scientists suggest reversals can happen much faster, in as little as two thousand years.",
-   "scene": {
+    "visual": "Juliane Koepcke lying injured on the ground, blood on her clothes.",
     "type": "hook",
-    "headline": "some scientists suggest reversals",
-    "visual": "A scientist looking at a computer screen filled with data, a push-in on the screen showing a countdown timer."
+    "headline": "broken collarbone concussion torn knee",
+    "hi": "knee"
    }
   },
   {
-   "text": "Imagine the chaos if Earth's magnetic field suddenly weakened and flipped overnight.",
-   "show": "Imagine the chaos if Earth's magnetic field suddenly weakened and flipped overnight.",
+   "text": "In the jungle, she faced starvation, dehydration, and bloodthirsty insects.",
+   "show": "In the jungle, she faced starvation, dehydration, and bloodthirsty insects.",
    "scene": {
-    "type": "question",
-    "q": "chaos if flip",
-    "hi": "chaos",
-    "visual": "A city at night with power lines sparking and satellites falling from the sky, camera moves in on a power plant explosion."
+    "type": "timeline",
+    "from": "fall",
+    "to": "rescue",
+    "label": "survival",
+    "visual": "Juliane, covered in insect bites, crawls along a riverbank, the camera following her in a wide reveal."
    }
   },
   {
-   "text": "We've already seen a brief flip in the Laschamp excursion, just a few hundred years long.",
-   "show": "We've already seen a brief flip in the Laschamp excursion, just a few hundred years long.",
+   "text": "Her right arm was infested with botfly larvae, eating her alive.",
+   "show": "Her right arm was infested with botfly larvae, eating her alive.",
    "scene": {
-    "type": "stat",
-    "value": "few hundred",
-    "label": "years",
-    "visual": "A timeline showing the Laschamp excursion, a wide reveal on the timeline."
+    "type": "claim",
+    "who": "Juliane",
+    "says": "Felt maggots moving under her skin",
+    "hi": "maggots",
+    "visual": "Close-up of Juliane's injured arm, with a macro close-up of the botfly larvae moving under her skin."
    }
   },
   {
-   "text": "This shows reversals can be shorter and more frequent than we thought.",
-   "show": "This shows reversals can be shorter and more frequent than we thought.",
+   "text": "She followed a river, praying it would lead her to safety.",
+   "show": "She followed a river, praying it would lead her to safety.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "shorter",
-      "icon": "store"
+      "text": "River",
+      "icon": "water_drop"
      },
      {
-      "text": "frequent",
-      "icon": "globe"
+      "text": "Follow",
+      "icon": "scales"
      },
      {
       "text": "?",
       "icon": "question"
      }
-    ]
+    ],
+    "visual": "Juliane wades through a river, the camera whipping around her to show her desperate surroundings."
    }
   },
   {
-   "text": "Reversals have happened before, and they can happen again, much faster than we thought.",
-   "show": "Reversals have happened before, and they can happen again, much faster than we thought.",
+   "text": "After nine days, she thought she was done for, alone and dying.",
+   "show": "After nine days, she thought she was done for, alone and dying.",
    "scene": {
-    "type": "stat",
-    "value": "two thousand",
-    "label": "years",
-    "visual": "A globe showing the Earth with a compass needle pointing in opposite directions, camera whip pan to show the compass needle flipping rapidly."
+    "type": "compare",
+    "left": {
+     "title": "Hope",
+     "sub": "lost",
+     "icon": "heart"
+    },
+    "right": {
+     "title": "Despair",
+     "sub": "won",
+     "icon": "trophy"
+    },
+    "visual": "Juliane sits by a river, looking at her injured arm, the camera pulling back to show the vast emptiness of the jungle."
    }
   },
   {
-   "text": "What we know is that reversals can be sudden, and we're not prepared for the consequences.",
-   "show": "What we know is that reversals can be sudden, and we're not prepared for the consequences.",
+   "text": "But then she heard voices, and saw a flicker of light in the distance.",
+   "show": "But then she heard voices, and saw a flicker of light in the distance.",
    "scene": {
     "type": "question",
-    "q": "prepared for consequences?",
-    "hi": "consequences",
-    "visual": "A person looking worriedly at a compass that suddenly starts spinning wildly, camera macro close-up on the spinning compass."
+    "q": "Was it real?",
+    "hi": "voices",
+    "visual": "Juliane looks up, the camera zooming in on her hopeful expression as she hears distant voices."
    }
   },
   {
-   "text": "But the Earth's magnetic field protects us from solar winds and cosmic radiation, even during reversals.",
-   "show": "But the Earth's magnetic field protects us from solar winds and cosmic radiation, even during reversals.",
+   "text": "She found a lumberjack camp, her prayers answered, salvation in sight.",
+   "show": "She found a lumberjack camp, her prayers answered, salvation in sight.",
    "scene": {
-    "visual": "A shield protecting the Earth from solar winds, camera pull-back to show the entire Earth and the shield.",
-    "type": "hook",
-    "headline": "field protects us",
-    "hi": "us"
+    "type": "timeline",
+    "from": "nine days",
+    "to": "eleven days",
+    "label": "survival",
+    "visual": "Juliane, bloodied and exhausted, emerges from the jungle and sees a campfire, camera whip pan to her face, shock and relief."
    }
   },
   {
-   "text": "So while we're overdue, the Earth's natural defenses might still keep us safe during a reversal.",
-   "show": "So while we're overdue, the Earth's natural defenses might still keep us safe during a reversal.",
+   "text": "She was airlifted to a hospital, her survival story an inspiration to many.",
+   "show": "She was airlifted to a hospital, her survival story an inspiration to many.",
+   "scene": {
+    "type": "hook",
+    "headline": "survival",
+    "visual": "Juliane being airlifted to a hospital, close-up on her face, relief and gratitude."
+   }
+  },
+  {
+   "text": "She later wrote a book about her ordeal, sharing her survival story.",
+   "show": "She later wrote a book about her ordeal, sharing her survival story.",
+   "scene": {
+    "type": "stat",
+    "value": "2011",
+    "label": "book",
+    "visual": "Juliane holding her book 'When I Fell from the Sky', wide shot of the book cover."
+   }
+  },
+  {
+   "text": "Her survival was due to her seat harness, which slowed her fall like a parachute.",
+   "show": "Her survival was due to her seat harness, which slowed her fall like a parachute.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "overdue",
+      "text": "seat harness",
+      "icon": "oil_barrel"
+     },
+     {
+      "text": "slowed",
       "icon": "candles"
      },
      {
-      "text": "safe",
+      "text": "parachute",
       "icon": "rocket"
      }
-    ],
-    "visual": "A clock showing time passing and a shield protecting the Earth, camera push-in on the shield."
+    ]
    }
   },
   {
-   "text": "Would you be ready if the Earth's magnetic poles flipped tomorrow? Comment yes or no, and tell us why.",
-   "show": "Would you be ready if the Earth's magnetic poles flipped tomorrow? Comment yes or no, and tell us why.",
+   "text": "Would you have survived that night? Comment yes or no, and tell us why.",
+   "show": "Would you have survived that night? Comment yes or no, and tell us why.",
    "scene": {
     "type": "question",
-    "q": "ready for flip?",
-    "hi": "ready",
-    "visual": "A person looking at a compass, camera whip pan to show the compass suddenly flipping, then focusing on the person's worried expression."
+    "q": "survive",
+    "hi": "night",
+    "visual": "Juliane looking into the camera, question mark on screen."
    }
   },
   {
@@ -216,5 +232,5 @@
   }
  ],
  "genre_slot": 2,
- "story_format": "whatif"
+ "story_format": "survival"
 }
