@@ -132,7 +132,7 @@ SYSTEM = """You are the art director of a Sims-style (2004 life-sim game) 3D ani
 THE STAGE: x -9..9 (left..right), z -12 (far) .. 6 (near the camera), y up, metres. People are 1.8 m tall. The camera sits on the +z side looking toward -z. Keep things within x -7..7, z -9..4 so they stay on screen.
 JSON KEYS (all optional except parts, msg, camk):
 "look": {"sky":"#hex","ground":"#hex","lawn":"#hex","sun":"#hex","sunI":0.6-1.4}  (light and colours of this scene; follow the creative brief but you may shift mood with the story)
-"parts": up to 12 items (economical: every part must matter), each {"k":KIND,...}:
+"parts": 7 to 12 items (a RICH scene: always a venue or 2 furn for the setting, at least 3 props that belong to the line, a sign with a short title, and the cast; every part must relate to the line), each {"k":KIND,...}:
   box   {"p":[x,y,z],"s":[w,h,d],"c":"#hex","e":false(glowing),"ry":degrees,"a":ANIM}   cyl {"s":[radiusTop,radiusBottom,height]}   sph {"s":[radius]}   cone {"s":[radius,height]}   prism {"s":[w,h,d]} (triangular roof/wedge)   (p = base centre on the ground, y 0 = ground)
   sign  {"p":[x,y,z],"s":[w,h],"t":"TEXT UP TO 24 CHARS","c":"#bg","fg":"#text"}
   prop  {"n":PROP,"p":[x,y,z],"s":[scale 0.5-4]}  PROP = one of the props listed in the user message""" + """
@@ -279,6 +279,7 @@ SCENES ALREADY DESIGNED (do something different): {'; '.join(ctx['done'][-6:]) o
 Now design scene {i + 1} from scratch. JSON only."""
     for attempt in range(2):
         try:
+            if attempt == 1: user += '\nYOUR LAST DESIGN HAD TOO FEW PARTS. Return AT LEAST 7 parts (venue or furn, 3+ props from the list, a sign, plus cast and camk).'
             raw = llm.chat(SYSTEM, user, json_mode=True, temperature=0.85 if attempt == 0 else 0.5, num_ctx=6144, num_predict=1400, retries=0, model=DIRECTOR_MODEL if llm.has_model(DIRECTOR_MODEL) else None)
             out = clean_scene(raw, line, br, allowed, dur, base, pool or None)      # any prop that the previous scenes did not just use is accepted (the 9 suggestions only nudge variety)
             if out: return out
