@@ -136,6 +136,24 @@ HARD RULES
 - Every line is NARRATION in the third person, never a script with speaker labels (no "Parrot: ..."); short quotes inside a sentence are fine. Name the hero in line 2 or 3 (a funny, specific name), never open with "Meet ...". The characters are HUMANS (animals, robots and objects appear as props that people interact with). Funny detail must be concrete and specific (a sandwich shaped like the moon, a stapler named Gary), never generic. The twist must be something the animation can SHOW (a visible object, place or person revealed).
 - STRUCTURE (in this order): 1 HOOK (lines 1-2): open in the middle of the funniest, most absurd moment, no introduction. 2 SETUP (3-4): who the hero is and the one thing they want, with a funny detail, and plant one small detail that pays off in the twist. 3 ESCALATION (5-10): each line makes things worse or sillier than the one before; use the rule of three and the story kit's comic device. 4 FALSE VICTORY (11): it seems solved. 5 UNEXPECTED TWIST (12-14): a reveal that recasts what we saw (surprising but fair, planted earlier). 6 PAYOFF (15): the last joke calls back to the opening in NEW words. 7 (16): ONE yes-or-no question about this story that tells the viewer to answer in the comments, for example "Would you have opened that door? Comment yes or no, and tell us why."
 - Use the numbers that make a joke work (three, one minute), but no statistics and no real facts.
+EXAMPLE OF THE LEVEL OF CRAFT (a different story: never copy its plot, names, jokes or props):
+1 At two in the morning, night guard Gary heard snoring coming from inside the dinosaur skeleton.
+2 Gary had one rule: never wake anything in the museum, especially anything that snores.
+3 So he tiptoed closer, holding his flashlight like a very nervous sword.
+4 The snoring stopped. A rib rattled. Gary whispered, "Please be a mouse."
+5 It was not a mouse. It was a woman in a sleeping bag, inside the ribcage.
+6 She said she was the new curator, and the museum had forgotten to give her a desk.
+7 Gary offered her his chair. She offered him a biscuit. Both felt strangely official.
+8 Then the lights flickered, and something huge walked slowly past the window.
+9 Gary dragged the curator behind a very small plant, which hid absolutely nothing.
+10 The door creaked open and a torch swept the room, right across the plant.
+11 It stopped on Gary's shoe. The footsteps came closer. The shoe began to shake.
+12 Then a voice whispered, "Did anyone order the night shift pizza?"
+13 It was the museum owner, sneaking in to eat dinner away from his noisy family.
+14 So the guard, the curator and the owner shared one pizza under the dinosaur's chin.
+15 By sunrise the dinosaur had a desk, a nameplate and a staff biscuit of its own.
+16 Would you have stayed to share that pizza? Comment yes or no, and tell us why.
+Every sentence must make plain sense on its own, and every line must follow from the one before it.
 {VISUAL}
 {SCENE_TYPES}
 
