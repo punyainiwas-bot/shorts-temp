@@ -1,9 +1,23 @@
 {
- "date": "2026-12-20 03:57 UTC",
- "status": "no script passed the fact checks",
- "tried": [
-  "Yellowstone Caldera",
-  "Younger Dryas",
-  "Eruption of Mount Vesuvius in 79 AD"
- ]
+ "date": "2026-12-20 03:06 UTC",
+ "status": "published",
+ "topic": "Yossi Ghinsberg",
+ "title": "Yossi Ghinsberg's Amazon Survival",
+ "results": {
+  "youtube": {
+   "via": "zapier",
+   "note": "queued: it appears on the channel within a minute or two",
+   "url": ""
+  },
+  "facebook": {
+   "id": "6b276343425e7504c480f7da",
+   "url": ""
+  },
+  "instagram": {
+   "id": "6b27634d425e7504c480f82c",
+   "url": ""
+  }
+ },
+ "errors": {},
+ "duration": 66.0
 }

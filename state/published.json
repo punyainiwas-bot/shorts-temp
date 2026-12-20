@@ -386,5 +386,25 @@
   "youtube": "",
   "facebook": "",
   "instagram": ""
+ },
+ {
+  "date": "2026-12-20",
+  "topic": "Yossi Ghinsberg",
+  "title": "Yossi Ghinsberg's Amazon Survival",
+  "tags": {
+   "src": "plan",
+   "forced": [],
+   "genre": "mystery_survival",
+   "hook_style": "number_shock",
+   "comment_style": "prediction",
+   "cta_style": "series",
+   "speed": 1.1,
+   "music_db": -28,
+   "ts": 1797737504
+  },
+  "icons": [],
+  "youtube": "",
+  "facebook": "",
+  "instagram": ""
  }
 ]

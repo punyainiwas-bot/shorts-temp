@@ -1,25 +1,24 @@
 {
- "title": "Mayor's Big Speech Goes Horribly Wrong",
- "hook_line": "Mayor McHuff tries to prove he was right, but something's off.",
- "takeaway": "",
+ "title": "Yossi Ghinsberg's Amazon Survival",
+ "hook_line": "Yossi Ghinsberg survived alone in the Amazon for three weeks after getting lost.",
+ "takeaway": "Yossi Ghinsberg's survival story inspired a documentary and a movie.",
  "learn": {
   "src": "plan",
   "forced": [],
-  "genre": "comedy",
+  "genre": "mystery_survival",
   "hook_style": "number_shock",
   "comment_style": "prediction",
   "cta_style": "series",
   "speed": 1.1,
   "music_db": -28,
-  "ts": 1797728911
+  "ts": 1797737504
  },
  "icons": [],
  "keywords": [
-  "funny animation",
-  "comedy shorts",
-  "mayor's speech",
-  "ghost train ride",
-  "tiny town"
+  "Yossi Ghinsberg survival",
+  "Amazon jungle adventure",
+  "Jungle movie",
+  "I Shouldn't Be Alive"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -35,244 +34,182 @@
  "gap": 0.28,
  "music": "bed",
  "channel": "LEARNFROMANSHH",
- "sources": [],
- "source_label": "",
- "topic": "a mayor of a very small town with a very big speech in a ghost-train ride that is secretly a family business",
+ "sources": [
+  "Wikipedia: https://en.wikipedia.org/wiki/Yossi_Ghinsberg",
+  "Wikipedia: https://en.wikipedia.org/wiki/Yossi_Ghinsberg"
+ ],
+ "source_label": "Wikipedia",
+ "topic": "Yossi Ghinsberg",
  "lines": [
   {
-   "text": "Mayor McHuff is pacing, sweating, clutching his speech.",
-   "show": "Mayor McHuff is pacing, sweating, clutching his speech.",
+   "text": "Yossi Ghinsberg survived alone in the Amazon for three weeks after getting lost.",
+   "show": "Yossi Ghinsberg survived alone in the Amazon for three weeks after getting lost.",
    "scene": {
     "type": "hook",
-    "headline": "Pacing",
-    "visual": "Mayor McHuff, a portly man with a nervous expression, is pacing back and forth in a dimly lit room, holding a large stack of papers and sweating profusely."
+    "headline": "Survival",
+    "visual": "Yossi Ghinsberg standing alone in a dense jungle, looking lost and scared."
    }
   },
   {
-   "text": "He's about to give the speech of his life, or so he thinks.",
-   "show": "He's about to give the speech of his life, or so he thinks.",
+   "text": "According to Wikipedia, he was part of a group that went on a dangerous expedition.",
+   "show": "According to Wikipedia, he was part of a group that went on a dangerous expedition.",
    "scene": {
-    "type": "flow",
-    "steps": [
-     {
-      "text": "Mayor",
-      "icon": "factory"
-     },
-     {
-      "text": "thinks",
-      "icon": "ship"
-     },
-     {
-      "text": "life",
-      "icon": "heart"
-     }
-    ],
-    "visual": "Mayor McHuff stops pacing, looks at the papers, and thinks deeply, his face showing determination and a hint of anxiety."
+    "type": "stat",
+    "value": "1981",
+    "label": "year",
+    "visual": "A calendar flipping to the year 1981."
    }
   },
   {
-   "text": "McHuff is convinced this speech will prove he was right all along.",
-   "show": "McHuff is convinced this speech will prove he was right all along.",
-   "scene": {
-    "type": "compare",
-    "left": {
-     "title": "Right",
-     "sub": "Speech",
-     "icon": "truck"
-    },
-    "right": {
-     "title": "Wrong",
-     "sub": "Everyone",
-     "icon": "bar_chart"
-    },
-    "visual": "Mayor McHuff is standing by a small podium, looking at a large poster that reads 'Proving I was right', while people in the background are whispering and shaking their heads."
-   }
-  },
-  {
-   "text": "But there's a ghost-train ride set up behind him, which seems odd.",
-   "show": "But there's a ghost-train ride set up behind him, which seems odd.",
+   "text": "Why did they venture into an uncharted part of the Bolivian Amazon?",
+   "show": "Why did they venture into an uncharted part of the Bolivian Amazon?",
    "scene": {
     "type": "question",
-    "q": "Why the ghost train?",
-    "hi": "Odd",
-    "visual": "Behind Mayor McHuff, a miniature ghost-train ride is set up with tiny ghost figures and a spooky backdrop, which looks out of place."
+    "q": "Why uncharted?",
+    "hi": "question",
+    "visual": "A question mark floating in a dense jungle."
    }
   },
   {
-   "text": "As he starts to speak, the ghost train begins moving, startling him.",
-   "show": "As he starts to speak, the ghost train begins moving, startling him.",
+   "text": "They were searching for gold and a mysterious indigenous village.",
+   "show": "They were searching for gold and a mysterious indigenous village.",
+   "scene": {
+    "type": "claim",
+    "who": "Karl Ruprechter",
+    "says": "planned gold expedition",
+    "hi": "gold",
+    "visual": "Karl Ruprechter pointing at a map of the Amazon with a finger."
+   }
+  },
+  {
+   "text": "But their guide, Karl Ruprechter, was not what he claimed to be.",
+   "show": "But their guide, Karl Ruprechter, was not what he claimed to be.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "Starts",
-      "icon": "bank"
+      "text": "planned",
+      "icon": "database"
      },
      {
-      "text": "speaking",
-      "icon": "mic"
+      "text": "mystery",
+      "icon": "question"
      },
      {
-      "text": "Starts",
-      "icon": "scales"
+      "text": "?",
+      "icon": "question"
      }
-    ],
-    "visual": "Mayor McHuff begins to read his speech, but the ghost train starts moving behind him, causing him to jump and nearly drop his papers."
+    ]
    }
   },
   {
-   "text": "The ghost train's conductor, a little girl, waves cheerfully from the cab.",
-   "show": "The ghost train's conductor, a little girl, waves cheerfully from the cab.",
+   "text": "He was reportedly wanted by Interpol for criminal activities.",
+   "show": "He was reportedly wanted by Interpol for criminal activities.",
    "scene": {
-    "type": "compare",
-    "left": {
-     "title": "Conductor",
-     "sub": "Little girl",
-     "icon": "store"
-    },
-    "right": {
-     "title": "Mayor",
-     "sub": "Startled",
-     "icon": "globe"
-    },
-    "visual": "A small girl in a conductor's hat waves from the ghost train's cab, while Mayor McHuff looks shocked and confused."
+    "type": "claim",
+    "who": "Austrian embassy",
+    "says": "wanted by Interpol",
+    "hi": "wanted",
+    "visual": "An Austrian embassy building with a warning sign."
    }
   },
   {
-   "text": "McHuff trips over a prop ghost, landing in a pile of fake cobwebs.",
-   "show": "McHuff trips over a prop ghost, landing in a pile of fake cobwebs.",
+   "text": "They ran out of food and supplies, eating monkeys to survive.",
+   "show": "They ran out of food and supplies, eating monkeys to survive.",
+   "scene": {
+    "type": "stat",
+    "value": "22",
+    "label": "age"
+   }
+  },
+  {
+   "text": "Stamm refused to eat monkey meat and grew weaker, unable to keep up.",
+   "show": "Stamm refused to eat monkey meat and grew weaker, unable to keep up.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "Mayor trips",
+      "text": "refused",
       "icon": "mask"
      },
      {
-      "text": "Cobwebs",
-      "icon": "cloud"
+      "text": "weaker",
+      "icon": "heart"
+     },
+     {
+      "text": "keep up",
+      "icon": "laptop"
      }
     ]
    }
   },
   {
-   "text": "The ghost train speeds up, and a ghost pops out to wave at McHuff.",
-   "show": "The ghost train speeds up, and a ghost pops out to wave at McHuff.",
+   "text": "They abandoned their search for gold and returned to Asariamas village.",
+   "show": "They abandoned their search for gold and returned to Asariamas village.",
    "scene": {
-    "type": "compare",
-    "left": {
-     "title": "Train",
-     "sub": "Speeds up",
-     "icon": "price_tag"
-    },
-    "right": {
-     "title": "Ghost",
-     "sub": "Waves",
-     "icon": "oil_barrel"
-    }
+    "type": "timeline",
+    "from": "raft",
+    "to": "Asariamas",
+    "label": "journey"
    }
   },
   {
-   "text": "A group of children in ghost costumes suddenly appears, giggling uncontrollably.",
-   "show": "A group of children in ghost costumes suddenly appears, giggling uncontrollably.",
+   "text": "Back in Asariamas, Karl proposed a new dangerous plan: rafting down the Tuichi River.",
+   "show": "Back in Asariamas, Karl proposed a new dangerous plan: rafting down the Tuichi River.",
    "scene": {
-    "type": "list",
-    "items": [
-     "Children",
-     "Ghosts",
-     "Laughing"
-    ]
+    "type": "claim",
+    "who": "Karl",
+    "says": "rafting dangerous plan",
+    "hi": "plan"
    }
   },
   {
-   "text": "McHuff, confused and flustered, tries to give his speech to the ghost train.",
-   "show": "McHuff, confused and flustered, tries to give his speech to the ghost train.",
+   "text": "This revelation changed everything: their guide was a fugitive, not a trustworthy explorer.",
+   "show": "This revelation changed everything: their guide was a fugitive, not a trustworthy explorer.",
    "scene": {
     "type": "question",
-    "q": "Mayor to train",
-    "hi": "Speech"
+    "q": "trustworthy guide",
+    "hi": "guide"
    }
   },
   {
-   "text": "McHuff, still puzzled, looks at the ghost train and sees a sign that reads 'Rehearsal'.",
-   "show": "McHuff, still puzzled, looks at the ghost train and sees a sign that reads 'Rehearsal'.",
-   "scene": {
-    "type": "compare",
-    "left": {
-     "title": "McHuff",
-     "sub": "Confused",
-     "icon": "rocket"
-    },
-    "right": {
-     "title": "Sign",
-     "sub": "Rehearsal",
-     "icon": "document"
-    }
-   }
-  },
-  {
-   "text": "It turns out the ghost train was just a prop for a school play.",
-   "show": "It turns out the ghost train was just a prop for a school play.",
-   "scene": {
-    "type": "compare",
-    "left": {
-     "title": "Mayor",
-     "sub": "Confused",
-     "icon": "chart_up"
-    },
-    "right": {
-     "title": "Rehearsal",
-     "sub": "For a play",
-     "icon": "chart_down"
-    },
-    "at": "turns",
-    "mood": "shrug",
-    "photo": "mayor confused"
-   }
-  },
-  {
-   "text": "The whole ride was a set for a tiny school play about a haunted train.",
-   "show": "The whole ride was a set for a tiny school play about a haunted train.",
+   "text": "Ghinsberg was left alone after his friends never returned, never to be found.",
+   "show": "Ghinsberg was left alone after his friends never returned, never to be found.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "Mayor",
-      "icon": "coin"
+      "text": "alone",
+      "icon": "chat_bubble"
      },
      {
-      "text": "realises",
-      "icon": "rupee"
-     },
-     {
-      "text": "it's a play",
+      "text": "lost",
       "icon": "phone"
+     },
+     {
+      "text": "?",
+      "icon": "question"
      }
-    ],
-    "at": "realises",
-    "mood": "laugh",
-    "photo": "mayor realises"
-   }
-  },
-  {
-   "text": "McHuff, now the audience, watches the ghost train perform its final run.",
-   "show": "McHuff, now the audience, watches the ghost train perform its final run.",
-   "scene": {
-    "type": "list",
-    "items": [
-     "Mayor",
-     "Audience",
-     "Play"
     ]
    }
   },
   {
-   "text": "Will McHuff give another speech to the ghost train next year? Comment yes or no, and tell us why.",
-   "show": "Will McHuff give another speech to the ghost train next year? Comment yes or no, and tell us why.",
+   "text": "Ghinsberg's survival story highlights the dangers of trusting strangers in the wild.",
+   "show": "Ghinsberg's survival story highlights the dangers of trusting strangers in the wild.",
+   "scene": {
+    "type": "claim",
+    "who": "Yossi Ghinsberg",
+    "says": "trust strangers at your own risk",
+    "hi": "risk"
+   }
+  },
+  {
+   "text": "Will Ghinsberg ever find out what happened to his lost friends? Comment yes or no, and tell us why.",
+   "show": "Will Ghinsberg ever find out what happened to his lost friends? Comment yes or no, and tell us why.",
    "scene": {
     "type": "question",
-    "q": "Will McHuff give another speech",
-    "hi": "speech"
+    "q": "find out?",
+    "hi": "find"
    }
   },
   {
@@ -283,6 +220,5 @@
    "gap": 0.2
   }
  ],
- "genre_slot": 1,
- "fiction": true
+ "genre_slot": 2
 }

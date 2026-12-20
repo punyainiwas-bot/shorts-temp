@@ -155,5 +155,30 @@
    "15: question",
    "16: object"
   ]
+ },
+ {
+  "ts": 1797740060,
+  "topic": "Yossi Ghinsberg's Amazon Survival",
+  "look": "night with warm lamps",
+  "camera": "high top-down views that tilt down into the action",
+  "opening": "start inside a tiny detail, then reveal the big picture",
+  "motif": "a busy street market with many small stories",
+  "scenes": [
+   "1: custom(furn:tree, prop:bolt, prop:flask, prop:globe, prop:goldbar, prop:phone, venue:market)",
+   "2: custom(furn:tree, prop:clock, sign, venue:market)",
+   "3: custom(furn:lamp, furn:tree, sign, venue:market)",
+   "4: custom(prop:chart, prop:flask, prop:globe, prop:rocket, sign, venue:market)",
+   "5: custom(furn:tree, prop:battery, prop:clock, prop:laptop, venue:market)",
+   "6: custom(furn:lamp, prop:coin, sign, venue:office)",
+   "7: custom(prop:flask, prop:globe, prop:goldbar, prop:pill, prop:shield, venue:market)",
+   "8: flow",
+   "9: custom(furn:tree, prop:bolt, prop:chart, prop:heart, venue:market)",
+   "10: venue office",
+   "11: question",
+   "12: flow",
+   "13: venue office",
+   "14: question",
+   "15: object"
+  ]
  }
 ]
