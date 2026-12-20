@@ -1,0 +1,1344 @@
+{
+ "scenes": [
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "house",
+     "t": "ARCHAEOLOGY HOME"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -3.0,
+      1.4,
+      -2.0
+     ],
+     "s": [
+      2.2399999999999998
+     ],
+     "n": "chip",
+     "a": {
+      "m": "bob",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      1.4,
+      -2.0
+     ],
+     "s": [
+      2.2399999999999998
+     ],
+     "n": "clock",
+     "a": {
+      "m": "spin",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.0,
+      1.4,
+      -2.0
+     ],
+     "s": [
+      2.2399999999999998
+     ],
+     "n": "flask",
+     "a": {
+      "m": "spin",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.0,
+      1.4,
+      -2.0
+     ],
+     "s": [
+      2.2399999999999998
+     ],
+     "n": "coin",
+     "a": {
+      "m": "bob",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "sign",
+     "p": [
+      3.5,
+      1.8,
+      -2.0
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "MYSTERIOUS DISC",
+     "fg": "#ffffff",
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 1.0,
+      "t1": 1.6,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "furn",
+     "p": [
+      -4.0,
+      0,
+      -2.0
+     ],
+     "s": [
+      1.6
+     ],
+     "ry": 90.0,
+     "n": "table"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -5.0,
+      0,
+      -2.0
+     ],
+     "s": [
+      1.6
+     ],
+     "ry": 90.0,
+     "n": "chair"
+    },
+    {
+     "k": "crowd",
+     "p": [
+      -6.0,
+      0,
+      -2.0
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "n": 1,
+     "shape": "block",
+     "w": 2.0,
+     "face": "stage",
+     "hi": 0.8,
+     "hl": {
+      "n": 1,
+      "c": "#ffd24a"
+     }
+    },
+    {
+     "k": "furn",
+     "p": [
+      -3.5,
+      0,
+      -2.0
+     ],
+     "s": [
+      1.6
+     ],
+     "c": "#f2c3b5",
+     "ry": 90.0,
+     "n": "lamp"
+    }
+   ],
+   "look": {
+    "sky": "#5b6fb5",
+    "ground": "#6c7d91",
+    "lawn": "#4a6a8a",
+    "sun": "#a9b8ff",
+    "sunI": 1.1
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -3.0,
+      3.0
+     ],
+     "to": [
+      -3.0,
+      3.0
+     ],
+     "t0": 1.0,
+     "t1": 4.0,
+     "face": 10.0,
+     "pose": "think"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -3.0,
+      1.5,
+      -2.0
+     ],
+     "az": -15.0,
+     "pitch": 24.0,
+     "zoom": 75.0
+    },
+    {
+     "t": 4.0,
+     "tg": [
+      -3.0,
+      2.0,
+      -2.0
+     ],
+     "az": 10.0,
+     "pitch": 32.0,
+     "zoom": 110.0
+    }
+   ],
+   "msg": [
+    "Symbols on disc",
+    "45 unique"
+   ],
+   "icon": "bolt",
+   "counter": {
+    "icon": "bolt",
+    "value": 45.0,
+    "prefix": "",
+    "suffix": "",
+    "dec": 0,
+    "label": "symbols"
+   },
+   "tags": [
+    {
+     "text": "45 symbols",
+     "tone": "q",
+     "at": "sign",
+     "t": 1.5
+    }
+   ],
+   "mood": "neutral",
+   "a": 0.0,
+   "b": 4.622,
+   "cam": "push"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      -4.0,
+      0,
+      -5.0
+     ],
+     "s": [
+      2.52
+     ],
+     "n": "shield"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.5,
+      1.0,
+      -3.0
+     ],
+     "s": [
+      2.8
+     ],
+     "n": "chart"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -3.5,
+      0,
+      -3.0
+     ],
+     "s": [
+      0.8
+     ],
+     "c": "#b8a07a",
+     "n": "table"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -3.5,
+      0,
+      -3.0
+     ],
+     "s": [
+      1.0
+     ],
+     "c": "#d7af82",
+     "ry": 90.0,
+     "n": "lamp"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -3.0,
+      1.7,
+      -4.0
+     ],
+     "s": [
+      2.5,
+      1.0
+     ],
+     "c": "#5c4f41",
+     "t": "PHAISTOS DISC",
+     "fg": "#e6dada"
+    },
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "lab",
+     "t": "ANCIENT ARTIFACTS"
+    }
+   ],
+   "look": {
+    "sky": "#5b6fb5",
+    "ground": "#5f5f5f",
+    "lawn": "#4a6a8a",
+    "sun": "#a9b8ff",
+    "sunI": 0.8
+   },
+   "cast": [
+    {
+     "role": "person",
+     "at": [
+      0,
+      2.5
+     ],
+     "face": 0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -4.0,
+      1.0,
+      -5.0
+     ],
+     "az": 0.0,
+     "pitch": 30.0,
+     "zoom": 120.0
+    },
+    {
+     "t": 3.1659999999999995,
+     "tg": [
+      -4.0,
+      1.0,
+      -5.0
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 60.0
+    }
+   ],
+   "msg": [
+    "Puzzled by the disc",
+    "ancient mystery"
+   ],
+   "icon": "doc",
+   "tags": [
+    {
+     "text": "Ancient Greek",
+     "tone": "gray",
+     "at": "sign",
+     "t": 1.6
+    },
+    {
+     "text": "Decipher",
+     "tone": "q",
+     "at": "prop1",
+     "t": 2.4
+    }
+   ],
+   "mood": "neutral",
+   "a": 4.622,
+   "b": 7.788,
+   "cam": "orbit"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "house",
+     "t": "MINOAN PALACE"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -6.0,
+      0,
+      -3.0
+     ],
+     "s": [
+      4.199999999999999
+     ],
+     "ry": 45.0,
+     "n": "goldbar"
+    },
+    {
+     "k": "prop",
+     "p": [
+      6.0,
+      0,
+      -3.0
+     ],
+     "s": [
+      4.199999999999999
+     ],
+     "ry": 135.0,
+     "n": "goldbar"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.0,
+      0,
+      -2.0
+     ],
+     "s": [
+      4.199999999999999
+     ],
+     "ry": 90.0,
+     "n": "goldbar"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      0,
+      -5.0
+     ],
+     "s": [
+      4.199999999999999
+     ],
+     "ry": 45.0,
+     "n": "goldbar"
+    },
+    {
+     "k": "prop",
+     "p": [
+      2.0,
+      0,
+      -5.0
+     ],
+     "s": [
+      4.199999999999999
+     ],
+     "ry": 135.0,
+     "n": "goldbar"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -4.0,
+      0,
+      -7.0
+     ],
+     "s": [
+      4.199999999999999
+     ],
+     "ry": 45.0,
+     "n": "goldbar"
+    },
+    {
+     "k": "prop",
+     "p": [
+      4.0,
+      0,
+      -7.0
+     ],
+     "s": [
+      4.199999999999999
+     ],
+     "ry": 135.0,
+     "n": "goldbar"
+    },
+    {
+     "k": "sign",
+     "p": [
+      0.0,
+      1.8,
+      -3.0
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#ffcc00",
+     "t": "1850-1600 BC",
+     "fg": "#ffffff",
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 1.0,
+      "t1": 1.5,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "crowd",
+     "p": [
+      -7.0,
+      0,
+      -1.0
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "n": 10,
+     "shape": "queue",
+     "w": 3.0,
+     "face": "center",
+     "hi": 1.0
+    },
+    {
+     "k": "crowd",
+     "p": [
+      7.0,
+      0,
+      -1.0
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "n": 10,
+     "shape": "queue",
+     "w": 3.0,
+     "face": "center",
+     "hi": 1.0
+    }
+   ],
+   "look": {
+    "sky": "#5b6fb5",
+    "ground": "#4a5d73",
+    "lawn": "#4a6a8a",
+    "sun": "#a9b8ff",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "worker",
+     "at": [
+      -5.0,
+      4.0
+     ],
+     "to": [
+      -3.0,
+      4.0
+     ],
+     "t0": 0,
+     "t1": 2.0,
+     "face": 30.0,
+     "pose": "think"
+    },
+    {
+     "role": "worker",
+     "at": [
+      5.0,
+      4.0
+     ],
+     "to": [
+      3.0,
+      4.0
+     ],
+     "t0": 0,
+     "t1": 2.0,
+     "face": 120,
+     "pose": "think"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -5.0,
+      1.0,
+      -3.0
+     ],
+     "az": -15.0,
+     "pitch": 22.0,
+     "zoom": 60.0
+    },
+    {
+     "t": 2.0,
+     "tg": [
+      -2.0,
+      1.2,
+      -4.0
+     ],
+     "az": -5.0,
+     "pitch": 28.0,
+     "zoom": 100.0
+    },
+    {
+     "t": 6.0,
+     "tg": [
+      -2.0,
+      2.0,
+      -5.0
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 160.0
+    }
+   ],
+   "msg": [
+    "Found in palace",
+    "Dates back"
+   ],
+   "icon": "globe",
+   "tags": [
+    {
+     "text": "Palace ruins",
+     "tone": "neg",
+     "at": "center",
+     "t": 1.5
+    }
+   ],
+   "mood": "neutral",
+   "a": 7.788,
+   "b": 13.873,
+   "cam": "pull"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      1.8,
+      0.0
+     ],
+     "s": [
+      2.0999999999999996
+     ],
+     "n": "globe"
+    },
+    {
+     "k": "prop",
+     "p": [
+      0.0,
+      1.8,
+      1.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "laptop"
+    },
+    {
+     "k": "furn",
+     "p": [
+      0.0,
+      0,
+      1.0
+     ],
+     "s": [
+      1.5
+     ],
+     "c": "#ffffff",
+     "n": "table"
+    },
+    {
+     "k": "furn",
+     "p": [
+      0.0,
+      0,
+      -0.5
+     ],
+     "s": [
+      1.0
+     ],
+     "ry": 90.0,
+     "n": "chair"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -1.5,
+      0,
+      -0.5
+     ],
+     "s": [
+      1.0
+     ],
+     "c": "#ffffff",
+     "n": "lamp"
+    },
+    {
+     "k": "sign",
+     "p": [
+      0.0,
+      2.0,
+      2.0
+     ],
+     "s": [
+      1.0,
+      0.5
+     ],
+     "c": "#ffffff",
+     "t": "Phaistos Disc",
+     "fg": "#ff6b6b"
+    },
+    {
+     "k": "box",
+     "p": [
+      -3.5,
+      0.8,
+      -4.0
+     ],
+     "s": [
+      0.5,
+      1.0,
+      0.5
+     ],
+     "c": "#e6b8b8"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.0,
+      0.8,
+      -2.0
+     ],
+     "s": [
+      2.0999999999999996
+     ],
+     "n": "bolt"
+    }
+   ],
+   "look": {
+    "sky": "#5b6fb5",
+    "ground": "#6e7f99",
+    "lawn": "#4a6a8a",
+    "sun": "#a9b8ff",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "person",
+     "at": [
+      0,
+      2.5
+     ],
+     "face": 0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -2.0,
+      1.8,
+      -4.0
+     ],
+     "az": -10.0,
+     "pitch": 35.0,
+     "zoom": 100.0
+    },
+    {
+     "t": 4.0,
+     "tg": [
+      -2.0,
+      1.8,
+      -4.0
+     ],
+     "az": 0.0,
+     "pitch": 40.0,
+     "zoom": 80.0
+    }
+   ],
+   "msg": [
+    "No parallels",
+    "Unknown script"
+   ],
+   "icon": "globe",
+   "tags": [
+    {
+     "text": "4000 years old",
+     "tone": "pos",
+     "at": "sign",
+     "t": 1.0
+    },
+    {
+     "text": "Unknown script",
+     "tone": "neg",
+     "at": "prop1",
+     "t": 2.0
+    }
+   ],
+   "mood": "neutral",
+   "a": 13.873,
+   "b": 17.897,
+   "cam": "high"
+  },
+  {
+   "msg": [
+    "According to Wikipedia",
+    ""
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "expert"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "low",
+   "mood": "neutral",
+   "set": "object",
+   "props": [
+    "chart",
+    "globe"
+   ],
+   "counter": {
+    "icon": "chart",
+    "value": 1908.0,
+    "prefix": "",
+    "suffix": "",
+    "dec": 0,
+    "label": ""
+   },
+   "look": {
+    "sky": "#5b6fb5",
+    "ground": "#8a8aa0",
+    "lawn": "#4a6a8a",
+    "sun": "#a9b8ff",
+    "sunI": 0.85
+   },
+   "ground": "#8a8aa0",
+   "a": 17.897,
+   "b": 22.911
+  },
+  {
+   "msg": [
+    "But the disc's purpose",
+    "remains a complete mystery"
+   ],
+   "icon": "q",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "neutral",
+   "set": "question",
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#5b6fb5",
+    "ground": "#8a8aa0",
+    "lawn": "#4a6a8a",
+    "sun": "#a9b8ff",
+    "sunI": 0.85
+   },
+   "ground": "#8a8aa0",
+   "a": 22.911,
+   "b": 25.862
+  },
+  {
+   "msg": [
+    "No other artifact uses",
+    "this mysterious script, leaving…"
+   ],
+   "icon": "chart",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "orbit",
+   "mood": "neutral",
+   "set": "board",
+   "board": {
+    "value": "45",
+    "label": "symbols",
+    "num": 45.0,
+    "prefix": "",
+    "suffix": "",
+    "dec": 0
+   },
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#5b6fb5",
+    "ground": "#8a8aa0",
+    "lawn": "#4a6a8a",
+    "sun": "#a9b8ff",
+    "sunI": 0.85
+   },
+   "ground": "#8a8aa0",
+   "a": 25.862,
+   "b": 30.654
+  },
+  {
+   "msg": [
+    "The disc was found in a",
+    "sealed underground temple,…"
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "pull",
+   "mood": "neutral",
+   "set": "flow",
+   "steps": [
+    {
+     "text": "1850 BC",
+     "prop": "clock"
+    },
+    {
+     "text": "1908",
+     "prop": "chart"
+    }
+   ],
+   "dur": 3.0,
+   "look": {
+    "sky": "#5b6fb5",
+    "ground": "#8a8aa0",
+    "lawn": "#4a6a8a",
+    "sun": "#a9b8ff",
+    "sunI": 0.85
+   },
+   "ground": "#8a8aa0",
+   "a": 30.654,
+   "b": 35.087
+  },
+  {
+   "msg": [
+    "Its spiral text and unique",
+    "stamping method hint at an…"
+   ],
+   "icon": "pin",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "high",
+   "mood": "neutral",
+   "set": "flow",
+   "steps": [
+    {
+     "text": "stamped",
+     "prop": "chart"
+    },
+    {
+     "text": "spiral",
+     "prop": "goldbar"
+    },
+    {
+     "text": "?",
+     "prop": "chart"
+    }
+   ],
+   "dur": 3.5,
+   "look": {
+    "sky": "#5b6fb5",
+    "ground": "#8a8aa0",
+    "lawn": "#4a6a8a",
+    "sun": "#a9b8ff",
+    "sunI": 0.85
+   },
+   "ground": "#8a8aa0",
+   "a": 35.087,
+   "b": 40.545
+  },
+  {
+   "msg": [
+    "Yet, despite numerous",
+    "attempts, the script remains…"
+   ],
+   "icon": "q",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "low",
+   "mood": "neutral",
+   "set": "question",
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#5b6fb5",
+    "ground": "#8a8aa0",
+    "lawn": "#4a6a8a",
+    "sun": "#a9b8ff",
+    "sunI": 0.85
+   },
+   "ground": "#8a8aa0",
+   "a": 40.545,
+   "b": 46.192
+  },
+  {
+   "msg": [
+    "suspect forgery",
+    ""
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "expert"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "neutral",
+   "set": "object",
+   "props": [
+    "chart",
+    "globe"
+   ],
+   "look": {
+    "sky": "#5b6fb5",
+    "ground": "#8a8aa0",
+    "lawn": "#4a6a8a",
+    "sun": "#a9b8ff",
+    "sunI": 0.85
+   },
+   "ground": "#8a8aa0",
+   "a": 46.192,
+   "b": 50.636
+  },
+  {
+   "msg": [
+    "However, recent analysis",
+    "confirms its authenticity,…"
+   ],
+   "icon": "warn",
+   "cast": [
+    {
+     "role": "person"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "orbit",
+   "mood": "mixed",
+   "set": "compare",
+   "left": {
+    "title": "hoax",
+    "sub": "suspected",
+    "prop": "barrel"
+   },
+   "right": {
+    "title": "authentic",
+    "sub": "confirmed",
+    "prop": "chart"
+   },
+   "look": {
+    "sky": "#5b6fb5",
+    "ground": "#8a8aa0",
+    "lawn": "#4a6a8a",
+    "sun": "#a9b8ff",
+    "sunI": 0.85
+   },
+   "ground": "#8a8aa0",
+   "a": 50.636,
+   "b": 55.505
+  },
+  {
+   "msg": [
+    "However, the script has no",
+    "linguistic parallels, leaving…"
+   ],
+   "icon": "pin",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "pull",
+   "mood": "neutral",
+   "set": "flow",
+   "steps": [
+    {
+     "text": "Unreadable",
+     "prop": "chart"
+    },
+    {
+     "text": "No parallels",
+     "prop": "rocket"
+    },
+    {
+     "text": "?",
+     "prop": "chart"
+    }
+   ],
+   "dur": 3.5,
+   "look": {
+    "sky": "#5b6fb5",
+    "ground": "#8a8aa0",
+    "lawn": "#4a6a8a",
+    "sun": "#a9b8ff",
+    "sunI": 0.85
+   },
+   "ground": "#8a8aa0",
+   "a": 55.505,
+   "b": 60.579
+  },
+  {
+   "msg": [
+    "The Phaistos Disc remains",
+    "a mystery, its secrets locked…"
+   ],
+   "icon": "q",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "high",
+   "mood": "neutral",
+   "set": "question",
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#5b6fb5",
+    "ground": "#8a8aa0",
+    "lawn": "#4a6a8a",
+    "sun": "#a9b8ff",
+    "sunI": 0.85
+   },
+   "ground": "#8a8aa0",
+   "a": 60.579,
+   "b": 65.572
+  },
+  {
+   "msg": [
+    "Despite countless",
+    "attempts, the disc's purpose…"
+   ],
+   "icon": "warn",
+   "cast": [
+    {
+     "role": "person"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "low",
+   "mood": "mixed",
+   "set": "compare",
+   "left": {
+    "title": "Unreadable",
+    "sub": "script",
+    "prop": "chart"
+   },
+   "right": {
+    "title": "Unknown",
+    "sub": "purpose",
+    "prop": "chart"
+   },
+   "look": {
+    "sky": "#5b6fb5",
+    "ground": "#8a8aa0",
+    "lawn": "#4a6a8a",
+    "sun": "#a9b8ff",
+    "sunI": 0.85
+   },
+   "ground": "#8a8aa0",
+   "a": 65.572,
+   "b": 70.293
+  },
+  {
+   "msg": [
+    "Would you crack the code",
+    "of the Phaistos Disc? Comment…"
+   ],
+   "icon": "q",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "neutral",
+   "set": "question",
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#5b6fb5",
+    "ground": "#8a8aa0",
+    "lawn": "#4a6a8a",
+    "sun": "#a9b8ff",
+    "sunI": 0.85
+   },
+   "ground": "#8a8aa0",
+   "a": 70.293,
+   "b": 74.677
+  },
+  {
+   "msg": [
+    "Follow for the next one",
+    ""
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "expert"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "orbit",
+   "mood": "good",
+   "set": "object",
+   "props": [
+    "chart",
+    "globe"
+   ],
+   "look": {
+    "sky": "#5b6fb5",
+    "ground": "#8a8aa0",
+    "lawn": "#4a6a8a",
+    "sun": "#a9b8ff",
+    "sunI": 0.85
+   },
+   "ground": "#8a8aa0",
+   "a": 74.677,
+   "b": 77.848,
+   "tags": [
+    {
+     "text": "YES",
+     "tone": "pos huge",
+     "sx": 300,
+     "sy": 1130,
+     "t": 0.5
+    },
+    {
+     "text": "NO",
+     "tone": "neg huge",
+     "sx": 780,
+     "sy": 1130,
+     "t": 0.5
+    }
+   ],
+   "conf": true
+  }
+ ],
+ "brief": {
+  "look": "blue dusk",
+  "sky": "#5b6fb5",
+  "sun": "#a9b8ff",
+  "sunI": 0.85,
+  "lawn": "#4a6a8a",
+  "ground": "#8a8aa0",
+  "camera": "low heroic angles that look up at the subject",
+  "opening": "start inside a tiny detail, then reveal the big picture",
+  "motif": "everything is built from oversize versions of the story's main object"
+ }
+}
