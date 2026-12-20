@@ -1,0 +1,1460 @@
+{
+ "scenes": [
+  {
+   "msg": [
+    "The Earth's magnetic poles",
+    "have flipped 183 times in 83…"
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "person"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "neutral",
+   "set": "venue",
+   "venue": "factory",
+   "sign": "183 times",
+   "people": 24,
+   "props": [
+    "chart"
+   ],
+   "counter": {
+    "icon": "chart",
+    "value": 183.0,
+    "prefix": "",
+    "suffix": "",
+    "dec": 0,
+    "label": ""
+   },
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 0.65
+   },
+   "ground": "#5a5a70",
+   "a": 0.0,
+   "b": 5.401
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "office",
+     "t": "SCIENCE LAB"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      1.2,
+      -6.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "bolt",
+     "a": {
+      "m": "spin",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "sign",
+     "p": [
+      2.5,
+      1.8,
+      -8.0
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "WIKIPEDIA",
+     "fg": "#ffffff",
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 1.0,
+      "t1": 1.6,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "furn",
+     "p": [
+      -0.5,
+      0.3,
+      -5.0
+     ],
+     "s": [
+      1.0
+     ],
+     "c": "#4a4a4a",
+     "ry": -90.0,
+     "n": "chair"
+    }
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "person",
+     "at": [
+      -0.5,
+      0
+     ],
+     "to": [
+      -0.5,
+      0.3
+     ],
+     "t0": 0,
+     "t1": 1.8,
+     "face": 0.0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -0.5,
+      1.0,
+      -3.0
+     ],
+     "az": 0.0,
+     "pitch": 28.0,
+     "zoom": 100.0
+    },
+    {
+     "t": 3.7680000000000007,
+     "tg": [
+      -0.5,
+      0.6,
+      -2.5
+     ],
+     "az": 10.0,
+     "pitch": 40.0,
+     "zoom": 150.0
+    }
+   ],
+   "msg": [
+    "According to Wikipedia",
+    "but how often"
+   ],
+   "icon": "doc",
+   "tags": [
+    {
+     "text": "Magnetic Flip",
+     "tone": "q",
+     "at": "sign",
+     "t": 1.5
+    }
+   ],
+   "mood": "neutral",
+   "a": 5.401,
+   "b": 9.169,
+   "cam": "orbit"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "office",
+     "t": "CALENDAR"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      0.8,
+      -6.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "clock"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -4.0,
+      0.8,
+      -4.0
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "n": "battery"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -5.0,
+      0.8,
+      -5.0
+     ],
+     "s": [
+      1.4
+     ],
+     "n": "heart"
+    }
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -2.5,
+      3.0
+     ],
+     "to": [
+      -2.5,
+      0
+     ],
+     "t0": 0,
+     "t1": 5.0,
+     "face": 0.0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -2.5,
+      2.0,
+      -4.0
+     ],
+     "az": -15.0,
+     "pitch": 24.0,
+     "zoom": 75.0
+    },
+    {
+     "t": 3.5,
+     "tg": [
+      -2.5,
+      1.0,
+      -3.5
+     ],
+     "az": 0.0,
+     "pitch": 30.0,
+     "zoom": 110.0
+    }
+   ],
+   "msg": [
+    "Scientists estimate",
+    "reversals occur"
+   ],
+   "icon": "chart",
+   "tags": [
+    {
+     "text": "Time is running out",
+     "tone": "neg",
+     "at": "center",
+     "t": 1.5
+    }
+   ],
+   "mood": "mixed",
+   "a": 9.169,
+   "b": 14.295,
+   "cam": "pull"
+  },
+  {
+   "msg": [
+    "last flip was 780000",
+    ""
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "person"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "high",
+   "mood": "neutral",
+   "set": "venue",
+   "venue": "office",
+   "sign": "last flip was 780000",
+   "people": 45,
+   "props": [
+    "chart"
+   ],
+   "counter": {
+    "icon": "chart",
+    "value": 780000.0,
+    "prefix": "",
+    "suffix": "",
+    "dec": 0,
+    "label": ""
+   },
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 0.65
+   },
+   "ground": "#5a5a70",
+   "a": 14.295,
+   "b": 19.071
+  },
+  {
+   "msg": [
+    "What if it happens",
+    "tomorrow?"
+   ],
+   "icon": "q",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "low",
+   "mood": "neutral",
+   "set": "question",
+   "props": [
+    "phone"
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 0.65
+   },
+   "ground": "#5a5a70",
+   "a": 19.071,
+   "b": 20.712
+  },
+  {
+   "msg": [
+    "That means we're overdue",
+    "for another reversal by at…"
+   ],
+   "icon": "chart",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "neutral",
+   "set": "board",
+   "board": {
+    "value": "fifty thousand",
+    "label": "years overdue"
+   },
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 0.65
+   },
+   "ground": "#5a5a70",
+   "a": 20.712,
+   "b": 24.476
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "office",
+     "t": "DATA CENTER"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      1.2,
+      -8.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "doc",
+     "a": {
+      "m": "bob",
+      "amp": 0.1,
+      "sp": 1.0,
+      "t0": 1.0,
+      "t1": 1.6,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.8,
+      0.6,
+      -8.0
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "n": "flask",
+     "a": {
+      "m": "bob",
+      "amp": 0.1,
+      "sp": 1.0,
+      "t0": 3.0,
+      "t1": 3.5,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.5,
+      0.9,
+      -8.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "shield",
+     "a": {
+      "m": "bob",
+      "amp": 0.1,
+      "sp": 1.0,
+      "t0": 4.0,
+      "t1": 4.5,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "sign",
+     "p": [
+      -1.5,
+      1.6,
+      -8.0
+     ],
+     "s": [
+      2.0,
+      0.8
+     ],
+     "c": "#ffffff",
+     "t": "REVERSALS",
+     "fg": "#000000"
+    }
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#2e4a3c",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "person",
+     "at": [
+      -2.0,
+      1.5
+     ],
+     "to": [
+      -2.0,
+      1.2
+     ],
+     "t0": 0,
+     "t1": 4.9,
+     "face": 0.0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0,
+      1.8,
+      -2
+     ],
+     "az": -10,
+     "pitch": 28,
+     "zoom": 85
+    },
+    {
+     "t": 4.945,
+     "tg": [
+      0,
+      1.8,
+      -2
+     ],
+     "az": 10,
+     "pitch": 32,
+     "zoom": 115
+    }
+   ],
+   "msg": [
+    "And some scientists",
+    "suggest reversals"
+   ],
+   "icon": "doc",
+   "tags": [
+    {
+     "text": "Data in flux",
+     "tone": "",
+     "at": "center",
+     "t": 4.445
+    }
+   ],
+   "mood": "neutral",
+   "a": 24.476,
+   "b": 29.421,
+   "cam": "orbit"
+  },
+  {
+   "msg": [
+    "Imagine the chaos if",
+    "Earth's magnetic field suddenly…"
+   ],
+   "icon": "q",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "pull",
+   "mood": "neutral",
+   "set": "question",
+   "props": [
+    "chart"
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 0.65
+   },
+   "ground": "#5a5a70",
+   "a": 29.421,
+   "b": 34.925
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "datacenter",
+     "t": "TIMELINE"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -4.0,
+      1.2,
+      -5.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "globe",
+     "a": {
+      "m": "spin",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "sign",
+     "p": [
+      0.0,
+      1.8,
+      -7.0
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#ee5a4c",
+     "t": "LASCHEMP",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -2.0,
+      0,
+      -4.0
+     ],
+     "s": [
+      1.2
+     ],
+     "ry": 90.0,
+     "n": "table"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.2,
+      0.3,
+      -4.0
+     ],
+     "s": [
+      0.7
+     ],
+     "n": "bolt"
+    }
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -1.5,
+      3.0
+     ],
+     "to": [
+      -1.5,
+      2.5
+     ],
+     "t0": 0,
+     "t1": 1.5,
+     "face": 0.0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0.0,
+      2.0,
+      -3.0
+     ],
+     "az": -15.0,
+     "pitch": 24.0,
+     "zoom": 75.0
+    },
+    {
+     "t": 2.5,
+     "tg": [
+      0.0,
+      1.6,
+      -2.0
+     ],
+     "az": 10.0,
+     "pitch": 32.0,
+     "zoom": 110.0
+    }
+   ],
+   "msg": [
+    "Already seen a brief flip",
+    "just a few hundred years long"
+   ],
+   "icon": "bolt",
+   "tags": [
+    {
+     "text": "Timeline of Earth",
+     "tone": "",
+     "at": "sign",
+     "t": 1.5
+    }
+   ],
+   "mood": "neutral",
+   "a": 34.925,
+   "b": 39.591,
+   "cam": "high"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "venue",
+     "p": [
+      0,
+      0,
+      -3
+     ],
+     "s": [
+      1,
+      1,
+      1
+     ],
+     "v": "office",
+     "t": "DATA CENTER"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.5,
+      1.4,
+      -5.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "clock",
+     "a": {
+      "m": "spin",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -1.5,
+      1.2,
+      -4.0
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "n": "chip",
+     "a": {
+      "m": "bob",
+      "amp": 0.2,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.0,
+      "to": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      1.5,
+      1.4,
+      -3.5
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "laptop"
+    }
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#4d647e",
+    "sun": "#9bb0ff",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -2.5,
+      0
+     ],
+     "to": [
+      -2.5,
+      0
+     ],
+     "t0": 0,
+     "t1": 2.0,
+     "face": 0.0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0,
+      1.8,
+      -2
+     ],
+     "az": -10,
+     "pitch": 28,
+     "zoom": 85
+    },
+    {
+     "t": 3.7040000000000006,
+     "tg": [
+      0,
+      1.8,
+      -2
+     ],
+     "az": 10,
+     "pitch": 32,
+     "zoom": 115
+    }
+   ],
+   "msg": [
+    "Shorter reversals",
+    "More frequent"
+   ],
+   "icon": "bolt",
+   "tags": [
+    {
+     "text": "Unexpected change",
+     "tone": "q",
+     "at": "prop0",
+     "t": 1.5
+    }
+   ],
+   "mood": "mixed",
+   "a": 39.591,
+   "b": 43.295,
+   "cam": "low"
+  },
+  {
+   "msg": [
+    "Reversals have happened",
+    "before, and they can happen…"
+   ],
+   "icon": "chart",
+   "cast": [
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "neutral",
+   "set": "board",
+   "board": {
+    "value": "two thousand",
+    "label": "years"
+   },
+   "props": [
+    "phone"
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 0.65
+   },
+   "ground": "#5a5a70",
+   "a": 43.295,
+   "b": 48.016
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      -1.2,
+      0.8,
+      -1.5
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "n": "bolt"
+    },
+    {
+     "k": "furn",
+     "p": [
+      0.0,
+      0,
+      -2.5
+     ],
+     "s": [
+      1.2
+     ],
+     "n": "table"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -2.8,
+      1.5,
+      -3.5
+     ],
+     "s": [
+      2.0,
+      1.0
+     ],
+     "c": "#b71c1c",
+     "t": "Magnetic",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -0.5,
+      0.5,
+      -3.8
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "n": "globe"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -1.2,
+      1.4,
+      -3.2
+     ],
+     "s": [
+      1.5,
+      0.6
+     ],
+     "c": "#009688",
+     "t": "Flux",
+     "fg": "#ffffff"
+    }
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -2.5,
+      3.2
+     ],
+     "to": [
+      -2.5,
+      1.5
+     ],
+     "t0": 0,
+     "t1": 3.0,
+     "face": 0.0,
+     "pose": "worry"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      0.0,
+      2.0,
+      -2.5
+     ],
+     "az": -20.0,
+     "pitch": 30.0,
+     "zoom": 70.0
+    },
+    {
+     "t": 4.0,
+     "tg": [
+      -1.0,
+      1.8,
+      -2.5
+     ],
+     "az": 0.0,
+     "pitch": 35.0,
+     "zoom": 100.0
+    }
+   ],
+   "msg": [
+    "We're unprepared",
+    "for chaos"
+   ],
+   "icon": "warn",
+   "tags": [
+    {
+     "text": "Magnetic Anomaly",
+     "tone": "neg",
+     "at": "sign",
+     "t": 2.0
+    }
+   ],
+   "mood": "bad",
+   "a": 48.016,
+   "b": 53.199,
+   "cam": "orbit"
+  },
+  {
+   "msg": [
+    "field protects us",
+    ""
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "person"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "pull",
+   "mood": "neutral",
+   "set": "venue",
+   "venue": "plant",
+   "sign": "field protects us",
+   "people": 28,
+   "props": [
+    "bolt"
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 0.65
+   },
+   "ground": "#5a5a70",
+   "a": 53.199,
+   "b": 59.472
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prism",
+     "p": [
+      -1.5,
+      2.0,
+      -7.0
+     ],
+     "s": [
+      2.0,
+      2.0,
+      0.5
+     ],
+     "c": "#d4c68b",
+     "e": true,
+     "ry": 0.0,
+     "a": {
+      "m": "pulse",
+      "amp": 0.3,
+      "sp": 1.5,
+      "t0": 0,
+      "t1": 2.0,
+      "to": [
+       -1.5,
+       1.6,
+       -8
+      ]
+     }
+    },
+    {
+     "k": "box",
+     "p": [
+      -2.5,
+      1.8,
+      -5.5
+     ],
+     "s": [
+      0.8,
+      0.2,
+      0.5
+     ],
+     "c": "#8f550a",
+     "ry": 0.0,
+     "a": {
+      "m": "grow",
+      "amp": 0.3,
+      "sp": 1.0,
+      "t0": 0,
+      "t1": 1.2,
+      "to": [
+       -2.5,
+       2.2,
+       -5.5
+      ]
+     }
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      1.2,
+      -3.5
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "c": "#e59866",
+     "ry": 0.0,
+     "n": "rocket"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -1.5,
+      1.8,
+      -7.0
+     ],
+     "s": [
+      2.4,
+      0.8
+     ],
+     "c": "#00ff00",
+     "t": "SAFE",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "prop",
+     "p": [
+      -2.0,
+      1.8,
+      -6.5
+     ],
+     "s": [
+      1.1199999999999999
+     ],
+     "c": "#f7df1e",
+     "n": "chart"
+    }
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "expert",
+     "at": [
+      -2.5,
+      1.8
+     ],
+     "to": [
+      -1.5,
+      1.8
+     ],
+     "t0": 0,
+     "t1": 2.0,
+     "face": 0.0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -2.5,
+      2.0,
+      -7.0
+     ],
+     "az": -25.0,
+     "pitch": 45.0,
+     "zoom": 70.0
+    },
+    {
+     "t": 4.5,
+     "tg": [
+      -1.5,
+      1.8,
+      -4.5
+     ],
+     "az": 0.0,
+     "pitch": 30.0,
+     "zoom": 150.0
+    }
+   ],
+   "msg": [
+    "So while we're overdue",
+    "Earth's natural defenses might…"
+   ],
+   "icon": "pin",
+   "tags": [
+    {
+     "text": "Time is running out",
+     "tone": "neg",
+     "at": "center",
+     "t": 2.0
+    }
+   ],
+   "mood": "mixed",
+   "a": 59.472,
+   "b": 64.396,
+   "cam": "high"
+  },
+  {
+   "set": "custom",
+   "parts": [
+    {
+     "k": "prop",
+     "p": [
+      2.5,
+      1.2,
+      -3.0
+     ],
+     "s": [
+      1.68
+     ],
+     "n": "globe"
+    },
+    {
+     "k": "sign",
+     "p": [
+      -2.5,
+      1.8,
+      -4.0
+     ],
+     "s": [
+      2.0,
+      0.8
+     ],
+     "c": "#336699",
+     "t": "MAGNETIC FLIP",
+     "fg": "#ffffff"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -2.0,
+      0,
+      -4.5
+     ],
+     "s": [
+      1.0
+     ],
+     "c": "#4d4d4d",
+     "ry": -90.0,
+     "n": "chair"
+    },
+    {
+     "k": "furn",
+     "p": [
+      -2.0,
+      0,
+      -3.5
+     ],
+     "s": [
+      1.0
+     ],
+     "n": "table"
+    }
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#3c4858",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 1.2
+   },
+   "cast": [
+    {
+     "role": "person",
+     "at": [
+      0,
+      2.5
+     ],
+     "face": 0,
+     "pose": "talk"
+    }
+   ],
+   "camk": [
+    {
+     "t": 0,
+     "tg": [
+      -2.0,
+      1.5,
+      -4.5
+     ],
+     "az": 0.0,
+     "pitch": 45.0,
+     "zoom": 100.0
+    },
+    {
+     "t": 1.5,
+     "tg": [
+      -2.0,
+      1.5,
+      -3.5
+     ],
+     "az": 0.0,
+     "pitch": 30.0,
+     "zoom": 110.0
+    }
+   ],
+   "msg": [
+    "Would you be ready?",
+    "Tell us why."
+   ],
+   "icon": "q",
+   "tags": [
+    {
+     "text": "Ready or not?",
+     "tone": "q",
+     "at": "sign",
+     "t": 1.0
+    }
+   ],
+   "mood": "mixed",
+   "a": 64.396,
+   "b": 70.231,
+   "cam": "low"
+  },
+  {
+   "msg": [
+    "Follow for the next one",
+    ""
+   ],
+   "icon": "star",
+   "cast": [
+    {
+     "role": "expert"
+    },
+    {
+     "role": "person"
+    }
+   ],
+   "cam": "push",
+   "mood": "good",
+   "set": "object",
+   "props": [
+    "chart",
+    "globe",
+    "shield"
+   ],
+   "look": {
+    "sky": "#1b2440",
+    "ground": "#5a5a70",
+    "lawn": "#2a3a50",
+    "sun": "#9bb0ff",
+    "sunI": 0.65
+   },
+   "ground": "#5a5a70",
+   "a": 70.231,
+   "b": 73.416,
+   "tags": [
+    {
+     "text": "YES",
+     "tone": "pos huge",
+     "sx": 300,
+     "sy": 1130,
+     "t": 0.5
+    },
+    {
+     "text": "NO",
+     "tone": "neg huge",
+     "sx": 780,
+     "sy": 1130,
+     "t": 0.5
+    }
+   ],
+   "conf": true
+  }
+ ],
+ "brief": {
+  "look": "night with warm lamps",
+  "sky": "#1b2440",
+  "sun": "#9bb0ff",
+  "sunI": 0.65,
+  "lawn": "#2a3a50",
+  "ground": "#5a5a70",
+  "camera": "high top-down views that tilt down into the action",
+  "opening": "start on the sky, then tilt down into the story",
+  "motif": "a city block seen like a board game"
+ }
+}
