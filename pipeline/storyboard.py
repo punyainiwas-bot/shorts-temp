@@ -187,7 +187,7 @@ def _unit(u, line, n):
     if u in '₹$€£':
         pat = {'₹': r'rupees?|rs\.?|inr|lakh|crore', '$': r'dollars?|usd|bucks', '€': r'euros?|eur', '£': r'pounds?|gbp'}[u]
         return u if (u in ctx or re.search(r'\b(' + pat + r')\b', ctx)) else ''
-    if u.lower().strip('+ ') in ctx: return (' ' + u.strip()) if u.strip().isalpha() and len(u.strip()) >= 3 else u
+    if re.search(r'(?<![a-z])' + re.escape(u.lower().strip('+ ')) + r'(?![a-z])', ctx): return (' ' + u.strip()) if u.strip().isalpha() and len(u.strip()) >= 3 else u
     return ''
 
 
@@ -250,7 +250,8 @@ def clean_scene(raw, line, br, allowed, dur, base, props=None):
     if isinstance(c, dict) and c.get('value') is not None:
         try:
             v = float(c['value']); vs = (str(int(v)) if v == int(v) else str(v))
-            if vs in allowed or vs.rstrip('0').rstrip('.') in allowed: sc['counter'] = {'icon': c.get('icon') if c.get('icon') in ICONS else 'chart', 'value': v, 'prefix': _unit(c.get('prefix', ''), line, 3), 'suffix': _unit(c.get('suffix', ''), line, 6), 'dec': 0 if v == int(v) else 1, 'label': str(c.get('label', ''))[:18]}
+            own = nums_in(line.get('text', ''), line.get('show', ''), json.dumps(line.get('scene') or {}, ensure_ascii=False))      # a counter shows a number THIS line says (not any number of the story)
+            if vs in own or vs.rstrip('0').rstrip('.') in own: sc['counter'] = {'icon': c.get('icon') if c.get('icon') in ICONS else 'chart', 'value': v, 'prefix': _unit(c.get('prefix', ''), line, 3), 'suffix': _unit(c.get('suffix', ''), line, 6), 'dec': 0 if v == int(v) else 1, 'label': str(c.get('label', ''))[:18]}
         except Exception: pass
     if 'counter' not in sc and base.get('counter'): sc['counter'] = base['counter']
     tags = []
