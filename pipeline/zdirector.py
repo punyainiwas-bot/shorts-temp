@@ -255,6 +255,10 @@ def clean_shot(sh, cast_ids, fixed, line_text, allowed):
         if p.get('focus'): d['focus'] = True
         if p.get('hold') and n in HELD and cast: d['hold'] = 0; d['at'] = 'back'
         props.append(d)
+    if out['size'] in ('close', 'macro'):  # a close-up of something far away is an empty frame: bring it near
+        for d in props:
+            if d['at'].startswith(('far', 'horizon')): d['at'] = 'back'; d['s'] = min(d['s'], 2.5)
+        if props and not cast and not any(d.get('focus') for d in props): props[0]['focus'] = True
     out['cast'] = cast; out['props'] = props
     out['fx'] = [f for f in (sh.get('fx') or []) if f in FX][:3] if isinstance(sh.get('fx'), list) else []
     cw = sh.get('crowd')
