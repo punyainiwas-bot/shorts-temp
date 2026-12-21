@@ -14,7 +14,7 @@ def up():
         return False
 
 
-def chat(system, user, json_mode=True, temperature=0.3, num_ctx=8192, num_predict=1400, retries=2, model=None, schema=None, timeout=1500):
+def chat(system, user, json_mode=True, temperature=0.3, num_ctx=8192, num_predict=1400, retries=2, model=None, schema=None, timeout=1500, parse=True):
     """one chat turn -> text (or parsed dict when json_mode)"""
     body = {'model': model or MODEL, 'stream': False, 'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}],
             'options': {'temperature': temperature, 'num_ctx': num_ctx, 'num_predict': num_predict, 'top_p': 0.9}}
@@ -28,7 +28,7 @@ def chat(system, user, json_mode=True, temperature=0.3, num_ctx=8192, num_predic
             r.raise_for_status()
             txt = r.json()['message']['content']
             log(f'llm: {len(txt)} chars in {time.time() - t0:.0f}s')
-            if not json_mode:
+            if not json_mode or not parse:
                 return txt
             m = re.search(r'\{.*\}', txt, re.S)
             return json.loads(m.group(0) if m else txt)

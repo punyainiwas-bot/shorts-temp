@@ -136,7 +136,7 @@ SYSTEM = f"""You direct a 3D cartoon explainer short (smooth cartoon people, bol
 Short keys: n scene number; st setting; tm time of day; z shot size; m camera move; a camera angle; c cast [i person id, at slot, p pose, e emotion, f facing]; p props [n name, at slot, s size, an animation, k true if the camera looks at it]; fx effects; cr crowd size (0 = none); sg sign text (a place or date the line says, else empty).
 cast (first call only): up to 4 people on screen [id hero/c2/c3/c4, who = role, look, colours, acc]. hero = the person the story is about, dressed for their era and place. If the story is about things, the hero is the investigator.
 PROP NAMES: {', '.join(PROPS)}.
-RULES: 2 to 5 props per scene, all tied to the line; landmarks (mountain, volcano, iceberg, tower, planet) at far/horizon with size huge; held items (key, torch, book, map...) at back. People use cast slots; props use back*, far*, left2, right2. Scenes about an object, place or idea may have no people (c = []) and use a macro or wide shot. Poses and faces show the feeling of the line. Weather and time of day match the mood. Vary setting, size and move from scene to scene. Output JSON only."""
+RULES: every scene differs from the one before in setting or time of day AND in its main prop; never use one prop in more than 3 scenes; use the real object of the story (disc, tablet, statue, ruins, pyramid, dna, ufo, trophy, hourglass, compass... are in the list). 2 to 5 props per scene, all tied to the line; landmarks (mountain, volcano, iceberg, tower, planet) at far/horizon with size huge; held items (key, torch, book, map...) at back. People use cast slots; props use back*, far*, left2, right2. Scenes about an object, place or idea may have no people (c = []) and use a macro or wide shot. Poses and faces show the feeling of the line. Weather and time of day match the mood. Vary setting, size and move from scene to scene. Output JSON only."""
 
 
 def hexc(c):
@@ -152,6 +152,41 @@ def expand(sc):
     if isinstance(sc.get('cr'), int) and sc['cr'] >= 2: sh['crowd'] = {'n': sc['cr'], 'kind': 'stare'}
     sh['sign'] = sc.get('sg') or ''
     return sh
+
+
+def salvage(txt):
+    """a JSON answer that was cut off (token limit): keep every complete scene / person that came out"""
+    try:
+        m = re.search(r'\{.*\}', txt, re.S)
+        return json.loads(m.group(0) if m else txt)
+    except Exception:
+        pass
+    out = {'cast': [], 'scenes': []}
+    for key in ('cast', 'scenes'):
+        i = txt.find(f'"{key}"')
+        if i < 0: continue
+        j = txt.find('[', i)
+        if j < 0: continue
+        depth = 0; start = None; instr = False; esc = False
+        for k in range(j + 1, len(txt)):
+            ch = txt[k]
+            if instr:
+                if esc: esc = False
+                elif ch == '\\': esc = True
+                elif ch == '"': instr = False
+                continue
+            if ch == '"': instr = True
+            elif ch == '{':
+                if depth == 0: start = k
+                depth += 1
+            elif ch == '}':
+                depth -= 1
+                if depth == 0 and start is not None:
+                    try: out[key].append(json.loads(txt[start:k + 1]))
+                    except Exception: pass
+                    start = None
+            elif ch == ']' and depth == 0: break
+    return out
 
 
 def plan(script, br, use_llm, t_start):
@@ -172,7 +207,7 @@ STORY: {title}
 Design scenes {lo + 1} to {hi}:
 {lines}"""
         try:
-            raw = llm.chat(SYSTEM, user, json_mode=True, temperature=0.8, num_ctx=4096, num_predict=2200, retries=0, schema=schema(ci == 0), model=DIRECTOR_MODEL if llm.has_model(DIRECTOR_MODEL) else None, timeout=1500)
+            raw = salvage(llm.chat(SYSTEM, user, json_mode=True, temperature=0.8, num_ctx=4096, num_predict=3400, retries=0, schema=schema(ci == 0), model=DIRECTOR_MODEL if llm.has_model(DIRECTOR_MODEL) else None, timeout=1700, parse=False))
         except Exception as e:
             log(f'zdirector: call {ci + 1} failed: {repr(e)[:200]}'); continue
         if ci == 0:
@@ -330,6 +365,29 @@ def captions(words, total):
     return caps
 
 
+def enforce_variety(designs, n, br):
+    """no prop in more than 3 scenes, and never 3 identical looks in a row"""
+    count = {}
+    for i in sorted(designs):
+        d = designs[i]
+        keep = []
+        for p in (d.get('p') or []):
+            nme = p.get('n') if isinstance(p, dict) else None
+            if nme and count.get(nme, 0) >= 3 and nme not in ('question',): continue
+            if nme: count[nme] = count.get(nme, 0) + 1
+            keep.append(p)
+        d['p'] = keep
+    prev = []
+    for i in sorted(designs):
+        d = designs[i]; key = (d.get('st'), d.get('tm'))
+        if len(prev) >= 2 and prev[-1] == key and prev[-2] == key:
+            alt = [t for t in TIMES if t != d.get('tm')]
+            d['tm'] = br['times'][i % len(br['times'])] if br['times'][i % len(br['times'])] != d.get('tm') else alt[i % len(alt)]
+            key = (d.get('st'), d['tm'])
+        prev.append(key)
+    return designs
+
+
 def build(script, vlines, words, total, use_llm=True):
     hist = jload(STATE / 'zach_history.json', []) or []
     title = script.get('title', ''); br = brief(title, hist); L = script['lines']; n = len(L)
@@ -337,6 +395,7 @@ def build(script, vlines, words, total, use_llm=True):
     if use_llm and llm.up() and DIRECTOR_MODEL != llm.MODEL: llm.unload()
     if use_llm and not llm.up(): log('zdirector: no LLM available, rule-based designs only')
     cast, designs = plan(script, br, use_llm, t0)
+    designs = enforce_variety(designs, n, br)
     cast_ids = list(cast)
     ctx = {'title': title, 'done': []}
     times = [0.0 if i == 0 else max(0.0, vlines[i]['start'] - .15) for i in range(n)]
