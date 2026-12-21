@@ -6,10 +6,10 @@ Subscribers 10 against a target of 11 today (-1). Views 6,684, videos 35. Subscr
 
 | Views | Views per day | Retention % | Title |
 | --- | --- | --- | --- |
-| 301 | 170 | 33.6 | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
+| 301 | 162 | 33.6 | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
 | 61 | 0 |  | Grandpa's Cricket Catastrophe |
 | 59 | 0 |  | Yossi Ghinsberg's Amazon Survival |
-| 57 | 9 | 70.2 | Microsoft Azure Outage Disrupts Cloud Services Worldwide |
+| 57 | 8 | 70.2 | Microsoft Azure Outage Disrupts Cloud Services Worldwide |
 | 48 | 17 | 63.3 | Micron's Revenue Quadruples but Stock Drops |
 
 ## Weakest videos this week

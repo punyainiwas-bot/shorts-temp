@@ -79,5 +79,28 @@
    "16: mountain/dusk medium book,map,warning",
    "17: mountain/dusk wide book,map,warning"
   ]
+ },
+ {
+  "ts": 1797811905,
+  "title": "Last Soviet Citizen: 311 Days in Space Alone",
+  "camera": "low heroic angles looking up",
+  "opening": "open on the huge empty place, one tiny figure",
+  "motif": "everything slightly oversize, like a storybook",
+  "times": "storm|dusk|night",
+  "scenes": [
+   "1: space/night wide clock,planet",
+   "2: space/night medium map,planet",
+   "3: space/night medium map,planet",
+   "4: space/night medium map,planet",
+   "5: space/night medium map,planet",
+   "6: space/night medium map,planet",
+   "7: space/night medium screen,planet",
+   "8: space/dusk macro paper,planet",
+   "9: space/night wide screen,map,planet",
+   "10: city/dusk medium wall,clock,map",
+   "11: city/night medium screen,planet",
+   "12: space/night medium planet,question",
+   "13: space/night medium planet,heart"
+  ]
  }
 ]

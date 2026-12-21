@@ -1,7 +1,7 @@
 {
- "title": "The Mysterious Phaistos Disc: A 4,000-Year-Old Enigma",
- "hook_line": "Discovered in 1908, the Phaistos Disc remains unreadable, baffling experts.",
- "takeaway": "The Phaistos Disc is a clay disc with unknown script, found in Crete in 1908.",
+ "title": "Last Soviet Citizen: 311 Days in Space Alone",
+ "hook_line": "Sergei Krikalev spent 311 days in space, twice as long as planned, during the Soviet Union's collapse.",
+ "takeaway": "Sergei Krikalev became the 'last Soviet citizen' while stranded in space.",
  "learn": {
   "src": "plan",
   "forced": [],
@@ -11,15 +11,15 @@
   "cta_style": "series",
   "speed": 1.1,
   "music_db": -28,
-  "ts": 1797759817
+  "ts": 1797810408
  },
  "icons": [],
  "keywords": [
-  "Phaistos Disc mystery",
-  "unreadable ancient script",
-  "Minoan civilization",
-  "archaeological enigma",
-  "untranslated symbols"
+  "Sergei Krikalev",
+  "Mir space station",
+  "Soviet Union collapse",
+  "last Soviet citizen",
+  "space survival"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -36,163 +36,147 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Wikipedia: https://en.wikipedia.org/wiki/Phaistos_Disc",
-  "Wikipedia: https://en.wikipedia.org/wiki/Phaistos_Disc"
+  "Wikipedia: https://en.wikipedia.org/wiki/Sergei_Krikalev",
+  "Wikipedia: https://en.wikipedia.org/wiki/Sergei_Krikalev"
  ],
  "source_label": "Wikipedia",
- "topic": "Phaistos Disc",
+ "topic": "Sergei Krikalev",
  "lines": [
   {
-   "text": "A clay disc with forty-five unique symbols, unreadable for over a century.",
-   "show": "A clay disc with 45 unique symbols, unreadable for over a century.",
+   "text": "Sergei Krikalev spent three hundred eleven days in space, twice as long as planned.",
+   "show": "Sergei Krikalev spent 311 days in space, twice as long as planned.",
    "scene": {
     "type": "hook",
-    "headline": "Disc",
-    "visual": "A clay disc with intricate symbols, close-up of the disc's surface, macro close-up."
+    "headline": "311 days",
+    "visual": "Sergei Krikalev floating inside Mir, a clock showing 311 days."
    }
   },
   {
-   "text": "Why can't we decipher this ancient Greek artifact?",
-   "show": "Why can't we decipher this ancient Greek artifact?",
+   "text": "Why was his return delayed?",
+   "show": "Why was his return delayed?",
    "scene": {
     "type": "question",
-    "q": "Why can't we decipher?",
-    "hi": "question",
-    "visual": "A person looking puzzled at the disc, wide reveal."
+    "q": "Why delayed?",
+    "hi": "delayed",
+    "visual": "A worried Sergei Krikalev looking at a map of the world, showing the Soviet Union breaking apart."
    }
   },
   {
-   "text": "Found in a Minoan palace, it dates back to eighteen fifty BC to sixteen hundred BC.",
-   "show": "Found in a Minoan palace, it dates back to 1850 BC to 1600 BC.",
+   "text": "He was launched by the Soviet Union, but it no longer existed when he returned.",
+   "show": "He was launched by the Soviet Union, but it no longer existed when he returned.",
+   "scene": {
+    "type": "claim",
+    "who": "Sergei Krikalev",
+    "says": "No longer existed",
+    "hi": "existed",
+    "visual": "Sergei Krikalev floating in space, with a map of the Soviet Union breaking apart behind him."
+   }
+  },
+  {
+   "text": "Kazakhstan, where the landing site was, had just become independent.",
+   "show": "Kazakhstan, where the landing site was, had just become independent.",
    "scene": {
     "type": "stat",
-    "value": "1850 BC to 1600 BC",
-    "label": "Dates",
-    "visual": "Aerial view of the Minoan palace ruins, wide reveal."
+    "value": "independent",
+    "label": "Kazakhstan",
+    "visual": "A map of Kazakhstan with a red star, showing the country breaking away from the Soviet Union."
    }
   },
   {
-   "text": "The script is unlike any other ancient language, with no parallels.",
-   "show": "The script is unlike any other ancient language, with no parallels.",
-   "scene": {
-    "visual": "A scholar examining the disc under a magnifying glass, push-in.",
-    "type": "hook",
-    "headline": "No parallels",
-    "hi": "parallels"
-   }
-  },
-  {
-   "text": "According to Wikipedia, it was discovered by Luigi Pernier in nineteen oh-eight.",
-   "show": "According to Wikipedia, it was discovered by Luigi Pernier in 1908.",
-   "scene": {
-    "type": "hook",
-    "headline": "According to Wikipedia",
-    "visual": "Luigi Pernier holding the disc, whip pan."
-   }
-  },
-  {
-   "text": "But the disc's purpose remains a complete mystery.",
-   "show": "But the disc's purpose remains a complete mystery.",
-   "scene": {
-    "type": "question",
-    "q": "Complete mystery",
-    "hi": "mystery",
-    "visual": "A person standing in front of the disc, looking confused, wide reveal."
-   }
-  },
-  {
-   "text": "No other artifact uses this mysterious script, leaving experts baffled.",
-   "show": "No other artifact uses this mysterious script, leaving experts baffled.",
-   "scene": {
-    "type": "stat",
-    "value": "45",
-    "label": "symbols",
-    "visual": "A close-up of the Phaistos Disc, showing the intricate symbols, with a camera zooming in on one of the symbols."
-   }
-  },
-  {
-   "text": "The disc was found in a sealed underground temple, untouched for millennia.",
-   "show": "The disc was found in a sealed underground temple, untouched for millennia.",
-   "scene": {
-    "type": "timeline",
-    "from": "1850 BC",
-    "to": "1908",
-    "label": "discovery",
-    "visual": "A wide shot of the Minoan palace of Phaistos, with a camera panning to the underground temple where the disc was discovered."
-   }
-  },
-  {
-   "text": "Its spiral text and unique stamping method hint at an unknown civilization's secrets.",
-   "show": "Its spiral text and unique stamping method hint at an unknown civilization's secrets.",
+   "text": "According to Wikipedia: His mission was jeopardized by political chaos on Earth.",
+   "show": "According to Wikipedia: His mission was jeopardized by political chaos on Earth.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "stamped",
-      "icon": "bar_chart"
+      "text": "Chaos",
+      "icon": "store"
      },
      {
-      "text": "spiral",
+      "text": "on Earth",
+      "icon": "briefcase"
+     },
+     {
+      "text": "?",
+      "icon": "question"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Kazakhstan's new government demanded millions for his safe return.",
+   "show": "Kazakhstan's new government demanded millions for his safe return.",
+   "scene": {
+    "type": "timeline",
+    "from": "1991",
+    "to": "1992",
+    "label": "Delay",
+    "visual": "Sergei Krikalev floats in Mir's module, a map of Kazakhstan on the wall, camera whip pan to Earth view"
+   }
+  },
+  {
+   "text": "But that was a lie.",
+   "show": "But that was a lie.",
+   "scene": {
+    "type": "question",
+    "q": "What happened next?",
+    "hi": "Next",
+    "visual": "Krikalev floating in space, looking at Earth, camera whip pan to a news broadcast showing a deal being signed"
+   }
+  },
+  {
+   "text": "A deal was finally struck, ensuring his safe return to Earth.",
+   "show": "A deal was finally struck, ensuring his safe return to Earth.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Negotiations",
+      "icon": "gavel"
+     },
+     {
+      "text": "Deal",
+      "icon": "ship"
+     },
+     {
+      "text": "?",
+      "icon": "question"
+     }
+    ],
+    "visual": "A handshake between officials, camera macro close-up on the deal being signed"
+   }
+  },
+  {
+   "text": "Krikalev's journey back to Earth began, but the political drama was far from over.",
+   "show": "Krikalev's journey back to Earth began, but the political drama was far from over.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "Kazakhstan",
+     "sub": "independent",
+     "icon": "flag"
+    },
+    "right": {
+     "title": "Russia",
+     "sub": "struggling",
+     "icon": "bar_chart"
+    },
+    "visual": "Mir space station against a backdrop of Earth showing Russia and Kazakhstan, camera wide reveal"
+   }
+  },
+  {
+   "text": "Adapting to Earth was easier than expected, but the political drama left a lasting impact.",
+   "show": "Adapting to Earth was easier than expected, but the political drama left a lasting impact.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Adapting",
       "icon": "bank"
      },
      {
-      "text": "?",
-      "icon": "question"
-     }
-    ]
-   }
-  },
-  {
-   "text": "Yet, despite numerous attempts, the script remains unreadable, its meaning lost to time.",
-   "show": "Yet, despite numerous attempts, the script remains unreadable, its meaning lost to time.",
-   "scene": {
-    "type": "question",
-    "q": "What does it say?",
-    "hi": "question",
-    "visual": "A person looking at the Phaistos Disc with a puzzled expression, with a camera whip pan to a group of scholars discussing the artifact."
-   }
-  },
-  {
-   "text": "But some believe the Phaistos Disc is a hoax, a fake from a later era.",
-   "show": "But some believe the Phaistos Disc is a hoax, a fake from a later era.",
-   "scene": {
-    "visual": "A close-up of the Phaistos Disc, with a camera zooming out to show a group of experts examining the artifact.",
-    "type": "hook",
-    "headline": "suspect forgery",
-    "hi": "forgery"
-   }
-  },
-  {
-   "text": "However, recent analysis confirms its authenticity, leaving the mystery intact.",
-   "show": "However, recent analysis confirms its authenticity, leaving the mystery intact.",
-   "scene": {
-    "type": "compare",
-    "left": {
-     "title": "hoax",
-     "sub": "suspected",
-     "icon": "oil_barrel"
-    },
-    "right": {
-     "title": "authentic",
-     "sub": "confirmed",
-     "icon": "candles"
-    },
-    "visual": "A split-screen showing a close-up of the Phaistos Disc on the left with a warning sign, and on the right with a checkmark, with a camera push-in on the disc."
-   }
-  },
-  {
-   "text": "However, the script has no linguistic parallels, leaving us with an unsolved mystery.",
-   "show": "However, the script has no linguistic parallels, leaving us with an unsolved mystery.",
-   "scene": {
-    "type": "flow",
-    "steps": [
-     {
-      "text": "Unreadable",
-      "icon": "question"
-     },
-     {
-      "text": "No parallels",
-      "icon": "rocket"
+      "text": "Easier",
+      "icon": "globe"
      },
      {
       "text": "?",
@@ -202,40 +186,22 @@
    }
   },
   {
-   "text": "The Phaistos Disc remains a mystery, its secrets locked in an unreadable script.",
-   "show": "The Phaistos Disc remains a mystery, its secrets locked in an unreadable script.",
+   "text": "Krikalev's story inspired the film Sergio and Sergei, highlighting his unique journey.",
+   "show": "Krikalev's story inspired the film Sergio and Sergei, highlighting his unique journey.",
    "scene": {
-    "type": "question",
-    "q": "What does it say?",
-    "hi": "question",
-    "visual": "A wide shot of the Phaistos Disc in the Heraklion Archaeological Museum, the camera panning to show the entire disc."
+    "type": "claim",
+    "who": "Andrei Ujică",
+    "says": "Documented Krikalev's story",
+    "hi": "Documented"
    }
   },
   {
-   "text": "Despite countless attempts, the disc's purpose and meaning remain a tantalizing enigma.",
-   "show": "Despite countless attempts, the disc's purpose and meaning remain a tantalizing enigma.",
-   "scene": {
-    "type": "compare",
-    "left": {
-     "title": "Unreadable",
-     "sub": "script",
-     "icon": "chart_up"
-    },
-    "right": {
-     "title": "Unknown",
-     "sub": "purpose",
-     "icon": "chart_down"
-    }
-   }
-  },
-  {
-   "text": "Would you crack the code of the Phaistos Disc? Comment yes or no, and tell us why.",
-   "show": "Would you crack the code of the Phaistos Disc? Comment yes or no, and tell us why.",
+   "text": "Will Sergei Krikalev's next mission face similar political challenges? Comment yes or no, and tell us why.",
+   "show": "Will Sergei Krikalev's next mission face similar political challenges? Comment yes or no, and tell us why.",
    "scene": {
     "type": "question",
-    "q": "Would you crack the code?",
-    "hi": "question",
-    "visual": "A person looking intently at the Phaistos Disc, the camera zooming in on their puzzled expression."
+    "q": "Next mission challenges?",
+    "hi": "Challenges"
    }
   },
   {
@@ -247,5 +213,5 @@
   }
  ],
  "genre_slot": 1,
- "story_format": "mystery"
+ "story_format": "survival"
 }

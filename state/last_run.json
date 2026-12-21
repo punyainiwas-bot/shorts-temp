@@ -1,9 +1,23 @@
 {
- "date": "2026-12-20 21:01 UTC",
- "status": "dry run ok",
- "topic": "Phaistos Disc",
- "title": "The Mysterious Phaistos Disc: A 4,000-Year-Old Enigma",
- "results": {},
+ "date": "2026-12-20 23:07 UTC",
+ "status": "published",
+ "topic": "Sergei Krikalev",
+ "title": "Last Soviet Citizen: 311 Days in Space Alone",
+ "results": {
+  "youtube": {
+   "via": "zapier",
+   "note": "queued: it appears on the channel within a minute or two",
+   "url": ""
+  },
+  "facebook": {
+   "id": "6b2877d1f2c012c1b7926fc2",
+   "url": ""
+  },
+  "instagram": {
+   "id": "6b2877dcf2c012c1b7927015",
+   "url": ""
+  }
+ },
  "errors": {},
- "duration": 77.8
+ "duration": 52.8
 }
