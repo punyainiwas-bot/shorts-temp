@@ -123,6 +123,14 @@ def render(script, name='short'):
     if size > 90e6: raise RuntimeError('video is too large')
     cov = proj / 'review' / 'cover.jpg'
     RS.sh(['ffmpeg', '-v', 'error', '-y', '-ss', '1.1', '-i', out, '-frames:v', '1', '-q:v', '2', cov], tail=1)
+    try:    # motion QC: a real animated film has motion in (almost) every second; a slideshow does not
+        import numpy as np
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(out), '-vf', 'fps=6,scale=90:160,format=gray', '-f', 'rawvideo', '-'], capture_output=True, timeout=300).stdout
+        fr = np.frombuffer(raw, np.uint8).reshape(-1, 160, 90).astype(float)
+        dm = np.abs(np.diff(fr, axis=0)).mean(axis=(1, 2)); still = float((dm < 0.4).mean() * 100)
+        log(f'motion QC: mean frame change {dm.mean():.2f}, still frames {still:.0f}% ({"OK" if still < 12 and dm.mean() > 1.2 else "LOW MOTION"})')
+    except Exception as e:
+        log('motion QC skipped:', str(e)[:100])
     try:    # contact sheet for review (the daily workflow saves it as ci/dry_sheet.jpg)
         proj2 = WORK / 'project' / 'review'; proj2.mkdir(parents=True, exist_ok=True)
         RS.sh(['ffmpeg', '-v', 'error', '-y', '-i', out, '-vf', f'fps={12 / dur:.4f},scale=270:480,tile=12x1', '-frames:v', '1', proj2 / 'all.jpg'], tail=1)

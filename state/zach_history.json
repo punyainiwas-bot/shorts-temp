@@ -129,5 +129,59 @@
    "16: city/night close lamp",
    "17: city/night wide lamp"
   ]
+ },
+ {
+  "ts": 1797841903,
+  "title": "The Mysterious Phaistos Disc: A 4,000-Year-Old Enigma",
+  "camera": "slow dramatic orbits that end tight",
+  "opening": "open on the single most striking object in macro, then pull back",
+  "motif": "strict contrast: tiny people, enormous places",
+  "times": "dawn|day|dusk",
+  "scenes": [
+   "1: field/dawn macro ",
+   "2: field/day wide magnifier,question",
+   "3: field/dusk medium ",
+   "4: field/dawn close book,magnifier",
+   "5: field/day full ",
+   "6: field/dusk medium magnifier,question",
+   "7: field/dawn wide book,camera,question",
+   "8: cave/day close camera,lock",
+   "9: cave/dusk full book,question",
+   "10: cave/dawn macro clock,book,camera",
+   "11: cave/day wide clock,camera,magnifier",
+   "12: city/dusk medium camera,magnifier,question",
+   "13: city/dawn macro book,magnifier,question",
+   "14: city/day wide book,camera,magnifier",
+   "15: city/dusk medium ",
+   "16: city/dawn close camera,question",
+   "17: city/day full "
+  ]
+ },
+ {
+  "ts": 1797841910,
+  "title": "The Mysterious Phaistos Disc: A 4,000-Year-Old Enigma",
+  "camera": "handheld documentary shakiness",
+  "opening": "open on a face reacting, then show what they see",
+  "motif": "saturated colour against a calm sky",
+  "times": "dusk|night|storm|dawn",
+  "scenes": [
+   "1: field/dusk macro ",
+   "2: field/night wide magnifier,question",
+   "3: field/storm medium ",
+   "4: field/dawn close book,magnifier",
+   "5: field/dusk full ",
+   "6: field/night medium magnifier,question",
+   "7: field/storm wide book,camera,question",
+   "8: cave/dawn close camera,lock",
+   "9: cave/dusk full book,question",
+   "10: cave/night macro clock,book,camera",
+   "11: cave/storm wide clock,camera,magnifier",
+   "12: city/dawn medium camera,magnifier,question",
+   "13: city/dusk macro book,magnifier,question",
+   "14: city/night wide book,camera,magnifier",
+   "15: city/storm medium ",
+   "16: city/dawn close camera,question",
+   "17: city/dusk full "
+  ]
  }
 ]

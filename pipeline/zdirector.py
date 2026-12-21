@@ -15,7 +15,7 @@ TIMES = ['day', 'dawn', 'dusk', 'night', 'storm']
 SIZES = ['wide', 'full', 'medium', 'close', 'macro', 'top']
 MOVES = ['push', 'pull', 'orbit', 'pan', 'rise', 'tilt', 'whip', 'handheld', 'vertigo', 'fall']
 ANGLES = ['eye', 'low', 'high']
-POSES = ['stand', 'walk', 'run', 'point', 'cheer', 'scared', 'think', 'reach', 'carry', 'sit', 'lie', 'crouch', 'shock', 'wave', 'shiver', 'climb', 'fall', 'kneel', 'hands_up']
+POSES = ['stand', 'walk', 'run', 'point', 'cheer', 'scared', 'think', 'reach', 'carry', 'sit', 'lie', 'crouch', 'shock', 'wave', 'shiver', 'climb', 'fall', 'kneel', 'hands_up', 'talk', 'shrug', 'nod', 'headshake', 'lookaround', 'jump', 'clap', 'push', 'throw', 'dig', 'type', 'dance']
 EMOS = ['neutral', 'happy', 'sad', 'scared', 'angry', 'shock', 'determined', 'think', 'tired']
 FACES = ['cam', 'left', 'right', 'away', 'camleft', 'camright']
 SLOTS = ['center', 'left', 'right', 'left2', 'right2', 'near', 'nearleft', 'nearright', 'back', 'backleft', 'backright', 'far', 'farleft', 'farright', 'horizon', 'horizonleft', 'horizonright']
@@ -61,10 +61,13 @@ PROP_WORDS = [('clock', r'clock|time\b|hours?|minutes?|days?|years?|midnight|lat
               ('tower', r'tower|skyscraper|building'), ('screen', r'screen|computer|data|internet|digital|ai\b|algorithm'), ('globe', r'earth|world|globe|planet|global|magnetic'), ('mountain', r'mountain|peak|summit'),
               ('cloud', r'cloud|sky|weather|storm|rain'), ('sun', r'sun\b|sunlight|heat'), ('moon', r'moon|night|midnight'), ('bell', r'bell|alarm|ring'), ('chest', r'treasure|chest|hidden|buried'), ('bottle', r'bottle|message in'), ('coin', r'coin|money|gold|price|dollar')]
 MOOD_POSE = [('run', r'ran\b|run|fled|flee|escape|chase|raced|rush'), ('fall', r'fell|fall|drop|plunge|tumble'), ('shiver', r'cold|freez|shiver|frost|hypotherm'), ('scared', r'fear|terrif|panic|afraid|scream|danger|horror|trapped|nightmare|alone'),
+             ('jump', r'jump|leap|hop\b|bounc|vault|sprang'), ('dig', r'\bdig|dug\b|excavat|bury|buried|shovel|drill'), ('throw', r'throw|threw|hurl|toss|launch|kick|smash|hit\b'), ('type', r'typed?\b|coding|code\b|wrote|write|email|message|letter|record(?:ed|ing)'), ('dance', r'danc|party|festival|music|celebrat'),
              ('shock', r'shock|unbeliev|astonish|stunn|impossible|suddenly|sudden|exploded|vanish|disappear|revealed|discover'), ('cheer', r'won|win\b|victory|rescued|saved|survived|celebrat|success|triumph|alive|finally'),
              ('think', r'why|how|wonder|mystery|puzzl|question|unknown|mind|think|decid|memory|dream|unsolved'), ('point', r'found|spotted|saw\b|pointed|showed|look|pattern|clue|evidence'), ('climb', r'climb|ascend|scale\b|rope'),
-             ('walk', r'walk|trek|journey|travel|hike|march|wander|day \w+|miles|kilomet'), ('crouch', r'hid|hide|crawl|crouch|searched|hunt'), ('sit', r'sat\b|waited|wait|sitting|room|interview|asked'), ('reach', r'reach|grab|touch|open|hand|pull|lift|took\b'), ('lie', r'asleep|slept|unconscious|collapsed|dying|passed out')]
-POSE_EMO = {'run': 'scared', 'fall': 'scared', 'shiver': 'sad', 'scared': 'scared', 'shock': 'shock', 'cheer': 'happy', 'think': 'think', 'point': 'determined', 'climb': 'determined', 'walk': 'determined', 'crouch': 'tired', 'sit': 'neutral', 'reach': 'determined', 'lie': 'tired', 'stand': 'neutral', 'wave': 'happy', 'hands_up': 'shock', 'carry': 'determined', 'kneel': 'sad'}
+             ('push', r'push|shove|drag|haul|heave|lift|pull'), ('walk', r'walk|trek|journey|travel|hike|march|wander|day \w+|miles|kilomet'), ('crouch', r'hid|hide|crawl|crouch|searched|hunt'), ('sit', r'sat\b|waited|wait|sitting|room|interview|asked'), ('reach', r'reach|grab|touch|open|hand|pull|lift|took\b'), ('shrug', r'unsure|maybe|perhaps|who knows|nobody knew|no one knew|unclear|guess|unknown'), ('headshake', r'refus|reject|denied|deny|disagree|never\b'), ('nod', r'agreed|agree\b|confirm|approved|yes\b'), ('lookaround', r'search|looked around|scan|survey|explor|lost\b|watch'), ('talk', r'said\b|says?\b|told|tell|explain|announce|claim|argu|ask|reveal|speak|spoke|interview|statement|report|declar|confess|admit|call'), ('lie', r'asleep|slept|unconscious|collapsed|dying|passed out')]
+POSE_EMO = {'run': 'scared', 'fall': 'scared', 'shiver': 'sad', 'scared': 'scared', 'shock': 'shock', 'cheer': 'happy', 'think': 'think', 'point': 'determined', 'climb': 'determined', 'walk': 'determined', 'crouch': 'tired', 'sit': 'neutral', 'reach': 'determined', 'lie': 'tired', 'stand': 'neutral', 'wave': 'happy', 'hands_up': 'shock', 'carry': 'determined', 'kneel': 'sad', 'talk': 'neutral', 'shrug': 'think', 'nod': 'happy', 'headshake': 'sad', 'lookaround': 'think', 'jump': 'happy', 'clap': 'happy', 'push': 'determined', 'throw': 'determined', 'dig': 'determined', 'type': 'determined', 'dance': 'happy'}
+NEXT_POSE = {'think': 'point', 'talk': 'shrug', 'walk': 'point', 'run': 'scared', 'scared': 'run', 'shock': 'scared', 'point': 'think', 'stand': 'talk', 'crouch': 'reach', 'reach': 'cheer', 'sit': 'think', 'shiver': 'scared', 'shrug': 'talk', 'nod': 'talk', 'headshake': 'think', 'lookaround': 'point', 'jump': 'cheer', 'clap': 'dance', 'push': 'cheer', 'throw': 'shock', 'dig': 'reach', 'type': 'think', 'dance': 'cheer', 'cheer': 'dance', 'climb': 'reach', 'fall': 'shock', 'kneel': 'think', 'carry': 'walk'}
+IDLEP = ('stand', 'sit', 'lie')
 RHYTHM = [('macro', 'push'), ('wide', 'pull'), ('medium', 'orbit'), ('close', 'push'), ('full', 'tilt'), ('medium', 'pan'), ('wide', 'rise'), ('close', 'handheld'), ('full', 'push'), ('macro', 'orbit'), ('wide', 'orbit'), ('medium', 'pull')]
 PEOPLE = r'(?:people|persons|participants|volunteers|investors|workers|employees|users|customers|students|passengers|patients|voters|residents|families|farmers|players|fans|visitors|members|drivers|buyers|soldiers|sailors|survivors|climbers|explorers|children|kids|men|women|prisoners|guards|subjects|scientists|monks|villagers|crew|miners|hikers)'
 NUMW = {'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'eleven': 11, 'twelve': 12, 'fifteen': 15, 'twenty': 20, 'thirty': 30, 'forty': 40}
@@ -136,7 +139,7 @@ SYSTEM = f"""You direct a 3D cartoon explainer short (smooth cartoon people, bol
 Short keys: n scene number; st setting; tm time of day; z shot size; m camera move; a camera angle; c cast [i person id, at slot, p pose, e emotion, f facing]; p props [n name, at slot, s size, an animation, k true if the camera looks at it]; fx effects; cr crowd size (0 = none); sg sign text (a place or date the line says, else empty).
 cast (first call only): up to 4 people on screen [id hero/c2/c3/c4, who = role, look, colours, acc]. hero = the person the story is about, dressed for their era and place. If the story is about things, the hero is the investigator.
 PROP NAMES: {', '.join(PROPS)}.
-RULES: every scene differs from the one before in setting or time of day AND in its main prop; never use one prop in more than 3 scenes; use the real object of the story (disc, tablet, statue, ruins, pyramid, dna, ufo, trophy, hourglass, compass... are in the list). 2 to 5 props per scene, all tied to the line; landmarks (mountain, volcano, iceberg, tower, planet) at far/horizon with size huge; held items (key, torch, book, map...) at back. People use cast slots; props use back*, far*, left2, right2. Scenes about an object, place or idea may have no people (c = []) and use a macro or wide shot. Poses and faces show the feeling of the line. Weather and time of day match the mood. Vary setting, size and move from scene to scene. Output JSON only."""
+RULES: every scene differs from the one before in setting or time of day AND in its main prop; never use one prop in more than 3 scenes; use the real object of the story (disc, tablet, statue, ruins, pyramid, dna, ufo, trophy, hourglass, compass... are in the list). 2 to 5 props per scene, all tied to the line; landmarks (mountain, volcano, iceberg, tower, planet) at far/horizon with size huge; held items (key, torch, book, map...) at back. People use cast slots; props use back*, far*, left2, right2. Scenes about an object, place or idea may have no people (c = []) and use a macro or wide shot. Poses are ACTIONS: p = what the person is physically DOING in this line (talk, walk, run, jump, point, think, shrug, push, throw, dig, type, clap, dance, lookaround, scared, shock, cheer, reach, crouch, climb, kneel, carry...). Never leave people on stand unless they truly stand idle; two people = two different actions (one talks, one reacts). Faces show the feeling of the line. Weather and time of day match the mood. Vary setting, size and move from scene to scene. Output JSON only."""
 
 
 def hexc(c):
@@ -301,6 +304,32 @@ def setting_for(line, br, prev, cnt):
     return s
 
 
+def choreograph(shots, line, i, ctx):
+    """nobody stands like a statue: every person does what the line says (verbs), two people act and react,
+    the pose changes inside long shots, and the same pose is never used for the same person scene after scene"""
+    txt = f"{line.get('text', '')} {(line.get('scene') or {}).get('visual', '')}"; q = '?' in txt
+    verb = pick_re(MOOD_POSE, txt, None)
+    prev = ctx.setdefault('prev_pose', {})
+    FILL = ['talk', 'think', 'lookaround', 'point', 'shrug', 'reach', 'nod', 'talk']
+    for s in shots:
+        cast = s.get('cast') or []
+        for j, c in enumerate(cast):
+            pz = c.get('pose') or 'stand'
+            if pz in IDLEP and pz != 'sit' or pz == prev.get(j) and pz not in ('run', 'walk', 'climb', 'carry', 'dig', 'type'):
+                if j == 0: pz = verb if verb and verb not in IDLEP else ('think' if q else FILL[(i + 1) % len(FILL)])
+                else: pz = ['think', 'shock', 'nod', 'shrug', 'lookaround', 'scared'][(i + j) % 6] if (cast[0].get('pose') == 'talk' or verb == 'talk') else (FILL[(i + j * 3) % len(FILL)])
+            if j == 0 and pz == prev.get(0) and pz not in ('run', 'walk', 'climb', 'carry', 'dig', 'type', 'sit', 'lie'):
+                pz = next((f for f in FILL[i % len(FILL):] + FILL if f != pz and f != prev.get(0)), 'talk')
+            if len(cast) > 1 and j == 0 and pz not in ('run', 'walk', 'climb', 'scared', 'shock', 'fall'): pz = 'talk'
+            c['pose'] = pz
+            if not c.get('emo') or c['emo'] == 'neutral' or (pz in POSE_EMO and c.get('emo') == 'determined' and pz not in ('walk', 'point', 'reach', 'climb', 'push', 'throw', 'dig', 'type', 'carry')): c['emo'] = POSE_EMO.get(pz, 'neutral')
+            nx = NEXT_POSE.get(pz)
+            if nx and not c.get('pose2') and s.get('size') not in ('macro',) and (i + j) % 2 == 0 and pz not in ('sit', 'lie', 'run', 'climb', 'fall'):
+                c['pose2'] = nx; c['emo2'] = POSE_EMO.get(nx, 'neutral'); c['swap'] = 0.45 + 0.1 * ((i + j) % 3)
+            if j < 1: prev[j] = pz
+    return shots
+
+
 def design(line, i, n, ctx, br, dur, allowed, cast_ids, planned):
     r = rule_shot(line, i, n, br, cast_ids, i)
     sh = clean_shot(expand(planned), set(cast_ids), {}, line.get('text', ''), allowed) if planned else None
@@ -322,6 +351,8 @@ def design(line, i, n, ctx, br, dur, allowed, cast_ids, planned):
                 for c in s['cast']: c.pop('move', None)
             else:
                 s['crowd'] = {'n': k, 'kind': (s.get('crowd') or {}).get('kind', 'stare')}
+    try: shots = choreograph(shots, line, i, ctx)
+    except Exception as e: log('zdirector: choreography skipped:', str(e)[:100])
     return {'setting': setting, 'time': time_, 'shots': shots}
 
 
@@ -345,6 +376,9 @@ def vary(base, k):
     s.pop('crowd', None) if s['size'] in ('close', 'macro') else None
     if s.get('props') and k % 2 == 1: s['on'] = 'prop'; s['props'][0]['focus'] = True
     if s['size'] in ('close', 'macro') and s.get('cast'): s['cast'] = s['cast'][:1]
+    for c in s.get('cast') or []:  # the story goes on: the person is now doing the next thing
+        nx = c.pop('pose2', None) or NEXT_POSE.get(c.get('pose'), 'talk'); c.pop('emo2', None); c.pop('swap', None)
+        c['pose'] = nx; c['emo'] = POSE_EMO.get(nx, c.get('emo', 'neutral'))
     return s
 
 

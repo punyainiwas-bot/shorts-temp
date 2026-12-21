@@ -1,10 +1,14 @@
 // Zach-daily: turns story.json (written fresh for every video by pipeline/zdirector.py) into 3D shots.
 import * as THREE from 'three';
 import { cam, shake, clamp, lerp, smooth, easeOut, easeInOut } from './anim.js';
-import { makeActor, setFace, poseFor } from './actors.js';
+import { makeActor, setFace, poseFor, setEyes, setHands, idleDelta, addPose } from './actors.js';
 import { makeProp, resolveProp, settingInfo, dress, particles, label, mat, box } from './world.js';
 
 const S = await (await fetch('./story.json')).json();
+// things move by default: wind in trees, drifting clouds, driving cars, beating hearts, flickering fire...
+const DEFAULT_ANIM = { tree: 'sway', pine: 'sway', palm: 'sway', bush: 'sway', cactus: 'sway', flag: 'wave', cloud: 'drift', ufo: 'ufo', globe: 'spin', planet: 'spin', moon: 'spin', satellite: 'orbit', campfire: 'flicker', torch: 'flicker', sun: 'pulse', heart: 'beat', brain: 'beat', car: 'drive', plane: 'cruise', rocket: 'cruise', boat: 'bob', ship: 'bob', raft: 'bob', parachute: 'sway', bell: 'swing', crystal: 'pulse', warning: 'pulse', arrow: 'bob', pill: 'spin', coin: 'spin', dna: 'spin', streetlight: 'flicker', question: 'bob' };
+const IDLE = { walk: 0.1, run: 0, climb: 0, fall: 0, lie: 0.3, sit: 0.6, talk: 0.3, jump: 0, dance: 0, clap: 0.2, throw: 0.2, dig: 0.2, push: 0.2, type: 0.3, shiver: 0.2, scared: 0.6 };
+const wrapA = a => Math.atan2(Math.sin(a), Math.cos(a));
 export const DURATION = S.duration;
 export const CAPTIONS = S.captions || [];
 export const FADES = S.fades || [];
@@ -84,6 +88,7 @@ function buildShot(def, idx, { makeStage }) {
   // ---- props
   (def.props || []).forEach((pd, i) => {
     const n = resolveProp(pd.n); if (!n) return;
+    if (!pd.anim && !pd.hold && pd.hold !== 0 && DEFAULT_ANIM[n]) pd.anim = DEFAULT_ANIM[n];
     const s = scl(pd.s ?? 1); const g = makeProp(n, s); if (!g) return;
     const [x, z] = slot(pd.at || (i % 2 ? 'back' : 'backleft'));
     const wrap = new THREE.Group(); wrap.add(g); wrap.position.set(x, pd.y || 0, z); wrap.rotation.y = ((pd.rot || 0) * Math.PI) / 180 + (pd.face ? faceYaw(pd.face) : 0);
@@ -105,10 +110,17 @@ function buildShot(def, idx, { makeStage }) {
     const [x, z] = slot(cd.at || (i === 0 ? 'center' : (i % 2 ? 'right' : 'left')));
     holder.position.set(x, 0, z);
     scene.add(holder);
-    const mv0 = cd.move || [0, 0, 0]; const mv = [mv0[0] || 0, mv0[1] || 0, Math.min(mv0[2] || 0, 1.0 - z)];
+    const mv0 = cd.move || [0, 0, 0]; let mv = [mv0[0] || 0, mv0[1] || 0, Math.min(mv0[2] || 0, 1.0 - z)];
     let yaw = faceYaw(cd.face || 'cam');
     if (!cd.face && (mv[0] || mv[2]) && /walk|run|climb/.test(cd.pose || '')) yaw = Math.atan2(mv[0], mv[2]);
-    const act = { holder, a, cd, x, z, yaw, mv, sc, i, ph: R() * 6, h: 1.75 * a.k * sc };
+    const pn = cd.pose || 'stand'; const loco = pn === 'walk' || pn === 'run'; let x0 = x, z0 = z;
+    if (loco && !(mv[0] || mv[2])) { // walkers and runners really travel (the camera tracks them), never moonwalk on the spot
+      const sz = (def.cam || {}).size || def.size || 'medium', tracked = (def.cast || []).length === 1 && !['wide', 'full', 'top'].includes(sz);
+      let yw = yaw; if (!cd.face || cd.face === 'cam' || cd.face === 'away' || cd.face === 'camleft' || cd.face === 'camright') yw = (i % 2 ? -1 : 1) * (Math.PI / 2 - 0.25);
+      const Lm = Math.min(tracked ? 7 : 2.8, (pn === 'run' ? 3.6 : 1.5) * dur);
+      mv = [Math.sin(yw) * Lm, 0, Math.min(Math.cos(yw) * Lm, 1.0 - z)]; yaw = yw; x0 = x - mv[0] / 2; z0 = z - mv[2] / 2; holder.position.set(x0, 0, z0);
+    }
+    const act = { holder, a, cd, x: x0, z: z0, yaw, mv, sc, i, ph: R() * 6, h: 1.75 * a.k * sc, loco, cx: x, cz: z };
     actors.push(act);
     if ((cd.pose || '') === 'sit' && !cd.noseat) { const st = box(0.5, 0.44, 0.5, 0x8a6a4a, [x, 0, z - 0.05]); st.rotation.y = yaw; scene.add(st); }
     subjects.push({ x, z, y: act.h / 2, h: act.h, w: 0.8, who: act, cast: true });
@@ -117,9 +129,19 @@ function buildShot(def, idx, { makeStage }) {
   props.forEach(p => { if (p.hold === undefined || p.hold === null || p.hold === false) return; const ai = typeof p.hold === 'number' ? p.hold : 0; const ac = actors[ai] || actors[0]; if (!ac) return; const wr = ac.a.j[(p.pd.hand === 'l' ? 'l' : 'r') + 'Wr']; p.wrap.position.set(0, 0, 0); p.wrap.rotation.set(0, 0, 0); p.wrap.scale.setScalar(Math.min(1, 0.5 / Math.max(0.2, p.size.y))); p.wrap.updateMatrixWorld(true); { const b = new THREE.Box3().setFromObject(p.g); const c = b.getCenter(new THREE.Vector3()); const wc = p.wrap.getWorldPosition(new THREE.Vector3()); p.g.position.add(wc.sub(c)); } p.wrap.position.set(0, -0.09, 0.06); wr.add(p.wrap); p.held = true; });
 
   if (def.crowd) { const c = makeCrowd(Math.min(60, def.crowd.n || 24), def.crowd.kind || 'stare', R, def.crowd.z ?? -7); scene.add(c); extras.push(c); }
+  { const PF = ['rain', 'snow', 'dust', 'embers', 'bubbles', 'sparkle'];
+    if (!(def.fx || []).some(f => PF.includes(f))) { const f = time === 'storm' && !['space', 'underwater', 'cave', 'lab', 'room', 'ship'].includes(setting) ? 'rain' : ({ desert: 'dust', snow: 'snow', mountain: 'snow', jungle: 'sparkle', volcano: 'embers', underwater: 'bubbles', cave: 'dust', space: 'sparkle', lab: 'dust' })[setting]; if (f) def.fx = [...(def.fx || []), f]; } }
   for (const f of (def.fx || [])) { if (['rain', 'snow', 'dust', 'embers', 'bubbles', 'sparkle'].includes(f)) { const p = particles(f, R, 14); scene.add(p); extras.push(p); } }
   if (def.sign && def.sign.text) { const l = label(def.sign.text, def.sign.w || 2.4); const [sx, sz] = slot(def.sign.at || 'back'); l.position.set(sx, def.sign.y ?? 2.6, sz); scene.add(l); extras.push(l); }
 
+  actors.forEach((A, i) => { // who/what each person looks at (heads turn, eyes follow)
+    const o = typeof A.cd.look === 'string' ? A.cd.look : ''; let L = null;
+    if (o === 'cam') L = 'cam';
+    else if (/^c\d$/.test(o) && actors[Number(o[1])] && actors[Number(o[1])] !== A) L = actors[Number(o[1])];
+    else if (actors.length > 1) L = actors[(i + 1) % actors.length];
+    else { const fp = props.find(q => q.pd.focus && !q.held) || props.find(q => !q.held && q.size.y < 3 && Math.abs(q.z) < 3); L = fp && R() > 0.25 ? fp : 'cam'; }
+    A.look = L;
+  });
   // ---- camera plan
   const c = { ...def, ...(def.cam || {}) }; const size = c.size || 'medium';
   const focusSet = (() => {
@@ -134,6 +156,7 @@ function buildShot(def, idx, { makeStage }) {
   for (const q of focusSet) { x0 = Math.min(x0, q.x - q.w / 2); x1 = Math.max(x1, q.x + q.w / 2); y0 = Math.min(y0, q.y - q.h / 2); y1 = Math.max(y1, q.y + q.h / 2); zc += q.z / focusSet.length; }
   const spanX = x1 - x0, spanY = y1 - y0;
   const person = focusSet.length === 1 && focusSet[0].cast;
+  const trackA = person && focusSet[0].who && focusSet[0].who.loco ? focusSet[0].who : null;
   const headY = person ? y1 - 0.12 * (focusSet[0].who.sc || 1) : (y0 + y1) / 2;
   let target, Hv;
   if (size === 'macro') { target = [ (x0 + x1) / 2, person ? headY : (y0 + y1) / 2, zc ]; Hv = person ? 0.34 : Math.max(0.35, spanY * 0.9); }
@@ -155,7 +178,8 @@ function buildShot(def, idx, { makeStage }) {
   const camera = cam(fovBase);
   const upd = (lt, t) => {
     const p = clamp(lt / dur), e = easeInOut(p);
-    let az = side, el = elBase, fov = fovBase, dist, ty = target[1], tx = target[0];
+    let az = side, el = elBase, fov = fovBase, dist, ty = target[1], tx = target[0], tz = target[2];
+    if (trackA) { tx += trackA.mv[0] * (p - 0.5); tz += trackA.mv[2] * (p - 0.5); }
     let hv = Hv;
     switch (move) {
       case 'push': hv *= lerp(1.16, 0.86, e); break;
@@ -174,35 +198,61 @@ function buildShot(def, idx, { makeStage }) {
     dist = hv / (2 * Math.tan(f));
     if (move === 'vertigo') dist = Hv / (2 * Math.tan(f));
     const ce = Math.cos(el);
-    const px = tx + dist * Math.sin(az) * ce + sh[0], py = ty + dist * Math.sin(el) + sh[1], pz = target[2] + dist * Math.cos(az) * ce + sh[2];
+    const px = tx + dist * Math.sin(az) * ce + sh[0], py = ty + dist * Math.sin(el) + sh[1], pz = tz + dist * Math.cos(az) * ce + sh[2];
     camera.fov = fov; camera.position.set(px, Math.max(0.12, py), pz); camera.up.set(0, 1, 0);
-    camera.lookAt(tx, ty, target[2]);
-    if (size === 'top') camera.up.set(0, 0, -1), camera.lookAt(tx, 0, target[2]);
+    camera.lookAt(tx, ty, tz);
+    if (size === 'top') camera.up.set(0, 0, -1), camera.lookAt(tx, 0, tz);
     camera.setViewOffset(720, 1280, 0, 64, 720, 1280);
     { // a prop that would block the view of the subject is hidden
-      const fwd = new THREE.Vector3(tx - camera.position.x, ty - camera.position.y, target[2] - camera.position.z).normalize(); const wp = new THREE.Vector3(), vv = new THREE.Vector3();
+      const fwd = new THREE.Vector3(tx - camera.position.x, ty - camera.position.y, tz - camera.position.z).normalize(); const wp = new THREE.Vector3(), vv = new THREE.Vector3();
       for (const P of props) { if (P.held || P.pd.focus) continue; P.wrap.getWorldPosition(wp); vv.copy(wp).sub(camera.position); const d = vv.length(); vv.normalize(); P.wrap.visible = !(vv.dot(fwd) > 0.9 && d < dist * 0.85 && P.size.y > 0.5); }
     }
     // ---- actors
     for (const A of actors) {
       const cd = A.cd; const swAt = cd.swap ?? 0.5;
-      let pose1 = poseFor(cd.pose || 'stand', lt, A.ph), pose2 = cd.pose2 ? poseFor(cd.pose2, lt, A.ph) : null;
+      const n1 = cd.pose || 'stand', n2 = cd.pose2 || null;
+      const pose1 = poseFor(n1, lt, A.ph), pose2 = n2 ? poseFor(n2, lt, A.ph) : null;
       const k = pose2 ? smooth(clamp((p - swAt) / 0.12)) : 0;
-      const P1 = pose2 ? blend(pose1.p, pose2.p, k) : pose1.p;
-      const bob = lerp(pose1.bob || 0, pose2 ? (pose2.bob || 0) : 0, k) + 0;
-      const drop = (pose1.p.drop ?? pose1.drop ?? 0);
+      let P1 = pose2 ? blend(pose1.p, pose2.p, k) : pose1.p;
+      const bob = lerp(pose1.bob || 0, pose2 ? (pose2.bob || 0) : 0, k);
+      const idleAmt = lerp(IDLE[n1] ?? 1, n2 ? (IDLE[n2] ?? 1) : (IDLE[n1] ?? 1), k);
+      if (idleAmt > 0) P1 = addPose(P1, idleDelta(t, A.ph, idleAmt));
       A.a.h.setPose({ ...P1, drop: lerp(pose1.drop || 0, pose2 ? (pose2.drop || 0) : 0, k) });
-      const emo = (pose2 && k > 0.5 && cd.emo2) ? cd.emo2 : (cd.emo || 'neutral');
-      const pitch = setFace(A.a, emo, lt);
-      A.a.j.head.rotation.x += pitch * 0.5; A.a.j.head.rotation.y += Math.sin(lt * 0.9 + A.ph) * 0.05;
-      const mv = A.mv; const m = easeInOut(p);
-      const lie = pose1.lie && !(pose2 && k > 0.5);
+      // face: emotions ease in and can change mid-shot; talkers move their mouths (two talkers take turns)
+      const emo = cd.emo || 'neutral', emo2 = cd.emo2 || (pose2 && k > 0.5 ? cd.emo2 : null);
+      const ke = emo2 ? smooth(clamp((p - swAt) / 0.15)) : 0;
+      const other = actors.some(o => o !== A && ((o.cd.pose || '') === 'talk'));
+      const talk = !!(((pose1.talk && !(pose2 && k > 0.5 && !pose2.talk)) || (pose2 && k > 0.5 && pose2.talk) || cd.talk)) && (!other || ((Math.floor(lt / 1.1) + A.i) % 2 === 0));
+      const pitch = setFace(A.a, emo, lt, emo2, ke, lt, talk);
+      const J = A.a.j;
+      J.head.rotation.x += pitch * 0.5; J.head.rotation.y += Math.sin(lt * 0.9 + A.ph) * 0.05;
+      const mm = A.loco ? p : easeInOut(p);
+      // heads turn to what they look at, eyes follow it (a little ahead of the head), blinking all the time
+      let gx = 0, gy = 0; const Lk = A.look, lying = pose1.lie && !(pose2 && k > 0.5);
+      if (Lk && !lying) {
+        let tx2, ty2, tz2;
+        if (Lk === 'cam') { tx2 = camera.position.x; ty2 = camera.position.y; tz2 = camera.position.z; }
+        else if (Lk.holder) { const m2 = Lk.loco ? p : easeInOut(p); tx2 = Lk.x + Lk.mv[0] * m2; tz2 = Lk.z + Lk.mv[2] * m2; ty2 = 1.55 * Lk.sc * Lk.a.k; }
+        else { tx2 = Lk.x; tz2 = Lk.z; ty2 = Lk.y0 + Lk.size.y * 0.6; }
+        const ax = A.x + A.mv[0] * mm, az = A.z + A.mv[2] * mm, dx = tx2 - ax, dz = tz2 - az, dh = Math.hypot(dx, dz) || 1;
+        const d = wrapA(Math.atan2(dx, dz) - A.yaw), e = smooth(clamp(lt / 0.45)), behind = Math.abs(d) > 2.0;
+        const hd = behind ? 0 : Math.max(-0.95, Math.min(0.95, d)) * e;
+        const pt = Math.max(-0.5, Math.min(0.5, Math.atan2(ty2 - 1.6 * A.sc * A.a.k, dh))) * e;
+        J.head.rotation.y += hd * 0.7; J.head.rotation.x -= pt * 0.55;
+        J.chest.rotation.y += hd * 0.18;
+        gx = behind ? 0 : Math.max(-1, Math.min(1, hd * 0.5 + (d - hd) * 0.5)); gy = pt * 1.4;
+      }
+      if (pose1.gz) { gx += pose1.gz[0]; gy += pose1.gz[1]; }
+      setEyes(A.a, t, A.ph, gx, gy);
+      const fid = Math.sin(lt * 0.8 + A.ph) * 0.06;
+      const hl = lerp(pose1.hl ?? (0.3 + fid), pose2 ? (pose2.hl ?? 0.3) : (pose1.hl ?? 0.3 + fid), k), hr = lerp(pose1.hr ?? (0.3 - fid), pose2 ? (pose2.hr ?? 0.3) : (pose1.hr ?? 0.3 - fid), k);
+      setHands(A.a, hl, hr, false, !!(pose1.pr && !(pose2 && k > 0.5)));
+      const lie = lying;
       let y = bob * A.sc * A.a.k;
-      if (cd.fall) y += lerp(0, cd.fall, 0) ;
-      A.holder.position.set(A.x + mv[0] * m, (mv[1] || 0) * m + y + (lie ? 0.22 : 0), A.z + mv[2] * m);
+      A.holder.position.set(A.x + A.mv[0] * mm, (A.mv[1] || 0) * mm + y + (lie ? 0.22 : 0), A.z + A.mv[2] * mm);
       A.holder.rotation.set(lie ? -Math.PI / 2 : (cd.tilt || 0), A.yaw + (cd.spin ? lt * cd.spin : 0), 0, 'YXZ');
       if (cd.shake) A.holder.position.x += Math.sin(lt * 50) * 0.01 * cd.shake;
-      if (cd.mouth !== undefined || cd.talk) A.a.h.setMouth(cd.talk ? 0.5 + 0.5 * Math.sin(lt * 14) : cd.mouth);
+      if (cd.mouth !== undefined) A.a.h.setMouth(cd.mouth);
     }
     // ---- props
     for (const P of props) {
@@ -219,6 +269,15 @@ function buildShot(def, idx, { makeStage }) {
       if (an === 'pulse') s = 1 + Math.sin(lt * 5) * 0.08;
       if (an === 'sway') rz = Math.sin(lt * 1.5) * 0.06;
       if (an === 'bob') oy += Math.sin(lt * 2 + P.x) * 0.12;
+      if (an === 'drift') ox += (lt - dur / 2) * 0.6;
+      if (an === 'drive') ox += (lt - dur / 2) * 3.4;
+      if (an === 'cruise') { ox += (lt - dur / 2) * 2.2; oy += Math.sin(lt * 1.2) * 0.12; rz = Math.sin(lt * 1.1) * 0.05; }
+      if (an === 'ufo') { oy += Math.sin(lt * 2.2) * 0.18 + 0.25; ry = lt * 0.9; rz = Math.sin(lt * 1.7) * 0.09; }
+      if (an === 'orbit') { ox += Math.sin(lt * 0.9) * 1.2; ry = lt * 0.6; }
+      if (an === 'flicker') s = 1 + (Math.sin(lt * 23) * 0.5 + Math.sin(lt * 37) * 0.5) * 0.06;
+      if (an === 'beat') s = 1 + Math.pow(Math.max(0, Math.sin(lt * 5.2)), 6) * 0.16;
+      if (an === 'wave') { rz = Math.sin(lt * 3.2) * 0.07; ry = Math.sin(lt * 2.1) * 0.18; }
+      if (an === 'swing') rz = Math.sin(lt * 4) * 0.2;
       if (an === 'fly') { oy += 3 + lt * 0.2; }
       P.wrap.position.set(P.x + ox, P.y0 + oy, P.z + oz); P.wrap.scale.setScalar(Math.max(0.0001, s) * (d.capK || 1)); P.wrap.rotation.y = ((d.rot || 0) * Math.PI) / 180 + (d.face ? faceYaw(d.face) : 0) + ry; P.wrap.rotation.z = rz;
       P.g.traverse(o => { if (o.userData && o.userData.spin) o.rotation.z = (o.userData.z0 ?? (o.userData.z0 = o.rotation.z)) + o.userData.spin * lt * 2; });
