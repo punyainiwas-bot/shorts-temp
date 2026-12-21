@@ -1,0 +1,1885 @@
+{
+ "duration": 77.834,
+ "seed": 82317,
+ "cast": {
+  "hero": {
+   "skin": "tan",
+   "hair": "black",
+   "style": "short",
+   "shirt": "#f1f1f3",
+   "pants": "#6b4a2e",
+   "acc": "glasses",
+   "beard": false,
+   "kid": false,
+   "dress": false
+  },
+  "c2": {
+   "skin": "light",
+   "hair": "grey",
+   "style": "long",
+   "shirt": "#6b4a2e",
+   "pants": "#202226",
+   "acc": "hat",
+   "beard": false,
+   "kid": false,
+   "dress": false
+  },
+  "c3": {
+   "skin": "light",
+   "hair": "black",
+   "style": "short",
+   "shirt": "#f1f1f3",
+   "pants": "#a89a68",
+   "acc": "hat",
+   "beard": false,
+   "kid": false,
+   "dress": false
+  }
+ },
+ "captions": [
+  [
+   0.12,
+   "A CLAY DISC",
+   0.84
+  ],
+  [
+   0.84,
+   "WITH FORTY-FIVE",
+   1.74
+  ],
+  [
+   1.74,
+   "UNIQUE SYMBOLS",
+   3.0
+  ],
+  [
+   3.0,
+   "UNREADABLE FOR OVER",
+   4.0
+  ],
+  [
+   4.0,
+   "A CENTURY",
+   4.9
+  ],
+  [
+   4.9,
+   "WHY CAN'T WE",
+   5.22
+  ],
+  [
+   5.22,
+   "DECIPHER THIS",
+   5.84
+  ],
+  [
+   5.84,
+   "ANCIENT GREEK",
+   6.96
+  ],
+  [
+   6.96,
+   "ARTIFACT?",
+   8.04
+  ],
+  [
+   8.04,
+   "FOUND IN A",
+   8.5
+  ],
+  [
+   8.5,
+   "MINOAN PALACE",
+   9.8
+  ],
+  [
+   9.8,
+   "IT DATES BACK",
+   10.4
+  ],
+  [
+   10.4,
+   "TO EIGHTEEN FIFTY",
+   11.08
+  ],
+  [
+   11.08,
+   "BC TO SIXTEEN",
+   12.67
+  ],
+  [
+   12.67,
+   "HUNDRED BC",
+   14.06
+  ],
+  [
+   14.06,
+   "THE SCRIPT IS",
+   14.96
+  ],
+  [
+   14.96,
+   "UNLIKE ANY OTHER",
+   15.78
+  ],
+  [
+   15.78,
+   "ANCIENT LANGUAGE",
+   16.72
+  ],
+  [
+   16.72,
+   "WITH NO PARALLELS",
+   18.22
+  ],
+  [
+   18.22,
+   "ACCORDING TO",
+   18.54
+  ],
+  [
+   18.54,
+   "WIKIPEDIA",
+   19.58
+  ],
+  [
+   19.58,
+   "IT WAS DISCOVERED",
+   20.14
+  ],
+  [
+   20.14,
+   "BY LUIGI PERNIER",
+   21.56
+  ],
+  [
+   21.56,
+   "IN NINETEEN",
+   22.556
+  ],
+  [
+   22.556,
+   "OH-EIGHT",
+   23.06
+  ],
+  [
+   23.06,
+   "BUT THE DISC'S",
+   23.74
+  ],
+  [
+   23.74,
+   "PURPOSE REMAINS A",
+   24.86
+  ],
+  [
+   24.86,
+   "COMPLETE MYSTERY",
+   26.006
+  ],
+  [
+   26.006,
+   "NO OTHER ARTIFACT",
+   26.92
+  ],
+  [
+   26.92,
+   "USES THIS MYSTERIOUS",
+   27.98
+  ],
+  [
+   27.98,
+   "SCRIPT",
+   28.92
+  ],
+  [
+   28.92,
+   "LEAVING EXPERTS",
+   29.88
+  ],
+  [
+   29.88,
+   "BAFFLED",
+   30.9
+  ],
+  [
+   30.9,
+   "THE DISC WAS",
+   31.36
+  ],
+  [
+   31.36,
+   "FOUND IN A",
+   32.12
+  ],
+  [
+   32.12,
+   "SEALED UNDERGROUND",
+   32.92
+  ],
+  [
+   32.92,
+   "TEMPLE",
+   33.96
+  ],
+  [
+   33.96,
+   "UNTOUCHED FOR",
+   34.56
+  ],
+  [
+   34.56,
+   "MILLENNIA",
+   35.24
+  ],
+  [
+   35.24,
+   "ITS SPIRAL TEXT",
+   36.16
+  ],
+  [
+   36.16,
+   "AND UNIQUE STAMPING",
+   37.56
+  ],
+  [
+   37.56,
+   "METHOD HINT AT",
+   38.62
+  ],
+  [
+   38.62,
+   "AN UNKNOWN",
+   39.06
+  ],
+  [
+   39.06,
+   "CIVILIZATION'S",
+   39.86
+  ],
+  [
+   39.86,
+   "SECRETS",
+   40.74
+  ],
+  [
+   40.74,
+   "YET",
+   41.58
+  ],
+  [
+   41.58,
+   "DESPITE NUMEROUS",
+   42.36
+  ],
+  [
+   42.36,
+   "ATTEMPTS",
+   43.26
+  ],
+  [
+   43.26,
+   "THE SCRIPT REMAINS",
+   44.06
+  ],
+  [
+   44.06,
+   "UNREADABLE",
+   45.06
+  ],
+  [
+   45.06,
+   "ITS MEANING LOST",
+   45.64
+  ],
+  [
+   45.64,
+   "TO TIME",
+   46.34
+  ],
+  [
+   46.34,
+   "BUT SOME BELIEVE",
+   47.02
+  ],
+  [
+   47.02,
+   "THE PHAISTOS DISC",
+   47.9
+  ],
+  [
+   47.9,
+   "IS A HOAX",
+   49.06
+  ],
+  [
+   49.06,
+   "A FAKE FROM",
+   49.82
+  ],
+  [
+   49.82,
+   "A LATER ERA",
+   50.8
+  ],
+  [
+   50.8,
+   "HOWEVER",
+   51.66
+  ],
+  [
+   51.66,
+   "RECENT ANALYSIS",
+   52.4
+  ],
+  [
+   52.4,
+   "CONFIRMS ITS",
+   53.06
+  ],
+  [
+   53.06,
+   "AUTHENTICITY",
+   54.12
+  ],
+  [
+   54.12,
+   "LEAVING THE MYSTERY",
+   54.9
+  ],
+  [
+   54.9,
+   "INTACT",
+   55.641
+  ],
+  [
+   55.641,
+   "HOWEVER",
+   56.5
+  ],
+  [
+   56.5,
+   "THE SCRIPT HAS",
+   57.16
+  ],
+  [
+   57.16,
+   "NO LINGUISTIC",
+   57.9
+  ],
+  [
+   57.9,
+   "PARALLELS",
+   58.94
+  ],
+  [
+   58.94,
+   "LEAVING US WITH",
+   59.48
+  ],
+  [
+   59.48,
+   "AN UNSOLVED MYSTERY",
+   60.82
+  ],
+  [
+   60.82,
+   "THE PHAISTOS DISC",
+   61.54
+  ],
+  [
+   61.54,
+   "REMAINS A MYSTERY",
+   63.1
+  ],
+  [
+   63.1,
+   "ITS SECRETS LOCKED",
+   63.9
+  ],
+  [
+   63.9,
+   "IN AN UNREADABLE",
+   64.92
+  ],
+  [
+   64.92,
+   "SCRIPT",
+   65.78
+  ],
+  [
+   65.78,
+   "DESPITE COUNTLESS",
+   66.4
+  ],
+  [
+   66.4,
+   "ATTEMPTS",
+   67.0
+  ],
+  [
+   67.0,
+   "THE DISC'S PURPOSE",
+   67.64
+  ],
+  [
+   67.64,
+   "AND MEANING REMAIN",
+   68.74
+  ],
+  [
+   68.74,
+   "A TANTALIZING",
+   69.72
+  ],
+  [
+   69.72,
+   "ENIGMA",
+   70.5
+  ],
+  [
+   70.5,
+   "WOULD YOU CRACK",
+   70.88
+  ],
+  [
+   70.88,
+   "THE CODE OF",
+   71.42
+  ],
+  [
+   71.42,
+   "THE PHAISTOS DISC?",
+   73.22
+  ],
+  [
+   73.22,
+   "COMMENT YES OR",
+   73.66
+  ],
+  [
+   73.66,
+   "NO",
+   73.98
+  ],
+  [
+   73.98,
+   "AND TELL US",
+   74.3
+  ],
+  [
+   74.3,
+   "WHY",
+   74.86
+  ],
+  [
+   74.86,
+   "FOLLOW FOR THE",
+   75.4
+  ],
+  [
+   75.4,
+   "NEXT ONE",
+   77.6
+  ]
+ ],
+ "fades": [
+  [
+   -1,
+   -0.9,
+   0,
+   0.12
+  ],
+  [
+   77.034,
+   77.584,
+   77.834,
+   78.834
+  ]
+ ],
+ "shots": [
+  {
+   "start": 0.0,
+   "end": 2.311,
+   "setting": "lab",
+   "time": "day",
+   "size": "macro",
+   "move": "vertigo",
+   "angle": "eye",
+   "cast": [],
+   "props": [
+    {
+     "n": "disc",
+     "at": "center",
+     "s": 3.5,
+     "focus": true
+    },
+    {
+     "n": "book",
+     "at": "back",
+     "s": 0.7,
+     "anim": "float"
+    },
+    {
+     "n": "lamp",
+     "at": "far",
+     "s": 0.7,
+     "anim": "float"
+    },
+    {
+     "n": "table",
+     "at": "left2",
+     "s": 1.8,
+     "anim": "float"
+    },
+    {
+     "n": "wall",
+     "at": "far",
+     "s": 3.5,
+     "anim": "float"
+    }
+   ],
+   "fx": [
+    "snow",
+    "rain"
+   ],
+   "sign": {
+    "text": "The Phaistos Disc",
+    "at": "back",
+    "y": 2.8
+   },
+   "big": {
+    "text": "45",
+    "t0": 0.2
+   }
+  },
+  {
+   "start": 2.311,
+   "end": 4.622,
+   "setting": "lab",
+   "time": "day",
+   "size": "medium",
+   "move": "orbit",
+   "angle": "low",
+   "cast": [],
+   "props": [
+    {
+     "n": "disc",
+     "at": "center",
+     "s": 3.5,
+     "focus": true
+    },
+    {
+     "n": "book",
+     "at": "back",
+     "s": 0.7,
+     "anim": "float"
+    },
+    {
+     "n": "lamp",
+     "at": "far",
+     "s": 0.7,
+     "anim": "float"
+    },
+    {
+     "n": "table",
+     "at": "left2",
+     "s": 1.8,
+     "anim": "float"
+    },
+    {
+     "n": "wall",
+     "at": "far",
+     "s": 3.5,
+     "anim": "float"
+    }
+   ],
+   "fx": [
+    "snow",
+    "rain"
+   ],
+   "sign": {
+    "text": "The Phaistos Disc",
+    "at": "back",
+    "y": 2.8
+   },
+   "on": "prop"
+  },
+  {
+   "start": 4.622,
+   "end": 7.788,
+   "setting": "lab",
+   "time": "night",
+   "size": "wide",
+   "move": "whip",
+   "angle": "eye",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "center",
+     "pose": "stand",
+     "emo": "sad",
+     "face": "away"
+    }
+   ],
+   "props": [
+    {
+     "n": "disc",
+     "at": "back",
+     "s": 3.5,
+     "focus": true
+    },
+    {
+     "n": "book",
+     "at": "left2",
+     "s": 0.7,
+     "anim": "float"
+    },
+    {
+     "n": "lamp",
+     "at": "right2",
+     "s": 0.7,
+     "anim": "float"
+    },
+    {
+     "n": "table",
+     "at": "left2",
+     "s": 1.8,
+     "anim": "float"
+    },
+    {
+     "n": "wall",
+     "at": "far",
+     "s": 3.5,
+     "anim": "float"
+    }
+   ],
+   "fx": [
+    "snow",
+    "rain"
+   ],
+   "sign": {
+    "text": "The Phaistos Disc",
+    "at": "back",
+    "y": 2.8
+   }
+  },
+  {
+   "start": 7.788,
+   "end": 10.827,
+   "setting": "cave",
+   "time": "storm",
+   "size": "wide",
+   "move": "pan",
+   "angle": "eye",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "center",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "away"
+    },
+    {
+     "id": "c2",
+     "at": "right2",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "away"
+    }
+   ],
+   "props": [
+    {
+     "n": "disc",
+     "at": "back",
+     "s": 3.5,
+     "focus": true
+    },
+    {
+     "n": "ruins",
+     "at": "far",
+     "s": 3.5,
+     "anim": "float"
+    },
+    {
+     "n": "hill",
+     "at": "far",
+     "s": 3.5,
+     "anim": "float"
+    },
+    {
+     "n": "tree",
+     "at": "left2",
+     "s": 0.7,
+     "anim": "float"
+    },
+    {
+     "n": "cloud",
+     "at": "far",
+     "s": 3.5,
+     "anim": "float"
+    }
+   ],
+   "fx": [
+    "rain",
+    "snow"
+   ],
+   "sign": {
+    "text": "Minoan Palace",
+    "at": "back",
+    "y": 2.8
+   },
+   "big": {
+    "text": "1850 BC to 1600 BC",
+    "t0": 0.2
+   }
+  },
+  {
+   "start": 10.827,
+   "end": 13.867,
+   "setting": "cave",
+   "time": "storm",
+   "size": "medium",
+   "move": "orbit",
+   "angle": "low",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "center",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "away"
+    },
+    {
+     "id": "c2",
+     "at": "right2",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "away"
+    }
+   ],
+   "props": [
+    {
+     "n": "disc",
+     "at": "back",
+     "s": 3.5,
+     "focus": true
+    },
+    {
+     "n": "ruins",
+     "at": "far",
+     "s": 3.5,
+     "anim": "float"
+    },
+    {
+     "n": "hill",
+     "at": "far",
+     "s": 3.5,
+     "anim": "float"
+    },
+    {
+     "n": "tree",
+     "at": "left2",
+     "s": 0.7,
+     "anim": "float"
+    },
+    {
+     "n": "cloud",
+     "at": "far",
+     "s": 3.5,
+     "anim": "float"
+    }
+   ],
+   "fx": [
+    "rain",
+    "snow"
+   ],
+   "sign": {
+    "text": "Minoan Palace",
+    "at": "back",
+    "y": 2.8
+   },
+   "on": "prop"
+  },
+  {
+   "start": 13.867,
+   "end": 15.879,
+   "setting": "lab",
+   "time": "night",
+   "size": "close",
+   "move": "push",
+   "angle": "eye",
+   "cast": [
+    {
+     "id": "c2",
+     "at": "center",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "away"
+    }
+   ],
+   "props": [
+    {
+     "n": "magnifier",
+     "at": "back",
+     "s": 0.7,
+     "anim": "float"
+    },
+    {
+     "n": "lamp",
+     "at": "left2",
+     "s": 0.7,
+     "anim": "float"
+    },
+    {
+     "n": "book",
+     "at": "right2",
+     "s": 0.7,
+     "anim": "float"
+    },
+    {
+     "n": "table",
+     "at": "left2",
+     "s": 1.8,
+     "anim": "float"
+    }
+   ],
+   "fx": [
+    "rain",
+    "snow"
+   ]
+  },
+  {
+   "start": 15.879,
+   "end": 17.891,
+   "setting": "lab",
+   "time": "night",
+   "size": "macro",
+   "move": "orbit",
+   "angle": "low",
+   "cast": [
+    {
+     "id": "c2",
+     "at": "center",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "away"
+    }
+   ],
+   "props": [
+    {
+     "n": "magnifier",
+     "at": "back",
+     "s": 0.7,
+     "anim": "float",
+     "focus": true
+    },
+    {
+     "n": "lamp",
+     "at": "left2",
+     "s": 0.7,
+     "anim": "float"
+    },
+    {
+     "n": "book",
+     "at": "right2",
+     "s": 0.7,
+     "anim": "float"
+    },
+    {
+     "n": "table",
+     "at": "left2",
+     "s": 1.8,
+     "anim": "float"
+    }
+   ],
+   "fx": [
+    "rain",
+    "snow"
+   ],
+   "on": "prop"
+  },
+  {
+   "start": 17.891,
+   "end": 20.398,
+   "setting": "cave",
+   "time": "night",
+   "size": "close",
+   "move": "whip",
+   "angle": "eye",
+   "cast": [
+    {
+     "id": "c3",
+     "at": "center",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "away"
+    }
+   ],
+   "props": [
+    {
+     "n": "ruins",
+     "at": "far",
+     "s": 3.5,
+     "anim": "float"
+    },
+    {
+     "n": "hill",
+     "at": "far",
+     "s": 3.5,
+     "anim": "float"
+    },
+    {
+     "n": "tree",
+     "at": "left2",
+     "s": 0.7,
+     "anim": "float"
+    },
+    {
+     "n": "cloud",
+     "at": "far",
+     "s": 3.5,
+     "anim": "float"
+    }
+   ],
+   "fx": [
+    "rain",
+    "snow"
+   ],
+   "big": {
+    "text": "1908",
+    "t0": 0.2
+   }
+  },
+  {
+   "start": 20.398,
+   "end": 22.905,
+   "setting": "cave",
+   "time": "night",
+   "size": "macro",
+   "move": "pull",
+   "angle": "low",
+   "cast": [
+    {
+     "id": "c3",
+     "at": "center",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "away"
+    }
+   ],
+   "props": [
+    {
+     "n": "ruins",
+     "at": "far",
+     "s": 3.5,
+     "anim": "float",
+     "focus": true
+    },
+    {
+     "n": "hill",
+     "at": "far",
+     "s": 3.5,
+     "anim": "float"
+    },
+    {
+     "n": "tree",
+     "at": "left2",
+     "s": 0.7,
+     "anim": "float"
+    },
+    {
+     "n": "cloud",
+     "at": "far",
+     "s": 3.5,
+     "anim": "float"
+    }
+   ],
+   "fx": [
+    "rain",
+    "snow"
+   ],
+   "on": "prop"
+  },
+  {
+   "start": 22.905,
+   "end": 25.856,
+   "setting": "cave",
+   "time": "night",
+   "size": "wide",
+   "move": "whip",
+   "angle": "eye",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "center",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "away"
+    }
+   ],
+   "props": [
+    {
+     "n": "ruins",
+     "at": "far",
+     "s": 3.5,
+     "anim": "float"
+    },
+    {
+     "n": "hill",
+     "at": "far",
+     "s": 3.5,
+     "anim": "float"
+    },
+    {
+     "n": "tree",
+     "at": "left2",
+     "s": 0.7,
+     "anim": "float"
+    },
+    {
+     "n": "cloud",
+     "at": "far",
+     "s": 3.5,
+     "anim": "float"
+    }
+   ],
+   "fx": [
+    "rain",
+    "snow",
+    "flash"
+   ]
+  },
+  {
+   "start": 25.856,
+   "end": 28.252,
+   "setting": "lab",
+   "time": "night",
+   "size": "close",
+   "move": "push",
+   "angle": "eye",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "center",
+     "pose": "run",
+     "emo": "scared",
+     "face": "cam"
+    }
+   ],
+   "props": [
+    {
+     "n": "magnifier",
+     "at": "back",
+     "s": 0.7,
+     "anim": "float"
+    }
+   ],
+   "fx": [
+    "rain",
+    "snow"
+   ],
+   "big": {
+    "text": "45",
+    "t0": 0.2
+   }
+  },
+  {
+   "start": 28.252,
+   "end": 30.648,
+   "setting": "lab",
+   "time": "night",
+   "size": "macro",
+   "move": "rise",
+   "angle": "low",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "center",
+     "pose": "run",
+     "emo": "scared",
+     "face": "cam"
+    }
+   ],
+   "props": [
+    {
+     "n": "magnifier",
+     "at": "back",
+     "s": 0.7,
+     "anim": "float",
+     "focus": true
+    }
+   ],
+   "fx": [
+    "rain",
+    "snow"
+   ],
+   "on": "prop"
+  },
+  {
+   "start": 30.648,
+   "end": 32.861,
+   "setting": "cave",
+   "time": "night",
+   "size": "wide",
+   "move": "pan",
+   "angle": "eye",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "center",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "away"
+    },
+    {
+     "id": "c2",
+     "at": "right2",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "away"
+    }
+   ],
+   "props": [
+    {
+     "n": "camera",
+     "at": "back",
+     "s": 1.3,
+     "focus": true
+    },
+    {
+     "n": "lock",
+     "at": "right2",
+     "s": 1.0,
+     "focus": false
+    }
+   ],
+   "fx": [
+    "rain",
+    "snow"
+   ]
+  },
+  {
+   "start": 32.861,
+   "end": 35.073,
+   "setting": "cave",
+   "time": "night",
+   "size": "medium",
+   "move": "tilt",
+   "angle": "low",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "center",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "away"
+    },
+    {
+     "id": "c2",
+     "at": "right2",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "away"
+    }
+   ],
+   "props": [
+    {
+     "n": "camera",
+     "at": "back",
+     "s": 1.3,
+     "focus": true
+    },
+    {
+     "n": "lock",
+     "at": "right2",
+     "s": 1.0,
+     "focus": false
+    }
+   ],
+   "fx": [
+    "rain",
+    "snow"
+   ],
+   "on": "prop"
+  },
+  {
+   "start": 35.073,
+   "end": 37.802,
+   "setting": "cave",
+   "time": "night",
+   "size": "wide",
+   "move": "pan",
+   "angle": "eye",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "center",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "away"
+    },
+    {
+     "id": "c2",
+     "at": "right2",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "away"
+    }
+   ],
+   "props": [
+    {
+     "n": "book",
+     "at": "back",
+     "s": 1.3,
+     "focus": false
+    },
+    {
+     "n": "question",
+     "at": "right2",
+     "s": 1.0,
+     "focus": false
+    }
+   ],
+   "fx": [
+    "rain",
+    "snow"
+   ]
+  },
+  {
+   "start": 37.802,
+   "end": 40.531,
+   "setting": "cave",
+   "time": "night",
+   "size": "medium",
+   "move": "tilt",
+   "angle": "low",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "center",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "away"
+    },
+    {
+     "id": "c2",
+     "at": "right2",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "away"
+    }
+   ],
+   "props": [
+    {
+     "n": "book",
+     "at": "back",
+     "s": 1.3,
+     "focus": true
+    },
+    {
+     "n": "question",
+     "at": "right2",
+     "s": 1.0,
+     "focus": false
+    }
+   ],
+   "fx": [
+    "rain",
+    "snow"
+   ],
+   "on": "prop"
+  },
+  {
+   "start": 40.531,
+   "end": 43.355,
+   "setting": "lab",
+   "time": "night",
+   "size": "macro",
+   "move": "whip",
+   "angle": "low",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "left",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "left"
+    }
+   ],
+   "props": [
+    {
+     "n": "clock",
+     "at": "back",
+     "s": 1.3,
+     "focus": true
+    },
+    {
+     "n": "book",
+     "at": "right2",
+     "s": 1.0,
+     "focus": false
+    },
+    {
+     "n": "camera",
+     "at": "backleft",
+     "s": 1.0,
+     "focus": false
+    }
+   ],
+   "fx": [
+    "flash"
+   ],
+   "crowd": {
+    "n": 2,
+    "kind": "stare"
+   }
+  },
+  {
+   "start": 43.355,
+   "end": 46.178,
+   "setting": "lab",
+   "time": "night",
+   "size": "medium",
+   "move": "push",
+   "angle": "high",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "left",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "left"
+    }
+   ],
+   "props": [
+    {
+     "n": "clock",
+     "at": "back",
+     "s": 1.3,
+     "focus": true
+    },
+    {
+     "n": "book",
+     "at": "right2",
+     "s": 1.0,
+     "focus": false
+    },
+    {
+     "n": "camera",
+     "at": "backleft",
+     "s": 1.0,
+     "focus": false
+    }
+   ],
+   "fx": [
+    "flash"
+   ],
+   "crowd": {
+    "n": 2,
+    "kind": "stare"
+   },
+   "on": "prop"
+  },
+  {
+   "start": 46.178,
+   "end": 48.4,
+   "setting": "lab",
+   "time": "storm",
+   "size": "close",
+   "move": "vertigo",
+   "angle": "eye",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "left",
+     "pose": "stand",
+     "emo": "sad",
+     "face": "left"
+    },
+    {
+     "id": "c2",
+     "at": "right",
+     "pose": "stand",
+     "emo": "sad",
+     "face": "left"
+    }
+   ],
+   "props": [
+    {
+     "n": "key",
+     "at": "far",
+     "s": 0.7,
+     "anim": "shake"
+    }
+   ],
+   "fx": [
+    "rain",
+    "flash"
+   ],
+   "crowd": {
+    "n": 2,
+    "kind": "stare"
+   }
+  },
+  {
+   "start": 48.4,
+   "end": 50.622,
+   "setting": "lab",
+   "time": "storm",
+   "size": "macro",
+   "move": "pan",
+   "angle": "low",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "left",
+     "pose": "stand",
+     "emo": "sad",
+     "face": "left"
+    }
+   ],
+   "props": [
+    {
+     "n": "key",
+     "at": "far",
+     "s": 0.7,
+     "anim": "shake",
+     "focus": true
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "on": "prop"
+  },
+  {
+   "start": 50.622,
+   "end": 53.056,
+   "setting": "lab",
+   "time": "day",
+   "size": "wide",
+   "move": "pan",
+   "angle": "eye",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "left",
+     "pose": "sit",
+     "emo": "determined",
+     "face": "left"
+    },
+    {
+     "id": "c2",
+     "at": "right",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "left"
+    }
+   ],
+   "props": [
+    {
+     "n": "warning",
+     "at": "far",
+     "s": 3.5,
+     "anim": "shake"
+    }
+   ],
+   "fx": [
+    "flash"
+   ],
+   "crowd": {
+    "n": 2,
+    "kind": "stare"
+   }
+  },
+  {
+   "start": 53.056,
+   "end": 55.491,
+   "setting": "lab",
+   "time": "day",
+   "size": "medium",
+   "move": "rise",
+   "angle": "low",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "left",
+     "pose": "sit",
+     "emo": "determined",
+     "face": "left"
+    },
+    {
+     "id": "c2",
+     "at": "right",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "left"
+    }
+   ],
+   "props": [
+    {
+     "n": "warning",
+     "at": "far",
+     "s": 3.5,
+     "anim": "shake",
+     "focus": true
+    }
+   ],
+   "fx": [
+    "flash"
+   ],
+   "crowd": {
+    "n": 2,
+    "kind": "stare"
+   },
+   "on": "prop"
+  },
+  {
+   "start": 55.491,
+   "end": 58.028,
+   "setting": "mountain",
+   "time": "night",
+   "size": "close",
+   "move": "vertigo",
+   "angle": "low",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "left",
+     "pose": "stand",
+     "emo": "shock",
+     "face": "left"
+    },
+    {
+     "id": "c2",
+     "at": "right",
+     "pose": "stand",
+     "emo": "shock",
+     "face": "left"
+    }
+   ],
+   "props": [
+    {
+     "n": "heart",
+     "at": "far",
+     "s": 0.7,
+     "anim": "shake"
+    }
+   ],
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "start": 58.028,
+   "end": 60.565,
+   "setting": "mountain",
+   "time": "night",
+   "size": "macro",
+   "move": "pan",
+   "angle": "high",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "left",
+     "pose": "stand",
+     "emo": "shock",
+     "face": "left"
+    }
+   ],
+   "props": [
+    {
+     "n": "heart",
+     "at": "far",
+     "s": 0.7,
+     "anim": "shake",
+     "focus": true
+    }
+   ],
+   "fx": [
+    "flash"
+   ],
+   "on": "prop"
+  },
+  {
+   "start": 60.565,
+   "end": 63.061,
+   "setting": "mountain",
+   "time": "storm",
+   "size": "wide",
+   "move": "pan",
+   "angle": "high",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "left",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "left"
+    },
+    {
+     "id": "c2",
+     "at": "right",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "left"
+    }
+   ],
+   "props": [
+    {
+     "n": "book",
+     "at": "back",
+     "s": 1.3,
+     "focus": false
+    },
+    {
+     "n": "camera",
+     "at": "right2",
+     "s": 1.0,
+     "focus": false
+    },
+    {
+     "n": "magnifier",
+     "at": "backleft",
+     "s": 1.0,
+     "focus": false
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "crowd": {
+    "n": 2,
+    "kind": "stare"
+   }
+  },
+  {
+   "start": 63.061,
+   "end": 65.558,
+   "setting": "mountain",
+   "time": "storm",
+   "size": "medium",
+   "move": "push",
+   "angle": "eye",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "left",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "left"
+    },
+    {
+     "id": "c2",
+     "at": "right",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "left"
+    }
+   ],
+   "props": [
+    {
+     "n": "book",
+     "at": "back",
+     "s": 1.3,
+     "focus": true
+    },
+    {
+     "n": "camera",
+     "at": "right2",
+     "s": 1.0,
+     "focus": false
+    },
+    {
+     "n": "magnifier",
+     "at": "backleft",
+     "s": 1.0,
+     "focus": false
+    }
+   ],
+   "fx": [
+    "rain"
+   ],
+   "crowd": {
+    "n": 2,
+    "kind": "stare"
+   },
+   "on": "prop"
+  },
+  {
+   "start": 65.558,
+   "end": 67.918,
+   "setting": "mountain",
+   "time": "day",
+   "size": "close",
+   "move": "vertigo",
+   "angle": "eye",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "left",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "left"
+    },
+    {
+     "id": "c2",
+     "at": "right",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "left"
+    }
+   ],
+   "props": [
+    {
+     "n": "question",
+     "at": "far",
+     "s": 3.5,
+     "anim": "shake"
+    }
+   ],
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "start": 67.918,
+   "end": 70.279,
+   "setting": "mountain",
+   "time": "day",
+   "size": "macro",
+   "move": "pan",
+   "angle": "low",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "left",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "left"
+    }
+   ],
+   "props": [
+    {
+     "n": "question",
+     "at": "far",
+     "s": 3.5,
+     "anim": "shake",
+     "focus": true
+    }
+   ],
+   "fx": [
+    "flash"
+   ],
+   "on": "prop"
+  },
+  {
+   "start": 70.279,
+   "end": 72.471,
+   "setting": "mountain",
+   "time": "night",
+   "size": "macro",
+   "move": "vertigo",
+   "angle": "high",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "left",
+     "pose": "stand",
+     "emo": "shock",
+     "face": "left"
+    }
+   ],
+   "props": [
+    {
+     "n": "hourglass",
+     "at": "far",
+     "s": 0.7,
+     "anim": "shake"
+    }
+   ],
+   "fx": [
+    "flash"
+   ]
+  },
+  {
+   "start": 72.471,
+   "end": 74.664,
+   "setting": "mountain",
+   "time": "night",
+   "size": "medium",
+   "move": "pan",
+   "angle": "eye",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "left",
+     "pose": "stand",
+     "emo": "shock",
+     "face": "left"
+    }
+   ],
+   "props": [
+    {
+     "n": "hourglass",
+     "at": "far",
+     "s": 0.7,
+     "anim": "shake",
+     "focus": true
+    }
+   ],
+   "fx": [
+    "flash"
+   ],
+   "on": "prop"
+  },
+  {
+   "start": 74.664,
+   "end": 77.834,
+   "setting": "mountain",
+   "time": "day",
+   "size": "wide",
+   "move": "pan",
+   "angle": "eye",
+   "cast": [
+    {
+     "id": "hero",
+     "at": "left",
+     "pose": "stand",
+     "emo": "determined",
+     "face": "left"
+    }
+   ],
+   "props": [
+    {
+     "n": "clock",
+     "at": "far",
+     "s": 3.5
+    }
+   ],
+   "fx": [
+    "flash"
+   ],
+   "sign": {
+    "text": "Follow for the next en",
+    "at": "back",
+    "y": 2.8
+   },
+   "big": {
+    "text": "YES or NO?",
+    "t0": 0.2
+   }
+  }
+ ],
+ "brief": {
+  "camera": "vertigo zooms on the big moments",
+  "opening": "open with a whip-in on the hero mid-action",
+  "motif": "saturated colour against a calm sky",
+  "times": [
+   "night",
+   "storm",
+   "day"
+  ]
+ }
+}
