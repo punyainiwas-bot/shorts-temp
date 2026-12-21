@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21 00:52 UTC",
+ "when": "2026-12-21 03:46 UTC",
  "replied_last_run": 0,
  "skipped_last_run": 0,
  "done": {
@@ -89,6 +89,10 @@
   "seed:8dt-TeY6KB8": {
    "question": "Anyone else surprised by Micron's stock drop despite the revenue surge? What do you think is causing this? 🤔",
    "when": "2026-12-20"
+  },
+  "seed:mHXrtbHKFgg": {
+   "question": "How do you think being in space for over a year alone would affect your mental health? 🚀",
+   "when": "2026-12-21"
   }
  },
  "recent": []
