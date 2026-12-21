@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21 08:35 UTC",
+ "when": "2026-12-21 09:32 UTC",
  "channel_id": "UCer0pkVxcRi_fd0il9mrLNQ",
  "channel_title": "LearnWithAnshh",
  "videos": [
@@ -7,17 +7,17 @@
    "id": "h3TVZlbAD8E",
    "title": "Was Earth Once a Snowball? The Shocking Truth",
    "published": "2026-12-21",
-   "views": 56,
+   "views": 61,
    "age_days": 0.2,
-   "views_per_day": 224.0
+   "views_per_day": 244.0
   },
   {
    "id": "mHXrtbHKFgg",
    "title": "Last Soviet Citizen: 311 Days in Space Alone",
    "published": "2026-12-21",
    "views": 31,
-   "age_days": 0.3,
-   "views_per_day": 96.1
+   "age_days": 0.4,
+   "views_per_day": 85.5
   },
   {
    "id": "8dt-TeY6KB8",
@@ -32,16 +32,16 @@
    "title": "Yossi Ghinsberg's Amazon Survival",
    "published": "2026-12-20",
    "views": 64,
-   "age_days": 1.1,
-   "views_per_day": 56.1
+   "age_days": 1.2,
+   "views_per_day": 54.2
   },
   {
    "id": "lN4NZRV7LVs",
    "title": "Grandpa's Cricket Catastrophe",
    "published": "2026-12-20",
-   "views": 62,
-   "age_days": 1.3,
-   "views_per_day": 46.5
+   "views": 63,
+   "age_days": 1.4,
+   "views_per_day": 45.9
   },
   {
    "id": "E4WnyJRhO5s",
@@ -49,7 +49,7 @@
    "published": "2026-12-19",
    "views": 304,
    "age_days": 2.3,
-   "views_per_day": 135.1
+   "views_per_day": 132.7
   },
   {
    "id": "Sz5eUNwIjDs",
@@ -57,7 +57,7 @@
    "published": "2026-12-19",
    "views": 22,
    "age_days": 2.4,
-   "views_per_day": 9.3
+   "views_per_day": 9.2
   },
   {
    "id": "dPqM2LqwftM",
@@ -73,7 +73,7 @@
    "published": "2026-12-18",
    "views": 48,
    "age_days": 3.3,
-   "views_per_day": 14.5
+   "views_per_day": 14.4
   },
   {
    "id": "kJkxbe52PWM",
@@ -112,7 +112,7 @@
    "title": "SpiceJet Cancels Flights Until Dec 31 Amid Crisis",
    "published": "2026-12-16",
    "views": 8,
-   "age_days": 5.3,
+   "age_days": 5.4,
    "views_per_day": 1.5
   },
   {
@@ -299,7 +299,12 @@
    "when": "2026-12-21 08:35",
    "videos": 15,
    "views": 636
+  },
+  {
+   "when": "2026-12-21 09:32",
+   "videos": 15,
+   "views": 642
   }
  ],
- "lessons": "Recent best performers: \"Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes\" (135 views/day); \"Yossi Ghinsberg's Amazon Survival\" (56 views/day); \"Grandpa's Cricket Catastrophe\" (46 views/day). Recent weakest: \"Top stories explained: Jensen Huang's Security Clearance Mystery and 4\" (0 views/day); \"Top stories explained: 2026 Global Economy: War and AI Growth and 4 mo\" (0 views/day)."
+ "lessons": "Recent best performers: \"Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes\" (133 views/day); \"Yossi Ghinsberg's Amazon Survival\" (54 views/day); \"Grandpa's Cricket Catastrophe\" (46 views/day). Recent weakest: \"Top stories explained: Jensen Huang's Security Clearance Mystery and 4\" (0 views/day); \"Top stories explained: 2026 Global Economy: War and AI Growth and 4 mo\" (0 views/day)."
 }
