@@ -1,7 +1,7 @@
 {
- "title": "The Mysterious Phaistos Disc: A 4,000-Year-Old Enigma",
- "hook_line": "Discovered in 1908, the Phaistos Disc remains unreadable, baffling experts.",
- "takeaway": "The Phaistos Disc is a clay disc with unknown script, found in Crete in 1908.",
+ "title": "Was Earth Once a Snowball? The Shocking Truth",
+ "hook_line": "Earth was once nearly entirely frozen, with little liquid water exposed.",
+ "takeaway": "Global glaciation could have triggered the evolution of multicellularity.",
  "learn": {
   "src": "plan",
   "forced": [],
@@ -11,15 +11,15 @@
   "cta_style": "series",
   "speed": 1.1,
   "music_db": -28,
-  "ts": 1797759817
+  "ts": 1797824478
  },
  "icons": [],
  "keywords": [
-  "Phaistos Disc mystery",
-  "unreadable ancient script",
-  "Minoan civilization",
-  "archaeological enigma",
-  "untranslated symbols"
+  "Snowball Earth",
+  "Global Glaciation",
+  "Cryogenian Period",
+  "Multicellularity Evolution",
+  "Ancient Ice Age"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -36,163 +36,146 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Wikipedia: https://en.wikipedia.org/wiki/Phaistos_Disc",
-  "Wikipedia: https://en.wikipedia.org/wiki/Phaistos_Disc"
+  "Wikipedia: https://en.wikipedia.org/wiki/Snowball_Earth",
+  "Wikipedia: https://en.wikipedia.org/wiki/Snowball_Earth"
  ],
  "source_label": "Wikipedia",
- "topic": "Phaistos Disc",
+ "topic": "Snowball Earth",
  "lines": [
   {
-   "text": "A clay disc with forty-five unique symbols, unreadable for over a century.",
-   "show": "A clay disc with 45 unique symbols, unreadable for over a century.",
+   "text": "Earth was once nearly entirely frozen, with little liquid water exposed.",
+   "show": "Earth was once nearly entirely frozen, with little liquid water exposed.",
    "scene": {
     "type": "hook",
-    "headline": "Disc",
-    "visual": "A clay disc with intricate symbols, close-up of the disc's surface, macro close-up."
+    "headline": "Snowball Earth",
+    "visual": "A frozen Earth with only a thin band of water at the equator, camera zooms in on a crack in the ice."
    }
   },
   {
-   "text": "Why can't we decipher this ancient Greek artifact?",
-   "show": "Why can't we decipher this ancient Greek artifact?",
+   "text": "How could life survive under these conditions?",
+   "show": "How could life survive under these conditions?",
    "scene": {
     "type": "question",
-    "q": "Why can't we decipher?",
-    "hi": "question",
-    "visual": "A person looking puzzled at the disc, wide reveal."
+    "q": "How could life survive?",
+    "hi": "survive",
+    "visual": "A close-up of a small puddle of water in a crack of ice, camera pans to a microscopic view of single-celled organisms."
    }
   },
   {
-   "text": "Found in a Minoan palace, it dates back to eighteen fifty BC to sixteen hundred BC.",
-   "show": "Found in a Minoan palace, it dates back to 1850 BC to 1600 BC.",
+   "text": "Scientists found ancient glacier-reworked material in Islay, Scotland, in eighteen seventy-one.",
+   "show": "Scientists found ancient glacier-reworked material in Islay, Scotland, in 1871.",
    "scene": {
     "type": "stat",
-    "value": "1850 BC to 1600 BC",
-    "label": "Dates",
-    "visual": "Aerial view of the Minoan palace ruins, wide reveal."
+    "value": "1871",
+    "label": "Discovery",
+    "visual": "A geologist holding a rock sample, camera zooms in on the rock's texture."
    }
   },
   {
-   "text": "The script is unlike any other ancient language, with no parallels.",
-   "show": "The script is unlike any other ancient language, with no parallels.",
-   "scene": {
-    "visual": "A scholar examining the disc under a magnifying glass, push-in.",
-    "type": "hook",
-    "headline": "No parallels",
-    "hi": "parallels"
-   }
-  },
-  {
-   "text": "According to Wikipedia, it was discovered by Luigi Pernier in nineteen oh-eight.",
-   "show": "According to Wikipedia, it was discovered by Luigi Pernier in 1908.",
-   "scene": {
-    "type": "hook",
-    "headline": "According to Wikipedia",
-    "visual": "Luigi Pernier holding the disc, whip pan."
-   }
-  },
-  {
-   "text": "But the disc's purpose remains a complete mystery.",
-   "show": "But the disc's purpose remains a complete mystery.",
-   "scene": {
-    "type": "question",
-    "q": "Complete mystery",
-    "hi": "mystery",
-    "visual": "A person standing in front of the disc, looking confused, wide reveal."
-   }
-  },
-  {
-   "text": "No other artifact uses this mysterious script, leaving experts baffled.",
-   "show": "No other artifact uses this mysterious script, leaving experts baffled.",
-   "scene": {
-    "type": "stat",
-    "value": "45",
-    "label": "symbols",
-    "visual": "A close-up of the Phaistos Disc, showing the intricate symbols, with a camera zooming in on one of the symbols."
-   }
-  },
-  {
-   "text": "The disc was found in a sealed underground temple, untouched for millennia.",
-   "show": "The disc was found in a sealed underground temple, untouched for millennia.",
+   "text": "But the idea of global glaciation was rejected until nineteen sixty-four.",
+   "show": "But the idea of global glaciation was rejected until 1964.",
    "scene": {
     "type": "timeline",
-    "from": "1850 BC",
-    "to": "1908",
-    "label": "discovery",
-    "visual": "A wide shot of the Minoan palace of Phaistos, with a camera panning to the underground temple where the disc was discovered."
+    "from": "1871",
+    "to": "1964",
+    "label": "Rejected",
+    "visual": "A timeline showing the years 1871 to 1964, camera moves from left to right."
    }
   },
   {
-   "text": "Its spiral text and unique stamping method hint at an unknown civilization's secrets.",
-   "show": "Its spiral text and unique stamping method hint at an unknown civilization's secrets.",
+   "text": "According to Wikipedia: His data showed glacial tillites in Svalbard and Greenland were deposited at tropical latitudes.",
+   "show": "According to Wikipedia: His data showed glacial tillites in Svalbard and Greenland were deposited at tropical latitudes.",
    "scene": {
-    "type": "flow",
-    "steps": [
-     {
-      "text": "stamped",
-      "icon": "bar_chart"
-     },
-     {
-      "text": "spiral",
-      "icon": "bank"
-     },
-     {
-      "text": "?",
-      "icon": "question"
-     }
-    ]
+    "type": "stat",
+    "value": "tropical",
+    "label": "Latitudes",
+    "visual": "A map showing Svalbard and Greenland, camera zooms in on the tropical latitudes."
    }
   },
   {
-   "text": "Yet, despite numerous attempts, the script remains unreadable, its meaning lost to time.",
-   "show": "Yet, despite numerous attempts, the script remains unreadable, its meaning lost to time.",
+   "text": "This meant Earth's climate shifted drastically, possibly freezing the entire planet.",
+   "show": "This meant Earth's climate shifted drastically, possibly freezing the entire planet.",
    "scene": {
-    "type": "question",
-    "q": "What does it say?",
-    "hi": "question",
-    "visual": "A person looking at the Phaistos Disc with a puzzled expression, with a camera whip pan to a group of scholars discussing the artifact."
+    "type": "timeline",
+    "from": "tropical latitudes",
+    "to": "global ice cover",
+    "label": "climate shift",
+    "visual": "A wide shot of Earth turning from green to white, with the camera slowly zooming out to show the entire planet covered in ice."
    }
   },
   {
-   "text": "But some believe the Phaistos Disc is a hoax, a fake from a later era.",
-   "show": "But some believe the Phaistos Disc is a hoax, a fake from a later era.",
+   "text": "If true, it would have wiped out most life on Earth, including early complex organisms.",
+   "show": "If true, it would have wiped out most life on Earth, including early complex organisms.",
    "scene": {
-    "visual": "A close-up of the Phaistos Disc, with a camera zooming out to show a group of experts examining the artifact.",
+    "visual": "A close-up of a fossil fragment breaking, with the camera moving slowly to reveal a barren, icy landscape.",
     "type": "hook",
-    "headline": "suspect forgery",
-    "hi": "forgery"
+    "headline": "most life wiped out",
+    "hi": "out"
    }
   },
   {
-   "text": "However, recent analysis confirms its authenticity, leaving the mystery intact.",
-   "show": "However, recent analysis confirms its authenticity, leaving the mystery intact.",
+   "text": "But the evidence was still controversial, with many scientists skeptical of such a dramatic change.",
+   "show": "But the evidence was still controversial, with many scientists skeptical of such a dramatic change.",
    "scene": {
-    "type": "compare",
-    "left": {
-     "title": "hoax",
-     "sub": "suspected",
-     "icon": "oil_barrel"
-    },
-    "right": {
-     "title": "authentic",
-     "sub": "confirmed",
-     "icon": "candles"
-    },
-    "visual": "A split-screen showing a close-up of the Phaistos Disc on the left with a warning sign, and on the right with a checkmark, with a camera push-in on the disc."
+    "type": "question",
+    "q": "dramatic change?",
+    "hi": "change",
+    "visual": "A person looking through a microscope, with the camera panning to reveal a room filled with skeptical scientists discussing the evidence."
    }
   },
   {
-   "text": "However, the script has no linguistic parallels, leaving us with an unsolved mystery.",
-   "show": "However, the script has no linguistic parallels, leaving us with an unsolved mystery.",
+   "text": "Then, in twenty ten, new evidence emerged from Rodinia, showing glacial ice at or below sea level.",
+   "show": "Then, in 2010, new evidence emerged from Rodinia, showing glacial ice at or below sea level.",
+   "scene": {
+    "type": "timeline",
+    "from": "1964",
+    "to": "2010",
+    "label": "new evidence",
+    "visual": "A map of the world showing the progression of glacial ice from tropical to global coverage, with the camera zooming in on the specific regions mentioned."
+   }
+  },
+  {
+   "text": "It seemed like the theory was finally proven, but there was still one major question left unanswered.",
+   "show": "It seemed like the theory was finally proven, but there was still one major question left unanswered.",
+   "scene": {
+    "type": "question",
+    "q": "one major question",
+    "hi": "question",
+    "visual": "A scientist looking puzzled, with the camera zooming out to show a whiteboard filled with equations and questions."
+   }
+  },
+  {
+   "text": "How could Earth escape such a frozen state and return to a warmer climate?",
+   "show": "How could Earth escape such a frozen state and return to a warmer climate?",
+   "scene": {
+    "type": "hook",
+    "headline": "How could Earth escape",
+    "visual": "A person standing on a frozen lake, looking up at a distant mountain peak, with the camera slowly panning to show the vast, icy landscape."
+   }
+  },
+  {
+   "text": "Scientists now believe it happened not once but several times over millions of years.",
+   "show": "Scientists now believe it happened not once but several times over millions of years.",
+   "scene": {
+    "type": "stat",
+    "value": "several times",
+    "label": "episodes",
+    "visual": "A globe showing multiple periods marked with ice symbols, camera zooms in on each period."
+   }
+  },
+  {
+   "text": "Each time, Earth would have faced a mass extinction event, reshaping life's future.",
+   "show": "Each time, Earth would have faced a mass extinction event, reshaping life's future.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "Unreadable",
-      "icon": "question"
+      "text": "mass",
+      "icon": "gavel"
      },
      {
-      "text": "No parallels",
-      "icon": "rocket"
+      "text": "extinction",
+      "icon": "oil_barrel"
      },
      {
       "text": "?",
@@ -202,40 +185,33 @@
    }
   },
   {
-   "text": "The Phaistos Disc remains a mystery, its secrets locked in an unreadable script.",
-   "show": "The Phaistos Disc remains a mystery, its secrets locked in an unreadable script.",
+   "text": "This warming eventually melted the ice, allowing life to recover and evolve.",
+   "show": "This warming eventually melted the ice, allowing life to recover and evolve.",
    "scene": {
-    "type": "question",
-    "q": "What does it say?",
-    "hi": "question",
-    "visual": "A wide shot of the Phaistos Disc in the Heraklion Archaeological Museum, the camera panning to show the entire disc."
+    "type": "timeline",
+    "from": "ice",
+    "to": "warm",
+    "label": "climate",
+    "visual": "A time-lapse of ice melting to reveal lush greenery, camera pans over the landscape."
    }
   },
   {
-   "text": "Despite countless attempts, the disc's purpose and meaning remain a tantalizing enigma.",
-   "show": "Despite countless attempts, the disc's purpose and meaning remain a tantalizing enigma.",
+   "text": "So, could it happen again? And would life survive another Snowball Earth?",
+   "show": "So, could it happen again? And would life survive another Snowball Earth?",
    "scene": {
-    "type": "compare",
-    "left": {
-     "title": "Unreadable",
-     "sub": "script",
-     "icon": "chart_up"
-    },
-    "right": {
-     "title": "Unknown",
-     "sub": "purpose",
-     "icon": "chart_down"
-    }
+    "type": "question",
+    "q": "could it happen again",
+    "hi": "again",
+    "visual": "A worried person looking at a globe, camera pulls back to show the entire Earth."
    }
   },
   {
-   "text": "Would you crack the code of the Phaistos Disc? Comment yes or no, and tell us why.",
-   "show": "Would you crack the code of the Phaistos Disc? Comment yes or no, and tell us why.",
+   "text": "Would you survive a Snowball Earth? Comment yes or no, and tell us why.",
+   "show": "Would you survive a Snowball Earth? Comment yes or no, and tell us why.",
    "scene": {
-    "type": "question",
-    "q": "Would you crack the code?",
-    "hi": "question",
-    "visual": "A person looking intently at the Phaistos Disc, the camera zooming in on their puzzled expression."
+    "type": "hook",
+    "headline": "Would you survive",
+    "visual": "A person typing on a laptop, camera zooms out to show multiple comments."
    }
   },
   {
@@ -246,6 +222,6 @@
    "gap": 0.2
   }
  ],
- "genre_slot": 1,
- "story_format": "mystery"
+ "genre_slot": 2,
+ "story_format": "whatif"
 }

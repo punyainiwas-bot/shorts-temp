@@ -1,5 +1,5 @@
 {
- "when": "2026-12-21 03:46 UTC",
+ "when": "2026-12-21 05:07 UTC",
  "replied_last_run": 0,
  "skipped_last_run": 0,
  "done": {
@@ -91,8 +91,7 @@
    "when": "2026-12-20"
   },
   "seed:mHXrtbHKFgg": {
-   "question": "How do you think being in space for over a year alone would affect your mental health? 🚀",
-   "when": "2026-12-21"
+   "already": true
   }
  },
  "recent": []
