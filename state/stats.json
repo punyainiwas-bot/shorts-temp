@@ -1,22 +1,30 @@
 {
- "when": "2026-12-21 03:19 UTC",
+ "when": "2026-12-21 08:35 UTC",
  "channel_id": "UCer0pkVxcRi_fd0il9mrLNQ",
  "channel_title": "LearnWithAnshh",
  "videos": [
   {
+   "id": "h3TVZlbAD8E",
+   "title": "Was Earth Once a Snowball? The Shocking Truth",
+   "published": "2026-12-21",
+   "views": 56,
+   "age_days": 0.2,
+   "views_per_day": 224.0
+  },
+  {
    "id": "mHXrtbHKFgg",
    "title": "Last Soviet Citizen: 311 Days in Space Alone",
    "published": "2026-12-21",
-   "views": 24,
-   "age_days": 0.2,
-   "views_per_day": 96.0
+   "views": 31,
+   "age_days": 0.3,
+   "views_per_day": 96.1
   },
   {
    "id": "8dt-TeY6KB8",
    "title": "Top stories explained: Micron's Revenue Quadruples but Stock Drops and 4 more",
    "published": "2026-12-20",
    "views": 0,
-   "age_days": 0.6,
+   "age_days": 0.8,
    "views_per_day": 0.0
   },
   {
@@ -24,39 +32,39 @@
    "title": "Yossi Ghinsberg's Amazon Survival",
    "published": "2026-12-20",
    "views": 64,
-   "age_days": 0.9,
-   "views_per_day": 69.4
+   "age_days": 1.1,
+   "views_per_day": 56.1
   },
   {
    "id": "lN4NZRV7LVs",
    "title": "Grandpa's Cricket Catastrophe",
    "published": "2026-12-20",
    "views": 62,
-   "age_days": 1.1,
-   "views_per_day": 55.7
+   "age_days": 1.3,
+   "views_per_day": 46.5
   },
   {
    "id": "E4WnyJRhO5s",
    "title": "Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes",
    "published": "2026-12-19",
-   "views": 301,
-   "age_days": 2.0,
-   "views_per_day": 148.2
+   "views": 304,
+   "age_days": 2.3,
+   "views_per_day": 135.1
   },
   {
    "id": "Sz5eUNwIjDs",
    "title": "International Mutual Funds: Worst Falls and Recovery",
    "published": "2026-12-19",
    "views": 22,
-   "age_days": 2.1,
-   "views_per_day": 10.3
+   "age_days": 2.4,
+   "views_per_day": 9.3
   },
   {
    "id": "dPqM2LqwftM",
    "title": "Top stories explained: 2026 Global Economy: War and AI Growth and 4 more",
    "published": "2026-12-18",
    "views": 0,
-   "age_days": 2.6,
+   "age_days": 2.8,
    "views_per_day": 0.0
   },
   {
@@ -64,31 +72,31 @@
    "title": "Micron's Revenue Quadruples but Stock Drops",
    "published": "2026-12-18",
    "views": 48,
-   "age_days": 3.1,
-   "views_per_day": 15.6
+   "age_days": 3.3,
+   "views_per_day": 14.5
   },
   {
    "id": "kJkxbe52PWM",
    "title": "2026 Global Economy: War and AI Growth",
    "published": "2026-12-17",
    "views": 23,
-   "age_days": 4.0,
-   "views_per_day": 5.8
+   "age_days": 4.2,
+   "views_per_day": 5.5
   },
   {
    "id": "bevN0FaBbdM",
    "title": "Sensex Dives 922 Points: What Caused the Crash?",
    "published": "2026-12-16",
    "views": 7,
-   "age_days": 4.2,
-   "views_per_day": 1.7
+   "age_days": 4.4,
+   "views_per_day": 1.6
   },
   {
    "id": "2d_QShUJhJ0",
    "title": "Top stories explained: Jensen Huang's Security Clearance Mystery and 4 more",
    "published": "2026-12-16",
    "views": 1,
-   "age_days": 4.9,
+   "age_days": 5.2,
    "views_per_day": 0.2
   },
   {
@@ -96,7 +104,7 @@
    "title": "Nvidia Stock Plunge 50% Amid CEO Scrutiny",
    "published": "2026-12-16",
    "views": 5,
-   "age_days": 5.0,
+   "age_days": 5.2,
    "views_per_day": 1.0
   },
   {
@@ -104,24 +112,16 @@
    "title": "SpiceJet Cancels Flights Until Dec 31 Amid Crisis",
    "published": "2026-12-16",
    "views": 8,
-   "age_days": 5.1,
-   "views_per_day": 1.6
+   "age_days": 5.3,
+   "views_per_day": 1.5
   },
   {
    "id": "nmvs7BFoHos",
    "title": "Sensex Ends Flat as FMCG, IT Stocks Drag",
    "published": "2026-12-15",
    "views": 5,
-   "age_days": 5.8,
-   "views_per_day": 0.9
-  },
-  {
-   "id": "aGmHDin3U2c",
-   "title": "Meta Outage Affects WhatsApp, Facebook, Instagram, Threads",
-   "published": "2026-12-14",
-   "views": 16,
-   "age_days": 6.8,
-   "views_per_day": 2.4
+   "age_days": 6.0,
+   "views_per_day": 0.8
   }
  ],
  "history": [
@@ -294,7 +294,12 @@
    "when": "2026-12-21 03:19",
    "videos": 15,
    "views": 586
+  },
+  {
+   "when": "2026-12-21 08:35",
+   "videos": 15,
+   "views": 636
   }
  ],
- "lessons": "Recent best performers: \"Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes\" (148 views/day); \"Grandpa's Cricket Catastrophe\" (56 views/day); \"Micron's Revenue Quadruples but Stock Drops\" (16 views/day). Recent weakest: \"Top stories explained: Jensen Huang's Security Clearance Mystery and 4\" (0 views/day); \"Top stories explained: 2026 Global Economy: War and AI Growth and 4 mo\" (0 views/day)."
+ "lessons": "Recent best performers: \"Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes\" (135 views/day); \"Yossi Ghinsberg's Amazon Survival\" (56 views/day); \"Grandpa's Cricket Catastrophe\" (46 views/day). Recent weakest: \"Top stories explained: Jensen Huang's Security Clearance Mystery and 4\" (0 views/day); \"Top stories explained: 2026 Global Economy: War and AI Growth and 4 mo\" (0 views/day)."
 }

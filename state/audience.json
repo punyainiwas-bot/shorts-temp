@@ -17,12 +17,18 @@
    "kind": "complaint",
    "aspect": "visuals",
    "wants": ""
+  },
+  {
+   "d": "2026-12-21",
+   "kind": "other",
+   "aspect": "none",
+   "wants": ""
   }
  ],
- "when": "2026-12-21 03:19 UTC",
+ "when": "2026-12-21 08:35 UTC",
  "summary": {
   "days": 14,
-  "comments": 3,
+  "comments": 4,
   "praise": 1,
   "complaints": {
    "visuals": 1

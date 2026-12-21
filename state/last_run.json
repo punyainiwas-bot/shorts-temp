@@ -1,23 +1,9 @@
 {
- "date": "2026-12-21 03:19 UTC",
- "status": "published",
- "topic": "Snowball Earth",
- "title": "Was Earth Once a Snowball? The Shocking Truth",
- "results": {
-  "youtube": {
-   "via": "zapier",
-   "note": "queued: it appears on the channel within a minute or two",
-   "url": ""
-  },
-  "facebook": {
-   "id": "6b28b391544619e16060562a",
-   "url": ""
-  },
-  "instagram": {
-   "id": "6b28b39b69ca630ae2745b97",
-   "url": ""
-  }
- },
+ "date": "2026-12-21 08:35 UTC",
+ "status": "dry run ok",
+ "topic": "Phaistos Disc",
+ "title": "The Mysterious Phaistos Disc: A 4,000-Year-Old Enigma",
+ "results": {},
  "errors": {},
- "duration": 80.9
+ "duration": 77.8
 }
