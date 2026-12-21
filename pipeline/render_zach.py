@@ -13,7 +13,8 @@ import zdirector
 HERE = Path(__file__).resolve().parent
 DEST = RS.DEST
 KIT = ROOT / 'tools' / 'animation-skills' / 'zach-daily'
-FPS = int(os.environ.get('ZACH_FPS', 24))
+FPS = int(os.environ.get('ZACH_FPS', 30))
+SCALE = float(os.environ.get('ZACH_SCALE', 1.5))   # 1.5 x 720x1280 = native 1080x1920 (there is time for it: one render is a few hours at most)
 SEGLEN = float(os.environ.get('ZACH_SEGLEN', 10))
 TAIL = RS.TAIL
 
@@ -28,6 +29,11 @@ def make_engine(proj, story):
     shutil.copytree(src, eng, ignore=shutil.ignore_patterns('node_modules'))
     for f in (KIT / 'src').glob('*.js'): shutil.copy(f, eng / 'src' / f.name)
     shutil.copy(KIT / 'index.html', eng / 'index.html')
+    rm = eng / 'render.mjs'; txt = rm.read_text()
+    if 'deviceScaleFactor' not in txt:
+        new = txt.replace("viewport: { width: 720, height: 1280 }", "viewport: { width: 720, height: 1280 }, deviceScaleFactor: %s" % SCALE)
+        if new == txt: log('zach: could not set the render scale (render.mjs changed?), rendering at 720x1280')
+        rm.write_text(new)
     nm = DEST / 'kit' / 'node_modules'
     if not nm.exists(): raise RuntimeError('kit/node_modules missing (setup.sh did not run)')
     (eng / 'node_modules').symlink_to(nm, target_is_directory=True)
@@ -58,7 +64,7 @@ def render_segment(eng, i, a, b, out):
     for attempt in (1, 2):
         try:
             if out.exists(): out.unlink()
-            RS.sh(['node', 'render.mjs', 'video', out, FPS, f'{a:.4f}', f'{b:.4f}'], cwd=eng, timeout=2400, env=node_env(), tail=3)
+            RS.sh(['node', 'render.mjs', 'video', out, FPS, f'{a:.4f}', f'{b:.4f}'], cwd=eng, timeout=4200, env=node_env(), tail=3)
             if not out.exists() or out.stat().st_size < 20000: raise RuntimeError('segment has no video')
             return out
         except Exception as e:
@@ -116,7 +122,7 @@ def render(script, name='short'):
     RS.mix(proj / 'data' / 'narration.wav', total, proj / 'mix.wav')
     out = proj / f'{name}.mp4'
     RS.sh(['ffmpeg', '-v', 'error', '-y', '-i', silent, '-i', proj / 'mix.wav', '-vf', 'scale=1080:1920:flags=lanczos', '-map', '0:v', '-map', '1:a', '-shortest', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20',
-           '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', out], timeout=1800, tail=1)
+           '-maxrate', '6M', '-bufsize', '12M', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', out], timeout=1800, tail=1)
     dur = RS.probe(out); size = out.stat().st_size
     log(f'rendered {out.name}: {dur:.1f}s, {size / 1e6:.1f} MB, total {(time.time() - t_all) / 60:.0f} min')
     if not (25 <= dur <= 89.5): raise RuntimeError(f'video length {dur:.1f}s is outside 25-89.5 s')

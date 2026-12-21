@@ -9,8 +9,9 @@ import { SHOTS, CAPTIONS, DURATION, FADES } from './shots.js';
 import { noiseTex } from './world.js';
 
 const W = 720, H = 1280;
+const PR = Math.min(2, Math.max(1, window.devicePixelRatio || 1)); // 1.5 in the daily render = native 1080x1920
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(1);
+renderer.setPixelRatio(PR);
 renderer.setSize(W, H);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
@@ -89,12 +90,12 @@ export function makeStage(info = {}) {
 }
 
 // ---------- post ----------
-const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
+const rt = new THREE.WebGLRenderTarget(Math.round(W * PR), Math.round(H * PR), { samples: 4, type: THREE.HalfFloatType });
 const composer = new EffectComposer(renderer, rt);
 const dummyScene = new THREE.Scene(), dummyCam = new THREE.PerspectiveCamera();
 const renderPass = new RenderPass(dummyScene, dummyCam);
 const bokeh = new BokehPass(dummyScene, dummyCam, { focus: 2, aperture: 0.002, maxblur: 0.01 });
-const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.25, 0.4, 1.6);
+const bloom = new UnrealBloomPass(new THREE.Vector2(Math.round(W * PR), Math.round(H * PR)), 0.25, 0.4, 1.6);
 const grade = new ShaderPass({
   uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uVig: { value: 0.28 } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
@@ -103,7 +104,7 @@ const grade = new ShaderPass({
     void main(){ vec4 c = texture2D(tDiffuse, vUv);
       vec2 q = vUv - 0.5; q.x *= 0.5625;
       c.rgb *= 1.0 - uVig * smoothstep(0.18, 0.62, length(q));
-      c.rgb += (h(vUv*1280.0) - 0.5) * 0.018;
+      c.rgb += (h(vUv*${(1280 * PR).toFixed(1)}) - 0.5) * 0.018;
       gl_FragColor = c; }`,
 });
 composer.addPass(renderPass);
