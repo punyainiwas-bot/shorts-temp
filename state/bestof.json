@@ -1,14 +1,14 @@
 {
- "date": "2026-12-20",
- "ts": 1797773194,
- "title": "Top stories explained: Micron's Revenue Quadruples but Stock Drops and 4 more",
- "seconds": 362,
+ "date": "2026-12-22",
+ "ts": 1797946851,
+ "title": "Top stories explained: Was Earth Once a Snowball? The Shocking Truth and 4 more",
+ "seconds": 376,
  "stories": [
-  "Micron's Revenue Quadruples but Stock Drops",
-  "Grandpa's Cricket Catastrophe",
-  "Yossi Ghinsberg's Amazon Survival",
-  "International Mutual Funds: Worst Falls and Recovery",
-  "The Mysterious Phaistos Disc: A 4,000-Year-Old Enigma"
+  "Was Earth Once a Snowball? The Shocking Truth",
+  "Last Soviet Citizen: 311 Days in Space Alone",
+  "First Woman to Climb Everest: The Unbelievable Journey",
+  "How a Summer Camp Experiment Spawned Intergroup Hatred",
+  "Rick Hansen: Wheelchair Athlete Circles the Globe"
  ],
  "used": [
   "2026 Global Economy: War and AI Growth",
@@ -20,12 +20,12 @@
   "Grandpa's Cricket Catastrophe",
   "Yossi Ghinsberg's Amazon Survival",
   "International Mutual Funds: Worst Falls and Recovery",
-  "The Mysterious Phaistos Disc: A 4,000-Year-Old Enigma"
+  "The Mysterious Phaistos Disc: A 4,000-Year-Old Enigma",
+  "Was Earth Once a Snowball? The Shocking Truth",
+  "Last Soviet Citizen: 311 Days in Space Alone",
+  "First Woman to Climb Everest: The Unbelievable Journey",
+  "How a Summer Camp Experiment Spawned Intergroup Hatred",
+  "Rick Hansen: Wheelchair Athlete Circles the Globe"
  ],
- "status": "posted",
- "result": {
-  "via": "zapier",
-  "note": "queued: it appears on the channel within a minute or two",
-  "url": ""
- }
+ "status": "failed: every YouTube route failed: buffer: Buffer would not create the post: Scheduled time must be in the future"
 }
