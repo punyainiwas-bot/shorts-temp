@@ -237,5 +237,32 @@
    "16: city/day close camera,question",
    "17: city/dawn full "
   ]
+ },
+ {
+  "ts": 1797898347,
+  "title": "First Woman to Climb Everest: The Unbelievable Journey",
+  "camera": "high top-down views that tilt down",
+  "opening": "open on the single most striking object in macro, then pull back",
+  "motif": "heavy atmosphere: dust, snow or rain in the air",
+  "times": "night|storm|day",
+  "scenes": [
+   "1: mountain/day macro mountain,cloud",
+   "2: mountain/night close mountain,moon",
+   "3: room/day close chair,table,crate",
+   "4: room/day medium palm,book,map",
+   "5: mountain/night close mountain,cloud",
+   "6: mountain/night medium cloud",
+   "7: mountain/dusk close tent,iceberg",
+   "8: mountain/day medium camera,flag,mountain",
+   "9: mountain/day macro iceberg",
+   "10: mountain/storm close crystal",
+   "11: mountain/night wide iceberg",
+   "12: mountain/day medium camera,flag,mountain",
+   "13: mountain/night wide brain,camera,flag",
+   "14: room/night macro chair,table,book",
+   "15: mountain/day wide mountain",
+   "16: mountain/night wide camera,flag,question",
+   "17: mountain/night wide "
+  ]
  }
 ]

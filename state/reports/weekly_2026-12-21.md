@@ -1,16 +1,16 @@
 # Weekly report, week ending 2026-12-21
 
-Subscribers 10 against a target of 12 today (-2). Views 6,723, videos 37. Subscribers gained in 7 days: 0.
+Subscribers 10 against a target of 12 today (-2). Views 6,843, videos 37. Subscribers gained in 7 days: 0.
 
 ## Best videos this week
 
 | Views | Views per day | Retention % | Title |
 | --- | --- | --- | --- |
-| 304 | 133 | 33.6 | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
-| 75 | 0 |  | Was Earth Once a Snowball? The Shocking Truth |
-| 64 | 0 |  | Yossi Ghinsberg's Amazon Survival |
-| 63 | 0 |  | Grandpa's Cricket Catastrophe |
-| 48 | 14 | 63.3 | Micron's Revenue Quadruples but Stock Drops |
+| 305 | 107 | 29.6 | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
+| 93 | 0 |  | Was Earth Once a Snowball? The Shocking Truth |
+| 64 | 37 | 45.7 | Yossi Ghinsberg's Amazon Survival |
+| 63 | 33 | 19.4 | Grandpa's Cricket Catastrophe |
+| 50 | 0 |  | Last Soviet Citizen: 311 Days in Space Alone |
 
 ## Weakest videos this week
 
@@ -22,13 +22,13 @@ Subscribers 10 against a target of 12 today (-2). Views 6,723, videos 37. Subscr
 
 | Genre | Average views | Videos |
 | --- | --- | --- |
-| science | 304 | 5 |
-| business_economics | 136 | 15 |
+| science | 307 | 5 |
+| business_economics | 138 | 15 |
 | tech_ai | 91 | 9 |
-| personal_finance | 18 | 4 |
+| personal_finance | 19 | 4 |
 
 ## Self-review: what changes next week
 
-- Lean toward "science" (average 304 views); trim "personal_finance" unless its newest videos improve.
+- Lean toward "science" (average 307 views); trim "personal_finance" unless its newest videos improve.
 - Subscriber growth is below the target path: change the format (hook, topic mix, closing question), not the number of videos.
-- Lowest retention: 10.84% on "Sensex Ends Flat as FMCG, IT Stocks Drag": study its first 3 seconds.
+- Lowest retention: 0.86% on "Top stories explained: 2026 Global Economy: War and AI Growth and 4 more": study its first 3 seconds.
