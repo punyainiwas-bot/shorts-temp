@@ -29,6 +29,7 @@ def make_engine(proj, story):
     shutil.copytree(src, eng, ignore=shutil.ignore_patterns('node_modules'))
     for f in (KIT / 'src').glob('*.js'): shutil.copy(f, eng / 'src' / f.name)
     shutil.copy(KIT / 'index.html', eng / 'index.html')
+    if (KIT / 'mocap.json').exists(): shutil.copy(KIT / 'mocap.json', eng / 'mocap.json')
     rm = eng / 'render.mjs'; txt = rm.read_text()
     if 'deviceScaleFactor' not in txt:
         new = txt.replace("viewport: { width: 720, height: 1280 }", "viewport: { width: 720, height: 1280 }, deviceScaleFactor: %s" % SCALE)

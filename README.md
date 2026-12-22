@@ -16,3 +16,7 @@ Start with **SETUP.md** (one time, about 25 minutes).
 Run one by hand: GitHub > Actions > Daily short > Run workflow (tick *Dry run* to make the video without posting).
 
 | `pipeline/learn.py` | the daily self-learning loop: scores genre, hook, comment prompt, subscribe line, voice speed and music level against results, reads viewer comments, writes `state/learning.json`, `state/audience.json` and the diary `state/learning_log.md` | YouTube Data API (free), local model |
+
+## Credits
+
+Character body motion (walks, runs, gestures) is retargeted from the CMU Graphics Lab Motion Capture Database. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.

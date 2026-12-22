@@ -1,7 +1,7 @@
 // Zach-daily: turns story.json (written fresh for every video by pipeline/zdirector.py) into 3D shots.
 import * as THREE from 'three';
 import { cam, shake, clamp, lerp, smooth, easeOut, easeInOut } from './anim.js';
-import { makeActor, setFace, poseFor, setEyes, setHands, idleDelta, addPose } from './actors.js';
+import { makeActor, setFace, poseFor, setEyes, setHands, idleDelta, addPose, LOCO, locoSpeed } from './actors.js';
 import { makeProp, resolveProp, settingInfo, dress, particles, label, mat, box } from './world.js';
 
 const S = await (await fetch('./story.json')).json();
@@ -113,11 +113,11 @@ function buildShot(def, idx, { makeStage }) {
     const mv0 = cd.move || [0, 0, 0]; let mv = [mv0[0] || 0, mv0[1] || 0, Math.min(mv0[2] || 0, 1.0 - z)];
     let yaw = faceYaw(cd.face || 'cam');
     if (!cd.face && (mv[0] || mv[2]) && /walk|run|climb/.test(cd.pose || '')) yaw = Math.atan2(mv[0], mv[2]);
-    const pn = cd.pose || 'stand'; const loco = pn === 'walk' || pn === 'run'; let x0 = x, z0 = z;
+    const pn = cd.pose || 'stand'; const loco = LOCO.has(pn); let x0 = x, z0 = z;
     if (loco && !(mv[0] || mv[2])) { // walkers and runners really travel (the camera tracks them), never moonwalk on the spot
       const sz = (def.cam || {}).size || def.size || 'medium', tracked = (def.cast || []).length === 1 && !['wide', 'full', 'top'].includes(sz);
       let yw = yaw; if (!cd.face || cd.face === 'cam' || cd.face === 'away' || cd.face === 'camleft' || cd.face === 'camright') yw = (i % 2 ? -1 : 1) * (Math.PI / 2 - 0.25);
-      const Lm = Math.min(tracked ? 7 : 2.8, (pn === 'run' ? 3.6 : 1.5) * dur);
+      const Lm = Math.min(tracked ? 8 : 2.8, locoSpeed(pn, cd.emo, i) * dur);
       mv = [Math.sin(yw) * Lm, 0, Math.min(Math.cos(yw) * Lm, 1.0 - z)]; yaw = yw; x0 = x - mv[0] / 2; z0 = z - mv[2] / 2; holder.position.set(x0, 0, z0);
     }
     const act = { holder, a, cd, x: x0, z: z0, yaw, mv, sc, i, ph: R() * 6, h: 1.75 * a.k * sc, loco, cx: x, cz: z };
@@ -211,11 +211,11 @@ function buildShot(def, idx, { makeStage }) {
     for (const A of actors) {
       const cd = A.cd; const swAt = cd.swap ?? 0.5;
       const n1 = cd.pose || 'stand', n2 = cd.pose2 || null;
-      const pose1 = poseFor(n1, lt, A.ph), pose2 = n2 ? poseFor(n2, lt, A.ph) : null;
+      const pose1 = poseFor(n1, lt, A.ph, { emo: cd.emo, i: A.i }), pose2 = n2 ? poseFor(n2, lt, A.ph, { emo: cd.emo2 || cd.emo, i: A.i }) : null;
       const k = pose2 ? smooth(clamp((p - swAt) / 0.12)) : 0;
       let P1 = pose2 ? blend(pose1.p, pose2.p, k) : pose1.p;
       const bob = lerp(pose1.bob || 0, pose2 ? (pose2.bob || 0) : 0, k);
-      const idleAmt = lerp(IDLE[n1] ?? 1, n2 ? (IDLE[n2] ?? 1) : (IDLE[n1] ?? 1), k);
+      const ia1 = pose1.mc ? 0.12 : (IDLE[n1] ?? 1), ia2 = pose2 ? (pose2.mc ? 0.12 : (IDLE[n2] ?? 1)) : ia1, idleAmt = lerp(ia1, ia2, k);
       if (idleAmt > 0) P1 = addPose(P1, idleDelta(t, A.ph, idleAmt));
       A.a.h.setPose({ ...P1, drop: lerp(pose1.drop || 0, pose2 ? (pose2.drop || 0) : 0, k) });
       // face: emotions ease in and can change mid-shot; talkers move their mouths (two talkers take turns)

@@ -134,8 +134,36 @@ export { addPose };
 // ------------------------------------------------------------ poses (joint rotations in radians, 'YXZ')
 const REST = { lSh: [0.05, 0, 0.16], rSh: [0.05, 0, -0.16], lEl: [-0.25, 0, 0], rEl: [-0.25, 0, 0], lHip: [0, 0, 0.07], rHip: [0, 0, -0.07], lAn: [0, 0, -0.07], rAn: [0, 0, 0.07] };
 const A = (o) => ({ ...REST, ...o });
-export const POSE_NAMES = ['talk', 'shrug', 'nod', 'headshake', 'lookaround', 'jump', 'clap', 'push', 'throw', 'dig', 'type', 'dance', 'stand', 'walk', 'run', 'point', 'cheer', 'scared', 'think', 'reach', 'carry', 'sit', 'lie', 'crouch', 'shock', 'wave', 'shiver', 'climb', 'fall', 'kneel', 'hands_up'];
-export function poseFor(name, t, ph = 0) {
+export const POSE_NAMES = ['sneak', 'limp', 'march', 'argue', 'laugh', 'mope', 'pace', 'search', 'yawn', 'talk', 'shrug', 'nod', 'headshake', 'lookaround', 'jump', 'clap', 'push', 'throw', 'dig', 'type', 'dance', 'stand', 'walk', 'run', 'point', 'cheer', 'scared', 'think', 'reach', 'carry', 'sit', 'lie', 'crouch', 'shock', 'wave', 'shiver', 'climb', 'fall', 'kneel', 'hands_up'];
+// ---- real motion capture (CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu, retargeted by tools/mocap/retarget.py)
+let MC = null; try { MC = await (await fetch('./mocap.json')).json(); } catch (e) { MC = null; }
+const _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _eu = new THREE.Euler();
+const MJ = ['pelvis', 'spine', 'chest', 'head', 'lSh', 'lEl', 'rSh', 'rEl', 'lHip', 'lKn', 'lAn', 'rHip', 'rKn', 'rAn'];
+export const LOCO = new Set(['walk', 'run', 'sneak', 'limp', 'march', 'pace']);
+function clipName(name, emo, i) {
+  const has = n => MC && MC.clips[n] ? n : null;
+  switch (name) {
+    case 'walk': return has(emo === 'sad' || emo === 'tired' ? 'walk_sad' : emo === 'happy' ? 'walk_happy' : emo === 'determined' ? 'walk_confident' : emo === 'scared' ? 'sneak' : (i % 3 === 2 ? 'walk_confident' : 'walk'));
+    case 'talk': return has(['talk', 'talk2', 'talk3', 'talk4'][i % 4]);
+    case 'dance': return has(['dance', 'dance2'][i % 2]);
+    case 'shock': return has('surprised');
+    case 'stand': return null;
+    default: return has(name);
+  }
+}
+export function locoSpeed(name, emo = 'neutral', i = 0) { const c = MC && MC.clips[clipName(name, emo, i)]; const d = name === 'run' ? 3.6 : 1.4; return c && c.speed > 0.4 ? c.speed : d; }
+function mocapPose(cn, t, ph) {
+  const c = MC.clips[cn], f = MC.fps, u = (((t + ph * 0.37) * f) % c.n + c.n) % c.n, i0 = Math.floor(u), i1 = (i0 + 1) % c.n, k = u - i0, p = {};
+  for (const j of MJ) { const a = c.q[j]; _q1.set(a[i0 * 4], a[i0 * 4 + 1], a[i0 * 4 + 2], a[i0 * 4 + 3]); _q2.set(a[i1 * 4], a[i1 * 4 + 1], a[i1 * 4 + 2], a[i1 * 4 + 3]); if (_q1.dot(_q2) < 0) _q2.set(-_q2.x, -_q2.y, -_q2.z, -_q2.w); _q1.slerp(_q2, k); _eu.setFromQuaternion(_q1, 'YXZ'); p[j] = [_eu.x, _eu.y, _eu.z]; }
+  return { p, bob: c.bob[i0] + (c.bob[i1] - c.bob[i0]) * k, mc: true };
+}
+const TALKY = new Set(['talk', 'argue', 'laugh']);
+export function poseFor(name, t, ph = 0, ctx = {}) {
+  const cn = clipName(name, ctx.emo || 'neutral', ctx.i || 0);
+  if (cn) { const r = mocapPose(cn, t, ph); const out = { p: A(r.p), bob: r.bob, mc: true, hl: 0.3, hr: 0.3 }; if (TALKY.has(name)) { out.talk = 1; out.hl = 0.15; out.hr = 0.2; } if (name === 'push') { out.hl = 0.8; out.hr = 0.8; } if (name === 'run') { out.hl = 0.7; out.hr = 0.7; } return out; }
+  return poseForProc(name, t, ph);
+}
+function poseForProc(name, t, ph = 0) {
   const s = Math.sin, br = s(t * 1.6) * 0.012, beat = (tt, p2, f) => Math.pow(Math.max(0, s(tt * f + p2)), 1.5);
   switch (name) {
     case 'talk': { const b1 = beat(t, ph, 2.4), b2 = beat(t, ph + 2, 1.7), w = s(t * 0.7 + ph); return { p: A({ rSh: [-0.9 - b1 * 0.45, -0.25 + w * 0.2, -0.35 - b1 * 0.15], rEl: [-1.3 - b1 * 0.3, 0, 0], lSh: [-0.5 - b2 * 0.5, 0.2, 0.35], lEl: [-1.1 - b2 * 0.3, 0, 0], chest: [br + b1 * 0.05, s(t * 0.6 + ph) * 0.12, 0], head: [-0.05 + b1 * 0.12, s(t * 0.9 + ph) * 0.1, s(t * 0.7 + ph) * 0.05] }), talk: 1, hl: 0.12, hr: 0.18 }; }
