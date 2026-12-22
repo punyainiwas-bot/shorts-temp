@@ -1,5 +1,5 @@
 {
- "off_until": 0,
- "note": "Zapier posted normally",
- "when": "2026-12-22 02:28 UTC"
+ "off_until": 1798528376,
+ "note": "Zapier did not post on 2026-12-22 (task limit reached?): YouTube goes through Buffer, Zapier is tried again after 7 days",
+ "when": "2026-12-22 07:12 UTC"
 }

@@ -1,9 +1,23 @@
 {
- "date": "2026-12-22 02:32 UTC",
- "status": "dry run ok",
- "topic": "Phaistos Disc",
- "title": "The Mysterious Phaistos Disc: A 4,000-Year-Old Enigma",
- "results": {},
+ "date": "2026-12-22 03:17 UTC",
+ "status": "published",
+ "topic": "Realistic conflict theory",
+ "title": "How a Summer Camp Experiment Spawned Intergroup Hatred",
+ "results": {
+  "youtube": {
+   "via": "zapier",
+   "note": "queued: it appears on the channel within a minute or two",
+   "url": ""
+  },
+  "facebook": {
+   "id": "6b2a1ec2b3fbd43a63beb349",
+   "url": ""
+  },
+  "instagram": {
+   "id": "6b2a1eccb73269c5662b8017",
+   "url": ""
+  }
+ },
  "errors": {},
- "duration": 77.8
+ "duration": 83.2
 }

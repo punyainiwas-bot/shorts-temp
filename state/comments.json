@@ -1,6 +1,6 @@
 {
- "when": "2026-12-22 02:28 UTC",
- "replied_last_run": 1,
+ "when": "2026-12-22 06:57 UTC",
+ "replied_last_run": 0,
  "skipped_last_run": 0,
  "done": {
   "seed:anOeZRidPjA": {
@@ -99,6 +99,10 @@
   },
   "seed:h3TVZlbAD8E": {
    "question": "What do you think caused Earth to potentially become a snowball in the past? 🌍",
+   "when": "2026-12-22"
+  },
+  "seed:Y8TF0ZTfjy4": {
+   "question": "Who is your favorite female mountaineer and why? 🌄",
    "when": "2026-12-22"
   }
  },

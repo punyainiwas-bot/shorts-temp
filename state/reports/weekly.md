@@ -6,9 +6,9 @@ Subscribers 10 against a target of 12 today (-2). Views 6,843, videos 38. Subscr
 
 | Views | Views per day | Retention % | Title |
 | --- | --- | --- | --- |
-| 305 | 102 | 29.6 | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
+| 305 | 101 | 29.6 | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
 | 97 | 0 |  | Was Earth Once a Snowball? The Shocking Truth |
-| 64 | 34 | 45.7 | Yossi Ghinsberg's Amazon Survival |
+| 64 | 33 | 45.7 | Yossi Ghinsberg's Amazon Survival |
 | 63 | 30 | 19.4 | Grandpa's Cricket Catastrophe |
 | 53 | 0 |  | Last Soviet Citizen: 311 Days in Space Alone |
 

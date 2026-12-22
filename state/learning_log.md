@@ -352,8 +352,8 @@
 
 ## 2026-12-22  (real retention data)
 - Channel: 10 subscribers, 6843 views, 31 videos scored.
-- genre: personal_finance=1.46x (n=5), business_economics=0.91x (n=2), tech_ai=1.06x (n=5), science=1.00x (n=0)  -> today: **science** (testing)
-- hook_style: number_shock=0.80x (n=3), contradiction=1.76x (n=5), stakes_to_you=0.83x (n=2), mystery_gap=0.96x (n=2), question=0.81x (n=2)  -> today: **contradiction** (best so far)
+- genre: personal_finance=1.46x (n=5), business_economics=0.91x (n=2), tech_ai=1.05x (n=5), science=1.00x (n=0)  -> today: **science** (testing)
+- hook_style: number_shock=0.81x (n=3), contradiction=1.75x (n=5), stakes_to_you=0.83x (n=2), mystery_gap=0.96x (n=2), question=0.81x (n=2)  -> today: **contradiction** (best so far)
 - comment_style: prediction=1.00x (n=0)  -> today: **prediction** (testing)
 - cta_style: daily_promise=0.40x (n=3), next_teaser=0.29x (n=5), value=0.50x (n=2), series=0.33x (n=4)  -> today: **value** (best so far)
 - speed: 1.0=1.01x (n=3), 1.05=0.88x (n=6), 1.1=0.94x (n=4)  -> today: **1.0** (best so far)

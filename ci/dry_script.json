@@ -1,7 +1,7 @@
 {
- "title": "The Mysterious Phaistos Disc: A 4,000-Year-Old Enigma",
- "hook_line": "Discovered in 1908, the Phaistos Disc remains unreadable, baffling experts.",
- "takeaway": "The Phaistos Disc is a clay disc with unknown script, found in Crete in 1908.",
+ "title": "How a Summer Camp Experiment Spawned Intergroup Hatred",
+ "hook_line": "In 1954, a summer camp turned into a study of hate between boys",
+ "takeaway": "The Robbers Cave experiment showed how competition over resources can breed hostility between groups.",
  "learn": {
   "src": "plan",
   "forced": [],
@@ -11,15 +11,15 @@
   "cta_style": "series",
   "speed": 1.1,
   "music_db": -28,
-  "ts": 1797759817
+  "ts": 1797911032
  },
  "icons": [],
  "keywords": [
-  "Phaistos Disc mystery",
-  "unreadable ancient script",
-  "Minoan civilization",
-  "archaeological enigma",
-  "untranslated symbols"
+  "Robbers Cave experiment",
+  "intergroup conflict",
+  "summer camp study",
+  "realistic conflict theory",
+  "group hostility"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -36,206 +36,199 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Wikipedia: https://en.wikipedia.org/wiki/Phaistos_Disc",
-  "Wikipedia: https://en.wikipedia.org/wiki/Phaistos_Disc"
+  "Wikipedia: https://en.wikipedia.org/wiki/Realistic_conflict_theory",
+  "Wikipedia: https://en.wikipedia.org/wiki/Realistic_conflict_theory"
  ],
  "source_label": "Wikipedia",
- "topic": "Phaistos Disc",
+ "topic": "Realistic conflict theory",
  "lines": [
   {
-   "text": "A clay disc with forty-five unique symbols, unreadable for over a century.",
-   "show": "A clay disc with 45 unique symbols, unreadable for over a century.",
+   "text": "A summer camp experiment sparked intense hatred between boys.",
+   "show": "A summer camp experiment sparked intense hatred between boys.",
    "scene": {
     "type": "hook",
-    "headline": "Disc",
-    "visual": "A clay disc with intricate symbols, close-up of the disc's surface, macro close-up."
+    "headline": "Hatred",
+    "visual": "A group of young boys glaring at each other in a summer camp setting, wide reveal"
    }
   },
   {
-   "text": "Why can't we decipher this ancient Greek artifact?",
-   "show": "Why can't we decipher this ancient Greek artifact?",
-   "scene": {
-    "type": "question",
-    "q": "Why can't we decipher?",
-    "hi": "question",
-    "visual": "A person looking puzzled at the disc, wide reveal."
-   }
-  },
-  {
-   "text": "Found in a Minoan palace, it dates back to eighteen fifty BC to sixteen hundred BC.",
-   "show": "Found in a Minoan palace, it dates back to 1850 BC to 1600 BC.",
+   "text": "Researchers manipulated the boys into hating each other over prizes.",
+   "show": "Researchers manipulated the boys into hating each other over prizes.",
    "scene": {
     "type": "stat",
-    "value": "1850 BC to 1600 BC",
-    "label": "Dates",
-    "visual": "Aerial view of the Minoan palace ruins, wide reveal."
+    "value": "22",
+    "label": "boys",
+    "visual": "The researchers observing the boys from a distance, whip pan"
    }
   },
   {
-   "text": "The script is unlike any other ancient language, with no parallels.",
-   "show": "The script is unlike any other ancient language, with no parallels.",
-   "scene": {
-    "visual": "A scholar examining the disc under a magnifying glass, push-in.",
-    "type": "hook",
-    "headline": "No parallels",
-    "hi": "parallels"
-   }
-  },
-  {
-   "text": "According to Wikipedia, it was discovered by Luigi Pernier in nineteen oh-eight.",
-   "show": "According to Wikipedia, it was discovered by Luigi Pernier in 1908.",
-   "scene": {
-    "type": "hook",
-    "headline": "According to Wikipedia",
-    "visual": "Luigi Pernier holding the disc, whip pan."
-   }
-  },
-  {
-   "text": "But the disc's purpose remains a complete mystery.",
-   "show": "But the disc's purpose remains a complete mystery.",
-   "scene": {
-    "type": "question",
-    "q": "Complete mystery",
-    "hi": "mystery",
-    "visual": "A person standing in front of the disc, looking confused, wide reveal."
-   }
-  },
-  {
-   "text": "No other artifact uses this mysterious script, leaving experts baffled.",
-   "show": "No other artifact uses this mysterious script, leaving experts baffled.",
-   "scene": {
-    "type": "stat",
-    "value": "45",
-    "label": "symbols",
-    "visual": "A close-up of the Phaistos Disc, showing the intricate symbols, with a camera zooming in on one of the symbols."
-   }
-  },
-  {
-   "text": "The disc was found in a sealed underground temple, untouched for millennia.",
-   "show": "The disc was found in a sealed underground temple, untouched for millennia.",
+   "text": "The boys were divided into two groups and pitted against each other.",
+   "show": "The boys were divided into two groups and pitted against each other.",
    "scene": {
     "type": "timeline",
-    "from": "1850 BC",
-    "to": "1908",
-    "label": "discovery",
-    "visual": "A wide shot of the Minoan palace of Phaistos, with a camera panning to the underground temple where the disc was discovered."
+    "from": "1954",
+    "to": "1954",
+    "label": "summer",
+    "visual": "Two groups of boys competing in a game, push-in"
    }
   },
   {
-   "text": "Its spiral text and unique stamping method hint at an unknown civilization's secrets.",
-   "show": "Its spiral text and unique stamping method hint at an unknown civilization's secrets.",
+   "text": "They competed for prizes, each group believing they were the only winners.",
+   "show": "They competed for prizes, each group believing they were the only winners.",
+   "scene": {
+    "type": "claim",
+    "who": "Sherifs",
+    "says": "Hostile attitudes arise from competition over resources.",
+    "hi": "competition",
+    "visual": "The researchers watching the boys compete, macro close-up"
+   }
+  },
+  {
+   "text": "According to Wikipedia: But the experiment's true goal was to study intergroup conflict.",
+   "show": "According to Wikipedia: But the experiment's true goal was to study intergroup conflict.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "stamped",
-      "icon": "bar_chart"
+      "text": "setup",
+      "icon": "gavel"
      },
      {
-      "text": "spiral",
-      "icon": "bank"
+      "text": "conflict",
+      "icon": "shield"
      },
      {
       "text": "?",
       "icon": "question"
      }
-    ]
+    ],
+    "visual": "The researchers discussing the experiment's goals, pull-back"
    }
   },
   {
-   "text": "Yet, despite numerous attempts, the script remains unreadable, its meaning lost to time.",
-   "show": "Yet, despite numerous attempts, the script remains unreadable, its meaning lost to time.",
+   "text": "The competition turned violent, with fights breaking out over the scarce prizes.",
+   "show": "The competition turned violent, with fights breaking out over the scarce prizes.",
+   "scene": {
+    "type": "timeline",
+    "from": "day one",
+    "to": "day three",
+    "label": "escalation",
+    "visual": "Boys push each other in a heated competition, camera whip pans between tense faces."
+   }
+  },
+  {
+   "text": "Researchers secretly manipulated the scoreboards, making the boys believe they were losing.",
+   "show": "Researchers secretly manipulated the scoreboards, making the boys believe they were losing.",
+   "scene": {
+    "type": "claim",
+    "who": "Sherifs",
+    "says": "manipulated scoreboards",
+    "hi": "manipulation",
+    "visual": "Researchers adjusting scoreboards in secret, wide reveal of the camp setting."
+   }
+  },
+  {
+   "text": "The boys' hatred deepened, with each side accusing the other of cheating.",
+   "show": "The boys' hatred deepened, with each side accusing the other of cheating.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "accusations",
+      "icon": "oil_barrel"
+     },
+     {
+      "text": "hatred",
+      "icon": "heart"
+     },
+     {
+      "text": "?",
+      "icon": "question"
+     }
+    ],
+    "visual": "Boys pointing fingers and shouting accusations, tight close-up on a boy's angry face."
+   }
+  },
+  {
+   "text": "The conflict reached a boiling point, with the boys planning to sabotage each other's efforts.",
+   "show": "The conflict reached a boiling point, with the boys planning to sabotage each other's efforts.",
+   "scene": {
+    "type": "stat",
+    "value": "three",
+    "label": "days",
+    "visual": "Boys huddled in secret meetings, planning their next move, camera push-in on a map of the camp."
+   }
+  },
+  {
+   "text": "It seemed the experiment had reached a point of no return, with the boys on the brink of violence.",
+   "show": "It seemed the experiment had reached a point of no return, with the boys on the brink of violence.",
    "scene": {
     "type": "question",
-    "q": "What does it say?",
-    "hi": "question",
-    "visual": "A person looking at the Phaistos Disc with a puzzled expression, with a camera whip pan to a group of scholars discussing the artifact."
+    "q": "could it get worse?",
+    "hi": "worse",
+    "visual": "Boys standing on opposite sides of a campfire, tension-filled wide shot of the campsite."
    }
   },
   {
-   "text": "But some believe the Phaistos Disc is a hoax, a fake from a later era.",
-   "show": "But some believe the Phaistos Disc is a hoax, a fake from a later era.",
+   "text": "But the researchers had a plan to unite the boys, introducing a new challenge that required cooperation.",
+   "show": "But the researchers had a plan to unite the boys, introducing a new challenge that required cooperation.",
    "scene": {
-    "visual": "A close-up of the Phaistos Disc, with a camera zooming out to show a group of experts examining the artifact.",
+    "type": "timeline",
+    "from": "day three",
+    "to": "day four",
+    "label": "cooperation",
+    "visual": "Researchers announcing a new challenge, camera pull-back to show the boys listening intently."
+   }
+  },
+  {
+   "text": "The experiment showed how competition over scarce resources can ignite deep-seated prejudice and conflict.",
+   "show": "The experiment showed how competition over scarce resources can ignite deep-seated prejudice and conflict.",
+   "scene": {
     "type": "hook",
-    "headline": "suspect forgery",
-    "hi": "forgery"
+    "headline": "experiment showed how competition",
+    "visual": "Map of the world showing the spread of RCT's influence, zooming out from Robbers Cave State Park."
    }
   },
   {
-   "text": "However, recent analysis confirms its authenticity, leaving the mystery intact.",
-   "show": "However, recent analysis confirms its authenticity, leaving the mystery intact.",
+   "text": "Today, RCT explains why diversity can be seen as a threat in many communities and workplaces.",
+   "show": "Today, RCT explains why diversity can be seen as a threat in many communities and workplaces.",
    "scene": {
-    "type": "compare",
-    "left": {
-     "title": "hoax",
-     "sub": "suspected",
-     "icon": "oil_barrel"
-    },
-    "right": {
-     "title": "authentic",
-     "sub": "confirmed",
-     "icon": "candles"
-    },
-    "visual": "A split-screen showing a close-up of the Phaistos Disc on the left with a warning sign, and on the right with a checkmark, with a camera push-in on the disc."
+    "type": "question",
+    "q": "Is diversity a threat?",
+    "hi": "threat",
+    "visual": "Two groups of people facing each other, camera push-in to a single person looking conflicted."
    }
   },
   {
-   "text": "However, the script has no linguistic parallels, leaving us with an unsolved mystery.",
-   "show": "However, the script has no linguistic parallels, leaving us with an unsolved mystery.",
+   "text": "The experiment's legacy is a stark reminder of the power of perceived scarcity to drive division.",
+   "show": "The experiment's legacy is a stark reminder of the power of perceived scarcity to drive division.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "Unreadable",
-      "icon": "question"
+      "text": "Conflict",
+      "icon": "price_tag"
      },
      {
-      "text": "No parallels",
-      "icon": "rocket"
+      "text": "Prejudice",
+      "icon": "candles"
      },
      {
       "text": "?",
       "icon": "question"
      }
-    ]
+    ],
+    "visual": "Flowchart showing conflict leading to prejudice, then a question mark."
    }
   },
   {
-   "text": "The Phaistos Disc remains a mystery, its secrets locked in an unreadable script.",
-   "show": "The Phaistos Disc remains a mystery, its secrets locked in an unreadable script.",
+   "text": "Will perceived scarcity continue to fuel conflict in our communities? Comment yes or no, and tell us why.",
+   "show": "Will perceived scarcity continue to fuel conflict in our communities? Comment yes or no, and tell us why.",
    "scene": {
     "type": "question",
-    "q": "What does it say?",
-    "hi": "question",
-    "visual": "A wide shot of the Phaistos Disc in the Heraklion Archaeological Museum, the camera panning to show the entire disc."
-   }
-  },
-  {
-   "text": "Despite countless attempts, the disc's purpose and meaning remain a tantalizing enigma.",
-   "show": "Despite countless attempts, the disc's purpose and meaning remain a tantalizing enigma.",
-   "scene": {
-    "type": "compare",
-    "left": {
-     "title": "Unreadable",
-     "sub": "script",
-     "icon": "chart_up"
-    },
-    "right": {
-     "title": "Unknown",
-     "sub": "purpose",
-     "icon": "chart_down"
-    }
-   }
-  },
-  {
-   "text": "Would you crack the code of the Phaistos Disc? Comment yes or no, and tell us why.",
-   "show": "Would you crack the code of the Phaistos Disc? Comment yes or no, and tell us why.",
-   "scene": {
-    "type": "question",
-    "q": "Would you crack the code?",
-    "hi": "question",
-    "visual": "A person looking intently at the Phaistos Disc, the camera zooming in on their puzzled expression."
+    "q": "Will scarcity fuel conflict?",
+    "hi": "conflict",
+    "visual": "Two groups of people facing each other, camera pull-back to show the entire camp."
    }
   },
   {
@@ -246,6 +239,6 @@
    "gap": 0.2
   }
  ],
- "genre_slot": 1,
- "story_format": "mystery"
+ "genre_slot": 2,
+ "story_format": "experiment"
 }
