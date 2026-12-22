@@ -1,32 +1,32 @@
 {
- "title": "First Woman to Climb Everest: The Unbelievable Journey",
- "hook_line": "Junko Tabei, a woman who defied all odds to reach the top of Mount Everest.",
- "takeaway": "Junko Tabei became the first woman to summit Mount Everest, overcoming immense challenges.",
+ "title": "The Mysterious Phaistos Disc: A 4,000-Year-Old Enigma",
+ "hook_line": "Discovered in 1908, the Phaistos Disc remains unreadable, baffling experts.",
+ "takeaway": "The Phaistos Disc is a clay disc with unknown script, found in Crete in 1908.",
  "learn": {
   "src": "plan",
   "forced": [],
   "genre": "viral_stories",
-  "hook_style": "contradiction",
+  "hook_style": "number_shock",
   "comment_style": "prediction",
-  "cta_style": "value",
-  "speed": 1.0,
+  "cta_style": "series",
+  "speed": 1.1,
   "music_db": -28,
-  "ts": 1797896197
+  "ts": 1797759817
  },
  "icons": [],
  "keywords": [
-  "Junko Tabei",
-  "Mount Everest",
-  "first woman",
-  "mountaineering",
-  "overcoming obstacles"
+  "Phaistos Disc mystery",
+  "unreadable ancient script",
+  "Minoan civilization",
+  "archaeological enigma",
+  "untranslated symbols"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
   "edge:en-US-AndrewMultilingualNeural",
   "am_michael"
  ],
- "speed": 1.0,
+ "speed": 1.1,
  "music_db": -28,
  "sfx": false,
  "pluck": false,
@@ -36,203 +36,206 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Wikipedia: https://en.wikipedia.org/wiki/Junko_Tabei",
-  "Wikipedia: https://en.wikipedia.org/wiki/Junko_Tabei"
+  "Wikipedia: https://en.wikipedia.org/wiki/Phaistos_Disc",
+  "Wikipedia: https://en.wikipedia.org/wiki/Phaistos_Disc"
  ],
  "source_label": "Wikipedia",
- "topic": "Junko Tabei",
+ "topic": "Phaistos Disc",
  "lines": [
   {
-   "text": "Junko Tabei became the first woman to climb Mount Everest.",
-   "show": "Junko Tabei became the first woman to climb Mount Everest.",
+   "text": "A clay disc with forty-five unique symbols, unreadable for over a century.",
+   "show": "A clay disc with 45 unique symbols, unreadable for over a century.",
    "scene": {
     "type": "hook",
-    "headline": "First Woman",
-    "visual": "A 3D animation showing Junko Tabei standing at the base of Mount Everest, camera whip-panning up to the summit."
+    "headline": "Disc",
+    "visual": "A clay disc with intricate symbols, close-up of the disc's surface, macro close-up."
    }
   },
   {
-   "text": "But how did she do it when others said it was impossible?",
-   "show": "But how did she do it when others said it was impossible?",
+   "text": "Why can't we decipher this ancient Greek artifact?",
+   "show": "Why can't we decipher this ancient Greek artifact?",
    "scene": {
     "type": "question",
-    "q": "How did she do it?",
-    "hi": "impossible",
-    "visual": "A close-up of Tabei looking determined, camera zooming in on her eyes."
+    "q": "Why can't we decipher?",
+    "hi": "question",
+    "visual": "A person looking puzzled at the disc, wide reveal."
    }
   },
   {
-   "text": "Tabei faced skepticism and financial struggles, yet she persisted.",
-   "show": "Tabei faced skepticism and financial struggles, yet she persisted.",
+   "text": "Found in a Minoan palace, it dates back to eighteen fifty BC to sixteen hundred BC.",
+   "show": "Found in a Minoan palace, it dates back to 1850 BC to 1600 BC.",
    "scene": {
     "type": "stat",
-    "value": "1.5 million yen",
-    "label": "funding",
-    "visual": "Tabei sewing old curtains into climbing trousers, camera push-in on her hands working."
+    "value": "1850 BC to 1600 BC",
+    "label": "Dates",
+    "visual": "Aerial view of the Minoan palace ruins, wide reveal."
    }
   },
   {
-   "text": "She raised funds by teaching piano and making her own gear.",
-   "show": "She raised funds by teaching piano and making her own gear.",
+   "text": "The script is unlike any other ancient language, with no parallels.",
+   "show": "The script is unlike any other ancient language, with no parallels.",
+   "scene": {
+    "visual": "A scholar examining the disc under a magnifying glass, push-in.",
+    "type": "hook",
+    "headline": "No parallels",
+    "hi": "parallels"
+   }
+  },
+  {
+   "text": "According to Wikipedia, it was discovered by Luigi Pernier in nineteen oh-eight.",
+   "show": "According to Wikipedia, it was discovered by Luigi Pernier in 1908.",
+   "scene": {
+    "type": "hook",
+    "headline": "According to Wikipedia",
+    "visual": "Luigi Pernier holding the disc, whip pan."
+   }
+  },
+  {
+   "text": "But the disc's purpose remains a complete mystery.",
+   "show": "But the disc's purpose remains a complete mystery.",
+   "scene": {
+    "type": "question",
+    "q": "Complete mystery",
+    "hi": "mystery",
+    "visual": "A person standing in front of the disc, looking confused, wide reveal."
+   }
+  },
+  {
+   "text": "No other artifact uses this mysterious script, leaving experts baffled.",
+   "show": "No other artifact uses this mysterious script, leaving experts baffled.",
+   "scene": {
+    "type": "stat",
+    "value": "45",
+    "label": "symbols",
+    "visual": "A close-up of the Phaistos Disc, showing the intricate symbols, with a camera zooming in on one of the symbols."
+   }
+  },
+  {
+   "text": "The disc was found in a sealed underground temple, untouched for millennia.",
+   "show": "The disc was found in a sealed underground temple, untouched for millennia.",
+   "scene": {
+    "type": "timeline",
+    "from": "1850 BC",
+    "to": "1908",
+    "label": "discovery",
+    "visual": "A wide shot of the Minoan palace of Phaistos, with a camera panning to the underground temple where the disc was discovered."
+   }
+  },
+  {
+   "text": "Its spiral text and unique stamping method hint at an unknown civilization's secrets.",
+   "show": "Its spiral text and unique stamping method hint at an unknown civilization's secrets.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "teaching",
+      "text": "stamped",
+      "icon": "bar_chart"
+     },
+     {
+      "text": "spiral",
       "icon": "bank"
      },
      {
-      "text": "sewing",
-      "icon": "scales"
-     },
-     {
-      "text": "climbing",
-      "icon": "store"
+      "text": "?",
+      "icon": "question"
      }
     ]
    }
   },
   {
-   "text": "According to Wikipedia, she and her team were buried in an avalanche.",
-   "show": "According to Wikipedia, she and her team were buried in an avalanche.",
-   "scene": {
-    "type": "claim",
-    "who": "Junko Tabei",
-    "says": "buried in avalanche",
-    "hi": "avalanche",
-    "visual": "A 3D animation showing Tabei and her team buried under snow, camera whip-panning to her digging herself out."
-   }
-  },
-  {
-   "text": "Tabei and four others were buried under the snow, nearly losing their lives.",
-   "show": "Tabei and four others were buried under the snow, nearly losing their lives.",
-   "scene": {
-    "type": "hook",
-    "headline": "Tabei and four others",
-    "visual": "Tabei and four climbers are buried under snow, a sherpa guide digging them out, camera whip pan"
-   }
-  },
-  {
-   "text": "Bruised and injured, Tabei spent two days recovering from the avalanche.",
-   "show": "Bruised and injured, Tabei spent two days recovering from the avalanche.",
-   "scene": {
-    "type": "stat",
-    "value": "two",
-    "label": "days",
-    "visual": "Tabei lying in a tent, bandaged and injured, camera push-in"
-   }
-  },
-  {
-   "text": "Despite the odds, she resumed the expedition, determined to reach the summit.",
-   "show": "Despite the odds, she resumed the expedition, determined to reach the summit.",
-   "scene": {
-    "type": "timeline",
-    "from": "two days later",
-    "to": "summit attempt",
-    "label": "determined",
-    "visual": "Tabei walking up a snowy slope, camera pull-back"
-   }
-  },
-  {
-   "text": "Tabei faced a dangerous ridge of ice, unmentioned in previous accounts.",
-   "show": "Tabei faced a dangerous ridge of ice, unmentioned in previous accounts.",
-   "scene": {
-    "type": "claim",
-    "who": "Tabei",
-    "says": "faced dangerous ice ridge",
-    "hi": "dangerous",
-    "visual": "Tabei crawling sideways on a thin ice ridge, camera macro close-up"
-   }
-  },
-  {
-   "text": "She crawled sideways, describing it as the most tense moment of her life.",
-   "show": "She crawled sideways, describing it as the most tense moment of her life.",
-   "scene": {
-    "type": "stat",
-    "value": "most",
-    "label": "tense moment",
-    "visual": "Tabei's face showing fear and determination, camera whip pan"
-   }
-  },
-  {
-   "text": "But just when it seemed she would give up, Tabei made a crucial decision.",
-   "show": "But just when it seemed she would give up, Tabei made a crucial decision.",
+   "text": "Yet, despite numerous attempts, the script remains unreadable, its meaning lost to time.",
+   "show": "Yet, despite numerous attempts, the script remains unreadable, its meaning lost to time.",
    "scene": {
     "type": "question",
-    "q": "give up?",
-    "hi": "give up",
-    "visual": "Tabei standing at a crossroads, looking back and forth, camera wide reveal"
+    "q": "What does it say?",
+    "hi": "question",
+    "visual": "A person looking at the Phaistos Disc with a puzzled expression, with a camera whip pan to a group of scholars discussing the artifact."
    }
   },
   {
-   "text": "So Tabei made the tough choice to go alone, becoming the first woman on the summit.",
-   "show": "So Tabei made the tough choice to go alone, becoming the first woman on the summit.",
+   "text": "But some believe the Phaistos Disc is a hoax, a fake from a later era.",
+   "show": "But some believe the Phaistos Disc is a hoax, a fake from a later era.",
    "scene": {
-    "type": "timeline",
-    "from": "16 May 1975",
-    "to": "the summit",
-    "label": "Tabei alone",
-    "visual": "Tabei climbs alone, camera push-in on her determined face."
+    "visual": "A close-up of the Phaistos Disc, with a camera zooming out to show a group of experts examining the artifact.",
+    "type": "hook",
+    "headline": "suspect forgery",
+    "hi": "forgery"
    }
   },
   {
-   "text": "She reached the peak, fulfilling her impossible dream, proving anyone can achieve the extraordinary.",
-   "show": "She reached the peak, fulfilling her impossible dream, proving anyone can achieve the extraordinary.",
+   "text": "However, recent analysis confirms its authenticity, leaving the mystery intact.",
+   "show": "However, recent analysis confirms its authenticity, leaving the mystery intact.",
    "scene": {
-    "type": "stat",
-    "value": "36th",
-    "label": "person",
-    "visual": "Tabei stands on the summit, camera wide reveal of the mountain."
+    "type": "compare",
+    "left": {
+     "title": "hoax",
+     "sub": "suspected",
+     "icon": "oil_barrel"
+    },
+    "right": {
+     "title": "authentic",
+     "sub": "confirmed",
+     "icon": "candles"
+    },
+    "visual": "A split-screen showing a close-up of the Phaistos Disc on the left with a warning sign, and on the right with a checkmark, with a camera push-in on the disc."
    }
   },
   {
-   "text": "Tabei's journey shows what determination and resilience can accomplish, inspiring generations.",
-   "show": "Tabei's journey shows what determination and resilience can accomplish, inspiring generations.",
+   "text": "However, the script has no linguistic parallels, leaving us with an unsolved mystery.",
+   "show": "However, the script has no linguistic parallels, leaving us with an unsolved mystery.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "determination",
-      "icon": "trophy"
+      "text": "Unreadable",
+      "icon": "question"
      },
      {
-      "text": "resilience",
-      "icon": "shield"
+      "text": "No parallels",
+      "icon": "rocket"
      },
      {
-      "text": "inspire",
-      "icon": "price_tag"
+      "text": "?",
+      "icon": "question"
      }
-    ],
-    "visual": "Tabei's face in a macro close-up, eyes filled with determination."
+    ]
    }
   },
   {
-   "text": "From a frail child to the first woman on Everest, Tabei's story is a testament to human spirit.",
-   "show": "From a frail child to the first woman on Everest, Tabei's story is a testament to human spirit.",
+   "text": "The Phaistos Disc remains a mystery, its secrets locked in an unreadable script.",
+   "show": "The Phaistos Disc remains a mystery, its secrets locked in an unreadable script.",
+   "scene": {
+    "type": "question",
+    "q": "What does it say?",
+    "hi": "question",
+    "visual": "A wide shot of the Phaistos Disc in the Heraklion Archaeological Museum, the camera panning to show the entire disc."
+   }
+  },
+  {
+   "text": "Despite countless attempts, the disc's purpose and meaning remain a tantalizing enigma.",
+   "show": "Despite countless attempts, the disc's purpose and meaning remain a tantalizing enigma.",
    "scene": {
     "type": "compare",
     "left": {
-     "title": "child",
-     "sub": "frail",
-     "icon": "oil_barrel"
+     "title": "Unreadable",
+     "sub": "script",
+     "icon": "chart_up"
     },
     "right": {
-     "title": "Everest",
-     "sub": "first woman",
-     "icon": "candles"
-    },
-    "visual": "Child Junko climbing a small mountain, then a wide shot of Everest."
+     "title": "Unknown",
+     "sub": "purpose",
+     "icon": "chart_down"
+    }
    }
   },
   {
-   "text": "Will Tabei's legacy continue to inspire future climbers? Comment yes or no, and tell us why.",
-   "show": "Will Tabei's legacy continue to inspire future climbers? Comment yes or no, and tell us why.",
+   "text": "Would you crack the code of the Phaistos Disc? Comment yes or no, and tell us why.",
+   "show": "Would you crack the code of the Phaistos Disc? Comment yes or no, and tell us why.",
    "scene": {
     "type": "question",
-    "q": "Will Tabei's legacy continue",
-    "hi": "legacy",
-    "visual": "Tabei's smiling face, camera pull-back to show her standing on the summit."
+    "q": "Would you crack the code?",
+    "hi": "question",
+    "visual": "A person looking intently at the Phaistos Disc, the camera zooming in on their puzzled expression."
    }
   },
   {
@@ -244,5 +247,5 @@
   }
  ],
  "genre_slot": 1,
- "story_format": "human"
+ "story_format": "mystery"
 }
