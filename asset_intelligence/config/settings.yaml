@@ -1,0 +1,21 @@
+# Asset Intelligence settings. Environment variables override: AI_DATA_DIR, AI_STORAGE_QUOTA_GB, AI_CACHE_QUOTA_GB, AI_CLOUD_BACKEND, AI_DOWNLOAD_MODE
+download_mode: auto            # auto = download every newly verified CC0 asset within the limits; manual = only assets named with `download`
+limits:
+  storage_quota_gb: 3.0        # total size of the downloaded library (cloud master)
+  cache_quota_gb: 2.0          # local cache kept for Blender / renders; oldest-used files are removed above this
+  max_new_assets_per_run: 25   # per source and run
+  max_file_mb: 400             # a single file larger than this is skipped
+  max_extract_mb: 1500         # archive uncompressed size cap (zip-bomb guard)
+  max_zip_ratio: 200           # compressed:uncompressed ratio cap
+http:
+  user_agent: "ZachAssetLibrary/1.0 (+https://github.com/punyainiwas-bot/shorts-temp)"
+  retries: 4
+  timeout_s: 60
+  min_interval_s: {default: 0.4, api.polyhaven.com: 0.8, opengameart.org: 1.5, kenney.nl: 1.5, ambientcg.com: 0.8}
+cloud:
+  backend: local               # local | s3 (Cloudflare R2, Backblaze B2, MinIO...) | github_release
+  prefix: assetlib
+  github_release: {tag_prefix: assetlib-cc0, max_assets_per_release: 900}
+realism:
+  prefer: [photorealistic, realistic_stylised]
+  allow_low_poly_in_realistic_scenes: false

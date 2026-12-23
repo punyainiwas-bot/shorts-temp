@@ -1,0 +1,41 @@
+# Source registry: add a source here and (if it needs new code) a class in collectors/. Nothing else changes.
+sources:
+  polyhaven:
+    class: polyhaven
+    enabled: true
+    licence_url: https://polyhaven.com/license
+    credit: "Powered by Poly Haven (polyhaven.com), assets CC0"
+    types: [models, hdris, textures]
+    resolution: 1k
+    max_per_run: 12
+  ambientcg:
+    class: ambientcg
+    enabled: true
+    licence_url: https://docs.ambientcg.com/license/
+    credit: "ambientCG.com, CC0 1.0"
+    types: [material, hdri, 3d-model]
+    resolution: 1K
+    max_per_run: 12
+  kenney:
+    class: opengameart
+    enabled: true
+    author: Kenney
+    collections: [https://opengameart.org/node/189804]
+    packs: [https://opengameart.org/content/animated-characters-1]
+    require_3d: true
+    max_per_run: 6
+  quaternius:
+    class: opengameart
+    enabled: true
+    author: quaternius
+    collections: [https://opengameart.org/content/all-cc0-uploader-quaternius]
+    packs: [https://opengameart.org/content/universal-animation-library, https://opengameart.org/content/universal-animation-library-2]
+    require_3d: true
+    max_per_run: 6
+  github:
+    class: github_repo
+    enabled: true
+    # Licence is judged per asset folder (its own LICENSE/README), never from the repository licence.
+    repos: []
+    # Example:
+    # - {repo: owner/name, ref: main, path_glob: "models/*", category: props, evidence_files: [LICENSE, LICENSE.txt, README.md, readme.md]}
