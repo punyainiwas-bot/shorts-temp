@@ -1,0 +1,73 @@
+{
+ "voice": "speechify:alec",
+ "fallbacks": [
+  "edge:en-US-AndrewMultilingualNeural",
+  "am_michael"
+ ],
+ "speed": 1.05,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.28,
+ "lines": [
+  {
+   "text": "A wave of molasses, two stories tall, tore down a Boston street.",
+   "gap": 0.25
+  },
+  {
+   "text": "It's January fifteenth, nineteen nineteen, an unusually warm lunchtime in the North End.",
+   "gap": 0.25
+  },
+  {
+   "text": "By the harbor stands a steel tank, fifty feet high,"
+  },
+  {
+   "text": "holding more than two million gallons of molasses.",
+   "gap": 0.2
+  },
+  {
+   "text": "It leaks, so neighbors scoop up the drips, and kids make molasses lollipops."
+  },
+  {
+   "text": "The tank leaks. The company's fix? Paint it brown.",
+   "gap": 0.3
+  },
+  {
+   "text": "Then the tank groans, and rivets start flying like machine-gun fire.",
+   "gap": 0.15
+  },
+  {
+   "text": "A wall of molasses bursts out at thirty-five miles an hour, faster than anyone can run.",
+   "gap": 0.2
+  },
+  {
+   "text": "It crushes buildings, pulls down part of the elevated railway, and knocks over a firehouse.",
+   "gap": 0.2
+  },
+  {
+   "text": "Twenty-one people die, and a hundred and fifty are hurt.",
+   "gap": 0.35
+  },
+  {
+   "text": "Why so much force? That tank held as much weight as about two thousand elephants,"
+  },
+  {
+   "text": "pushing on thin walls, like squeezing a water balloon until it bursts.",
+   "gap": 0.3
+  },
+  {
+   "text": "The company blames a bomb, but the court's auditor says the tank was badly built.",
+   "gap": 0.2
+  },
+  {
+   "text": "The trial leaned on expert witnesses, and it led to laws making engineers sign off on their plans.",
+   "gap": 0.25
+  },
+  {
+   "text": "The harbor turned brown, and the neighborhood smelled of molasses for decades.",
+   "gap": 0.3
+  },
+  {
+   "text": "Would a company hide a leak like that today? Comment yes or no."
+  }
+ ]
+}
