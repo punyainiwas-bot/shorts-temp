@@ -11,7 +11,7 @@ from .github_repo import ASSET_EXT, MODEL_EXT
 class LocalDir(Collector):
     def discover(self, limit: int = 20, known=None):
         known = known or set(); n = 0; root = Path(self.cfg['path']).resolve()
-        for d in sorted({p.parent for p in root.rglob('*') if p.is_file() and p.suffix.lstrip('.').lower() in MODEL_EXT}):
+        for d in sorted({p.parent for p in root.rglob('*') if p.is_file() and (p.suffix.lstrip('.').lower() in MODEL_EXT or p.name == 'asset.json')}):
             sid = str(d.relative_to(root))
             if sid in known: continue
             if n >= limit: return

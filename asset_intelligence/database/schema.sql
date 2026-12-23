@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS assets (
   status TEXT DEFAULT 'pending' CHECK (status IN ('verified','pending','rejected','broken')),
   status_reason TEXT,
   formats TEXT DEFAULT '[]', rigged INTEGER DEFAULT 0, animated INTEGER DEFAULT 0, humanoid INTEGER DEFAULT 0,
-  skeleton TEXT, animation_duration REAL, triangle_count INTEGER,
+  skeleton TEXT, animation_duration REAL, triangle_count INTEGER, blender_ok INTEGER, animation_ready INTEGER,
   preview_path TEXT, source_url TEXT, download_url TEXT, author TEXT, attribution TEXT,
   cloud_key TEXT, local_path TEXT, file_size INTEGER, sha256 TEXT,
   version INTEGER DEFAULT 1, created_at TEXT, updated_at TEXT,
@@ -48,13 +48,13 @@ CREATE TABLE IF NOT EXISTS materials (
   id INTEGER PRIMARY KEY AUTOINCREMENT, asset_id TEXT NOT NULL REFERENCES assets(id) ON DELETE CASCADE, name TEXT, maps TEXT, pbr INTEGER, resolution TEXT);
 CREATE TABLE IF NOT EXISTS previews (
   id INTEGER PRIMARY KEY AUTOINCREMENT, asset_id TEXT NOT NULL REFERENCES assets(id) ON DELETE CASCADE, kind TEXT, path TEXT, cloud_key TEXT,
-  width INTEGER, height INTEGER, duration REAL, created_at TEXT, UNIQUE (asset_id, kind, path));
+  width INTEGER, height INTEGER, duration REAL, motion REAL, note TEXT, created_at TEXT, UNIQUE (asset_id, kind, path));
 CREATE TABLE IF NOT EXISTS cloud_locations (
   id INTEGER PRIMARY KEY AUTOINCREMENT, asset_id TEXT NOT NULL REFERENCES assets(id) ON DELETE CASCADE, rel_path TEXT, backend TEXT, bucket TEXT, key TEXT,
   version INTEGER DEFAULT 1, size INTEGER, sha256 TEXT, uploaded_at TEXT, UNIQUE (asset_id, rel_path, backend));
 CREATE TABLE IF NOT EXISTS import_validation (
   id INTEGER PRIMARY KEY AUTOINCREMENT, asset_id TEXT NOT NULL REFERENCES assets(id) ON DELETE CASCADE, tool TEXT, ok INTEGER, issues TEXT, scale_m REAL,
-  dimensions TEXT, armatures INTEGER, actions INTEGER, missing_textures INTEGER, checked_at TEXT);
+  dimensions TEXT, armatures INTEGER, actions INTEGER, missing_textures INTEGER, animation_ready INTEGER, detail TEXT, checked_at TEXT);
 CREATE TABLE IF NOT EXISTS asset_relationships (
   a TEXT NOT NULL, b TEXT NOT NULL, kind TEXT NOT NULL, note TEXT, PRIMARY KEY (a, b, kind));
 CREATE TABLE IF NOT EXISTS job_log (

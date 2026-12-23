@@ -1,0 +1,65 @@
+<!doctype html><meta charset="utf-8"><title>asset preview</title>
+<style>html,body{margin:0;background:#20242b;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./three.module.js","three/addons/":"./vendor/"}}</script>
+<body><script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from './vendor/GLTFLoader.js';
+import { RGBELoader } from './vendor/RGBELoader.js';
+import * as SkeletonUtils from './vendor/SkeletonUtils.js';
+const W = +new URLSearchParams(location.search).get('w') || 512, H = +new URLSearchParams(location.search).get('h') || 512;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: false });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x2a2f38);
+const cam = new THREE.PerspectiveCamera(32, W / H, 0.01, 2000);
+scene.add(new THREE.HemisphereLight(0xdfe9ff, 0x3b3328, 1.1));
+const key = new THREE.DirectionalLight(0xffffff, 2.6); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); scene.add(key, key.target);
+const rim = new THREE.DirectionalLight(0x9db8ff, 1.1); scene.add(rim);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshStandardMaterial({ color: 0x3a404b, roughness: 0.95 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const state = { root: null, mixer: null, clips: [], action: null, size: 1, center: new THREE.Vector3(), info: null, moving: false };
+const stats = (o) => { let tris = 0, meshes = 0, skinned = 0, bones = 0; o.traverse((n) => { if (n.isMesh) { meshes++; const g = n.geometry; tris += (g.index ? g.index.count : g.attributes.position.count) / 3; if (n.isSkinnedMesh) { skinned++; bones = Math.max(bones, n.skeleton.bones.length); } } }); return { tris, meshes, skinned, bones }; };
+function frame(sizeMul = 1) {
+  const box = new THREE.Box3().setFromObject(state.root); const s = new THREE.Vector3(); box.getSize(s); box.getCenter(state.center);
+  state.size = Math.max(s.x, s.y, s.z, 1e-3); floor.scale.setScalar(state.size * 1.6); floor.position.set(state.center.x, box.min.y, state.center.z);
+  const k = state.size * sizeMul; key.position.set(state.center.x + k, state.center.y + k * 1.6, state.center.z + k * 1.1); key.target.position.copy(state.center);
+  const sc = key.shadow.camera; sc.left = sc.bottom = -k * 1.2; sc.right = sc.top = k * 1.2; sc.near = 0.01; sc.far = k * 6; sc.updateProjectionMatrix();
+  rim.position.set(state.center.x - k, state.center.y + k * 0.6, state.center.z - k * 1.2); return { box, s };
+}
+function place(angle, elev = 0.28, dist = 2.3) {
+  const r = state.size * dist, c = state.center; cam.position.set(c.x + Math.sin(angle) * r, c.y + state.size * elev * 1.2, c.z + Math.cos(angle) * r); cam.lookAt(c.x, c.y, c.z); renderer.render(scene, cam);
+}
+async function loadModel(url) {
+  const gltf = await new GLTFLoader().loadAsync(url); state.root = gltf.scene; scene.add(state.root);
+  state.root.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; n.frustumCulled = false; } });
+  state.clips = gltf.animations || []; if (state.clips.length) state.mixer = new THREE.AnimationMixer(state.root);
+  const { box, s } = frame(); state.info = { ...stats(state.root), size: [s.x, s.y, s.z], clips: state.clips.map((c) => ({ name: c.name, duration: c.duration })), missingTextures: 0 };
+  let missing = 0; state.root.traverse((n) => { if (n.isMesh) [].concat(n.material).forEach((m) => { for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap']) if (m[k] && (!m[k].image || !(m[k].image.width > 0))) missing++; }); });
+  state.info.missingTextures = missing; return state.info;
+}
+async function loadMaterial(urls) {   // {color, normal, roughness, ao, displacement, metal} -> sphere
+  const tl = new THREE.TextureLoader(); const get = async (u, srgb) => { if (!u) return null; const t = await tl.loadAsync(u); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 1); if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
+  const m = new THREE.MeshStandardMaterial({ map: await get(urls.color, true), normalMap: await get(urls.normal), roughnessMap: await get(urls.roughness), aoMap: await get(urls.ao), metalnessMap: await get(urls.metal), roughness: 1, metalness: urls.metal ? 1 : 0 });
+  const g = new THREE.SphereGeometry(0.5, 96, 64); g.setAttribute('uv1', g.attributes.uv);
+  if (urls.displacement) { m.displacementMap = await get(urls.displacement); m.displacementScale = 0.03; }
+  const sph = new THREE.Mesh(g, m); sph.position.y = 0.5; sph.castShadow = true; state.root = new THREE.Group(); state.root.add(sph); scene.add(state.root); frame(); return { maps: Object.keys(urls).filter((k) => urls[k]) };
+}
+async function loadHdri(url) {
+  const tex = await new RGBELoader().loadAsync(url); tex.mapping = THREE.EquirectangularReflectionMapping; scene.background = tex; scene.environment = tex; floor.visible = false;
+  const sph = new THREE.Mesh(new THREE.SphereGeometry(0.5, 64, 48), new THREE.MeshStandardMaterial({ color: 0xcccccc, metalness: 1, roughness: 0.05 })); sph.position.y = 0.5; state.root = sph; scene.add(sph); frame();
+  return { width: tex.image.width, height: tex.image.height };
+}
+window.AP = {
+  ready: true, state,
+  loadModel, loadMaterial, loadHdri,
+  turn(angle) { place(angle); return true; },
+  hero() { place(0.62, 0.3, 2.4); return true; },
+  playing(clip, t) {   // pose the model at time t of clip index/name; camera follows the character; returns a cheap pose signature to prove motion
+    const c = typeof clip === 'number' ? state.clips[clip] : state.clips.find((x) => x.name === clip); if (!c) return null;
+    if (!state.action || state.action.getClip() !== c) { state.mixer.stopAllAction(); state.action = state.mixer.clipAction(c); state.action.play(); }
+    state.action.time = 0; state.mixer.setTime(0); state.mixer.update(0); state.action.time = t % c.duration; state.mixer.setTime(t % c.duration); state.root.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(state.root); const ctr = new THREE.Vector3(); box.getCenter(ctr);
+    cam.position.set(ctr.x + Math.sin(0.55) * state.size * 2.4, ctr.y + state.size * 0.15, ctr.z + Math.cos(0.55) * state.size * 2.4); cam.lookAt(ctr); floor.position.set(ctr.x, box.min.y, ctr.z); key.position.set(ctr.x + state.size, ctr.y + state.size * 1.6, ctr.z + state.size * 1.1); key.target.position.copy(ctr); key.target.updateMatrixWorld();
+    renderer.render(scene, cam); let sig = 0; state.root.traverse((n) => { if (n.isBone) sig += n.quaternion.x * 3 + n.quaternion.y * 5 + n.quaternion.z * 7; }); return sig;
+  },
+};
+</script>

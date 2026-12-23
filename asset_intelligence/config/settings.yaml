@@ -19,3 +19,13 @@ cloud:
 realism:
   prefer: [photorealistic, realistic_stylised]
   allow_low_poly_in_realistic_scenes: false
+
+previews:
+  size: 512              # thumbnails and material spheres
+  video_size: 384        # turntables and animation clips
+  fps: 24
+  turntable_frames: 72
+  anim_max_seconds: 4.0
+  max_clips_per_asset: 6
+  min_motion: 0.35       # mean absolute pixel change between frames (0-255); below this a clip is NOT stored as an animation preview
+  timeout_s: 120

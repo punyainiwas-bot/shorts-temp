@@ -177,6 +177,28 @@ class DB:
         for r in rows: r['visual_style'] = r.get('realism_override') or r['visual_style']
         return rows
 
+    # ---- blender validation
+    def add_import_validation(self, asset_id: str, tool: str, rep: dict) -> None:
+        scale = (rep.get('scale') or {}); dims = scale.get('dimensions_m')
+        self.run('INSERT INTO import_validation(asset_id, tool, ok, issues, scale_m, dimensions, armatures, actions, missing_textures, animation_ready, detail, checked_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
+                 (asset_id, tool, int(bool(rep.get('ok'))), json.dumps(rep.get('issues', [])), scale.get('max_dim_m'), json.dumps(dims) if dims else None, len(rep.get('armatures', [])), len(rep.get('actions', [])),
+                  len(rep.get('missing_textures', [])), int(bool(rep.get('animation_ready'))), json.dumps({k: rep.get(k) for k in ('animation_ready_reasons', 'rigged', 'humanoid', 'has_playable_animation', 'blender', 'file', 'format', 'triangles')}, default=str), now()))
+        self.run('UPDATE assets SET blender_ok=?, animation_ready=? WHERE id=?', (int(bool(rep.get('ok'))), int(bool(rep.get('animation_ready'))), asset_id))
+
+    def validations(self, asset_id: str) -> list[dict]:
+        return self.q('SELECT * FROM import_validation WHERE asset_id=? ORDER BY id DESC', (asset_id,))
+
+    # ---- previews
+    def add_preview(self, asset_id: str, kind: str, path: str, width: int | None = None, height: int | None = None, duration: float | None = None, motion: float | None = None,
+                    note: str | None = None, cloud_key: str | None = None) -> None:
+        self.run('INSERT OR REPLACE INTO previews(asset_id, kind, path, cloud_key, width, height, duration, motion, note, created_at) VALUES (?,?,?,?,?,?,?,?,?,?)',
+                 (asset_id, kind, str(path), cloud_key, width, height, duration, motion, note, now()))
+        if kind in ('thumbnail', 'character', 'rigged_character', 'environment', 'material_sphere', 'hdri_ball'):
+            self.run('UPDATE assets SET preview_path=? WHERE id=? AND (preview_path IS NULL OR preview_path=?)', (str(path), asset_id, str(path)))
+
+    def previews(self, asset_id: str) -> list[dict]:
+        return self.q('SELECT * FROM previews WHERE asset_id=? ORDER BY kind, path', (asset_id,))
+
     # ---- stats
     def stats(self) -> dict:
         one = lambda sql: self.con.execute(sql).fetchone()[0]
