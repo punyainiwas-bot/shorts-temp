@@ -1,16 +1,16 @@
 # Weekly report, week ending 2026-12-22
 
-Subscribers 10 against a target of 12 today (-2). Views 6,843, videos 38. Subscribers gained in 7 days: 0.
+Subscribers 10 against a target of 12 today (-2). Views 6,903, videos 39. Subscribers gained in 7 days: 0.
 
 ## Best videos this week
 
 | Views | Views per day | Retention % | Title |
 | --- | --- | --- | --- |
-| 305 | 101 | 29.6 | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
-| 97 | 0 |  | Was Earth Once a Snowball? The Shocking Truth |
-| 64 | 33 | 45.7 | Yossi Ghinsberg's Amazon Survival |
-| 63 | 30 | 19.4 | Grandpa's Cricket Catastrophe |
-| 53 | 0 |  | Last Soviet Citizen: 311 Days in Space Alone |
+| 305 | 79 | 30.0 | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
+| 97 | 56 | 39.3 | Was Earth Once a Snowball? The Shocking Truth |
+| 64 | 23 | 37.1 | Yossi Ghinsberg's Amazon Survival |
+| 63 | 21 | 19.0 | Grandpa's Cricket Catastrophe |
+| 58 | 30 | 58.4 | Last Soviet Citizen: 311 Days in Space Alone |
 
 ## Weakest videos this week
 
@@ -22,13 +22,13 @@ Subscribers 10 against a target of 12 today (-2). Views 6,843, videos 38. Subscr
 
 | Genre | Average views | Videos |
 | --- | --- | --- |
-| science | 307 | 5 |
-| business_economics | 129 | 16 |
+| science | 308 | 5 |
+| business_economics | 124 | 17 |
 | tech_ai | 91 | 9 |
 | personal_finance | 19 | 4 |
 
 ## Self-review: what changes next week
 
-- Lean toward "science" (average 307 views); trim "personal_finance" unless its newest videos improve.
+- Lean toward "science" (average 308 views); trim "personal_finance" unless its newest videos improve.
 - Subscriber growth is below the target path: change the format (hook, topic mix, closing question), not the number of videos.
 - Lowest retention: 0.86% on "Top stories explained: 2026 Global Economy: War and AI Growth and 4 more": study its first 3 seconds.

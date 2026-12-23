@@ -486,5 +486,25 @@
   "youtube": "",
   "facebook": "",
   "instagram": ""
+ },
+ {
+  "date": "2026-12-22",
+  "topic": "Max Headroom signal hijackings",
+  "title": "Chicago TV Hijacked by Max Headroom: The Signal Mystery",
+  "tags": {
+   "src": "plan",
+   "forced": [],
+   "genre": "viral_stories",
+   "hook_style": "contradiction",
+   "comment_style": "prediction",
+   "cta_style": "value",
+   "speed": 1.0,
+   "music_db": -32,
+   "ts": 1797982872
+  },
+  "icons": [],
+  "facebook": "",
+  "instagram": "",
+  "youtube": ""
  }
 ]

@@ -290,5 +290,33 @@
    "15: city/night wide camera,tent,question",
    "16: city/storm close "
   ]
+ },
+ {
+  "ts": 1797984972,
+  "title": "Chicago TV Hijacked by Max Headroom: The Signal Mystery",
+  "camera": "vertigo zooms on the big moments",
+  "opening": "open with a whip-in on the hero mid-action",
+  "motif": "heavy atmosphere: dust, snow or rain in the air",
+  "times": "day|dawn|night",
+  "scenes": [
+   "1: stage/night medium screen,clock",
+   "2: stage/night medium screen,clock",
+   "3: stage/dusk medium clock,screen",
+   "4: stage/night medium key",
+   "5: stage/night medium key",
+   "6: stage/dawn medium key",
+   "7: stage/night medium paper,radio,cloud",
+   "8: stage/night medium clock,question,screen",
+   "9: stage/day medium ",
+   "10: stage/night wide question",
+   "11: stage/night medium clock,flag,magnifier",
+   "12: stage/storm close map",
+   "13: stage/night macro crate",
+   "14: stage/night wide tablet",
+   "15: stage/dusk macro clock,radio,lock",
+   "16: stage/night wide tower",
+   "17: stage/night wide crystal",
+   "18: stage/dawn wide hourglass"
+  ]
  }
 ]

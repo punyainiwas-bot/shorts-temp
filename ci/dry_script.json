@@ -1,33 +1,33 @@
 {
- "title": "How a Summer Camp Experiment Spawned Intergroup Hatred",
- "hook_line": "In 1954, a summer camp turned into a study of hate between boys",
- "takeaway": "The Robbers Cave experiment showed how competition over resources can breed hostility between groups.",
+ "title": "Chicago TV Hijacked by Max Headroom: The Signal Mystery",
+ "hook_line": "TV stations taken over by a Max Headroom impostor for 90 seconds.",
+ "takeaway": "Despite extensive investigation, the perpetrators remain unidentified.",
  "learn": {
   "src": "plan",
   "forced": [],
   "genre": "viral_stories",
-  "hook_style": "number_shock",
+  "hook_style": "contradiction",
   "comment_style": "prediction",
-  "cta_style": "series",
-  "speed": 1.1,
-  "music_db": -28,
-  "ts": 1797911032
+  "cta_style": "value",
+  "speed": 1.0,
+  "music_db": -32,
+  "ts": 1797982872
  },
  "icons": [],
  "keywords": [
-  "Robbers Cave experiment",
-  "intergroup conflict",
-  "summer camp study",
-  "realistic conflict theory",
-  "group hostility"
+  "Max Headroom signal hijackings",
+  "Chicago TV stations",
+  "1987",
+  "pirate broadcast",
+  "unidentified perpetrators"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
   "edge:en-US-AndrewMultilingualNeural",
   "am_michael"
  ],
- "speed": 1.1,
- "music_db": -28,
+ "speed": 1.0,
+ "music_db": -32,
  "sfx": false,
  "pluck": false,
  "lead": 0.12,
@@ -36,199 +36,206 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Wikipedia: https://en.wikipedia.org/wiki/Realistic_conflict_theory",
-  "Wikipedia: https://en.wikipedia.org/wiki/Realistic_conflict_theory"
+  "Wikipedia: https://en.wikipedia.org/wiki/Max_Headroom_signal_hijackings",
+  "Wikipedia: https://en.wikipedia.org/wiki/Max_Headroom_signal_hijackings"
  ],
  "source_label": "Wikipedia",
- "topic": "Realistic conflict theory",
+ "topic": "Max Headroom signal hijackings",
  "lines": [
   {
-   "text": "A summer camp experiment sparked intense hatred between boys.",
-   "show": "A summer camp experiment sparked intense hatred between boys.",
+   "text": "TV stations in Chicago hijacked by a Max Headroom impostor.",
+   "show": "TV stations in Chicago hijacked by a Max Headroom impostor.",
    "scene": {
     "type": "hook",
-    "headline": "Hatred",
-    "visual": "A group of young boys glaring at each other in a summer camp setting, wide reveal"
+    "headline": "Hijacked",
+    "visual": "A TV screen showing a distorted Max Headroom figure, camera zooms in on the static.",
+    "photo": "chicago tv station"
    }
   },
   {
-   "text": "Researchers manipulated the boys into hating each other over prizes.",
-   "show": "Researchers manipulated the boys into hating each other over prizes.",
-   "scene": {
-    "type": "stat",
-    "value": "22",
-    "label": "boys",
-    "visual": "The researchers observing the boys from a distance, whip pan"
-   }
-  },
-  {
-   "text": "The boys were divided into two groups and pitted against each other.",
-   "show": "The boys were divided into two groups and pitted against each other.",
-   "scene": {
-    "type": "timeline",
-    "from": "1954",
-    "to": "1954",
-    "label": "summer",
-    "visual": "Two groups of boys competing in a game, push-in"
-   }
-  },
-  {
-   "text": "They competed for prizes, each group believing they were the only winners.",
-   "show": "They competed for prizes, each group believing they were the only winners.",
-   "scene": {
-    "type": "claim",
-    "who": "Sherifs",
-    "says": "Hostile attitudes arise from competition over resources.",
-    "hi": "competition",
-    "visual": "The researchers watching the boys compete, macro close-up"
-   }
-  },
-  {
-   "text": "According to Wikipedia: But the experiment's true goal was to study intergroup conflict.",
-   "show": "According to Wikipedia: But the experiment's true goal was to study intergroup conflict.",
-   "scene": {
-    "type": "flow",
-    "steps": [
-     {
-      "text": "setup",
-      "icon": "gavel"
-     },
-     {
-      "text": "conflict",
-      "icon": "shield"
-     },
-     {
-      "text": "?",
-      "icon": "question"
-     }
-    ],
-    "visual": "The researchers discussing the experiment's goals, pull-back"
-   }
-  },
-  {
-   "text": "The competition turned violent, with fights breaking out over the scarce prizes.",
-   "show": "The competition turned violent, with fights breaking out over the scarce prizes.",
-   "scene": {
-    "type": "timeline",
-    "from": "day one",
-    "to": "day three",
-    "label": "escalation",
-    "visual": "Boys push each other in a heated competition, camera whip pans between tense faces."
-   }
-  },
-  {
-   "text": "Researchers secretly manipulated the scoreboards, making the boys believe they were losing.",
-   "show": "Researchers secretly manipulated the scoreboards, making the boys believe they were losing.",
-   "scene": {
-    "type": "claim",
-    "who": "Sherifs",
-    "says": "manipulated scoreboards",
-    "hi": "manipulation",
-    "visual": "Researchers adjusting scoreboards in secret, wide reveal of the camp setting."
-   }
-  },
-  {
-   "text": "The boys' hatred deepened, with each side accusing the other of cheating.",
-   "show": "The boys' hatred deepened, with each side accusing the other of cheating.",
-   "scene": {
-    "type": "flow",
-    "steps": [
-     {
-      "text": "accusations",
-      "icon": "oil_barrel"
-     },
-     {
-      "text": "hatred",
-      "icon": "heart"
-     },
-     {
-      "text": "?",
-      "icon": "question"
-     }
-    ],
-    "visual": "Boys pointing fingers and shouting accusations, tight close-up on a boy's angry face."
-   }
-  },
-  {
-   "text": "The conflict reached a boiling point, with the boys planning to sabotage each other's efforts.",
-   "show": "The conflict reached a boiling point, with the boys planning to sabotage each other's efforts.",
-   "scene": {
-    "type": "stat",
-    "value": "three",
-    "label": "days",
-    "visual": "Boys huddled in secret meetings, planning their next move, camera push-in on a map of the camp."
-   }
-  },
-  {
-   "text": "It seemed the experiment had reached a point of no return, with the boys on the brink of violence.",
-   "show": "It seemed the experiment had reached a point of no return, with the boys on the brink of violence.",
+   "text": "How did they take control of live TV broadcasts?",
+   "show": "How did they take control of live TV broadcasts?",
    "scene": {
     "type": "question",
-    "q": "could it get worse?",
-    "hi": "worse",
-    "visual": "Boys standing on opposite sides of a campfire, tension-filled wide shot of the campsite."
+    "q": "How did they take control?",
+    "hi": "control",
+    "visual": "A technician in a TV studio looking puzzled, camera pans to a control panel.",
+    "photo_none": true
    }
   },
   {
-   "text": "But the researchers had a plan to unite the boys, introducing a new challenge that required cooperation.",
-   "show": "But the researchers had a plan to unite the boys, introducing a new challenge that required cooperation.",
-   "scene": {
-    "type": "timeline",
-    "from": "day three",
-    "to": "day four",
-    "label": "cooperation",
-    "visual": "Researchers announcing a new challenge, camera pull-back to show the boys listening intently."
-   }
-  },
-  {
-   "text": "The experiment showed how competition over scarce resources can ignite deep-seated prejudice and conflict.",
-   "show": "The experiment showed how competition over scarce resources can ignite deep-seated prejudice and conflict.",
+   "text": "On November twenty-two, nineteen eighty-seven, WGN-TV's newscast was interrupted.",
+   "show": "On November 22, 1987, WGN-TV's newscast was interrupted.",
    "scene": {
     "type": "hook",
-    "headline": "experiment showed how competition",
-    "visual": "Map of the world showing the spread of RCT's influence, zooming out from Robbers Cave State Park."
+    "headline": "November 22 1987 WGN-TV's",
+    "visual": "A clock showing 9:14 PM, camera zooms in on the clock's hands.",
+    "photo": "wgn tv headquarters"
    }
   },
   {
-   "text": "Today, RCT explains why diversity can be seen as a threat in many communities and workplaces.",
-   "show": "Today, RCT explains why diversity can be seen as a threat in many communities and workplaces.",
+   "text": "A masked figure appeared, swaying in front of a metal panel.",
+   "show": "A masked figure appeared, swaying in front of a metal panel.",
+   "scene": {
+    "type": "stat",
+    "value": "17 seconds",
+    "label": "Duration",
+    "visual": "A person in a Max Headroom mask swaying in front of a rotating metal panel.",
+    "photo": "tv studio control room"
+   }
+  },
+  {
+   "text": "According to Wikipedia, the second hijacking happened about two hours later.",
+   "show": "According to Wikipedia, the second hijacking happened about two hours later.",
+   "scene": {
+    "visual": "A TV screen showing the Doctor Who serial Horror of Fang Rock, camera zooms out to reveal a clock showing 11:20 PM.",
+    "type": "hook",
+    "headline": "Second hijacking two hours later",
+    "hi": "later",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "The broadcast ended abruptly, leaving viewers stunned.",
+   "show": "The broadcast ended abruptly, leaving viewers stunned.",
    "scene": {
     "type": "question",
-    "q": "Is diversity a threat?",
-    "hi": "threat",
-    "visual": "Two groups of people facing each other, camera push-in to a single person looking conflicted."
-   }
+    "q": "How did it end?",
+    "hi": "end",
+    "visual": "A TV screen fading to static, camera zooms in on the static.",
+    "photo": "tv broadcast control room"
+   },
+   "img": "data/img/05.jpg"
   },
   {
-   "text": "The experiment's legacy is a stark reminder of the power of perceived scarcity to drive division.",
-   "show": "The experiment's legacy is a stark reminder of the power of perceived scarcity to drive division.",
+   "text": "The impostor sang and hummed, mocking Clutch Cargo and WGN's call letters.",
+   "show": "The impostor sang and hummed, mocking Clutch Cargo and WGN's call letters.",
    "scene": {
-    "type": "flow",
-    "steps": [
-     {
-      "text": "Conflict",
-      "icon": "price_tag"
-     },
-     {
-      "text": "Prejudice",
-      "icon": "candles"
-     },
-     {
-      "text": "?",
-      "icon": "question"
-     }
-    ],
-    "visual": "Flowchart showing conflict leading to prejudice, then a question mark."
+    "type": "stat",
+    "value": "17",
+    "label": "seconds",
+    "visual": "A figure in a Max Headroom mask sings and hums, a wide shot of Chicago skyline with the Hancock Center in the background, push-in on the mask.",
+    "photo_none": true
    }
   },
   {
-   "text": "Will perceived scarcity continue to fuel conflict in our communities? Comment yes or no, and tell us why.",
-   "show": "Will perceived scarcity continue to fuel conflict in our communities? Comment yes or no, and tell us why.",
+   "text": "At WTTW, the prankster broadcasted for nearly three minutes, showing more daring.",
+   "show": "At WTTW, the prankster broadcasted for nearly three minutes, showing more daring.",
+   "scene": {
+    "type": "timeline",
+    "from": "11:20 PM",
+    "to": "11:22 PM",
+    "label": "minutes",
+    "visual": "A Max Headroom figure appears on a screen, a tight close-up of the mask, whip pan to a shocked viewer watching at home.",
+    "photo": "wttw studio"
+   },
+   "img": "data/img/07.jpg"
+  },
+  {
+   "text": "The impostor exposed his buttocks, a woman spanked him with a flyswatter.",
+   "show": "The impostor exposed his buttocks, a woman spanked him with a flyswatter.",
+   "scene": {
+    "type": "claim",
+    "who": "Max Headroom",
+    "says": "Oh no, they're coming to get me! Ah, make it stop!",
+    "hi": "spanking",
+    "visual": "A masked figure with exposed buttocks, a woman in a maid costume spanking with a flyswatter, macro close-up on the flyswatter.",
+    "photo": "tv studio control room"
+   }
+  },
+  {
+   "text": "Viewers were left baffled by the bizarre and unexplained interruptions.",
+   "show": "Viewers were left baffled by the bizarre and unexplained interruptions.",
    "scene": {
     "type": "question",
-    "q": "Will scarcity fuel conflict?",
-    "hi": "conflict",
-    "visual": "Two groups of people facing each other, camera pull-back to show the entire camp."
+    "q": "Who could pull off such a daring prank?",
+    "hi": "who",
+    "visual": "A shocked viewer sitting in front of a TV, wide reveal to show the interrupted Doctor Who episode.",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "But the mystery deepens: no one claimed responsibility for the hijacks.",
+   "show": "But the mystery deepens: no one claimed responsibility for the hijacks.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "title": "WGN",
+     "sub": "9:14 PM",
+     "icon": "oil_barrel"
+    },
+    "right": {
+     "title": "WTTW",
+     "sub": "11:20 PM",
+     "icon": "globe"
+    },
+    "visual": "A split screen showing the times of both hijackings, whip pan between the two clocks.",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "Experts say the hijackers used a more powerful microwave signal to take over.",
+   "show": "Experts say the hijackers used a more powerful microwave signal to take over.",
+   "scene": {
+    "type": "stat",
+    "value": "more powerful",
+    "label": "signal",
+    "visual": "A technician stares at a screen showing a powerful microwave signal, hands on head, whip pan to a map of Chicago showing the broadcast towers.",
+    "photo": "microwave transmitter"
+   }
+  },
+  {
+   "text": "This required technical expertise and a significant amount of transmitting power.",
+   "show": "This required technical expertise and a significant amount of transmitting power.",
+   "scene": {
+    "type": "hook",
+    "headline": "required technical expertise",
+    "visual": "A hacker typing rapidly on a computer, close-up on a keyboard, push-in on a circuit board.",
+    "photo": "transmitting antenna"
+   },
+   "img": "data/img/12.jpg"
+  },
+  {
+   "text": "But the identity of the hijackers remains a mystery to this day.",
+   "show": "But the identity of the hijackers remains a mystery to this day.",
+   "scene": {
+    "type": "question",
+    "q": "Who were the hijackers?",
+    "hi": "mystery",
+    "visual": "A police sketch artist drawing a face, wide reveal of a crime scene with a TV set showing the Max Headroom mask.",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "The prank could not be replicated after the switch to digital signals in two thousand and nine.",
+   "show": "The prank could not be replicated after the switch to digital signals in 2009.",
+   "scene": {
+    "type": "stat",
+    "value": "2009",
+    "label": "digital switch",
+    "visual": "A TV screen switching from analog to digital, macro close-up on a digital clock.",
+    "photo": "digital tv signal"
+   }
+  },
+  {
+   "text": "So who was behind the Max Headroom signal hijackings?",
+   "show": "So who was behind the Max Headroom signal hijackings?",
+   "scene": {
+    "type": "question",
+    "q": "Who was behind it?",
+    "hi": "identity",
+    "visual": "A newspaper headline reading 'Max Headroom Hijackings: Who Did It?', wide shot of a city skyline with TV towers.",
+    "photo_none": true
+   }
+  },
+  {
+   "text": "Will the truth ever come out? Comment yes or no, and tell us why.",
+   "show": "Will the truth ever come out? Comment yes or no, and tell us why.",
+   "scene": {
+    "type": "hook",
+    "headline": "truth ever come out",
+    "visual": "A detective holding a file, pulling back to show a dark room with a TV screen showing the Max Headroom mask.",
+    "photo_none": true
    }
   },
   {
@@ -239,6 +246,6 @@
    "gap": 0.2
   }
  ],
- "genre_slot": 2,
- "story_format": "experiment"
+ "genre_slot": 1,
+ "story_format": "mystery"
 }
