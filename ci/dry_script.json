@@ -1,25 +1,25 @@
 {
- "title": "Chicago TV Hijacked by Max Headroom: The Signal Mystery",
- "hook_line": "TV stations taken over by a Max Headroom impostor for 90 seconds.",
- "takeaway": "Despite extensive investigation, the perpetrators remain unidentified.",
+ "title": "HMS Bounty: The Mutiny That Changed History",
+ "hook_line": "The mutiny on HMS Bounty, a bloodless takeover that left Bligh adrift in a small boat.",
+ "takeaway": "William Bligh survived the mutiny and navigated over 3,500 nautical miles to safety.",
  "learn": {
   "src": "plan",
   "forced": [],
   "genre": "viral_stories",
-  "hook_style": "contradiction",
+  "hook_style": "number_shock",
   "comment_style": "prediction",
   "cta_style": "value",
   "speed": 1.0,
   "music_db": -32,
-  "ts": 1797982872
+  "ts": 1797998156
  },
  "icons": [],
  "keywords": [
-  "Max Headroom signal hijackings",
-  "Chicago TV stations",
-  "1987",
-  "pirate broadcast",
-  "unidentified perpetrators"
+  "HMS Bounty mutiny",
+  "William Bligh survival",
+  "Fletcher Christian",
+  "British Navy",
+  "Pitcairn Island"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -36,206 +36,171 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Wikipedia: https://en.wikipedia.org/wiki/Max_Headroom_signal_hijackings",
-  "Wikipedia: https://en.wikipedia.org/wiki/Max_Headroom_signal_hijackings"
+  "Wikipedia: https://en.wikipedia.org/wiki/HMS_Bounty",
+  "Wikipedia: https://en.wikipedia.org/wiki/HMS_Bounty"
  ],
  "source_label": "Wikipedia",
- "topic": "Max Headroom signal hijackings",
+ "topic": "HMS Bounty",
  "lines": [
   {
-   "text": "TV stations in Chicago hijacked by a Max Headroom impostor.",
-   "show": "TV stations in Chicago hijacked by a Max Headroom impostor.",
+   "text": "Bligh and eighteen loyalists cast adrift in a small boat.",
+   "show": "Bligh and 18 loyalists cast adrift in a small boat.",
    "scene": {
     "type": "hook",
-    "headline": "Hijacked",
-    "visual": "A TV screen showing a distorted Max Headroom figure, camera zooms in on the static.",
-    "photo": "chicago tv station"
+    "headline": "Adrift",
+    "visual": "Bligh and loyalists in a small boat, the Bounty sails away in the distance, camera whip pan."
    }
   },
   {
-   "text": "How did they take control of live TV broadcasts?",
-   "show": "How did they take control of live TV broadcasts?",
+   "text": "With no food, water, or hope of rescue, how did they survive?",
+   "show": "With no food, water, or hope of rescue, how did they survive?",
    "scene": {
     "type": "question",
-    "q": "How did they take control?",
-    "hi": "control",
-    "visual": "A technician in a TV studio looking puzzled, camera pans to a control panel.",
-    "photo_none": true
+    "q": "Survival odds",
+    "hi": "Odds",
+    "visual": "Bligh looking back at the empty horizon, camera push-in."
    }
   },
   {
-   "text": "On November twenty-two, nineteen eighty-seven, WGN-TV's newscast was interrupted.",
-   "show": "On November 22, 1987, WGN-TV's newscast was interrupted.",
-   "scene": {
-    "type": "hook",
-    "headline": "November 22 1987 WGN-TV's",
-    "visual": "A clock showing 9:14 PM, camera zooms in on the clock's hands.",
-    "photo": "wgn tv headquarters"
-   }
-  },
-  {
-   "text": "A masked figure appeared, swaying in front of a metal panel.",
-   "show": "A masked figure appeared, swaying in front of a metal panel.",
+   "text": "Bligh navigated the boat three thousand five hundred nautical miles to safety.",
+   "show": "Bligh navigated the boat 3,500 nautical miles to safety.",
    "scene": {
     "type": "stat",
-    "value": "17 seconds",
-    "label": "Duration",
-    "visual": "A person in a Max Headroom mask swaying in front of a rotating metal panel.",
-    "photo": "tv studio control room"
+    "value": "3,500 nautical miles",
+    "label": "Distance",
+    "visual": "Bligh at the helm of the small boat, camera wide reveal."
    }
   },
   {
-   "text": "According to Wikipedia, the second hijacking happened about two hours later.",
-   "show": "According to Wikipedia, the second hijacking happened about two hours later.",
-   "scene": {
-    "visual": "A TV screen showing the Doctor Who serial Horror of Fang Rock, camera zooms out to reveal a clock showing 11:20 PM.",
-    "type": "hook",
-    "headline": "Second hijacking two hours later",
-    "hi": "later",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "The broadcast ended abruptly, leaving viewers stunned.",
-   "show": "The broadcast ended abruptly, leaving viewers stunned.",
-   "scene": {
-    "type": "question",
-    "q": "How did it end?",
-    "hi": "end",
-    "visual": "A TV screen fading to static, camera zooms in on the static.",
-    "photo": "tv broadcast control room"
-   },
-   "img": "data/img/05.jpg"
-  },
-  {
-   "text": "The impostor sang and hummed, mocking Clutch Cargo and WGN's call letters.",
-   "show": "The impostor sang and hummed, mocking Clutch Cargo and WGN's call letters.",
-   "scene": {
-    "type": "stat",
-    "value": "17",
-    "label": "seconds",
-    "visual": "A figure in a Max Headroom mask sings and hums, a wide shot of Chicago skyline with the Hancock Center in the background, push-in on the mask.",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "At WTTW, the prankster broadcasted for nearly three minutes, showing more daring.",
-   "show": "At WTTW, the prankster broadcasted for nearly three minutes, showing more daring.",
-   "scene": {
-    "type": "timeline",
-    "from": "11:20 PM",
-    "to": "11:22 PM",
-    "label": "minutes",
-    "visual": "A Max Headroom figure appears on a screen, a tight close-up of the mask, whip pan to a shocked viewer watching at home.",
-    "photo": "wttw studio"
-   },
-   "img": "data/img/07.jpg"
-  },
-  {
-   "text": "The impostor exposed his buttocks, a woman spanked him with a flyswatter.",
-   "show": "The impostor exposed his buttocks, a woman spanked him with a flyswatter.",
+   "text": "But that was in open waters, with no supplies, and no map.",
+   "show": "But that was in open waters, with no supplies, and no map.",
    "scene": {
     "type": "claim",
-    "who": "Max Headroom",
-    "says": "Oh no, they're coming to get me! Ah, make it stop!",
-    "hi": "spanking",
-    "visual": "A masked figure with exposed buttocks, a woman in a maid costume spanking with a flyswatter, macro close-up on the flyswatter.",
-    "photo": "tv studio control room"
+    "who": "Bligh",
+    "says": "Navigated without supplies",
+    "hi": "Bligh",
+    "visual": "Bligh holding a makeshift compass, camera macro close-up."
    }
   },
   {
-   "text": "Viewers were left baffled by the bizarre and unexplained interruptions.",
-   "show": "Viewers were left baffled by the bizarre and unexplained interruptions.",
+   "text": "According to Wikipedia: But then, a storm hit, threatening to capsize their fragile boat.",
+   "show": "According to Wikipedia: But then, a storm hit, threatening to capsize their fragile boat.",
    "scene": {
-    "type": "question",
-    "q": "Who could pull off such a daring prank?",
-    "hi": "who",
-    "visual": "A shocked viewer sitting in front of a TV, wide reveal to show the interrupted Doctor Who episode.",
-    "photo_none": true
+    "type": "flow",
+    "steps": [
+     {
+      "text": "Storm",
+      "icon": "cloud"
+     },
+     {
+      "text": "Capsize",
+      "icon": "ship"
+     },
+     {
+      "text": "?",
+      "icon": "question"
+     }
+    ],
+    "visual": "Boat tossed in stormy seas, camera whip pan."
    }
   },
   {
-   "text": "But the mystery deepens: no one claimed responsibility for the hijacks.",
-   "show": "But the mystery deepens: no one claimed responsibility for the hijacks.",
-   "scene": {
-    "type": "compare",
-    "left": {
-     "title": "WGN",
-     "sub": "9:14 PM",
-     "icon": "oil_barrel"
-    },
-    "right": {
-     "title": "WTTW",
-     "sub": "11:20 PM",
-     "icon": "globe"
-    },
-    "visual": "A split screen showing the times of both hijackings, whip pan between the two clocks.",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "Experts say the hijackers used a more powerful microwave signal to take over.",
-   "show": "Experts say the hijackers used a more powerful microwave signal to take over.",
+   "text": "The storm's waves crashed over them, drenching their meagre supplies.",
+   "show": "The storm's waves crashed over them, drenching their meagre supplies.",
    "scene": {
     "type": "stat",
-    "value": "more powerful",
-    "label": "signal",
-    "visual": "A technician stares at a screen showing a powerful microwave signal, hands on head, whip pan to a map of Chicago showing the broadcast towers.",
-    "photo": "microwave transmitter"
+    "value": "storm",
+    "label": "waves",
+    "visual": "The small boat pitches violently in a stormy sea, waves crashing over it, drenching the crew. (whip pan)"
    }
   },
   {
-   "text": "This required technical expertise and a significant amount of transmitting power.",
-   "show": "This required technical expertise and a significant amount of transmitting power.",
+   "text": "Bligh's men clung to the boat, praying for the storm to pass.",
+   "show": "Bligh's men clung to the boat, praying for the storm to pass.",
    "scene": {
     "type": "hook",
-    "headline": "required technical expertise",
-    "visual": "A hacker typing rapidly on a computer, close-up on a keyboard, push-in on a circuit board.",
-    "photo": "transmitting antenna"
-   },
-   "img": "data/img/12.jpg"
-  },
-  {
-   "text": "But the identity of the hijackers remains a mystery to this day.",
-   "show": "But the identity of the hijackers remains a mystery to this day.",
-   "scene": {
-    "type": "question",
-    "q": "Who were the hijackers?",
-    "hi": "mystery",
-    "visual": "A police sketch artist drawing a face, wide reveal of a crime scene with a TV set showing the Max Headroom mask.",
-    "photo_none": true
+    "headline": "Bligh's men clung",
+    "visual": "Bligh and his men huddle together in the small boat, faces strained with fear and exhaustion. (macro close-up)"
    }
   },
   {
-   "text": "The prank could not be replicated after the switch to digital signals in two thousand and nine.",
-   "show": "The prank could not be replicated after the switch to digital signals in 2009.",
+   "text": "Miraculously, the storm subsided, but their situation worsened.",
+   "show": "Miraculously, the storm subsided, but their situation worsened.",
    "scene": {
     "type": "stat",
-    "value": "2009",
-    "label": "digital switch",
-    "visual": "A TV screen switching from analog to digital, macro close-up on a digital clock.",
-    "photo": "digital tv signal"
+    "value": "worsened",
+    "label": "situation",
+    "visual": "The sky clears, but the crew's faces show the toll of their ordeal, with Bligh looking grim. (pull-back)"
    }
   },
   {
-   "text": "So who was behind the Max Headroom signal hijackings?",
-   "show": "So who was behind the Max Headroom signal hijackings?",
-   "scene": {
-    "type": "question",
-    "q": "Who was behind it?",
-    "hi": "identity",
-    "visual": "A newspaper headline reading 'Max Headroom Hijackings: Who Did It?', wide shot of a city skyline with TV towers.",
-    "photo_none": true
-   }
-  },
-  {
-   "text": "Will the truth ever come out? Comment yes or no, and tell us why.",
-   "show": "Will the truth ever come out? Comment yes or no, and tell us why.",
+   "text": "Their food and water were nearly gone, and despair set in.",
+   "show": "Their food and water were nearly gone, and despair set in.",
    "scene": {
     "type": "hook",
-    "headline": "truth ever come out",
-    "visual": "A detective holding a file, pulling back to show a dark room with a TV screen showing the Max Headroom mask.",
-    "photo_none": true
+    "headline": "Their food and water",
+    "visual": "The crew's supplies are sparse, with only a few crumbs of food and a small amount of water left. (extreme close-up)"
+   }
+  },
+  {
+   "text": "It was a Dutch trading ship, their salvation after forty-seven days at sea.",
+   "show": "It was a Dutch trading ship, their salvation after 47 days at sea.",
+   "scene": {
+    "type": "hook",
+    "headline": "Dutch trading ship their",
+    "visual": "The crew's faces light up as the Dutch ship approaches, offering them a lifeline after their long ordeal. (wide reveal)"
+   }
+  },
+  {
+   "text": "He used the stars and sun to guide them to safety.",
+   "show": "He used the stars and sun to guide them to safety.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "stars",
+      "icon": "scales"
+     },
+     {
+      "text": "sun",
+      "icon": "sun"
+     },
+     {
+      "text": "?",
+      "icon": "question"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Bligh's leadership and skills saved them, but at what cost?",
+   "show": "Bligh's leadership and skills saved them, but at what cost?",
+   "scene": {
+    "type": "question",
+    "q": "skills cost?",
+    "hi": "cost",
+    "visual": "Bligh looks back at the open sea, a look of exhaustion and reflection on his face."
+   }
+  },
+  {
+   "text": "Bligh returned to Britain, a hero for surviving the mutiny and navigating to safety.",
+   "show": "Bligh returned to Britain, a hero for surviving the mutiny and navigating to safety.",
+   "scene": {
+    "type": "timeline",
+    "from": "safety",
+    "to": "Britain",
+    "label": "return",
+    "visual": "Bligh stands on a British dock, greeted by cheering crowds."
+   }
+  },
+  {
+   "text": "Would you have survived that night? Comment yes or no, and tell us why.",
+   "show": "Would you have survived that night? Comment yes or no, and tell us why.",
+   "scene": {
+    "type": "question",
+    "q": "survive night?",
+    "hi": "night",
+    "visual": "A question mark appears in the sky, prompting the viewer to think."
    }
   },
   {
@@ -246,6 +211,6 @@
    "gap": 0.2
   }
  ],
- "genre_slot": 1,
- "story_format": "mystery"
+ "genre_slot": 2,
+ "story_format": "survival"
 }

@@ -1,4 +1,4 @@
-# Weekly report, week ending 2026-12-22
+# Weekly report, week ending 2026-12-23
 
 Subscribers 10 against a target of 12 today (-2). Views 6,903, videos 39. Subscribers gained in 7 days: 0.
 
@@ -6,11 +6,11 @@ Subscribers 10 against a target of 12 today (-2). Views 6,903, videos 39. Subscr
 
 | Views | Views per day | Retention % | Title |
 | --- | --- | --- | --- |
-| 305 | 79 | 30.0 | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
-| 97 | 56 | 39.3 | Was Earth Once a Snowball? The Shocking Truth |
-| 64 | 23 | 37.1 | Yossi Ghinsberg's Amazon Survival |
-| 63 | 21 | 19.0 | Grandpa's Cricket Catastrophe |
-| 58 | 30 | 58.4 | Last Soviet Citizen: 311 Days in Space Alone |
+| 305 | 76 | 30.0 | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
+| 97 | 50 | 39.3 | Was Earth Once a Snowball? The Shocking Truth |
+| 64 | 22 | 37.1 | Yossi Ghinsberg's Amazon Survival |
+| 63 | 20 | 19.0 | Grandpa's Cricket Catastrophe |
+| 58 | 28 | 58.4 | Last Soviet Citizen: 311 Days in Space Alone |
 
 ## Weakest videos this week
 

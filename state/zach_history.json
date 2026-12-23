@@ -318,5 +318,30 @@
    "17: stage/night wide crystal",
    "18: stage/dawn wide hourglass"
   ]
+ },
+ {
+  "ts": 1797999955,
+  "title": "HMS Bounty: The Mutiny That Changed History",
+  "camera": "slow dramatic orbits that end tight",
+  "opening": "open on the single most striking object in macro, then pull back",
+  "motif": "strict contrast: tiny people, enormous places",
+  "times": "storm|dusk|night",
+  "scenes": [
+   "1: ocean/night macro ship,boat",
+   "2: ocean/night medium boat,cloud",
+   "3: ocean/dusk wide boat,compass",
+   "4: ocean/night macro compass",
+   "5: ocean/night medium ship",
+   "6: ocean/dawn macro cloud",
+   "7: ocean/night macro cloud",
+   "8: ocean/night wide question,cloud",
+   "9: ocean/day macro crate,barrel,bottle",
+   "10: ocean/dusk wide ship",
+   "11: ocean/night macro compass,planet",
+   "12: ocean/night medium mountain",
+   "13: desert/dusk medium door,wall",
+   "14: city/night wide question,volcano",
+   "15: city/night wide volcano,question"
+  ]
  }
 ]

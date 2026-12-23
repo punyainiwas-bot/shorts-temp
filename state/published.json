@@ -506,5 +506,25 @@
   "facebook": "",
   "instagram": "",
   "youtube": ""
+ },
+ {
+  "date": "2026-12-23",
+  "topic": "HMS Bounty",
+  "title": "HMS Bounty: The Mutiny That Changed History",
+  "tags": {
+   "src": "plan",
+   "forced": [],
+   "genre": "viral_stories",
+   "hook_style": "number_shock",
+   "comment_style": "prediction",
+   "cta_style": "value",
+   "speed": 1.0,
+   "music_db": -32,
+   "ts": 1797998156
+  },
+  "icons": [],
+  "facebook": "",
+  "instagram": "",
+  "youtube": ""
  }
 ]
