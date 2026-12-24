@@ -1,25 +1,24 @@
 {
- "title": "HMS Bounty: The Mutiny That Changed History",
- "hook_line": "The mutiny on HMS Bounty, a bloodless takeover that left Bligh adrift in a small boat.",
- "takeaway": "William Bligh survived the mutiny and navigated over 3,500 nautical miles to safety.",
+ "title": "Mount St. Helens: The Volcano That Blew Up",
+ "hook_line": "Mount St. Helens erupted in 1980, destroying everything in its path.",
+ "takeaway": "Mount St. Helens is a popular hiking spot despite its history.",
  "learn": {
   "src": "plan",
   "forced": [],
   "genre": "viral_stories",
   "hook_style": "number_shock",
   "comment_style": "prediction",
-  "cta_style": "value",
+  "cta_style": "daily_promise",
   "speed": 1.0,
   "music_db": -32,
-  "ts": 1797998156
+  "ts": 1798067795
  },
  "icons": [],
  "keywords": [
-  "HMS Bounty mutiny",
-  "William Bligh survival",
-  "Fletcher Christian",
-  "British Navy",
-  "Pitcairn Island"
+  "Mount St. Helens eruption",
+  "volcanic disaster",
+  "Cascade Range",
+  "hiking spot"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -36,134 +35,165 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Wikipedia: https://en.wikipedia.org/wiki/HMS_Bounty",
-  "Wikipedia: https://en.wikipedia.org/wiki/HMS_Bounty"
+  "Wikipedia: https://en.wikipedia.org/wiki/Mount_St._Helens",
+  "Wikipedia: https://en.wikipedia.org/wiki/Mount_St._Helens"
  ],
  "source_label": "Wikipedia",
- "topic": "HMS Bounty",
+ "topic": "Mount St. Helens",
  "lines": [
   {
-   "text": "Bligh and eighteen loyalists cast adrift in a small boat.",
-   "show": "Bligh and 18 loyalists cast adrift in a small boat.",
+   "text": "Mount St. Helens erupted in nineteen eighty, flattening a mountain.",
+   "show": "Mount St. Helens erupted in 1980, flattening a mountain.",
    "scene": {
     "type": "hook",
-    "headline": "Adrift",
-    "visual": "Bligh and loyalists in a small boat, the Bounty sails away in the distance, camera whip pan."
+    "headline": "Mount St. Helens",
+    "visual": "A massive explosion flattens the summit of Mount St. Helens, sending ash and debris into the sky."
    }
   },
   {
-   "text": "With no food, water, or hope of rescue, how did they survive?",
-   "show": "With no food, water, or hope of rescue, how did they survive?",
-   "scene": {
-    "type": "question",
-    "q": "Survival odds",
-    "hi": "Odds",
-    "visual": "Bligh looking back at the empty horizon, camera push-in."
-   }
-  },
-  {
-   "text": "Bligh navigated the boat three thousand five hundred nautical miles to safety.",
-   "show": "Bligh navigated the boat 3,500 nautical miles to safety.",
+   "text": "But the volcano's next eruption could be even more catastrophic.",
+   "show": "But the volcano's next eruption could be even more catastrophic.",
    "scene": {
     "type": "stat",
-    "value": "3,500 nautical miles",
-    "label": "Distance",
-    "visual": "Bligh at the helm of the small boat, camera wide reveal."
+    "value": "more destructive",
+    "label": "next eruption",
+    "visual": "A dark, ominous cloud looms over Mount St. Helens, with a question mark hovering above."
    }
   },
   {
-   "text": "But that was in open waters, with no supplies, and no map.",
-   "show": "But that was in open waters, with no supplies, and no map.",
+   "text": "Scientists predict future eruptions will be more devastating.",
+   "show": "Scientists predict future eruptions will be more devastating.",
    "scene": {
     "type": "claim",
-    "who": "Bligh",
-    "says": "Navigated without supplies",
-    "hi": "Bligh",
-    "visual": "Bligh holding a makeshift compass, camera macro close-up."
+    "who": "Geologists",
+    "says": "require more pressure to erupt",
+    "hi": "predict",
+    "visual": "A group of geologists huddled around a map, pointing and discussing with worried expressions."
    }
   },
   {
-   "text": "According to Wikipedia: But then, a storm hit, threatening to capsize their fragile boat.",
-   "show": "According to Wikipedia: But then, a storm hit, threatening to capsize their fragile boat.",
+   "text": "According to Wikipedia, Mount St. Helens has been active since nineteen eighty.",
+   "show": "According to Wikipedia, Mount St. Helens has been active since 1980.",
+   "scene": {
+    "type": "timeline",
+    "from": "1980",
+    "to": "2008",
+    "label": "active",
+    "visual": "A timeline showing the years 1980 to 2008 with a red line indicating volcanic activity."
+   }
+  },
+  {
+   "text": "Continuous activity until two thousand and eight means it's still a threat today.",
+   "show": "Continuous activity until 2008 means it's still a threat today.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "Storm",
-      "icon": "cloud"
+      "text": "active",
+      "icon": "clock"
      },
      {
-      "text": "Capsize",
-      "icon": "ship"
+      "text": "2008",
+      "icon": "calendar"
      },
      {
       "text": "?",
       "icon": "question"
      }
     ],
-    "visual": "Boat tossed in stormy seas, camera whip pan."
+    "visual": "A clock ticking down towards a question mark, symbolizing the uncertainty of the next eruption."
    }
   },
   {
-   "text": "The storm's waves crashed over them, drenching their meagre supplies.",
-   "show": "The storm's waves crashed over them, drenching their meagre supplies.",
+   "text": "The volcano's next eruption could destroy entire towns.",
+   "show": "The volcano's next eruption could destroy entire towns.",
    "scene": {
     "type": "stat",
-    "value": "storm",
-    "label": "waves",
-    "visual": "The small boat pitches violently in a stormy sea, waves crashing over it, drenching the crew. (whip pan)"
+    "value": "entire towns",
+    "label": "destroyed",
+    "visual": "Mount St. Helens looms over a small town, camera zooms in on the volcano's ominous crater."
    }
   },
   {
-   "text": "Bligh's men clung to the boat, praying for the storm to pass.",
-   "show": "Bligh's men clung to the boat, praying for the storm to pass.",
+   "text": "A debris avalanche could bury communities under millions of tons of rock.",
+   "show": "A debris avalanche could bury communities under millions of tons of rock.",
    "scene": {
     "type": "hook",
-    "headline": "Bligh's men clung",
-    "visual": "Bligh and his men huddle together in the small boat, faces strained with fear and exhaustion. (macro close-up)"
+    "headline": "debris avalanche could bury",
+    "visual": "A massive debris avalanche surges down the mountain, swallowing everything in its path, camera pans to show the extent of destruction."
    }
   },
   {
-   "text": "Miraculously, the storm subsided, but their situation worsened.",
-   "show": "Miraculously, the storm subsided, but their situation worsened.",
+   "text": "Ash clouds could spread for hundreds of miles, affecting millions of people.",
+   "show": "Ash clouds could spread for hundreds of miles, affecting millions of people.",
    "scene": {
     "type": "stat",
-    "value": "worsened",
-    "label": "situation",
-    "visual": "The sky clears, but the crew's faces show the toll of their ordeal, with Bligh looking grim. (pull-back)"
+    "value": "hundreds",
+    "label": "miles",
+    "visual": "Dark ash clouds billowing into the sky, camera moves to show the ash covering a city far away."
    }
   },
   {
-   "text": "Their food and water were nearly gone, and despair set in.",
-   "show": "Their food and water were nearly gone, and despair set in.",
+   "text": "But the volcano's true danger lies in its unpredictable nature.",
+   "show": "But the volcano's true danger lies in its unpredictable nature.",
    "scene": {
-    "type": "hook",
-    "headline": "Their food and water",
-    "visual": "The crew's supplies are sparse, with only a few crumbs of food and a small amount of water left. (extreme close-up)"
+    "type": "question",
+    "q": "unpredictable nature",
+    "hi": "danger",
+    "visual": "A geologist standing near the volcano, looking worried, camera zooms in on their face."
    }
   },
   {
-   "text": "It was a Dutch trading ship, their salvation after forty-seven days at sea.",
-   "show": "It was a Dutch trading ship, their salvation after 47 days at sea.",
+   "text": "Scientists say it could erupt without warning, catching everyone off guard.",
+   "show": "Scientists say it could erupt without warning, catching everyone off guard.",
    "scene": {
+    "visual": "A scientist pointing at a seismic monitor, showing sudden spikes, camera whip pans to the volcano in the background.",
     "type": "hook",
-    "headline": "Dutch trading ship their",
-    "visual": "The crew's faces light up as the Dutch ship approaches, offering them a lifeline after their long ordeal. (wide reveal)"
+    "headline": "erupt without warning",
+    "hi": "warning"
    }
   },
   {
-   "text": "He used the stars and sun to guide them to safety.",
-   "show": "He used the stars and sun to guide them to safety.",
+   "text": "That eruption killed fifty-seven people and destroyed hundreds of miles of infrastructure.",
+   "show": "That eruption killed 57 people and destroyed hundreds of miles of infrastructure.",
+   "scene": {
+    "type": "stat",
+    "value": "57",
+    "label": "deaths"
+   }
+  },
+  {
+   "text": "But the volcano's true danger is not just in its past, but its future.",
+   "show": "But the volcano's true danger is not just in its past, but its future.",
+   "scene": {
+    "type": "question",
+    "q": "future threat",
+    "hi": "threat"
+   }
+  },
+  {
+   "text": "Mount St. Helens could erupt again at any moment, with even greater force.",
+   "show": "Mount St. Helens could erupt again at any moment, with even greater force.",
+   "scene": {
+    "type": "claim",
+    "who": "geologists",
+    "says": "more destructive eruptions",
+    "hi": "eruption"
+   }
+  },
+  {
+   "text": "But what protects us now is the constant monitoring and preparedness of scientists.",
+   "show": "But what protects us now is the constant monitoring and preparedness of scientists.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "stars",
-      "icon": "scales"
+      "text": "monitor",
+      "icon": "screen"
      },
      {
-      "text": "sun",
-      "icon": "sun"
+      "text": "prepare",
+      "icon": "shield"
      },
      {
       "text": "?",
@@ -173,34 +203,12 @@
    }
   },
   {
-   "text": "Bligh's leadership and skills saved them, but at what cost?",
-   "show": "Bligh's leadership and skills saved them, but at what cost?",
+   "text": "Would you be ready if Mount St. Helens erupted again tomorrow? Comment yes or no, and tell us why.",
+   "show": "Would you be ready if Mount St. Helens erupted again tomorrow? Comment yes or no, and tell us why.",
    "scene": {
     "type": "question",
-    "q": "skills cost?",
-    "hi": "cost",
-    "visual": "Bligh looks back at the open sea, a look of exhaustion and reflection on his face."
-   }
-  },
-  {
-   "text": "Bligh returned to Britain, a hero for surviving the mutiny and navigating to safety.",
-   "show": "Bligh returned to Britain, a hero for surviving the mutiny and navigating to safety.",
-   "scene": {
-    "type": "timeline",
-    "from": "safety",
-    "to": "Britain",
-    "label": "return",
-    "visual": "Bligh stands on a British dock, greeted by cheering crowds."
-   }
-  },
-  {
-   "text": "Would you have survived that night? Comment yes or no, and tell us why.",
-   "show": "Would you have survived that night? Comment yes or no, and tell us why.",
-   "scene": {
-    "type": "question",
-    "q": "survive night?",
-    "hi": "night",
-    "visual": "A question mark appears in the sky, prompting the viewer to think."
+    "q": "ready?",
+    "hi": "ready"
    }
   },
   {
@@ -211,6 +219,6 @@
    "gap": 0.2
   }
  ],
- "genre_slot": 2,
- "story_format": "survival"
+ "genre_slot": 1,
+ "story_format": "whatif"
 }

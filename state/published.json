@@ -526,5 +526,25 @@
   "facebook": "",
   "instagram": "",
   "youtube": ""
+ },
+ {
+  "date": "2026-12-23",
+  "topic": "Mount St. Helens",
+  "title": "Mount St. Helens: The Volcano That Blew Up",
+  "tags": {
+   "src": "plan",
+   "forced": [],
+   "genre": "viral_stories",
+   "hook_style": "number_shock",
+   "comment_style": "prediction",
+   "cta_style": "daily_promise",
+   "speed": 1.0,
+   "music_db": -32,
+   "ts": 1798067795
+  },
+  "icons": [],
+  "facebook": "",
+  "instagram": "",
+  "youtube": ""
  }
 ]

@@ -343,5 +343,31 @@
    "14: city/night wide question,volcano",
    "15: city/night wide volcano,question"
   ]
+ },
+ {
+  "ts": 1798068764,
+  "title": "Mount St. Helens: The Volcano That Blew Up",
+  "camera": "handheld documentary shakiness",
+  "opening": "open on a face reacting, then show what they see",
+  "motif": "saturated colour against a calm sky",
+  "times": "dusk|night|storm|dawn",
+  "scenes": [
+   "1: mountain/dawn macro mountain,cloud",
+   "2: mountain/night wide mountain,cloud,question",
+   "3: field/dusk medium map,ruins",
+   "4: lab/night macro screen,hourglass",
+   "5: city/dawn wide clock,question",
+   "6: mountain/night medium mountain,cloud",
+   "7: mountain/storm wide boulder",
+   "8: city/night wide volcano,iceberg",
+   "9: volcano/dusk macro volcano",
+   "10: lab/night medium screen,volcano",
+   "11: field/storm wide ruins,tree",
+   "12: city/dawn macro hourglass",
+   "13: city/dusk medium crystal",
+   "14: lab/night macro screen",
+   "15: field/storm wide question",
+   "16: city/dawn wide ufo"
+  ]
  }
 ]
