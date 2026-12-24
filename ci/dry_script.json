@@ -1,24 +1,25 @@
 {
- "title": "Mount St. Helens: The Volcano That Blew Up",
- "hook_line": "Mount St. Helens erupted in 1980, destroying everything in its path.",
- "takeaway": "Mount St. Helens is a popular hiking spot despite its history.",
+ "title": "Norwegian Built a Raft to Prove a Theory",
+ "hook_line": "Thor Heyerdahl's Kon-Tiki expedition proved impossible theories.",
+ "takeaway": "Thor Heyerdahl sailed 5,000 miles on a balsa wood raft.",
  "learn": {
   "src": "plan",
   "forced": [],
   "genre": "viral_stories",
-  "hook_style": "number_shock",
+  "hook_style": "stakes_to_you",
   "comment_style": "prediction",
   "cta_style": "daily_promise",
   "speed": 1.0,
   "music_db": -32,
-  "ts": 1798067795
+  "ts": 1798085046
  },
  "icons": [],
  "keywords": [
-  "Mount St. Helens eruption",
-  "volcanic disaster",
-  "Cascade Range",
-  "hiking spot"
+  "Thor Heyerdahl",
+  "Kon-Tiki expedition",
+  "Pacific Ocean",
+  "ancient cultures",
+  "Polynesia"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -35,165 +36,107 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Wikipedia: https://en.wikipedia.org/wiki/Mount_St._Helens",
-  "Wikipedia: https://en.wikipedia.org/wiki/Mount_St._Helens"
+  "Wikipedia: https://en.wikipedia.org/wiki/Thor_Heyerdahl",
+  "Wikipedia: https://en.wikipedia.org/wiki/Thor_Heyerdahl"
  ],
  "source_label": "Wikipedia",
- "topic": "Mount St. Helens",
+ "topic": "Thor Heyerdahl",
  "lines": [
   {
-   "text": "Mount St. Helens erupted in nineteen eighty, flattening a mountain.",
-   "show": "Mount St. Helens erupted in 1980, flattening a mountain.",
+   "text": "A man sailed five thousand miles on a raft to prove his theory.",
+   "show": "A man sailed 5,000 miles on a raft to prove his theory.",
    "scene": {
     "type": "hook",
-    "headline": "Mount St. Helens",
-    "visual": "A massive explosion flattens the summit of Mount St. Helens, sending ash and debris into the sky."
+    "headline": "5,000 miles",
+    "visual": "A man stands on a balsa wood raft in the middle of the Pacific Ocean, waves crashing around him."
    }
   },
   {
-   "text": "But the volcano's next eruption could be even more catastrophic.",
-   "show": "But the volcano's next eruption could be even more catastrophic.",
+   "text": "But scientists said it was impossible and he'd never make it.",
+   "show": "But scientists said it was impossible and he'd never make it.",
    "scene": {
     "type": "stat",
-    "value": "more destructive",
-    "label": "next eruption",
-    "visual": "A dark, ominous cloud looms over Mount St. Helens, with a question mark hovering above."
+    "value": "impossible",
+    "label": "theory",
+    "visual": "A scientist shakes his head in disbelief, looking at a map of the Pacific Ocean."
    }
   },
   {
-   "text": "Scientists predict future eruptions will be more devastating.",
-   "show": "Scientists predict future eruptions will be more devastating.",
+   "text": "Heyerdahl believed Polynesians came from South America, not Asia.",
+   "show": "Heyerdahl believed Polynesians came from South America, not Asia.",
    "scene": {
     "type": "claim",
-    "who": "Geologists",
-    "says": "require more pressure to erupt",
-    "hi": "predict",
-    "visual": "A group of geologists huddled around a map, pointing and discussing with worried expressions."
+    "who": "Thor Heyerdahl",
+    "says": "Polynesians came from South America",
+    "hi": "South",
+    "visual": "Thor Heyerdahl points at a map of South America, looking determined."
    }
   },
   {
-   "text": "According to Wikipedia, Mount St. Helens has been active since nineteen eighty.",
-   "show": "According to Wikipedia, Mount St. Helens has been active since 1980.",
+   "text": "He built a raft like ancient South Americans might have used.",
+   "show": "He built a raft like ancient South Americans might have used.",
    "scene": {
     "type": "timeline",
-    "from": "1980",
-    "to": "2008",
-    "label": "active",
-    "visual": "A timeline showing the years 1980 to 2008 with a red line indicating volcanic activity."
+    "from": "1947",
+    "to": "present",
+    "label": "raft",
+    "visual": "A balsa wood raft is being constructed on a beach, with Heyerdahl overseeing the work."
    }
   },
   {
-   "text": "Continuous activity until two thousand and eight means it's still a threat today.",
-   "show": "Continuous activity until 2008 means it's still a threat today.",
+   "text": "According to Wikipedia, he set sail in nineteen forty-seven, ignoring critics.",
+   "show": "According to Wikipedia, he set sail in 1947, ignoring critics.",
+   "scene": {
+    "type": "stat",
+    "value": "1947",
+    "label": "sail",
+    "visual": "A calendar flips to the year 1947, highlighting the month of April."
+   }
+  },
+  {
+   "text": "But how could he survive eight thousand kilometers of open ocean?",
+   "show": "But how could he survive 8,000 kilometers of open ocean?",
+   "scene": {
+    "type": "question",
+    "q": "survive 8,000 kilometers",
+    "hi": "ocean",
+    "visual": "A wide shot of the vast Pacific Ocean, with a tiny raft in the distance."
+   }
+  },
+  {
+   "text": "He faced storms, sharks, starvation and isolation.",
+   "show": "He faced storms, sharks, starvation and isolation.",
+   "scene": {
+    "type": "timeline",
+    "from": "1947",
+    "to": "1947",
+    "label": "Kon-Tiki",
+    "visual": "Heyerdahl stands on his raft, waves crashing around him, camera whip pan."
+   }
+  },
+  {
+   "text": "Critics said his raft would sink in days, not months.",
+   "show": "Critics said his raft would sink in days, not months.",
+   "scene": {
+    "type": "stat",
+    "value": "days",
+    "label": "sinking",
+    "visual": "A clock ticking, camera push-in on the ticking hands."
+   }
+  },
+  {
+   "text": "But Heyerdahl's goal was to prove ancient cultures met.",
+   "show": "But Heyerdahl's goal was to prove ancient cultures met.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "active",
-      "icon": "clock"
+      "text": "prove",
+      "icon": "store"
      },
      {
-      "text": "2008",
-      "icon": "calendar"
-     },
-     {
-      "text": "?",
-      "icon": "question"
-     }
-    ],
-    "visual": "A clock ticking down towards a question mark, symbolizing the uncertainty of the next eruption."
-   }
-  },
-  {
-   "text": "The volcano's next eruption could destroy entire towns.",
-   "show": "The volcano's next eruption could destroy entire towns.",
-   "scene": {
-    "type": "stat",
-    "value": "entire towns",
-    "label": "destroyed",
-    "visual": "Mount St. Helens looms over a small town, camera zooms in on the volcano's ominous crater."
-   }
-  },
-  {
-   "text": "A debris avalanche could bury communities under millions of tons of rock.",
-   "show": "A debris avalanche could bury communities under millions of tons of rock.",
-   "scene": {
-    "type": "hook",
-    "headline": "debris avalanche could bury",
-    "visual": "A massive debris avalanche surges down the mountain, swallowing everything in its path, camera pans to show the extent of destruction."
-   }
-  },
-  {
-   "text": "Ash clouds could spread for hundreds of miles, affecting millions of people.",
-   "show": "Ash clouds could spread for hundreds of miles, affecting millions of people.",
-   "scene": {
-    "type": "stat",
-    "value": "hundreds",
-    "label": "miles",
-    "visual": "Dark ash clouds billowing into the sky, camera moves to show the ash covering a city far away."
-   }
-  },
-  {
-   "text": "But the volcano's true danger lies in its unpredictable nature.",
-   "show": "But the volcano's true danger lies in its unpredictable nature.",
-   "scene": {
-    "type": "question",
-    "q": "unpredictable nature",
-    "hi": "danger",
-    "visual": "A geologist standing near the volcano, looking worried, camera zooms in on their face."
-   }
-  },
-  {
-   "text": "Scientists say it could erupt without warning, catching everyone off guard.",
-   "show": "Scientists say it could erupt without warning, catching everyone off guard.",
-   "scene": {
-    "visual": "A scientist pointing at a seismic monitor, showing sudden spikes, camera whip pans to the volcano in the background.",
-    "type": "hook",
-    "headline": "erupt without warning",
-    "hi": "warning"
-   }
-  },
-  {
-   "text": "That eruption killed fifty-seven people and destroyed hundreds of miles of infrastructure.",
-   "show": "That eruption killed 57 people and destroyed hundreds of miles of infrastructure.",
-   "scene": {
-    "type": "stat",
-    "value": "57",
-    "label": "deaths"
-   }
-  },
-  {
-   "text": "But the volcano's true danger is not just in its past, but its future.",
-   "show": "But the volcano's true danger is not just in its past, but its future.",
-   "scene": {
-    "type": "question",
-    "q": "future threat",
-    "hi": "threat"
-   }
-  },
-  {
-   "text": "Mount St. Helens could erupt again at any moment, with even greater force.",
-   "show": "Mount St. Helens could erupt again at any moment, with even greater force.",
-   "scene": {
-    "type": "claim",
-    "who": "geologists",
-    "says": "more destructive eruptions",
-    "hi": "eruption"
-   }
-  },
-  {
-   "text": "But what protects us now is the constant monitoring and preparedness of scientists.",
-   "show": "But what protects us now is the constant monitoring and preparedness of scientists.",
-   "scene": {
-    "type": "flow",
-    "steps": [
-     {
-      "text": "monitor",
-      "icon": "screen"
-     },
-     {
-      "text": "prepare",
-      "icon": "shield"
+      "text": "ancient",
+      "icon": "globe"
      },
      {
       "text": "?",
@@ -203,12 +146,110 @@
    }
   },
   {
-   "text": "Would you be ready if Mount St. Helens erupted again tomorrow? Comment yes or no, and tell us why.",
-   "show": "Would you be ready if Mount St. Helens erupted again tomorrow? Comment yes or no, and tell us why.",
+   "text": "His raft drifted for three months across the Pacific.",
+   "show": "His raft drifted for three months across the Pacific.",
+   "scene": {
+    "type": "timeline",
+    "from": "three months",
+    "to": "three months",
+    "label": "drift",
+    "visual": "The raft floating endlessly, camera pull-back to show the vast ocean."
+   }
+  },
+  {
+   "text": "But then, the raft hit a reef and began to break apart.",
+   "show": "But then, the raft hit a reef and began to break apart.",
+   "scene": {
+    "type": "claim",
+    "who": "Heyerdahl",
+    "says": "The reef tore at the raft, threatening their survival.",
+    "hi": "reef",
+    "visual": "Heyerdahl and crew on the reef, raft breaking, camera macro close-up on the tearing wood."
+   }
+  },
+  {
+   "text": "Yet, they managed to reach the Tuamotu Islands safely.",
+   "show": "Yet, they managed to reach the Tuamotu Islands safely.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "managed",
+      "icon": "candles"
+     },
+     {
+      "text": "Tuamotu",
+      "icon": "rocket"
+     },
+     {
+      "text": "safely",
+      "icon": "shield"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Heyerdahl's raft, Kon-Tiki, was named after an Inca sun god.",
+   "show": "Heyerdahl's raft, Kon-Tiki, was named after an Inca sun god.",
+   "scene": {
+    "type": "claim",
+    "who": "Thor Heyerdahl",
+    "says": "Kon-Tiki named after Inca sun god",
+    "hi": "sun",
+    "visual": "Heyerdahl stands on the raft Kon-Tiki, a hand on his heart, looking up at the sun, wide reveal"
+   }
+  },
+  {
+   "text": "This expedition proved ancient trans-oceanic contact was possible.",
+   "show": "This expedition proved ancient trans-oceanic contact was possible.",
+   "scene": {
+    "type": "stat",
+    "value": "possible",
+    "label": "contact",
+    "visual": "A map showing the route of Kon-Tiki, zooming in on the Pacific Ocean, push-in"
+   }
+  },
+  {
+   "text": "He showed ancient peoples could drift across vast oceans.",
+   "show": "He showed ancient peoples could drift across vast oceans.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "raft",
+      "icon": "chart_down"
+     },
+     {
+      "text": "ocean",
+      "icon": "coin"
+     },
+     {
+      "text": "?",
+      "icon": "question"
+     }
+    ],
+    "visual": "A sequence showing the raft drifting across the ocean, whip pan"
+   }
+  },
+  {
+   "text": "His journey inspired future explorations and archaeological studies.",
+   "show": "His journey inspired future explorations and archaeological studies.",
+   "scene": {
+    "type": "timeline",
+    "from": "1947",
+    "to": "present",
+    "label": "impact",
+    "visual": "A timeline showing the years from 1947 to present day, scrolling horizontally"
+   }
+  },
+  {
+   "text": "Will Heyerdahl's theories about ancient cultures continue to influence us? Comment yes or no, and tell us why.",
+   "show": "Will Heyerdahl's theories about ancient cultures continue to influence us? Comment yes or no, and tell us why.",
    "scene": {
     "type": "question",
-    "q": "ready?",
-    "hi": "ready"
+    "q": "continue influence",
+    "hi": "influence",
+    "visual": "Heyerdahl standing on the shore of the Tuamotu Islands, looking at the camera with a thought-provoking expression, macro close-up"
    }
   },
   {
@@ -219,6 +260,6 @@
    "gap": 0.2
   }
  ],
- "genre_slot": 1,
- "story_format": "whatif"
+ "genre_slot": 2,
+ "story_format": "human"
 }

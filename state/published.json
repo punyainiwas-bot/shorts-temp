@@ -549,8 +549,20 @@
  },
  {
   "date": "2026-12-24",
-  "topic": "The Great Molasses Flood, Boston 1919",
-  "title": "The Great Molasses Flood of 1919: A Wave of Syrup Hits Boston",
+  "topic": "Thor Heyerdahl",
+  "title": "Norwegian Built a Raft to Prove a Theory",
+  "tags": {
+   "src": "plan",
+   "forced": [],
+   "genre": "viral_stories",
+   "hook_style": "stakes_to_you",
+   "comment_style": "prediction",
+   "cta_style": "daily_promise",
+   "speed": 1.0,
+   "music_db": -32,
+   "ts": 1798085046
+  },
+  "icons": [],
   "facebook": "",
   "instagram": "",
   "youtube": ""

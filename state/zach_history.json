@@ -369,5 +369,33 @@
    "15: field/storm wide question",
    "16: city/dawn wide ufo"
   ]
+ },
+ {
+  "ts": 1798086785,
+  "title": "Norwegian Built a Raft to Prove a Theory",
+  "camera": "pull-back reveals that end wide",
+  "opening": "open on the huge empty place, one tiny figure",
+  "motif": "saturated colour against a calm sky",
+  "times": "dawn|day|dusk",
+  "scenes": [
+   "1: ocean/dawn medium raft,bottle,palm",
+   "2: lab/day medium map,book,table",
+   "3: cave/day close map,ruins,statue",
+   "4: jungle/day medium raft,bottle,palm",
+   "5: room/day medium clock,book,table",
+   "6: ocean/day medium raft,bottle,palm",
+   "7: ocean/dusk medium boat,plane,camera",
+   "8: lab/dusk medium clock,book,table",
+   "9: ocean/dusk medium ",
+   "10: ocean/dawn macro boat,camera,question",
+   "11: ocean/day macro boat,camera,bell",
+   "12: ocean/dusk medium ",
+   "13: ocean/day wide sun",
+   "14: lab/day medium map",
+   "15: ocean/day medium boat,question",
+   "16: room/dusk wide clock",
+   "17: ocean/dusk wide brain,camera,question",
+   "18: ocean/dusk wide "
+  ]
  }
 ]

@@ -102,6 +102,11 @@
    "fmt": "whatif",
    "page": "Mount St. Helens",
    "ts": 1798066991
+  },
+  {
+   "fmt": "human",
+   "page": "Thor Heyerdahl",
+   "ts": 1798082460
   }
  ]
 }
