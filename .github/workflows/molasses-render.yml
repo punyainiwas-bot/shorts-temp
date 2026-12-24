@@ -1,0 +1,81 @@
+name: Render the molasses short
+
+# Renders cartoon3d (Remotion + three.js) in 10 parallel shards with software GL, builds the soundtrack,
+# joins + muxes, runs QA, and pushes short.mp4 + cover.jpg + meta.json to the branch molasses-review.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install
+        working-directory: cartoon3d
+        run: npm ci --no-audit --no-fund
+      - name: Render this shard
+        working-directory: cartoon3d
+        run: |
+          A=$(( ${{ matrix.shard }} * 219 )); B=$(( A + 218 )); if [ "${{ matrix.shard }}" = "9" ]; then B=2189; fi
+          echo "frames $A-$B"
+          mkdir -p out
+          npx remotion render src/index.ts Molasses out/part-${{ matrix.shard }}.mp4 \
+            --frames=$A-$B --concurrency=4 --gl=swangle --browser-executable=/usr/bin/google-chrome \
+            --codec=h264 --crf=16 --pixel-format=yuv420p --muted --timeout=240000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.shard }}
+          path: cartoon3d/out/part-${{ matrix.shard }}.mp4
+          retention-days: 3
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy scipy
+      - name: Soundtrack
+        working-directory: cartoon3d/audio
+        run: python3 -I build_audio.py ../molasses/data/narration.wav ../molasses/data/words.json ../../audio_out
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Join, mux, QA
+        run: |
+          set -e
+          mkdir -p final
+          : > list.txt; for i in 0 1 2 3 4 5 6 7 8 9; do echo "file 'parts/part-$i/part-$i.mp4'" >> list.txt; done
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i audio_out/mix.wav \
+            -map 0:v:0 -map 1:a:0 -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -shortest -movflags +faststart final/short.mp4
+          ffmpeg -y -loglevel error -ss 4.3 -i final/short.mp4 -frames:v 1 -q:v 2 final/cover.jpg
+          cp cartoon3d/molasses/meta.json final/meta.json
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,nb_frames -of default=nw=1 final/short.mp4 | tee final/qa.txt
+          { echo '--- blackdetect'; ffmpeg -hide_banner -nostats -i final/short.mp4 -vf blackdetect=d=0.1:pix_th=0.05 -an -f null - 2>&1 | grep -i black_start || true
+            echo '--- freezedetect'; ffmpeg -hide_banner -nostats -i final/short.mp4 -vf freezedetect=n=0.001:d=0.6 -an -f null - 2>&1 | grep -i freeze_ || true
+            echo '--- loudness'; ffmpeg -hide_banner -nostats -i final/short.mp4 -af ebur128=peak=true -vn -f null - 2>&1 | tail -12; } >> final/qa.txt
+          ffmpeg -y -loglevel error -i final/short.mp4 -vf "fps=1/2,scale=216:384,tile=10x4" -frames:v 1 final/contact.jpg
+          ls -la final
+      - name: Push to the review branch
+        run: |
+          cd final && git init -q -b molasses-review && git config user.name shorts-bot && git config user.email shorts-bot@users.noreply.github.com
+          git add -A && git commit -q -m "Molasses short: render output"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" molasses-review

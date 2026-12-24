@@ -1,0 +1,32 @@
+def limiter(x, ceil_db=CEIL_DBTP, look=0.003, rel=0.08):
+    """4x-oversampled peak detection, look-ahead min filter, release one-pole, centred smoothing -> gain curve"""
+    c = dbg(ceil_db)
+    n = x.shape[1]
+    up = np.abs(signal.resample_poly(x, 4, 1, axis=-1)).max(0)
+    pk = np.pad(up, (0, max(0, 4 * n - len(up))))[: 4 * n].reshape(n, 4).max(1)
+    gr = np.minimum(1.0, c / np.maximum(pk, 1e-12))
+    La = max(1, ns(look))
+    g1 = ndimage.minimum_filter1d(gr, 2 * La + 1, mode="nearest")
+    g2 = g1.copy()
+    idx = np.flatnonzero(g1 < 1.0)
+    if len(idx):
+        # one-pole release, run only over clusters of reduced samples (elsewhere the gain is 1)
+        kr = 1 - np.exp(-1 / (rel * SR))
+        gap = ns(rel * 8)
+        brk = np.flatnonzero(np.diff(idx) > gap)
+        starts = np.concatenate([[idx[0]], idx[brk + 1]])
+        ends = np.concatenate([idx[brk], [idx[-1]]])
+        for a, b_ in zip(starts, ends):
+            e = min(n, b_ + gap)
+            seg = g1[a:e]
+            out = np.empty(len(seg))
+            g = 1.0
+            for k in range(len(seg)):
+                g = min(seg[k], g + (1 - g) * kr)
+                out[k] = g
+            g2[a:e] = out
+    g3 = ndimage.uniform_filter1d(g2, 2 * La + 1, mode="nearest")
+    g3 = np.minimum(g3, 1.0)
+    return x * g3[None, :], g3
+
+

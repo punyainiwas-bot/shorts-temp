@@ -1,0 +1,19 @@
+{
+  "name": "cartoon3d",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Remotion + three.js engine for 2D-characters-in-a-3D-world shorts (from the cartoon-3d-short skill, MIT)",
+  "scripts": { "studio": "remotion studio src/index.ts", "tsc": "tsc --noEmit" },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "@remotion/cli": "4.0.551",
+    "@remotion/three": "4.0.551",
+    "postprocessing": "^6.39.6",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.551",
+    "three": "^0.180.0"
+  },
+  "devDependencies": { "@types/react": "^19.0.0", "@types/three": "^0.180.0", "typescript": "^5.6.0" }
+}

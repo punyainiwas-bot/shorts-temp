@@ -1,0 +1,103 @@
+{
+ "duration": 72.41,
+ "voice": "speechify:alec",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "A wave of molasses, two stories tall, tore down a Boston street.",
+   "start": 0.4,
+   "end": 4.366
+  },
+  {
+   "i": 1,
+   "text": "It's January fifteenth, nineteen nineteen, an unusually warm lunchtime in the North End.",
+   "start": 4.616,
+   "end": 10.192
+  },
+  {
+   "i": 2,
+   "text": "By the harbor stands a steel tank, fifty feet high,",
+   "start": 10.442,
+   "end": 13.515
+  },
+  {
+   "i": 3,
+   "text": "holding more than two million gallons of molasses.",
+   "start": 13.515,
+   "end": 16.528
+  },
+  {
+   "i": 4,
+   "text": "It leaks, so neighbors scoop up the drips, and kids make molasses lollipops.",
+   "start": 16.728,
+   "end": 21.086
+  },
+  {
+   "i": 5,
+   "text": "The tank leaks. The company's fix? Paint it brown.",
+   "start": 21.366,
+   "end": 25.003
+  },
+  {
+   "i": 6,
+   "text": "Then the tank groans, and rivets start flying like machine-gun fire.",
+   "start": 25.303,
+   "end": 29.19
+  },
+  {
+   "i": 7,
+   "text": "A wall of molasses bursts out at thirty-five miles an hour, faster than anyone can run.",
+   "start": 29.34,
+   "end": 34.629
+  },
+  {
+   "i": 8,
+   "text": "It crushes buildings, pulls down part of the elevated railway, and knocks over a firehouse.",
+   "start": 34.829,
+   "end": 40.023
+  },
+  {
+   "i": 9,
+   "text": "Twenty-one people die, and a hundred and fifty are hurt.",
+   "start": 40.223,
+   "end": 43.415
+  },
+  {
+   "i": 10,
+   "text": "Why so much force? That tank held as much weight as about two thousand elephants,",
+   "start": 43.765,
+   "end": 48.905
+  },
+  {
+   "i": 11,
+   "text": "pushing on thin walls, like squeezing a water balloon until it bursts.",
+   "start": 48.975,
+   "end": 53.139
+  },
+  {
+   "i": 12,
+   "text": "The company blames a bomb, but the court's auditor says the tank was badly built.",
+   "start": 53.439,
+   "end": 57.766
+  },
+  {
+   "i": 13,
+   "text": "The trial leaned on expert witnesses, and it led to laws making engineers sign off on their plans.",
+   "start": 57.966,
+   "end": 63.098
+  },
+  {
+   "i": 14,
+   "text": "The harbor turned brown, and the neighborhood smelled of molasses for decades.",
+   "start": 63.348,
+   "end": 67.635
+  },
+  {
+   "i": 15,
+   "text": "Would a company hide a leak like that today? Comment yes or no.",
+   "start": 67.935,
+   "end": 71.23
+  }
+ ]
+}
