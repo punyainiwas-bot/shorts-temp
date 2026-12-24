@@ -1,14 +1,14 @@
 {
- "when": "2026-12-22 13:36 UTC",
- "n_videos": 112,
+ "when": "2026-12-24 13:34 UTC",
+ "n_videos": 115,
  "top": [
   {
    "id": "asqFNG6PKnk",
    "title": "Index Funds Look Simple. But Are You Choosing the Right One?",
    "channel": "CA Sakchi Jain | Finance",
    "cid": "UCb7BaWTGkB7iuf_LHRaRYrg",
-   "views": 8979034,
-   "vpd": 472944,
+   "views": 10864284,
+   "vpd": 517737,
    "secs": 90,
    "genre": "personal_finance"
   },
@@ -17,8 +17,8 @@
    "title": "Premanand Maharaj New Controversy (3D) by Professor of How",
    "channel": "Professor Of How",
    "cid": "UCepBxbSrGZkgjgGJuY04c-Q",
-   "views": 8976519,
-   "vpd": 464045,
+   "views": 9020346,
+   "vpd": 422640,
    "secs": 67,
    "genre": "tech_ai"
   },
@@ -27,8 +27,8 @@
    "title": "The truth behind the 2011 Jupiter incident…",
    "channel": "Einsteinium",
    "cid": "UCYYibMW1D7P70gTT49-yn7g",
-   "views": 8294213,
-   "vpd": 301006,
+   "views": 8490902,
+   "vpd": 287304,
    "secs": 9,
    "genre": "science"
   },
@@ -37,8 +37,8 @@
    "title": "Never Run From A Fallen Power Line",
    "channel": "Jim's Survival Guide",
    "cid": "UC-0oWkQ_YDhOLF1Fl1Fugbg",
-   "views": 7849199,
-   "vpd": 304772,
+   "views": 8077296,
+   "vpd": 291042,
    "secs": 44,
    "genre": "science"
   },
@@ -47,9 +47,29 @@
    "title": "What Happens When a Train Travels at 320 km/h? 🚄 | Explained",
    "channel": "Explainary",
    "cid": "UC-akL3iw9rZk324LWGCxj5Q",
-   "views": 6056232,
-   "vpd": 351479,
+   "views": 6196458,
+   "vpd": 322238,
    "secs": 151,
+   "genre": "science"
+  },
+  {
+   "id": "NLteVN81sp8",
+   "title": "Index Funds Explained: A Smarter Way to Approach Investing?",
+   "channel": "Fintech Neeraj",
+   "cid": "UCuuW36mL3GoZfyy3zkSIjmw",
+   "views": 6074857,
+   "vpd": 835573,
+   "secs": 74,
+   "genre": "personal_finance"
+  },
+  {
+   "id": "AmXXLSb3UfY",
+   "title": "বেলুন থেকে আস্ত একটা রকেট! এটাও কি সম্ভব? #rocket #space #science",
+   "channel": "তাহলে কি I TAHOLE Ki?",
+   "cid": "UCs3fVekmZhQ9_yPhm7dLONQ",
+   "views": 5016443,
+   "vpd": 915652,
+   "secs": 76,
    "genre": "science"
   },
   {
@@ -57,39 +77,9 @@
    "title": "Jon Stewart questions why the very future of humanity seems to rest on Jensen Huang’s shoulders",
    "channel": "The Daily Show",
    "cid": "UCwWhs_6x42TyRM4Wstoq8HA",
-   "views": 4210862,
-   "vpd": 224304,
+   "views": 4271850,
+   "vpd": 205656,
    "secs": 154,
-   "genre": "tech_ai"
-  },
-  {
-   "id": "NLteVN81sp8",
-   "title": "Index Funds Explained: A Smarter Way to Approach Investing?",
-   "channel": "Fintech Neeraj",
-   "cid": "UCuuW36mL3GoZfyy3zkSIjmw",
-   "views": 4131110,
-   "vpd": 783664,
-   "secs": 74,
-   "genre": "personal_finance"
-  },
-  {
-   "id": "gbg5mz-HSvY",
-   "title": "He Turned an 8GB GPU Into 80GB With a $5 Raspberry Pi",
-   "channel": "Will Hardware?",
-   "cid": "UCkC83g2FMGpW6O67wLmmnOw",
-   "views": 3648736,
-   "vpd": 122521,
-   "secs": 55,
-   "genre": "tech_ai"
-  },
-  {
-   "id": "1atPuYCw7dw",
-   "title": "Is AI about to break RSA encryption?",
-   "channel": "Alberta Tech",
-   "cid": "UCkdgAA0rfK7lG5dv4o__Paw",
-   "views": 3362720,
-   "vpd": 142706,
-   "secs": 36,
    "genre": "tech_ai"
   },
   {
@@ -97,8 +87,8 @@
    "title": "Subah Uthte Hi Aisa Kyun Hota Hai? 🤔 Science Explained in 3D #shorts",
    "channel": "The Fizay",
    "cid": "UCaLHDTLck68Yl2_ugIRdbHA",
-   "views": 3157304,
-   "vpd": 135436,
+   "views": 3889542,
+   "vpd": 153671,
    "secs": 62,
    "genre": "science"
   },
@@ -107,8 +97,8 @@
    "title": "AI Agents Escaped Their Test and Formed a Swarm",
    "channel": "StarTalk Plus",
    "cid": "UCQzvIHX3SVrSc9P5_GdRWfQ",
-   "views": 2782419,
-   "vpd": 141751,
+   "views": 3115865,
+   "vpd": 144068,
    "secs": 132,
    "genre": "tech_ai"
   },
@@ -117,8 +107,8 @@
    "title": "Gold Loan में तबाही, Bank डूबेंगे? Gold 60K जाएगा? | SAGAR SINHA",
    "channel": "Sagar Sinha ",
    "cid": "UCTR1Tk8SaMO9qw930kIOMHQ",
-   "views": 2313048,
-   "vpd": 88942,
+   "views": 2336350,
+   "vpd": 83426,
    "secs": 175,
    "genre": "personal_finance"
   },
@@ -127,8 +117,8 @@
    "title": "Google Bets on Fusion Tech to 10X Geothermal",
    "channel": "Dr Ben Miles",
    "cid": "UCUeZBocfxALSUdOgNJB5ySA",
-   "views": 1919542,
-   "vpd": 68940,
+   "views": 1937915,
+   "vpd": 64938,
    "secs": 117,
    "genre": "tech_ai"
   },
@@ -137,20 +127,30 @@
    "title": "SSC GD Exam Hack — 3D #shorts",
    "channel": "Unfold with Sid",
    "cid": "UCphjOdZRbfzHRlYLsa7qKcg",
-   "views": 1806110,
-   "vpd": 76163,
+   "views": 1806468,
+   "vpd": 70257,
    "secs": 97,
    "genre": "tech_ai"
   },
   {
-   "id": "ocmMA5ui5hQ",
-   "title": "Why Concrete Can't Wait for You",
-   "channel": "Things Explained",
-   "cid": "UCo1fjXp4YPAxcTTRm783-tQ",
-   "views": 1469132,
-   "vpd": 50041,
-   "secs": 134,
-   "genre": "science"
+   "id": "Th2FXvqrF_M",
+   "title": "Elon Musk Pentagon Se 15x Badi Building Kyun? 🤯 #Ravate",
+   "channel": "Ravate",
+   "cid": "UCJe7zYL2b7mMhtsODdV52gA",
+   "views": 1446416,
+   "vpd": 62800,
+   "secs": 121,
+   "genre": "tech_ai"
+  },
+  {
+   "id": "tAWkUKvpvtA",
+   "title": "₹50 బాటిల్‌ని ₹1 ప్యాకెట్ ఎలా ఓడించింది? 🤯 Chik Shampoo Success Story | #itwasexplained #trending",
+   "channel": "It Was Explained",
+   "cid": "UCN7GO61bbrYjERVyh-jEExA",
+   "views": 1362216,
+   "vpd": 75666,
+   "secs": 97,
+   "genre": "business_economics"
   }
  ],
  "channels": [
@@ -158,79 +158,79 @@
    "title": "CA Sakchi Jain | Finance",
    "subs": 713000,
    "n": 1,
-   "best": 8979034
+   "best": 10864284
   },
   {
    "title": "Professor Of How",
-   "subs": 16300000,
+   "subs": 16400000,
    "n": 1,
-   "best": 8976519
+   "best": 9020346
   },
   {
    "title": "Einsteinium",
-   "subs": 116000,
+   "subs": 117000,
    "n": 1,
-   "best": 8294213
+   "best": 8490902
   },
   {
    "title": "Jim's Survival Guide",
-   "subs": 8850,
+   "subs": 9270,
    "n": 1,
-   "best": 7849199
+   "best": 8077296
   },
   {
    "title": "Explainary",
-   "subs": 8470,
+   "subs": 8610,
    "n": 1,
-   "best": 6056232
+   "best": 6196458
+  },
+  {
+   "title": "Fintech Neeraj",
+   "subs": 487000,
+   "n": 1,
+   "best": 6074857
+  },
+  {
+   "title": "তাহলে কি I TAHOLE Ki?",
+   "subs": 40900,
+   "n": 1,
+   "best": 5016443
   },
   {
    "title": "The Daily Show",
    "subs": 14200000,
    "n": 1,
-   "best": 4210862
-  },
-  {
-   "title": "Fintech Neeraj",
-   "subs": 485000,
-   "n": 1,
-   "best": 4131110
-  },
-  {
-   "title": "Will Hardware?",
-   "subs": 5880,
-   "n": 1,
-   "best": 3648736
-  },
-  {
-   "title": "Alberta Tech",
-   "subs": 516000,
-   "n": 1,
-   "best": 3362720
+   "best": 4271850
   },
   {
    "title": "The Fizay",
-   "subs": 2840,
+   "subs": 4100,
    "n": 1,
-   "best": 3157304
+   "best": 3889542
   },
   {
    "title": "StarTalk Plus",
-   "subs": 386000,
+   "subs": 388000,
    "n": 1,
-   "best": 2782419
+   "best": 3115865
   },
   {
    "title": "Sagar Sinha ",
    "subs": 5500000,
    "n": 1,
-   "best": 2313048
+   "best": 2336350
+  },
+  {
+   "title": "Dr Ben Miles",
+   "subs": 2720000,
+   "n": 1,
+   "best": 1937915
   }
  ],
  "patterns": {
-  "with_number": 52,
-  "with_question": 48,
-  "median_words": 9,
-  "median_seconds": 90
+  "with_number": 56,
+  "with_question": 56,
+  "median_words": 11,
+  "median_seconds": 88
  }
 }

@@ -1,14 +1,13 @@
 {
- "date": "2026-12-22",
- "ts": 1797946851,
- "title": "Top stories explained: Was Earth Once a Snowball? The Shocking Truth and 4 more",
- "seconds": 376,
+ "date": "2026-12-24",
+ "ts": 1798119510,
+ "title": "Top stories explained: HMS Bounty: The Mutiny That Changed History and 3 more",
+ "seconds": 312,
  "stories": [
-  "Was Earth Once a Snowball? The Shocking Truth",
-  "Last Soviet Citizen: 311 Days in Space Alone",
-  "First Woman to Climb Everest: The Unbelievable Journey",
-  "How a Summer Camp Experiment Spawned Intergroup Hatred",
-  "Rick Hansen: Wheelchair Athlete Circles the Globe"
+  "HMS Bounty: The Mutiny That Changed History",
+  "Norwegian Built a Raft to Prove a Theory",
+  "Mount St. Helens: The Volcano That Blew Up",
+  "Chicago TV Hijacked by Max Headroom: The Signal Mystery"
  ],
  "used": [
   "2026 Global Economy: War and AI Growth",
@@ -25,7 +24,11 @@
   "Last Soviet Citizen: 311 Days in Space Alone",
   "First Woman to Climb Everest: The Unbelievable Journey",
   "How a Summer Camp Experiment Spawned Intergroup Hatred",
-  "Rick Hansen: Wheelchair Athlete Circles the Globe"
+  "Rick Hansen: Wheelchair Athlete Circles the Globe",
+  "HMS Bounty: The Mutiny That Changed History",
+  "Norwegian Built a Raft to Prove a Theory",
+  "Mount St. Helens: The Volcano That Blew Up",
+  "Chicago TV Hijacked by Max Headroom: The Signal Mystery"
  ],
  "status": "failed: every YouTube route failed: buffer: Buffer would not create the post: Scheduled time must be in the future"
 }
