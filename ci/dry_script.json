@@ -1,7 +1,7 @@
 {
- "title": "Norwegian Built a Raft to Prove a Theory",
- "hook_line": "Thor Heyerdahl's Kon-Tiki expedition proved impossible theories.",
- "takeaway": "Thor Heyerdahl sailed 5,000 miles on a balsa wood raft.",
+ "title": "Abandoned Ship Roamed Arctic for 38 Years",
+ "hook_line": "SS Baychimo, abandoned in 1931, was seen again in 1969.",
+ "takeaway": "SS Baychimo's fate remains a mystery, last seen in 1969.",
  "learn": {
   "src": "plan",
   "forced": [],
@@ -10,16 +10,16 @@
   "comment_style": "prediction",
   "cta_style": "daily_promise",
   "speed": 1.0,
-  "music_db": -32,
-  "ts": 1798085046
+  "music_db": -28,
+  "ts": 1798155324
  },
  "icons": [],
  "keywords": [
-  "Thor Heyerdahl",
-  "Kon-Tiki expedition",
-  "Pacific Ocean",
-  "ancient cultures",
-  "Polynesia"
+  "SS Baychimo",
+  "ghost ship",
+  "Arctic mystery",
+  "abandoned ship",
+  "1969 sighting"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -27,7 +27,7 @@
   "am_michael"
  ],
  "speed": 1.0,
- "music_db": -32,
+ "music_db": -28,
  "sfx": false,
  "pluck": false,
  "lead": 0.12,
@@ -36,220 +36,206 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Wikipedia: https://en.wikipedia.org/wiki/Thor_Heyerdahl",
-  "Wikipedia: https://en.wikipedia.org/wiki/Thor_Heyerdahl"
+  "Wikipedia: https://en.wikipedia.org/wiki/SS_Baychimo",
+  "Wikipedia: https://en.wikipedia.org/wiki/SS_Baychimo"
  ],
  "source_label": "Wikipedia",
- "topic": "Thor Heyerdahl",
+ "topic": "SS Baychimo",
  "lines": [
   {
-   "text": "A man sailed five thousand miles on a raft to prove his theory.",
-   "show": "A man sailed 5,000 miles on a raft to prove his theory.",
+   "text": "SS Baychimo, abandoned in nineteen thirty-one, was seen again in nineteen sixty-nine.",
+   "show": "SS Baychimo, abandoned in 1931, was seen again in 1969.",
    "scene": {
     "type": "hook",
-    "headline": "5,000 miles",
-    "visual": "A man stands on a balsa wood raft in the middle of the Pacific Ocean, waves crashing around him."
+    "headline": "Ghost Ship",
+    "visual": "A ghostly ship drifting through icy Arctic waters, camera whip pans over the desolate landscape."
    }
   },
   {
-   "text": "But scientists said it was impossible and he'd never make it.",
-   "show": "But scientists said it was impossible and he'd never make it.",
-   "scene": {
-    "type": "stat",
-    "value": "impossible",
-    "label": "theory",
-    "visual": "A scientist shakes his head in disbelief, looking at a map of the Pacific Ocean."
-   }
-  },
-  {
-   "text": "Heyerdahl believed Polynesians came from South America, not Asia.",
-   "show": "Heyerdahl believed Polynesians came from South America, not Asia.",
-   "scene": {
-    "type": "claim",
-    "who": "Thor Heyerdahl",
-    "says": "Polynesians came from South America",
-    "hi": "South",
-    "visual": "Thor Heyerdahl points at a map of South America, looking determined."
-   }
-  },
-  {
-   "text": "He built a raft like ancient South Americans might have used.",
-   "show": "He built a raft like ancient South Americans might have used.",
-   "scene": {
-    "type": "timeline",
-    "from": "1947",
-    "to": "present",
-    "label": "raft",
-    "visual": "A balsa wood raft is being constructed on a beach, with Heyerdahl overseeing the work."
-   }
-  },
-  {
-   "text": "According to Wikipedia, he set sail in nineteen forty-seven, ignoring critics.",
-   "show": "According to Wikipedia, he set sail in 1947, ignoring critics.",
-   "scene": {
-    "type": "stat",
-    "value": "1947",
-    "label": "sail",
-    "visual": "A calendar flips to the year 1947, highlighting the month of April."
-   }
-  },
-  {
-   "text": "But how could he survive eight thousand kilometers of open ocean?",
-   "show": "But how could he survive 8,000 kilometers of open ocean?",
+   "text": "How did this ship survive the harshest winters?",
+   "show": "How did this ship survive the harshest winters?",
    "scene": {
     "type": "question",
-    "q": "survive 8,000 kilometers",
-    "hi": "ocean",
-    "visual": "A wide shot of the vast Pacific Ocean, with a tiny raft in the distance."
+    "q": "How did this ship survive?",
+    "hi": "survive",
+    "visual": "A crew member standing on a frozen sea, looking at the ship in disbelief, camera zooms in on their worried face."
    }
   },
   {
-   "text": "He faced storms, sharks, starvation and isolation.",
-   "show": "He faced storms, sharks, starvation and isolation.",
+   "text": "But the ship mysteriously reappeared months later, intact.",
+   "show": "But the ship mysteriously reappeared months later, intact.",
    "scene": {
-    "type": "timeline",
-    "from": "1947",
-    "to": "1947",
-    "label": "Kon-Tiki",
-    "visual": "Heyerdahl stands on his raft, waves crashing around him, camera whip pan."
+    "type": "hook",
+    "headline": "ship mysteriously reappeared months",
+    "visual": "The ship suddenly reappearing in the distance, camera zooms in on the ship's hull, showing no visible damage."
    }
   },
   {
-   "text": "Critics said his raft would sink in days, not months.",
-   "show": "Critics said his raft would sink in days, not months.",
+   "text": "According to Wikipedia, Baychimo was spotted numerous times over decades.",
+   "show": "According to Wikipedia, Baychimo was spotted numerous times over decades.",
    "scene": {
-    "type": "stat",
-    "value": "days",
-    "label": "sinking",
-    "visual": "A clock ticking, camera push-in on the ticking hands."
+    "visual": "A group of explorers boarding the ship, camera moves to show the ship's interior, showing no signs of decay.",
+    "type": "hook",
+    "headline": "Baychimo was spotted numerous times",
+    "hi": "times"
    }
   },
   {
-   "text": "But Heyerdahl's goal was to prove ancient cultures met.",
-   "show": "But Heyerdahl's goal was to prove ancient cultures met.",
-   "scene": {
-    "type": "flow",
-    "steps": [
-     {
-      "text": "prove",
-      "icon": "store"
-     },
-     {
-      "text": "ancient",
-      "icon": "globe"
-     },
-     {
-      "text": "?",
-      "icon": "question"
-     }
-    ]
-   }
-  },
-  {
-   "text": "His raft drifted for three months across the Pacific.",
-   "show": "His raft drifted for three months across the Pacific.",
-   "scene": {
-    "type": "timeline",
-    "from": "three months",
-    "to": "three months",
-    "label": "drift",
-    "visual": "The raft floating endlessly, camera pull-back to show the vast ocean."
-   }
-  },
-  {
-   "text": "But then, the raft hit a reef and began to break apart.",
-   "show": "But then, the raft hit a reef and began to break apart.",
-   "scene": {
-    "type": "claim",
-    "who": "Heyerdahl",
-    "says": "The reef tore at the raft, threatening their survival.",
-    "hi": "reef",
-    "visual": "Heyerdahl and crew on the reef, raft breaking, camera macro close-up on the tearing wood."
-   }
-  },
-  {
-   "text": "Yet, they managed to reach the Tuamotu Islands safely.",
-   "show": "Yet, they managed to reach the Tuamotu Islands safely.",
-   "scene": {
-    "type": "flow",
-    "steps": [
-     {
-      "text": "managed",
-      "icon": "candles"
-     },
-     {
-      "text": "Tuamotu",
-      "icon": "rocket"
-     },
-     {
-      "text": "safely",
-      "icon": "shield"
-     }
-    ]
-   }
-  },
-  {
-   "text": "Heyerdahl's raft, Kon-Tiki, was named after an Inca sun god.",
-   "show": "Heyerdahl's raft, Kon-Tiki, was named after an Inca sun god.",
-   "scene": {
-    "type": "claim",
-    "who": "Thor Heyerdahl",
-    "says": "Kon-Tiki named after Inca sun god",
-    "hi": "sun",
-    "visual": "Heyerdahl stands on the raft Kon-Tiki, a hand on his heart, looking up at the sun, wide reveal"
-   }
-  },
-  {
-   "text": "This expedition proved ancient trans-oceanic contact was possible.",
-   "show": "This expedition proved ancient trans-oceanic contact was possible.",
+   "text": "Each time, it was too far from shore to salvage.",
+   "show": "Each time, it was too far from shore to salvage.",
    "scene": {
     "type": "stat",
-    "value": "possible",
-    "label": "contact",
-    "visual": "A map showing the route of Kon-Tiki, zooming in on the Pacific Ocean, push-in"
+    "value": "too far",
+    "label": "Salvage",
+    "visual": "The ship drifting away from the shore, camera zooms in on the crew's disappointed faces as they watch the ship sail off."
    }
   },
   {
-   "text": "He showed ancient peoples could drift across vast oceans.",
-   "show": "He showed ancient peoples could drift across vast oceans.",
+   "text": "In nineteen thirty-nine, Captain Hugh Polson tried to salvage her but was forced to abandon.",
+   "show": "In 1939, Captain Hugh Polson tried to salvage her but was forced to abandon.",
+   "scene": {
+    "type": "timeline",
+    "from": "1939",
+    "to": "1969",
+    "label": "years",
+    "visual": "Captain Hugh Polson stands by the ship, ice closing in, camera whip pan"
+   }
+  },
+  {
+   "text": "Baychimo eluded capture despite multiple attempts, surviving harsh Arctic winters.",
+   "show": "Baychimo eluded capture despite multiple attempts, surviving harsh Arctic winters.",
    "scene": {
     "type": "flow",
     "steps": [
      {
-      "text": "raft",
-      "icon": "chart_down"
+      "text": "attempt",
+      "icon": "gavel"
      },
      {
-      "text": "ocean",
-      "icon": "coin"
+      "text": "winter",
+      "icon": "bar_chart"
      },
      {
       "text": "?",
       "icon": "question"
      }
     ],
-    "visual": "A sequence showing the raft drifting across the ocean, whip pan"
+    "visual": "Multiple attempts to salvage Baychimo, ice covering the ship, camera push-in"
    }
   },
   {
-   "text": "His journey inspired future explorations and archaeological studies.",
-   "show": "His journey inspired future explorations and archaeological studies.",
+   "text": "In nineteen sixty-two, Inuit saw Baychimo drifting along the Beaufort Sea coast, still intact.",
+   "show": "In 1962, Inuit saw Baychimo drifting along the Beaufort Sea coast, still intact.",
    "scene": {
     "type": "timeline",
-    "from": "1947",
-    "to": "present",
-    "label": "impact",
-    "visual": "A timeline showing the years from 1947 to present day, scrolling horizontally"
+    "from": "1962",
+    "to": "1969",
+    "label": "years",
+    "visual": "Inuit watching the ship drift by, camera wide reveal"
    }
   },
   {
-   "text": "Will Heyerdahl's theories about ancient cultures continue to influence us? Comment yes or no, and tell us why.",
-   "show": "Will Heyerdahl's theories about ancient cultures continue to influence us? Comment yes or no, and tell us why.",
+   "text": "But in nineteen sixty-nine, Baychimo was found frozen in an ice pack, ending decades of mystery.",
+   "show": "But in 1969, Baychimo was found frozen in an ice pack, ending decades of mystery.",
+   "scene": {
+    "type": "stat",
+    "value": "1969",
+    "label": "year",
+    "visual": "Baychimo frozen in ice, camera macro close-up"
+   }
+  },
+  {
+   "text": "It seemed Baychimo's ghostly journey finally came to an end, but...",
+   "show": "It seemed Baychimo's ghostly journey finally came to an end, but...",
    "scene": {
     "type": "question",
-    "q": "continue influence",
-    "hi": "influence",
-    "visual": "Heyerdahl standing on the shore of the Tuamotu Islands, looking at the camera with a thought-provoking expression, macro close-up"
+    "q": "what happened next?",
+    "hi": "next",
+    "visual": "Question mark floating over the ship, camera pull-back"
+   }
+  },
+  {
+   "text": "The mystery deepens: Baychimo's ultimate fate remains unknown to this day.",
+   "show": "The mystery deepens: Baychimo's ultimate fate remains unknown to this day.",
+   "scene": {
+    "type": "claim",
+    "who": "Alaskan government",
+    "says": "searching for Baychimo",
+    "hi": "search",
+    "visual": "Alaskan government officials looking for Baychimo, camera whip pan"
+   }
+  },
+  {
+   "text": "Baychimo's metal would weaken from yearly temperature changes, suggesting she eventually sank.",
+   "show": "Baychimo's metal would weaken from yearly temperature changes, suggesting she eventually sank.",
+   "scene": {
+    "type": "stat",
+    "value": "metal",
+    "label": "weaken",
+    "visual": "The ship's metal hull, showing signs of corrosion, floats in icy waters as the camera pulls back."
+   }
+  },
+  {
+   "text": "But no wreckage has ever been found, leaving the mystery unresolved.",
+   "show": "But no wreckage has ever been found, leaving the mystery unresolved.",
+   "scene": {
+    "type": "question",
+    "q": "no wreckage",
+    "hi": "mystery",
+    "visual": "A wide shot of the Arctic sea, with the camera panning over the endless ice, searching for any sign of the ship."
+   }
+  },
+  {
+   "text": "Was Baychimo's ghostly survival a testament to her sturdy construction?",
+   "show": "Was Baychimo's ghostly survival a testament to her sturdy construction?",
+   "scene": {
+    "type": "claim",
+    "who": "Hudson's Bay Company",
+    "says": "sturdy construction",
+    "hi": "sturdy",
+    "visual": "A close-up of the ship's hull, showing rivets and sturdy planks, as the camera zooms in."
+   }
+  },
+  {
+   "text": "Or was it the Arctic's unpredictable nature that kept her afloat?",
+   "show": "Or was it the Arctic's unpredictable nature that kept her afloat?",
+   "scene": {
+    "type": "question",
+    "q": "nature",
+    "hi": "nature",
+    "visual": "The camera pans over the ever-shifting ice floes, highlighting the unpredictable Arctic landscape."
+   }
+  },
+  {
+   "text": "Baychimo's ghostly journey continues to haunt the Arctic waters, a mystery waiting to be solved.",
+   "show": "Baychimo's ghostly journey continues to haunt the Arctic waters, a mystery waiting to be solved.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "ghostly",
+      "icon": "chart_up"
+     },
+     {
+      "text": "journey",
+      "icon": "chart_down"
+     },
+     {
+      "text": "?",
+      "icon": "question"
+     }
+    ],
+    "visual": "A wide shot of the Arctic sea, with the camera panning over the endless ice, ending on a question mark floating in the water."
+   }
+  },
+  {
+   "text": "Do you believe Baychimo still sails the Arctic? Comment yes or no, and tell us why.",
+   "show": "Do you believe Baychimo still sails the Arctic? Comment yes or no, and tell us why.",
+   "scene": {
+    "type": "question",
+    "q": "believe",
+    "hi": "believe",
+    "visual": "A close-up of a person's face, looking out at the Arctic sea with a questioning expression."
    }
   },
   {
@@ -260,6 +246,6 @@
    "gap": 0.2
   }
  ],
- "genre_slot": 2,
- "story_format": "human"
+ "genre_slot": 1,
+ "story_format": "mystery"
 }

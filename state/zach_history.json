@@ -397,5 +397,33 @@
    "17: ocean/dusk wide brain,camera,question",
    "18: ocean/dusk wide "
   ]
+ },
+ {
+  "ts": 1798156348,
+  "title": "Abandoned Ship Roamed Arctic for 38 Years",
+  "camera": "quick whip cuts and sudden push-ins",
+  "opening": "open at the moment of impact, freeze the feeling",
+  "motif": "cold blue shadows against one warm light",
+  "times": "storm|dusk|night",
+  "scenes": [
+   "1: ocean/storm wide ship,iceberg",
+   "2: field/dusk medium ship,iceberg",
+   "3: ocean/night medium ship,iceberg",
+   "4: ship/night medium camera,question",
+   "5: ocean/storm medium clock,boat,camera",
+   "6: ocean/dusk medium camera",
+   "7: ocean/night medium camera,bell",
+   "8: ocean/dusk wide camera",
+   "9: ocean/night macro camera,magnifier,question",
+   "10: ocean/dusk wide question",
+   "11: field/night medium ruins",
+   "12: ocean/storm medium bottle",
+   "13: ocean/dusk wide crystal",
+   "14: ship/night close ruins",
+   "15: ocean/storm wide crystal",
+   "16: ocean/night wide crystal",
+   "17: ocean/dusk close boat,question",
+   "18: ocean/dusk close "
+  ]
  }
 ]
