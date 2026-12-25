@@ -96,20 +96,67 @@ const dummyScene = new THREE.Scene(), dummyCam = new THREE.PerspectiveCamera();
 const renderPass = new RenderPass(dummyScene, dummyCam);
 const bokeh = new BokehPass(dummyScene, dummyCam, { focus: 2, aperture: 0.002, maxblur: 0.01 });
 const bloom = new UnrealBloomPass(new THREE.Vector2(Math.round(W * PR), Math.round(H * PR)), 0.25, 0.4, 1.6);
-const grade = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uVig: { value: 0.28 } },
+
+// ---------- ink outline pass (2026-12-25: closing the gap with the reference channel's look) ----------
+// A cheap normal+depth pre-pass, read by a Sobel-style edge shader so silhouettes and creases get a drawn black
+// line, like the reference channel's 3D-background-with-ink-outlines look (see cartoon-3d-short skill's
+// references/STYLE_BIBLE.md + reports/outlines.md, studied from 20 of its shorts).
+const normalMat = new THREE.MeshNormalMaterial();
+const normalRT = new THREE.WebGLRenderTarget(Math.round(W * PR), Math.round(H * PR), {
+  depthTexture: Object.assign(new THREE.DepthTexture(Math.round(W * PR), Math.round(H * PR)), { type: THREE.UnsignedShortType }),
+});
+const ink = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uNormal: { value: normalRT.texture }, uDepth: { value: normalRT.depthTexture },
+    uTexel: { value: new THREE.Vector2(1 / Math.round(W * PR), 1 / Math.round(H * PR)) },
+    uNear: { value: 0.1 }, uFar: { value: 200 }, uStrength: { value: 0.85 } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uVig; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse, uNormal, uDepth; uniform vec2 uTexel; uniform float uNear, uFar, uStrength; varying vec2 vUv;
+    float lin(float z){ return (2.0*uNear) / (uFar + uNear - z*(uFar-uNear)); }
+    void main(){
+      vec3 n0 = texture2D(uNormal, vUv).rgb;
+      float d0 = lin(texture2D(uDepth, vUv).x);
+      float edge = 0.0;
+      vec2 offs[4] = vec2[4](vec2(1.0,0.0), vec2(-1.0,0.0), vec2(0.0,1.0), vec2(0.0,-1.0));
+      for (int i = 0; i < 4; i++) {
+        vec2 uv2 = vUv + offs[i]*uTexel*1.5;
+        vec3 n1 = texture2D(uNormal, uv2).rgb;
+        float d1 = lin(texture2D(uDepth, uv2).x);
+        edge += (1.0 - dot(normalize(n0*2.0-1.0), normalize(n1*2.0-1.0))) * 2.2;
+        edge += smoothstep(0.0, 0.035, abs(d0-d1)) * 1.4;
+      }
+      edge = clamp(edge, 0.0, 1.0) * uStrength;
+      vec4 c = texture2D(tDiffuse, vUv);
+      c.rgb = mix(c.rgb, vec3(0.035, 0.03, 0.04), edge);
+      gl_FragColor = c; }`,
+});
+
+const grade = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uVig: { value: 0.3 },
+    uContrast: { value: 1.16 }, uBlackGamma: { value: 1.08 }, uSat: { value: 1.22 },
+    uTintShadow: { value: new THREE.Vector3(-0.012, -0.01, 0.018) },     // cool blue/purple into the shadows
+    uTintHighlight: { value: new THREE.Vector3(0.018, 0.008, -0.012) },  // warm into the highlights (split tone)
+  },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uVig, uContrast, uBlackGamma, uSat; uniform vec3 uTintShadow, uTintHighlight; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + uTime*7.13) * 43758.5453); }
     void main(){ vec4 c = texture2D(tDiffuse, vUv);
       vec2 q = vUv - 0.5; q.x *= 0.5625;
       c.rgb *= 1.0 - uVig * smoothstep(0.18, 0.62, length(q));
+      // contrast S-curve around mid-grey, then deepen the blacks a touch
+      c.rgb = (c.rgb - 0.5) * uContrast + 0.5;
+      c.rgb = pow(clamp(c.rgb, 0.0, 1.0), vec3(uBlackGamma));
+      // saturation boost around luma
+      float y = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+      c.rgb = mix(vec3(y), c.rgb, uSat);
+      // split tone: cool shadows, warm highlights (the reference channel's "targeted colours")
+      c.rgb += mix(uTintShadow, uTintHighlight, smoothstep(0.1, 0.85, y));
       c.rgb += (h(vUv*${(1280 * PR).toFixed(1)}) - 0.5) * 0.018;
-      gl_FragColor = c; }`,
+      gl_FragColor = clamp(c, 0.0, 1.0); }`,
 });
 composer.addPass(renderPass);
 composer.addPass(bokeh);
 composer.addPass(bloom);
+composer.addPass(ink);
 composer.addPass(new OutputPass());
 composer.addPass(grade);
 
@@ -152,6 +199,15 @@ window.renderAt = (t) => {
   bloom.strength = (r.bloom ?? 0.35) * 0.6;
   renderer.toneMappingExposure = r.exposure ?? 1.0;
   grade.uniforms.uTime.value = t;
+  // ink pass pre-pass: render normals+depth of this shot's scene/camera once before the main composer pass
+  const prevOverride = shot.scene.overrideMaterial;
+  shot.scene.overrideMaterial = normalMat;
+  renderer.setRenderTarget(normalRT);
+  renderer.clear();
+  renderer.render(shot.scene, cam);
+  shot.scene.overrideMaterial = prevOverride || null;
+  renderer.setRenderTarget(null);
+  ink.uniforms.uNear.value = cam.near; ink.uniforms.uFar.value = cam.far;
   composer.render();
   // captions + fades
   const c = CAPTIONS.filter(c => t >= c[0]).pop();

@@ -1,10 +1,10 @@
 name: Daily short
 
-# Makes and posts two 90-second shorts a day, by itself (04:00 and 08:00 IST). Each takes 1-2 hours to make, so it goes live a little later.
+# Makes and posts two 90-second shorts a day, by itself: video 1 at 04:00 IST, video 2 right after, 5 minutes
+# after video 1's upload finishes (not on a fixed clock time, since video 1's build time varies).
 on:
   schedule:
-    - cron: '30 22 * * *'   # 22:30 UTC = 04:00 IST
-    - cron: '30 2 * * *'    # 02:30 UTC = 08:00 IST
+    - cron: '30 22 * * *'   # 22:30 UTC = 04:00 IST (video 1; video 2 is chained after it, see below)
   workflow_dispatch:
     inputs:
       dry:
@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       slot:
-        description: 'Slot: 1 = 04:00 IST video, 2 = 08:00 IST video (both are Viral Cinematic Human Stories); empty = by the clock'
+        description: 'Slot: 1 or 2 (both are Viral Cinematic Human Stories); empty = run video 1 then, 5 min after it uploads, video 2'
         type: string
         default: ''
       format:
@@ -44,7 +44,7 @@ jobs:
     env:
       NO_SANDBOX: '1'
       FORMAT: ${{ inputs.format }}
-      SLOT: ${{ inputs.slot || (github.event.schedule == '30 22 * * *' && '1') || (github.event.schedule == '30 2 * * *' && '2') || '' }}
+      SLOT: ${{ inputs.slot || (github.event_name == 'schedule' && '1') || '' }}
       LOOK: '3d'            # real 3D stage (three.js + Rapier3D), software OpenGL on the free runner: slow but free
       SOFTWARE_GL: '1'
       QS: '&res=0.85&aa=0&shadow=2048'
@@ -147,6 +147,50 @@ jobs:
 
       - name: Add the playlist and translations to the YouTube Short (when it went through Buffer)
         if: always()
+        continue-on-error: true
+        timeout-minutes: 30
+        run: python pipeline/yt_followup.py --wait 900
+
+      # Save video 1's state right away (not only at the very end): two full renders can run close to the 6-hour
+      # GitHub-hosted runner cap, so if the job gets cut off partway through video 2, video 1 is not lost.
+      - name: Save video 1 (history and last-run report)
+        if: always()
+        run: |
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git add state
+          git add -f ci/dry_sheet.jpg ci/dry_script.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Daily short (video 1): $(date -u +%F)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break
+            git rebase --abort 2>/dev/null || true; sleep 8
+          done
+
+      # Video 2: only for the real, auto-chained run (the 04:00 schedule, or a manual dispatch with no slot/dry/fast/
+      # script given). A manual run that asked for one specific slot, a dry run or a fast test stays single-video.
+      - name: Wait 5 minutes, then make and post the second video
+        if: ${{ always() && !inputs.slot && !inputs.dry && !inputs.fast && !inputs.script }}
+        run: sleep 300
+
+      - name: Make and post the second video
+        id: run2
+        if: ${{ always() && !inputs.slot && !inputs.dry && !inputs.fast && !inputs.script }}
+        run: SLOT=2 python pipeline/run.py
+
+      - name: Second video — contact sheet for review
+        if: ${{ always() && !inputs.slot && !inputs.dry && !inputs.fast && !inputs.script }}
+        continue-on-error: true
+        run: |
+          (cd work/project && node tools/capture.mjs sheet review/all.jpg 6 8) || true
+          cp work/project/review/all.jpg ci/dry_sheet.jpg || true
+          cp work/script.json ci/dry_script.json || true
+
+      - name: Second video — reply to new YouTube comments
+        if: ${{ always() && !inputs.slot && !inputs.dry && !inputs.fast && !inputs.script }}
+        continue-on-error: true
+        run: python pipeline/comments.py
+
+      - name: Second video — add the playlist and translations
+        if: ${{ always() && !inputs.slot && !inputs.dry && !inputs.fast && !inputs.script }}
         continue-on-error: true
         timeout-minutes: 30
         run: python pipeline/yt_followup.py --wait 900
