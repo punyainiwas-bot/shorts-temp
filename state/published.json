@@ -586,5 +586,25 @@
   "facebook": "",
   "instagram": "",
   "youtube": ""
+ },
+ {
+  "date": "2026-12-25",
+  "topic": "Mauro Prosperi",
+  "title": "Mauro Prosperi's 9-Day Sahara Survival",
+  "tags": {
+   "src": "plan",
+   "forced": [],
+   "genre": "viral_stories",
+   "hook_style": "number_shock",
+   "comment_style": "prediction",
+   "cta_style": "daily_promise",
+   "speed": 1.0,
+   "music_db": -28,
+   "ts": 1798169958
+  },
+  "icons": [],
+  "facebook": "",
+  "instagram": "",
+  "youtube": ""
  }
 ]

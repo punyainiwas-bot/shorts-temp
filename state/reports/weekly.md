@@ -1,16 +1,16 @@
-# Weekly report, week ending 2026-12-24
+# Weekly report, week ending 2026-12-25
 
-Subscribers 10 against a target of 12 today (-2). Views 6,991, videos 41. Subscribers gained in 7 days: 0.
+Subscribers 10 against a target of 13 today (-3). Views 6,991, videos 41. Subscribers gained in 7 days: 0.
 
 ## Best videos this week
 
 | Views | Views per day | Retention % | Title |
 | --- | --- | --- | --- |
-| 305 | 52 | 30.0 | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
-| 109 | 0 |  | Norwegian Built a Raft to Prove a Theory |
-| 98 | 26 | 40.2 | Was Earth Once a Snowball? The Shocking Truth |
-| 65 | 14 | 36.2 | Yossi Ghinsberg's Amazon Survival |
-| 63 | 13 | 18.4 | Grandpa's Cricket Catastrophe |
+| 305 | 51 | 30.0 | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
+| 127 | 0 |  | Norwegian Built a Raft to Prove a Theory |
+| 98 | 25 | 40.2 | Was Earth Once a Snowball? The Shocking Truth |
+| 65 | 13 | 36.2 | Yossi Ghinsberg's Amazon Survival |
+| 63 | 12 | 18.0 | Grandpa's Cricket Catastrophe |
 
 ## Weakest videos this week
 
@@ -23,7 +23,7 @@ Subscribers 10 against a target of 12 today (-2). Views 6,991, videos 41. Subscr
 | Genre | Average views | Videos |
 | --- | --- | --- |
 | science | 309 | 5 |
-| business_economics | 119 | 19 |
+| business_economics | 120 | 19 |
 | tech_ai | 92 | 9 |
 | personal_finance | 19 | 4 |
 
@@ -31,4 +31,4 @@ Subscribers 10 against a target of 12 today (-2). Views 6,991, videos 41. Subscr
 
 - Lean toward "science" (average 309 views); trim "personal_finance" unless its newest videos improve.
 - Subscriber growth is below the target path: change the format (hook, topic mix, closing question), not the number of videos.
-- Lowest retention: 18.39% on "Grandpa's Cricket Catastrophe": study its first 3 seconds.
+- Lowest retention: 18.02% on "Grandpa's Cricket Catastrophe": study its first 3 seconds.

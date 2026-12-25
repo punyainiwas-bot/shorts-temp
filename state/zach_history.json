@@ -425,5 +425,31 @@
    "17: ocean/dusk close boat,question",
    "18: ocean/dusk close "
   ]
+ },
+ {
+  "ts": 1798170922,
+  "title": "Mauro Prosperi's 9-Day Sahara Survival",
+  "camera": "high top-down views that tilt down",
+  "opening": "open on the huge empty place, one tiny figure",
+  "motif": "cold blue shadows against one warm light",
+  "times": "night|storm|day",
+  "scenes": [
+   "1: volcano/day macro volcano,cloud",
+   "2: desert/night close moon,cactus",
+   "3: desert/day wide planet,flag",
+   "4: desert/storm wide cloud,window,dna",
+   "5: desert/night close moon,cactus",
+   "6: desert/day wide volcano,bottle",
+   "7: desert/night close moon,cactus",
+   "8: desert/day close sun,bottle",
+   "9: desert/night macro cloud",
+   "10: desert/day wide volcano,cloud,hut",
+   "11: desert/night close camera",
+   "12: desert/day wide bottle",
+   "13: desert/night wide camera,question",
+   "14: desert/day macro camera,question,cloud",
+   "15: desert/day wide camera,question",
+   "16: desert/night wide "
+  ]
  }
 ]

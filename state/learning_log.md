@@ -1,15 +1,5 @@
 # What the channel learned (newest last)
 
-## 2026-12-12  (real retention data)
-- Channel: 10 subscribers, 5886 views, 13 videos scored.
-- genre: personal_finance=1.00x (n=0), business_economics=1.00x (n=0), tech_ai=1.00x (n=0)  -> today: **tech_ai** (testing)
-- hook_style: number_shock=1.00x (n=0), contradiction=1.00x (n=0), stakes_to_you=1.00x (n=0), mystery_gap=1.00x (n=0), question=1.00x (n=0)  -> today: **number_shock** (testing)
-- comment_style: ask_me=1.00x (n=0), your_number=1.00x (n=0), pick_one=1.00x (n=0), prediction=1.00x (n=0)  -> today: **pick_one** (testing)
-- cta_style: daily_promise=1.00x (n=0), next_teaser=1.00x (n=0), value=1.00x (n=0), series=1.00x (n=0)  -> today: **series** (testing)
-- speed: 1.0=1.00x (n=0), 1.08=1.00x (n=0), 1.16=1.00x (n=0)  -> today: **1.16** (testing)
-- music_db: -28=1.00x (n=0), -24=1.00x (n=0), -20=1.00x (n=0)  -> today: **-20** (testing)
-- Viewers (last 14 days): 3 comments, 1 praise, complaints {'visuals': 1}, requests none.
-
 ## 2026-12-13  (real retention data)
 - Channel: 10 subscribers, 6066 views, 14 videos scored.
 - genre: personal_finance=1.00x (n=0), business_economics=1.00x (n=0), tech_ai=1.00x (n=0)  -> today: **personal_finance** (testing)
@@ -404,6 +394,16 @@
 - Channel: 10 subscribers, 6991 views, 36 videos scored.
 - genre: personal_finance=0.65x (n=5), business_economics=0.89x (n=2), tech_ai=0.92x (n=5), science=1.00x (n=0)  -> today: **science** (testing)
 - hook_style: number_shock=1.38x (n=6), contradiction=0.91x (n=7), stakes_to_you=1.01x (n=2), mystery_gap=0.77x (n=2), question=0.70x (n=2)  -> today: **stakes_to_you** (testing)
+- comment_style: prediction=0.86x (n=1)  -> today: **prediction** (testing)
+- cta_style: daily_promise=0.40x (n=3), next_teaser=0.29x (n=5), value=0.29x (n=5), series=0.25x (n=6)  -> today: **daily_promise** (best so far)
+- speed: 1.0=1.09x (n=6), 1.05=0.85x (n=6), 1.1=0.87x (n=6)  -> today: **1.0** (best so far)
+- music_db: -32=1.06x (n=6), -28=1.07x (n=7), -24=0.62x (n=5)  -> today: **-28** (best so far)
+- Viewers (last 14 days): 4 comments, 1 praise, complaints {'visuals': 1}, requests none.
+
+## 2026-12-25  (real retention data)
+- Channel: 10 subscribers, 6991 views, 36 videos scored.
+- genre: personal_finance=0.79x (n=5), business_economics=0.88x (n=2), tech_ai=0.92x (n=5), science=1.00x (n=0)  -> today: **science** (testing)
+- hook_style: number_shock=1.54x (n=6), contradiction=1.02x (n=7), stakes_to_you=1.00x (n=2), mystery_gap=0.77x (n=2), question=0.70x (n=2)  -> today: **number_shock** (best so far)
 - comment_style: prediction=0.86x (n=1)  -> today: **prediction** (testing)
 - cta_style: daily_promise=0.40x (n=3), next_teaser=0.29x (n=5), value=0.29x (n=5), series=0.25x (n=6)  -> today: **daily_promise** (best so far)
 - speed: 1.0=1.09x (n=6), 1.05=0.85x (n=6), 1.1=0.87x (n=6)  -> today: **1.0** (best so far)
