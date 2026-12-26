@@ -137,6 +137,11 @@
    "fmt": "experiment",
    "page": "Clever Hans",
    "ts": 1798242439
+  },
+  {
+   "fmt": "mystery",
+   "page": "Kryptos",
+   "ts": 1798254846
   }
  ]
 }

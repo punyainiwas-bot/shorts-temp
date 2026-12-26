@@ -4,6 +4,7 @@ Target = 10 subscribers on 2026-12-15 growing about 2.1 times a month. Numbers c
 
 | Date | Subscribers | Target | Gap | Views | Videos |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-26 | 10 | 13 | -3 | 7,264 | 42 |
 | 2026-12-25 | 10 | 13 | -3 | 7,264 | 41 |
 | 2026-12-24 | 10 | 12 | -2 | 6,991 | 41 |
 | 2026-12-23 | 10 | 12 | -2 | 6,950 | 40 |

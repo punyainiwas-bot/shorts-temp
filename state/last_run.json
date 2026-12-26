@@ -1,22 +1,23 @@
 {
- "date": "2026-12-25 23:00 UTC",
+ "date": "2026-12-26 03:14 UTC",
  "status": "published",
- "topic": "Clever Hans",
- "title": "Clever Hans: The Horse That Did Math",
+ "topic": "Kryptos",
+ "title": "Kryptos: The CIA's Unsolved Code",
  "results": {
   "facebook": {
-   "id": "6b2f272db240e18b87c1ec40",
+   "id": "6b2f611a20526577bbaab8e7",
    "url": ""
   },
   "instagram": {
-   "id": "6b2f2737b240e18b87c1ee0b",
+   "id": "6b2f61251190b2fe84e81f7a",
    "url": ""
   },
   "youtube": {
-   "id": "6b2f272a20526577bb994a03",
+   "via": "zapier",
+   "note": "queued: it appears on the channel within a minute or two",
    "url": ""
   }
  },
  "errors": {},
- "duration": 62.9
+ "duration": 59.4
 }

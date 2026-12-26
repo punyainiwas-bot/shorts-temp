@@ -477,5 +477,31 @@
    "15: lab/night medium pyramid",
    "16: stage/night medium "
   ]
+ },
+ {
+  "ts": 1798259005,
+  "title": "Kryptos: The CIA's Unsolved Code",
+  "camera": "vertigo zooms on the big moments",
+  "opening": "open with a whip-in on the hero mid-action",
+  "motif": "heavy atmosphere: dust, snow or rain in the air",
+  "times": "day|dawn|night",
+  "scenes": [
+   "1: cave/dawn wide screen,statue",
+   "2: cave/dawn close statue,paper",
+   "3: cave/night medium clock,book",
+   "4: cave/dawn medium statue,tablet",
+   "5: cave/dawn macro hourglass",
+   "6: cave/night close question",
+   "7: cave/dawn medium tablet",
+   "8: cave/dawn close brain",
+   "9: cave/day wide screen,hourglass",
+   "10: cave/night wide clock",
+   "11: cave/dawn medium table,paper",
+   "12: cave/day close tablet,hourglass",
+   "13: cave/night wide book",
+   "14: cave/dawn medium brain",
+   "15: cave/day close key,question",
+   "16: cave/night wide brain"
+  ]
  }
 ]

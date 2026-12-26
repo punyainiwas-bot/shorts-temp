@@ -1,7 +1,7 @@
 {
- "title": "Clever Hans: The Horse That Did Math",
- "hook_line": "A horse named Hans could solve math problems and tell time.",
- "takeaway": "Clever Hans wasn't actually doing math; he was reading his owner's body language.",
+ "title": "Kryptos: The CIA's Unsolved Code",
+ "hook_line": "A sculpture with a code that baffles cryptanalysts worldwide",
+ "takeaway": "Kryptos remains one of the most famous unsolved codes in the world.",
  "learn": {
   "src": "plan",
   "forced": [],
@@ -11,15 +11,15 @@
   "cta_style": "daily_promise",
   "speed": 1.0,
   "music_db": -32,
-  "ts": 1798243817
+  "ts": 1798256676
  },
  "icons": [],
  "keywords": [
-  "Clever Hans",
-  "horse math",
-  "Oskar Pfungst",
-  "animal cognition",
-  "body language"
+  "Kryptos sculpture",
+  "CIA code",
+  "unsolved cipher",
+  "Jim Sanborn",
+  "Vigenère cipher"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -36,186 +36,166 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Wikipedia: https://en.wikipedia.org/wiki/Clever_Hans",
-  "Wikipedia: https://en.wikipedia.org/wiki/Clever_Hans"
+  "Wikipedia: https://en.wikipedia.org/wiki/Kryptos",
+  "Wikipedia: https://en.wikipedia.org/wiki/Kryptos"
  ],
  "source_label": "Wikipedia",
- "topic": "Clever Hans",
+ "topic": "Kryptos",
  "lines": [
   {
-   "text": "A horse named Hans could solve math problems and tell time.",
-   "show": "A horse named Hans could solve math problems and tell time.",
+   "text": "A sculpture with a code no one can crack.",
+   "show": "A sculpture with a code no one can crack.",
    "scene": {
     "type": "hook",
-    "headline": "Hans",
-    "visual": "A horse standing in a barn with a blackboard behind it, a questioner standing next to it, the horse's hoof tapping on the ground."
+    "headline": "Unsolvable",
+    "visual": "A copper sculpture with encrypted text, wide reveal."
    }
   },
   {
-   "text": "But how could a horse understand numbers and time?",
-   "show": "But how could a horse understand numbers and time?",
-   "scene": {
-    "type": "question",
-    "q": "How could a horse understand numbers?",
-    "hi": "question",
-    "visual": "A person standing next to the horse, looking puzzled, hand on chin."
-   }
-  },
-  {
-   "text": "In nineteen oh-seven, psychologist Oskar Pfungst investigated.",
-   "show": "In 1907, psychologist Oskar Pfungst investigated.",
-   "scene": {
-    "type": "hook",
-    "headline": "1907 psychologist Oskar Pfungst",
-    "visual": "A man in a lab coat standing next to the horse, notebook in hand, looking at the horse."
-   }
-  },
-  {
-   "text": "He found Hans wasn't doing math, but reading cues.",
-   "show": "He found Hans wasn't doing math, but reading cues.",
-   "scene": {
-    "type": "claim",
-    "who": "Oskar Pfungst",
-    "says": "Hans wasn't doing math, but reading cues.",
-    "hi": "Cues",
-    "visual": "The man in the lab coat pointing to the horse's eyes, then to the questioner's face."
-   }
-  },
-  {
-   "text": "According to Wikipedia: But Hans still got the answers right.",
-   "show": "According to Wikipedia: But Hans still got the answers right.",
-   "scene": {
-    "type": "question",
-    "q": "But Hans still got the answers right?",
-    "hi": "Right",
-    "visual": "The horse's hoof tapping rapidly on the ground, the questioner's face showing surprise."
-   }
-  },
-  {
-   "text": "Pfungst used blinders to hide questioners' body language.",
-   "show": "Pfungst used blinders to hide questioners' body language.",
-   "scene": {
-    "type": "compare",
-    "left": {
-     "title": "Blinders",
-     "sub": "hide cues",
-     "icon": "shield"
-    },
-    "right": {
-     "title": "Hans",
-     "sub": "still answers",
-     "icon": "truck"
-    }
-   }
-  },
-  {
-   "text": "Pfungst found Hans could read subtle changes in questioners' faces.",
-   "show": "Pfungst found Hans could read subtle changes in questioners' faces.",
+   "text": "But it's not just any code, it's a Vigenère cipher.",
+   "show": "But it's not just any code, it's a Vigenère cipher.",
    "scene": {
     "type": "stat",
-    "value": "subtle",
-    "label": "changes"
+    "value": "Vigenère",
+    "label": "cipher",
+    "visual": "Close-up of the encrypted text on the sculpture, push-in."
    }
   },
   {
-   "text": "As Hans tapped, tension in questioners' faces decreased.",
-   "show": "As Hans tapped, tension in questioners' faces decreased.",
-   "scene": {
-    "type": "flow",
-    "steps": [
-     {
-      "text": "tension",
-      "icon": "heart"
-     },
-     {
-      "text": "decreases",
-      "icon": "chart_down"
-     },
-     {
-      "text": "correct",
-      "icon": "bar_chart"
-     }
-    ]
-   }
-  },
-  {
-   "text": "Critics argued Pfungst should prove cues could give wrong answers.",
-   "show": "Critics argued Pfungst should prove cues could give wrong answers.",
-   "scene": {
-    "type": "question",
-    "q": "prove wrong",
-    "hi": "prove"
-   }
-  },
-  {
-   "text": "But Pfungst couldn't make Hans give wrong answers on purpose.",
-   "show": "But Pfungst couldn't make Hans give wrong answers on purpose.",
-   "scene": {
-    "type": "claim",
-    "who": "Pfungst",
-    "says": "can't make wrong",
-    "hi": "can't"
-   }
-  },
-  {
-   "text": "Pfungst realized he couldn't control his own cues, even when trying.",
-   "show": "Pfungst realized he couldn't control his own cues, even when trying.",
-   "scene": {
-    "type": "hook",
-    "headline": "Pfungst realized he couldn't",
-    "visual": "Pfungst frustrated, trying to control his cues, camera whip pan"
-   }
-  },
-  {
-   "text": "This shows how our expectations can unconsciously influence others.",
-   "show": "This shows how our expectations can unconsciously influence others.",
-   "scene": {
-    "type": "stat",
-    "value": "Clever Hans effect",
-    "label": "effect",
-    "visual": "Pfungst thinking deeply, camera pull-back"
-   }
-  },
-  {
-   "text": "Hans was clever, but not at math; he read body language instead.",
-   "show": "Hans was clever, but not at math; he read body language instead.",
-   "scene": {
-    "type": "flow",
-    "steps": [
-     {
-      "text": "clever",
-      "icon": "store"
-     },
-     {
-      "text": "not math",
-      "icon": "globe"
-     },
-     {
-      "text": "read cues",
-      "icon": "price_tag"
-     }
-    ],
-    "visual": "Hans the horse looking at Pfungst, camera macro close-up"
-   }
-  },
-  {
-   "text": "We now test humans and animals in isolated setups to avoid cues.",
-   "show": "We now test humans and animals in isolated setups to avoid cues.",
+   "text": "Jim Sanborn created it in nineteen ninety, a puzzle for the CIA.",
+   "show": "Jim Sanborn created it in 1990, a puzzle for the CIA.",
    "scene": {
     "type": "timeline",
-    "from": "1907",
+    "from": "1990",
     "to": "now",
-    "label": "now",
-    "visual": "Laboratory testing animals isolated, wide reveal"
+    "label": "years",
+    "visual": "A timeline showing the years from 1990 to present, whip pan."
    }
   },
   {
-   "text": "Will Hans' trick ever be replicated in a controlled experiment? Comment yes or no, and tell us why.",
-   "show": "Will Hans' trick ever be replicated in a controlled experiment? Comment yes or no, and tell us why.",
+   "text": "The first three parts were solved, but the fourth remains a mystery.",
+   "show": "The first three parts were solved, but the fourth remains a mystery.",
+   "scene": {
+    "type": "claim",
+    "who": "Jim Sanborn",
+    "says": "The fourth remains unsolved",
+    "hi": "mystery",
+    "visual": "Jim Sanborn standing next to the sculpture, thumbs_up."
+   }
+  },
+  {
+   "text": "According to Wikipedia, Sanborn hinted at a fifth message.",
+   "show": "According to Wikipedia, Sanborn hinted at a fifth message.",
+   "scene": {
+    "type": "stat",
+    "value": "fifth",
+    "label": "message",
+    "visual": "A close-up of Sanborn's face as he hints, macro close-up."
+   }
+  },
+  {
+   "text": "The fourth part has stumped everyone for decades.",
+   "show": "The fourth part has stumped everyone for decades.",
    "scene": {
     "type": "hook",
-    "headline": "Hans' trick ever be",
-    "visual": "Hans looking at the camera, camera whip pan"
+    "headline": "fourth part has stumped",
+    "visual": "A large copper plate with encrypted text, the camera slowly zooms in on the unreadable symbols."
+   }
+  },
+  {
+   "text": "Even the NSA couldn't crack it, despite their best efforts.",
+   "show": "Even the NSA couldn't crack it, despite their best efforts.",
+   "scene": {
+    "type": "claim",
+    "who": "NSA",
+    "says": "couldn't crack it",
+    "hi": "failed",
+    "visual": "A group of NSA analysts huddled around a table, looking frustrated at a pile of papers."
+   }
+  },
+  {
+   "text": "Sanborn himself has only given four vague clues, keeping everyone guessing.",
+   "show": "Sanborn himself has only given four vague clues, keeping everyone guessing.",
+   "scene": {
+    "type": "stat",
+    "value": "four",
+    "label": "clues",
+    "visual": "Jim Sanborn standing in front of the sculpture, holding a small notebook with cryptic notes."
+   }
+  },
+  {
+   "text": "The code's complexity increases, making it even harder to solve.",
+   "show": "The code's complexity increases, making it even harder to solve.",
+   "scene": {
+    "type": "timeline",
+    "from": "1990",
+    "to": "2025",
+    "label": "complexity",
+    "visual": "A timeline showing the years from 1990 to 2025, with the complexity of the code increasing over time."
+   }
+  },
+  {
+   "text": "Some believe the solution is hidden somewhere on the CIA grounds.",
+   "show": "Some believe the solution is hidden somewhere on the CIA grounds.",
+   "scene": {
+    "type": "question",
+    "q": "hidden somewhere",
+    "hi": "where",
+    "visual": "A wide shot of the CIA grounds, with the sculpture in the center, and a person looking around suspiciously."
+   }
+  },
+  {
+   "text": "But the real mystery lies in the artist's intentions.",
+   "show": "But the real mystery lies in the artist's intentions.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "intentions",
+      "icon": "brain"
+     },
+     {
+      "text": "?",
+      "icon": "question"
+     }
+    ],
+    "visual": "Jim Sanborn sitting at a desk, staring at a piece of paper with the Kryptos design, a look of deep thought on his face."
+   }
+  },
+  {
+   "text": "The final clue might not even be a clue at all.",
+   "show": "The final clue might not even be a clue at all.",
+   "scene": {
+    "type": "question",
+    "q": "Is it a riddle?",
+    "hi": "riddle"
+   }
+  },
+  {
+   "text": "Sanborn's hints could be misleading, a red herring.",
+   "show": "Sanborn's hints could be misleading, a red herring.",
+   "scene": {
+    "type": "claim",
+    "who": "Jim Sanborn",
+    "says": "hints are misleading",
+    "hi": "misleading"
+   }
+  },
+  {
+   "text": "Maybe the solution is a question, not a code.",
+   "show": "Maybe the solution is a question, not a code.",
+   "scene": {
+    "type": "hook",
+    "headline": "Maybe the solution"
+   }
+  },
+  {
+   "text": "Would you solve it if you had the key? Comment yes or no.",
+   "show": "Would you solve it if you had the key? Comment yes or no.",
+   "scene": {
+    "type": "question",
+    "q": "Would you solve it?",
+    "hi": "solve"
    }
   },
   {
@@ -226,6 +206,6 @@
    "gap": 0.2
   }
  ],
- "genre_slot": 1,
- "story_format": "experiment"
+ "genre_slot": 2,
+ "story_format": "mystery"
 }

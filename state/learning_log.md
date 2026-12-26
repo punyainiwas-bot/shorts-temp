@@ -1,15 +1,5 @@
 # What the channel learned (newest last)
 
-## 2026-12-13  (real retention data)
-- Channel: 10 subscribers, 6066 views, 14 videos scored.
-- genre: personal_finance=1.00x (n=0), business_economics=1.00x (n=0), tech_ai=1.00x (n=0)  -> today: **personal_finance** (testing)
-- hook_style: number_shock=1.00x (n=0), contradiction=1.00x (n=0), stakes_to_you=1.00x (n=0), mystery_gap=1.00x (n=0), question=1.00x (n=0)  -> today: **contradiction** (testing)
-- comment_style: ask_me=1.00x (n=0), your_number=1.00x (n=0), pick_one=1.00x (n=0), prediction=1.00x (n=0)  -> today: **your_number** (testing)
-- cta_style: daily_promise=1.00x (n=0), next_teaser=1.00x (n=0), value=1.00x (n=0), series=1.00x (n=0)  -> today: **value** (testing)
-- speed: 1.0=1.00x (n=0), 1.05=1.00x (n=0), 1.1=1.00x (n=0)  -> today: **1.1** (testing)
-- music_db: -32=1.00x (n=0), -28=1.00x (n=0), -24=1.00x (n=0)  -> today: **-28** (testing)
-- Viewers (last 14 days): 3 comments, 1 praise, complaints {'visuals': 1}, requests none.
-
 ## 2026-12-14  (real retention data)
 - Channel: 10 subscribers, 6081 views, 15 videos scored.
 - genre: personal_finance=1.00x (n=0), business_economics=1.00x (n=0), tech_ai=1.00x (n=0)  -> today: **tech_ai** (testing)
@@ -408,4 +398,14 @@
 - cta_style: daily_promise=0.33x (n=4), next_teaser=0.29x (n=5), value=0.29x (n=5), series=0.25x (n=6)  -> today: **daily_promise** (best so far)
 - speed: 1.0=1.11x (n=7), 1.05=0.88x (n=6), 1.1=0.87x (n=6)  -> today: **1.0** (best so far)
 - music_db: -32=1.11x (n=7), -28=1.07x (n=7), -24=0.62x (n=5)  -> today: **-32** (best so far)
+- Viewers (last 14 days): 5 comments, 1 praise, complaints {'visuals': 1}, requests none.
+
+## 2026-12-26  (real retention data)
+- Channel: 10 subscribers, 7264 views, 37 videos scored.
+- genre: personal_finance=0.83x (n=5), business_economics=0.87x (n=2), tech_ai=0.90x (n=5), science=1.00x (n=0)  -> today: **science** (testing)
+- hook_style: number_shock=1.42x (n=6), contradiction=1.03x (n=7), stakes_to_you=1.44x (n=3), mystery_gap=0.76x (n=2), question=0.69x (n=2)  -> today: **stakes_to_you** (best so far)
+- comment_style: prediction=0.87x (n=1)  -> today: **prediction** (testing)
+- cta_style: daily_promise=0.33x (n=4), next_teaser=0.29x (n=5), value=0.29x (n=5), series=0.25x (n=6)  -> today: **daily_promise** (testing)
+- speed: 1.0=1.13x (n=7), 1.05=0.88x (n=6), 1.1=0.86x (n=6)  -> today: **1.0** (best so far)
+- music_db: -32=1.11x (n=7), -28=1.09x (n=7), -24=0.62x (n=5)  -> today: **-32** (best so far)
 - Viewers (last 14 days): 5 comments, 1 praise, complaints {'visuals': 1}, requests none.
