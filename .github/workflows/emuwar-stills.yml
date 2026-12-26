@@ -42,9 +42,9 @@ jobs:
         if: always()
         run: |
           mkdir -p /tmp/keep && cp cartoon3d/out/emuwar-stills/*.jpg /tmp/keep/ 2>/dev/null || true
-          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
-          git checkout --orphan stills-out; git rm -rf . -q 2>/dev/null || true
+          rm -rf /tmp/stills-push && mkdir -p /tmp/stills-push && cd /tmp/stills-push
+          git init -q; git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
           cp /tmp/keep/*.jpg . 2>/dev/null || true
-          git add -f . 2>/dev/null || true
-          git commit -m "emuwar stills" --allow-empty
-          git push -f origin HEAD:refs/heads/emuwar-stills
+          git add . 2>/dev/null || true
+          git commit -q -m "emuwar stills" --allow-empty
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/emuwar-stills
