@@ -921,15 +921,18 @@ export const emuSide = (p: Pen, phase: number, panic = 1, facing = 1, light = DE
   const stride = 1 + 0.6 * panic;
   const bob = Math.abs(Math.sin(ph * Math.PI * 2)) * (3 + 5 * panic);
   const neckLean = 10 + 22 * panic; // degrees, forward lean when panicked
-  // whole figure fits a 400 x 420 canvas, soles near y = 410: a big horizontal-oval body carries the
-  // silhouette (real emus read as "a football on legs with a long neck"), hip sits low inside its back half.
-  const cx = 190, bodyLen = 220, bodyH = 132;
-  const bodyCy = 255 - bob, hipY = bodyCy + bodyH * 0.3;
+  // whole figure fits a 400 x 420 canvas, soles near y = 408. The earlier version used a wide, flat body
+  // ellipse that sat right on top of the hip — it read as a flat "shoe" with a hook sticking out, not a bird.
+  // A real emu's thighs are hidden under its body feathers (only the lower leg/shin + foot sticks out), so the
+  // body SHOULD sit close over the hip — the actual fix is body SHAPE (tall oval, not a flat wide egg) and
+  // where the neck leaves it (the top, not the back edge), not raising the body higher above the hip.
+  const cx = 190, hipY = 283 - bob, rx = 60, ry = 74; // body half-axes: narrower than tall, not a flat egg
+  const bodyCx = cx - 4, bodyCy = hipY - 60;
   if (facing < 0) { p.rot = [Math.PI, cx, hipY]; } else { p.rot = null; }
 
   // legs: two, opposite phase, thigh + shin, clear forward-splayed toes (drawn first, so the body overlaps their tops)
   const legPts = (ang0: number, ang1: number, len0: number, len1: number, toe: number) => {
-    const hx = cx + bodyLen * 0.06, hy = hipY;
+    const hx = cx + rx * 0.12, hy = hipY;
     const kx = hx + Math.sin(rad(ang0)) * len0, ky = hy + Math.cos(rad(ang0)) * len0;
     const fx = kx + Math.sin(rad(ang1)) * len1, fy = ky + Math.cos(rad(ang1)) * len1;
     p.line([[hx, hy], [kx, ky]], EMU_DARK, 14);
@@ -939,31 +942,32 @@ export const emuSide = (p: Pen, phase: number, panic = 1, facing = 1, light = DE
     p.line([[fx, fy], [fx - toe * 6, fy + 17]], EMU_DARK, 6);
   };
   const back = Math.sin(ph * Math.PI * 2) * 30 * stride, front = -back;
-  legPts(6 + back * 0.7, -6 + back, 86, 74, 1);
-  legPts(6 + front * 0.7, -6 + front, 86, 74, 1);
+  legPts(6 + back * 0.7, -6 + back, 70, 60, 1);
+  legPts(6 + front * 0.7, -6 + front, 70, 60, 1);
 
-  // body: big horizontal-oval bean, slight forward pitch when running
-  const bodyPts = ellPts(cx, bodyCy, bodyLen * 0.5, bodyH * 0.5, 0, 360, -8 - 10 * panic);
+  // body: an upright oval, tilted so its top leans forward (toward the neck) and its bottom leans back
+  // (toward the tail/legs) — a diagonal lean reads as a torso, not a rotated flat egg.
+  const bodyPts = ellPts(bodyCx, bodyCy, rx, ry, 0, 360, -26 - 8 * panic);
   p.shadedFill(bodyPts, EMU_BODY, mul(EMU_BODY, EMU_SH), light, 90);
-  // tail puff: a small rounded bustle tucked fully inside the back (left) end of the body, well clear of its
+  // tail puff: a small rounded bustle tucked fully inside the low-rear corner of the body, well clear of its
   // edge so it never pokes past the silhouette drawn on top of it
   p.clip(bodyPts, () => {
-    p.shadedFill(ellPts(cx - bodyLen * 0.33, bodyCy + bodyH * 0.08, bodyLen * 0.22, bodyH * 0.42, 0, 360, -8), EMU_BODY, mul(EMU_BODY, [0.92, 0.9, 0.88]), light, 20);
+    p.shadedFill(ellPts(bodyCx - rx * 0.38, bodyCy + ry * 0.32, rx * 0.5, ry * 0.4, 0, 360, -26), EMU_BODY, mul(EMU_BODY, [0.92, 0.9, 0.88]), light, 20);
   });
-  // shaggy feather strokes (a few short dark dashes along the back, cheap texture), clipped inside the body
-  // so they never break the clean ink silhouette drawn on top of them
+  // shaggy feather strokes: a few short dark dashes along just the upper-back arc (cheap texture), clipped
+  // inside the body so they never break the clean ink silhouette drawn on top of them
   p.clip(bodyPts, () => {
-    for (let i = 0; i < 8; i++) {
-      const a = rad(-160 + i * 16), r = bodyLen * 0.47;
-      const x0 = cx + Math.cos(a) * r, y0 = bodyCy + Math.sin(a) * r * (bodyH / bodyLen);
-      p.line([[x0, y0], [x0 - 10, y0 + 8]], mul(EMU_BODY, [0.8, 0.8, 0.8]), 5);
+    for (let i = 0; i < 6; i++) {
+      const a = rad(-125 + i * 10), r = rx * 0.9;
+      const x0 = bodyCx + Math.cos(a) * r, y0 = bodyCy + Math.sin(a) * r * (ry / rx) * 1.15;
+      p.line([[x0, y0], [x0 - 7, y0 + 9]], mul(EMU_BODY, [0.82, 0.82, 0.82]), 4);
     }
   });
   p.poly(bodyPts, null, 10);
 
-  // neck: S-curve of 3 tapered segments (thick at the body, thin at the head), rising from the front-top of
-  // the body and leaning further forward/down with panic, the way a running emu cranes its neck out
-  const nx0 = cx + bodyLen * 0.42, ny0 = bodyCy - bodyH * 0.3;
+  // neck: S-curve of 3 tapered segments (thick at the body, thin at the head), rising from the TOP of the
+  // body (not its rear edge) and leaning further forward with panic, the way a running emu cranes its neck out
+  const nx0 = bodyCx + rx * 0.3, ny0 = bodyCy - ry * 0.92;
   const nx1 = nx0 + Math.sin(rad(neckLean * 0.7)) * 46, ny1 = ny0 - Math.cos(rad(neckLean * 0.7)) * 46;
   const nx2 = nx1 + Math.sin(rad(neckLean)) * 44, ny2 = ny1 - Math.cos(rad(neckLean)) * 44;
   const nx3 = nx2 + Math.sin(rad(neckLean * 1.3)) * 34, ny3 = ny2 - Math.cos(rad(neckLean * 1.3)) * 34;
