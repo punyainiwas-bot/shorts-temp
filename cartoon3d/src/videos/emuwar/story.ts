@@ -92,7 +92,10 @@ const S1a = (f: number) => dolly([0, 9, 34], [0, 2, -14], pushK(f, 0, 0.0014), {
 const S2a = (f: number) => dolly([-9, 2.0, -5], [-18, 1.4, -27], pushK(f, 164, 0.0014), { fov: 42 });
 const S3a = (f: number) => dolly([6, 3.4, 10], [0, 1.4, -6], pushK(f, 316, 0.0022), { fov: 42 });
 const S4a = (f: number) => dolly([16, 3.2, 20 - T(f) * 0.0], [2, 1.6, 6], pushK(f, 454, 0.0016), { fov: 40 });
-const S4b = (f: number) => dolly([10, 2.2, 10], [0, 1.4, -2], pushK(f, 600, 0.0018, 0.004, 26), { fov: 38, roll: 0.02 });
+// raised and pulled back from the original [10, 2.2, 10]: that path swept within ~0.2 units (x) and grazed the
+// z-extent of the moving convoy truck's hitbox around t=20s, putting the camera inside the truck mesh for a
+// few frames (a solid flat-colour "inside a wall" glitch). This stays well above and behind the convoy lane.
+const S4b = (f: number) => dolly([10, 4.5, 15], [0, 1.2, -2], pushK(f, 600, 0.0018, 0.004, 26), { fov: 38, roll: 0.02 });
 const S5a = (f: number) => dolly([0, 4.2, 16], [0, 1.2, -2], pushK(f, 761, 0.002), { fov: 46 });
 const S6a = (f: number) => zoom([3.2, 1.55, 8], [0.4, 1.0, -1], 36, pushK(f, 1005, 0.0035, 0.008, 30));
 const S7a = (f: number) => dolly([0, 5.5, 14], [0, 1.1, -4], pushK(f, 1102, 0.0018), { fov: 46 });
