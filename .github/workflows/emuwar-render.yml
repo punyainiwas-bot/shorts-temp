@@ -1,0 +1,89 @@
+name: Render the emu-war short
+
+# Renders cartoon3d (Remotion + three.js) EmuWar composition in parallel shards with software GL, builds the
+# soundtrack, joins + muxes, and pushes short.mp4 + cover.jpg to the branch emuwar-review.
+on:
+  workflow_dispatch:
+    inputs:
+      reuse_run:
+        description: 'Run id whose rendered parts to reuse (skips the render shards)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    if: ${{ inputs.reuse_run == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: emuwar-engine
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install
+        working-directory: cartoon3d
+        run: npm ci --no-audit --no-fund
+      - name: Render this shard
+        working-directory: cartoon3d
+        run: |
+          A=$(( ${{ matrix.shard }} * 266 )); B=$(( A + 265 )); if [ "${{ matrix.shard }}" = "9" ]; then B=2651; fi
+          echo "frames $A-$B"
+          mkdir -p out
+          npx remotion render src/index.ts EmuWar out/part-${{ matrix.shard }}.mp4 \
+            --frames=$A-$B --concurrency=4 --gl=swangle --browser-executable=/usr/bin/google-chrome \
+            --codec=h264 --crf=16 --pixel-format=yuv420p --muted --timeout=240000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.shard }}
+          path: cartoon3d/out/part-${{ matrix.shard }}.mp4
+          retention-days: 3
+
+  assemble:
+    needs: render
+    if: ${{ always() && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: emuwar-engine
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy scipy
+      - name: Soundtrack
+        working-directory: cartoon3d/audio
+        run: python3 -I build_audio_emuwar.py ../emuwar/data/narration.wav ../emuwar/data/words.json ../../audio_out
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          run-id: ${{ inputs.reuse_run || github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Join, mux
+        run: |
+          set -e
+          mkdir -p final
+          : > list.txt; for i in 0 1 2 3 4 5 6 7 8 9; do echo "file 'parts/part-$i/part-$i.mp4'" >> list.txt; done
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i audio_out/mix.wav \
+            -map 0:v:0 -map 1:a:0 -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -shortest -movflags +faststart final/short.mp4
+          ffmpeg -y -loglevel error -ss 4.3 -i final/short.mp4 -frames:v 1 -q:v 2 final/cover.jpg
+      - name: Push to the emuwar-review branch
+        if: always()
+        run: |
+          mkdir -p /tmp/keep && cp final/short.mp4 final/cover.jpg /tmp/keep/ 2>/dev/null || true
+          rm -rf /tmp/review-push && mkdir -p /tmp/review-push && cd /tmp/review-push
+          git init -q; git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          cp /tmp/keep/* . 2>/dev/null || true
+          git add .
+          git commit -q -m "emuwar render" --allow-empty
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/emuwar-review
