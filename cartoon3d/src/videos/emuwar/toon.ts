@@ -920,56 +920,63 @@ export const emuSide = (p: Pen, phase: number, panic = 1, facing = 1, light = DE
   const ph = ((phase % 1) + 1) % 1;
   const stride = 1 + 0.6 * panic;
   const bob = Math.abs(Math.sin(ph * Math.PI * 2)) * (3 + 5 * panic);
-  const neckLean = 14 + 20 * panic; // degrees, forward lean when panicked
-  // whole figure fits a 400 x 420 canvas, soles near y = 405: hip ~ 283, body above it, neck/head above that.
-  const cx = 190, hipY = 283 - bob, bodyLen = 128, bodyH = 76;
+  const neckLean = 10 + 22 * panic; // degrees, forward lean when panicked
+  // whole figure fits a 400 x 420 canvas, soles near y = 410: a big horizontal-oval body carries the
+  // silhouette (real emus read as "a football on legs with a long neck"), hip sits low inside its back half.
+  const cx = 190, bodyLen = 220, bodyH = 132;
+  const bodyCy = 255 - bob, hipY = bodyCy + bodyH * 0.3;
   if (facing < 0) { p.rot = [Math.PI, cx, hipY]; } else { p.rot = null; }
 
-  // legs: two, opposite phase, thigh + shin, small forward toes
+  // legs: two, opposite phase, thigh + shin, clear forward-splayed toes (drawn first, so the body overlaps their tops)
   const legPts = (ang0: number, ang1: number, len0: number, len1: number, toe: number) => {
-    const hx = cx, hy = hipY + 6;
+    const hx = cx + bodyLen * 0.06, hy = hipY;
     const kx = hx + Math.sin(rad(ang0)) * len0, ky = hy + Math.cos(rad(ang0)) * len0;
     const fx = kx + Math.sin(rad(ang1)) * len1, fy = ky + Math.cos(rad(ang1)) * len1;
-    p.line([[hx, hy], [kx, ky]], EMU_DARK, 11);
-    p.line([[kx, ky], [fx, fy]], EMU_DARK, 8);
-    p.line([[fx, fy], [fx + toe * 18, fy + 7]], EMU_DARK, 6);
-    p.line([[fx, fy], [fx + toe * 5, fy + 13]], EMU_DARK, 5);
+    p.line([[hx, hy], [kx, ky]], EMU_DARK, 14);
+    p.line([[kx, ky], [fx, fy]], EMU_DARK, 10);
+    p.line([[fx, fy], [fx + toe * 26, fy + 6]], EMU_DARK, 7);
+    p.line([[fx, fy], [fx + toe * 14, fy + 18]], EMU_DARK, 6);
+    p.line([[fx, fy], [fx - toe * 6, fy + 17]], EMU_DARK, 6);
   };
-  const back = Math.sin(ph * Math.PI * 2) * 26 * stride, front = -back;
-  legPts(8 + back * 0.6, -4 + back, 68, 58, 1);
-  legPts(8 + front * 0.6, -4 + front, 68, 58, 1);
+  const back = Math.sin(ph * Math.PI * 2) * 30 * stride, front = -back;
+  legPts(6 + back * 0.7, -6 + back, 86, 74, 1);
+  legPts(6 + front * 0.7, -6 + front, 86, 74, 1);
 
-  // tail puff (small, behind hip)
-  p.shadedFill(ellPts(cx - 62, hipY - 34, 30, 24, 0, 360, -20), EMU_BODY, mul(EMU_BODY, EMU_SH), light, 30);
-
-  // body: large bean, slight forward pitch when running
-  const bodyCy = hipY - 44;
-  const bodyPts = ellPts(cx, bodyCy, bodyLen * 0.5, bodyH * 0.5, 0, 360, -10 - 10 * panic);
-  p.shadedFill(bodyPts, EMU_BODY, mul(EMU_BODY, EMU_SH), light, 60);
+  // body: big horizontal-oval bean, slight forward pitch when running
+  const bodyPts = ellPts(cx, bodyCy, bodyLen * 0.5, bodyH * 0.5, 0, 360, -8 - 10 * panic);
+  p.shadedFill(bodyPts, EMU_BODY, mul(EMU_BODY, EMU_SH), light, 90);
+  // tail puff: a small rounded bustle tucked fully inside the back (left) end of the body, well clear of its
+  // edge so it never pokes past the silhouette drawn on top of it
+  p.clip(bodyPts, () => {
+    p.shadedFill(ellPts(cx - bodyLen * 0.33, bodyCy + bodyH * 0.08, bodyLen * 0.22, bodyH * 0.42, 0, 360, -8), EMU_BODY, mul(EMU_BODY, [0.92, 0.9, 0.88]), light, 20);
+  });
   // shaggy feather strokes (a few short dark dashes along the back, cheap texture), clipped inside the body
   // so they never break the clean ink silhouette drawn on top of them
   p.clip(bodyPts, () => {
-    for (let i = 0; i < 6; i++) {
-      const a = rad(-150 + i * 18), r = bodyLen * 0.46;
+    for (let i = 0; i < 8; i++) {
+      const a = rad(-160 + i * 16), r = bodyLen * 0.47;
       const x0 = cx + Math.cos(a) * r, y0 = bodyCy + Math.sin(a) * r * (bodyH / bodyLen);
-      p.line([[x0, y0], [x0 - 9, y0 + 7]], mul(EMU_BODY, [0.8, 0.8, 0.8]), 4);
+      p.line([[x0, y0], [x0 - 10, y0 + 8]], mul(EMU_BODY, [0.8, 0.8, 0.8]), 5);
     }
   });
-  p.poly(bodyPts, null, 9);
+  p.poly(bodyPts, null, 10);
 
-  // neck: S-curve of 2 tapered segments, leaning forward with panic, rising from the top of the body
-  const nx0 = cx + bodyLen * 0.4, ny0 = bodyCy - bodyH * 0.42;
-  const nx1 = nx0 + Math.sin(rad(neckLean)) * 46, ny1 = ny0 - Math.cos(rad(neckLean)) * 46;
-  const nx2 = nx1 + Math.sin(rad(neckLean * 1.3)) * 38, ny2 = ny1 - Math.cos(rad(neckLean * 1.3)) * 38;
-  p.line([[nx0, ny0], [nx1, ny1], [nx2, ny2]], EMU_BODY, 20);
-  p.line([[nx0, ny0], [nx1, ny1], [nx2, ny2]], EMU_BODY, 15);
+  // neck: S-curve of 3 tapered segments (thick at the body, thin at the head), rising from the front-top of
+  // the body and leaning further forward/down with panic, the way a running emu cranes its neck out
+  const nx0 = cx + bodyLen * 0.42, ny0 = bodyCy - bodyH * 0.3;
+  const nx1 = nx0 + Math.sin(rad(neckLean * 0.7)) * 46, ny1 = ny0 - Math.cos(rad(neckLean * 0.7)) * 46;
+  const nx2 = nx1 + Math.sin(rad(neckLean)) * 44, ny2 = ny1 - Math.cos(rad(neckLean)) * 44;
+  const nx3 = nx2 + Math.sin(rad(neckLean * 1.3)) * 34, ny3 = ny2 - Math.cos(rad(neckLean * 1.3)) * 34;
+  const neckPath: [number, number][] = [[nx0, ny0], [nx1, ny1], [nx2, ny2], [nx3, ny3]];
+  p.line(neckPath, EMU_DARK, 26);
+  p.line(neckPath, EMU_BODY, 19);
 
-  // head + beak
-  const hx = nx2 + Math.sin(rad(neckLean * 1.3)) * 11, hy = ny2 - Math.cos(rad(neckLean * 1.3)) * 11;
-  p.ell(hx, hy, 14, 11, EMU_DARK, 7, 0, 360, neckLean);
-  const bx = hx + Math.sin(rad(neckLean * 1.3)) * 16, by = hy - Math.cos(rad(neckLean * 1.3)) * 7;
-  p.poly([[hx + 5, hy - 4], [bx, by], [hx + 6, hy + 3]], "#2c2420", 4);
-  p.dot(hx - 3, hy - 3, 2.4, "#1a1511");
+  // head + beak + eye
+  const hx = nx3 + Math.sin(rad(neckLean * 1.3)) * 13, hy = ny3 - Math.cos(rad(neckLean * 1.3)) * 13;
+  p.ell(hx, hy, 18, 14, EMU_DARK, 8, 0, 360, neckLean);
+  const bx = hx + Math.sin(rad(neckLean * 1.3)) * 22, by = hy - Math.cos(rad(neckLean * 1.3)) * 9;
+  p.poly([[hx + 7, hy - 5], [bx, by], [hx + 8, hy + 4]], "#2c2420", 5);
+  p.dot(hx - 2, hy - 4, 3, "#1a1511");
 
   p.rot = null;
 };
