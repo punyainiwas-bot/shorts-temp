@@ -1,13 +1,13 @@
 {
- "date": "2026-12-24",
- "ts": 1798119510,
- "title": "Top stories explained: HMS Bounty: The Mutiny That Changed History and 3 more",
- "seconds": 312,
+ "date": "2026-12-26",
+ "ts": 1798291519,
+ "title": "Top stories explained: Clever Hans: The Horse That Did Math and 3 more",
+ "seconds": 284,
  "stories": [
-  "HMS Bounty: The Mutiny That Changed History",
-  "Norwegian Built a Raft to Prove a Theory",
-  "Mount St. Helens: The Volcano That Blew Up",
-  "Chicago TV Hijacked by Max Headroom: The Signal Mystery"
+  "Clever Hans: The Horse That Did Math",
+  "Kryptos: The CIA's Unsolved Code",
+  "Mauro Prosperi's 9-Day Sahara Survival",
+  "Abandoned Ship Roamed Arctic for 38 Years"
  ],
  "used": [
   "2026 Global Economy: War and AI Growth",
@@ -28,7 +28,11 @@
   "HMS Bounty: The Mutiny That Changed History",
   "Norwegian Built a Raft to Prove a Theory",
   "Mount St. Helens: The Volcano That Blew Up",
-  "Chicago TV Hijacked by Max Headroom: The Signal Mystery"
+  "Chicago TV Hijacked by Max Headroom: The Signal Mystery",
+  "Clever Hans: The Horse That Did Math",
+  "Kryptos: The CIA's Unsolved Code",
+  "Mauro Prosperi's 9-Day Sahara Survival",
+  "Abandoned Ship Roamed Arctic for 38 Years"
  ],
  "status": "failed: every YouTube route failed: buffer: Buffer would not create the post: Scheduled time must be in the future"
 }
