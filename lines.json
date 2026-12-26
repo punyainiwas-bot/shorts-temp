@@ -1,0 +1,121 @@
+{
+ "duration": 88.399,
+ "voice": "speechify:alec",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "In nineteen thirty-two, Australia sent its army to lose a war against birds.",
+   "start": 0.4,
+   "end": 5.18
+  },
+  {
+   "i": 1,
+   "text": "Western Australia. Farmers who'd fought in World War One were now fighting drought,",
+   "start": 5.48,
+   "end": 10.47
+  },
+  {
+   "i": 2,
+   "text": "and losing their wheat to twenty thousand emus storming in from the outback.",
+   "start": 10.55,
+   "end": 14.896
+  },
+  {
+   "i": 3,
+   "text": "So the government did what governments do: it sent in the military.",
+   "start": 15.146,
+   "end": 19.082
+  },
+  {
+   "i": 4,
+   "text": "Soldiers, trucks, and two machine guns, rolling out to the farms like it was a real campaign.",
+   "start": 19.232,
+   "end": 25.144
+  },
+  {
+   "i": 5,
+   "text": "The birds didn't form a herd. They didn't run in a line.",
+   "start": 25.394,
+   "end": 28.513
+  },
+  {
+   "i": 6,
+   "text": "They split into dozens of little groups, and scattered the second the guns opened up.",
+   "start": 28.793,
+   "end": 33.329
+  },
+  {
+   "i": 7,
+   "text": "The gunners found one bird in their sights for about a second",
+   "start": 33.529,
+   "end": 36.569
+  },
+  {
+   "i": 8,
+   "text": "before it vanished behind twenty others, running flat out in twenty different directions.",
+   "start": 36.739,
+   "end": 41.584
+  },
+  {
+   "i": 9,
+   "text": "Then the guns themselves started jamming, choked by the dust the stampede kicked up,",
+   "start": 41.784,
+   "end": 46.264
+  },
+  {
+   "i": 10,
+   "text": "one of them after barely a dozen shots.",
+   "start": 46.904,
+   "end": 48.99
+  },
+  {
+   "i": 11,
+   "text": "Luckily, nobody in uniform was hurt.",
+   "start": 49.29,
+   "end": 51.782
+  },
+  {
+   "i": 12,
+   "text": "Unluckily, neither were most of the emus. Weeks of ammunition, for a few hundred birds.",
+   "start": 51.982,
+   "end": 57.682
+  },
+  {
+   "i": 13,
+   "text": "You see, a machine gun is built to stop a wall of men walking straight at it together.",
+   "start": 57.982,
+   "end": 64.135
+  },
+  {
+   "i": 14,
+   "text": "Spray a swarm instead, and every shot has nowhere to land, because there's no wall left to hit.",
+   "start": 64.415,
+   "end": 70.174
+  },
+  {
+   "i": 15,
+   "text": "So Australia quietly called off its own army,",
+   "start": 70.474,
+   "end": 72.774
+  },
+  {
+   "i": 16,
+   "text": "and solved the problem with something far less glamorous: fences, and a bounty for every beak a farmer brought in himself.",
+   "start": 73.484,
+   "end": 80.359
+  },
+  {
+   "i": 17,
+   "text": "The emus, officially, were never defeated.",
+   "start": 80.659,
+   "end": 83.273
+  },
+  {
+   "i": 18,
+   "text": "Do you think twenty thousand birds really beat the army? Comment yes or no.",
+   "start": 83.523,
+   "end": 87.219
+  }
+ ]
+}
