@@ -907,3 +907,73 @@ export const fxBlob = (p: Pen, col: string) => {
   for (const [r, k] of [[0, 0], [0.5, 0.04], [0.64, 0.18], [0.76, 0.42], [0.87, 0.72], [0.95, 0.92], [1, 1]] as const) gr.addColorStop(r, mix(col, WHITE, k));
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
 };
+
+// ---------------- emu (Great Emu War cast) ----------------
+// Side-view flat cartoon emu on a 400 x 420 canvas, soles at y = 405, same ink/shade language as the humans:
+// grey-brown body, plum outline, no blush/catchlight. `phase` 0..1 = one running stride (2 steps), `panic` 0..1
+// widens the stride and stretches the neck forward (scattering flock vs a calm grazing one).
+export const EMU_BODY = "#8a7a63";
+export const EMU_DARK = "#4f453a";
+const EMU_SH: C3 = [1.0, 0.86, 0.82];
+
+export const emuSide = (p: Pen, phase: number, panic = 1, facing = 1, light = DEF_LIGHT) => {
+  const ph = ((phase % 1) + 1) % 1;
+  const stride = 1 + 0.6 * panic;
+  const bob = Math.abs(Math.sin(ph * Math.PI * 2)) * (6 + 10 * panic);
+  const neckLean = 18 + 22 * panic; // degrees, forward lean when panicked
+  const cx = 190, hipY = 300 - bob, bodyLen = 190, bodyH = 118;
+  if (facing < 0) { p.rot = [Math.PI, cx, hipY]; } else { p.rot = null; }
+
+  // legs: two, opposite phase, long shins, forward-folding toes
+  const legPts = (ang0: number, ang1: number, len0: number, len1: number, toe: number) => {
+    const hx = cx, hy = hipY - 8;
+    const kx = hx + Math.sin(rad(ang0)) * len0, ky = hy + Math.cos(rad(ang0)) * len0;
+    const fx = kx + Math.sin(rad(ang1)) * len1, fy = ky + Math.cos(rad(ang1)) * len1;
+    p.line([[hx, hy], [kx, ky]], EMU_DARK, 13);
+    p.line([[kx, ky], [fx, fy]], EMU_DARK, 10);
+    p.line([[fx, fy], [fx + toe * 26, fy + 10]], EMU_DARK, 7);
+    p.line([[fx, fy], [fx + toe * 8, fy + 18]], EMU_DARK, 6);
+  };
+  const back = Math.sin(ph * Math.PI * 2) * 34 * stride, front = -back;
+  legPts(8 + back * 0.6, -4 + back, 118, 108, 1);
+  legPts(8 + front * 0.6, -4 + front, 118, 108, 1);
+
+  // tail puff (small, behind hip)
+  p.shadedFill(ellPts(cx - 92, hipY - 60, 44, 36, 0, 360, -20), EMU_BODY, mul(EMU_BODY, EMU_SH), light, 44);
+
+  // body: large bean, slight forward pitch when running
+  const bodyPts = ellPts(cx, hipY - 70, bodyLen * 0.5, bodyH * 0.5, 0, 360, -10 - 10 * panic);
+  p.shadedFill(bodyPts, EMU_BODY, mul(EMU_BODY, EMU_SH), light, 90);
+  p.poly(bodyPts, null, 11);
+  // shaggy feather strokes (a few short dark dashes along the back, cheap texture)
+  for (let i = 0; i < 6; i++) {
+    const a = rad(-150 + i * 18), r = bodyLen * 0.46;
+    const x0 = cx + Math.cos(a) * r, y0 = hipY - 70 + Math.sin(a) * r * (bodyH / bodyLen);
+    p.line([[x0, y0], [x0 - 14, y0 + 10]], mul(EMU_BODY, [0.8, 0.8, 0.8]), 5);
+  }
+
+  // neck: S-curve of 3 tapered segments, leaning forward with panic
+  const nx0 = cx + bodyLen * 0.42, ny0 = hipY - 110;
+  const nx1 = nx0 + Math.sin(rad(neckLean)) * 70, ny1 = ny0 - Math.cos(rad(neckLean)) * 70;
+  const nx2 = nx1 + Math.sin(rad(neckLean * 1.3)) * 58, ny2 = ny1 - Math.cos(rad(neckLean * 1.3)) * 58;
+  p.line([[nx0, ny0], [nx1, ny1], [nx2, ny2]], EMU_BODY, 30);
+  p.line([[nx0, ny0], [nx1, ny1], [nx2, ny2]], EMU_BODY, 24);
+
+  // head + beak
+  const hx = nx2 + Math.sin(rad(neckLean * 1.3)) * 16, hy = ny2 - Math.cos(rad(neckLean * 1.3)) * 16;
+  p.ell(hx, hy, 20, 16, EMU_DARK, 9, 0, 360, neckLean);
+  const bx = hx + Math.sin(rad(neckLean * 1.3)) * 22, by = hy - Math.cos(rad(neckLean * 1.3)) * 10;
+  p.poly([[hx + 8, hy - 6], [bx, by], [hx + 10, hy + 4]], "#2c2420", 6);
+  p.dot(hx - 4, hy - 4, 3.4, "#1a1511");
+
+  p.rot = null;
+};
+
+/** small dust puff under a running emu's feet (cheap unlit card, reuse fxPuff's canvas sizing) */
+export const fxDust = (p: Pen, t: number) => {
+  const g = p.g;
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI - Math.PI / 2, r = 30 + 90 * t;
+    p.ell(120 + Math.cos(a) * r * 0.8, 120 + Math.sin(a) * r * 0.3, 30 + 40 * t, 18 + 20 * t, `rgba(196,176,140,${0.5 * (1 - t)})`, 0);
+  }
+};
