@@ -919,52 +919,54 @@ const EMU_SH: C3 = [1.0, 0.86, 0.82];
 export const emuSide = (p: Pen, phase: number, panic = 1, facing = 1, light = DEF_LIGHT) => {
   const ph = ((phase % 1) + 1) % 1;
   const stride = 1 + 0.6 * panic;
-  const bob = Math.abs(Math.sin(ph * Math.PI * 2)) * (6 + 10 * panic);
-  const neckLean = 18 + 22 * panic; // degrees, forward lean when panicked
-  const cx = 190, hipY = 300 - bob, bodyLen = 190, bodyH = 118;
+  const bob = Math.abs(Math.sin(ph * Math.PI * 2)) * (3 + 5 * panic);
+  const neckLean = 14 + 20 * panic; // degrees, forward lean when panicked
+  // whole figure fits a 400 x 420 canvas, soles near y = 405: hip ~ 283, body above it, neck/head above that.
+  const cx = 190, hipY = 283 - bob, bodyLen = 128, bodyH = 76;
   if (facing < 0) { p.rot = [Math.PI, cx, hipY]; } else { p.rot = null; }
 
-  // legs: two, opposite phase, long shins, forward-folding toes
+  // legs: two, opposite phase, thigh + shin, small forward toes
   const legPts = (ang0: number, ang1: number, len0: number, len1: number, toe: number) => {
-    const hx = cx, hy = hipY - 8;
+    const hx = cx, hy = hipY + 6;
     const kx = hx + Math.sin(rad(ang0)) * len0, ky = hy + Math.cos(rad(ang0)) * len0;
     const fx = kx + Math.sin(rad(ang1)) * len1, fy = ky + Math.cos(rad(ang1)) * len1;
-    p.line([[hx, hy], [kx, ky]], EMU_DARK, 13);
-    p.line([[kx, ky], [fx, fy]], EMU_DARK, 10);
-    p.line([[fx, fy], [fx + toe * 26, fy + 10]], EMU_DARK, 7);
-    p.line([[fx, fy], [fx + toe * 8, fy + 18]], EMU_DARK, 6);
+    p.line([[hx, hy], [kx, ky]], EMU_DARK, 11);
+    p.line([[kx, ky], [fx, fy]], EMU_DARK, 8);
+    p.line([[fx, fy], [fx + toe * 18, fy + 7]], EMU_DARK, 6);
+    p.line([[fx, fy], [fx + toe * 5, fy + 13]], EMU_DARK, 5);
   };
-  const back = Math.sin(ph * Math.PI * 2) * 34 * stride, front = -back;
-  legPts(8 + back * 0.6, -4 + back, 118, 108, 1);
-  legPts(8 + front * 0.6, -4 + front, 118, 108, 1);
+  const back = Math.sin(ph * Math.PI * 2) * 26 * stride, front = -back;
+  legPts(8 + back * 0.6, -4 + back, 68, 58, 1);
+  legPts(8 + front * 0.6, -4 + front, 68, 58, 1);
 
   // tail puff (small, behind hip)
-  p.shadedFill(ellPts(cx - 92, hipY - 60, 44, 36, 0, 360, -20), EMU_BODY, mul(EMU_BODY, EMU_SH), light, 44);
+  p.shadedFill(ellPts(cx - 62, hipY - 34, 30, 24, 0, 360, -20), EMU_BODY, mul(EMU_BODY, EMU_SH), light, 30);
 
   // body: large bean, slight forward pitch when running
-  const bodyPts = ellPts(cx, hipY - 70, bodyLen * 0.5, bodyH * 0.5, 0, 360, -10 - 10 * panic);
-  p.shadedFill(bodyPts, EMU_BODY, mul(EMU_BODY, EMU_SH), light, 90);
-  p.poly(bodyPts, null, 11);
+  const bodyCy = hipY - 44;
+  const bodyPts = ellPts(cx, bodyCy, bodyLen * 0.5, bodyH * 0.5, 0, 360, -10 - 10 * panic);
+  p.shadedFill(bodyPts, EMU_BODY, mul(EMU_BODY, EMU_SH), light, 60);
+  p.poly(bodyPts, null, 9);
   // shaggy feather strokes (a few short dark dashes along the back, cheap texture)
   for (let i = 0; i < 6; i++) {
     const a = rad(-150 + i * 18), r = bodyLen * 0.46;
-    const x0 = cx + Math.cos(a) * r, y0 = hipY - 70 + Math.sin(a) * r * (bodyH / bodyLen);
-    p.line([[x0, y0], [x0 - 14, y0 + 10]], mul(EMU_BODY, [0.8, 0.8, 0.8]), 5);
+    const x0 = cx + Math.cos(a) * r, y0 = bodyCy + Math.sin(a) * r * (bodyH / bodyLen);
+    p.line([[x0, y0], [x0 - 9, y0 + 7]], mul(EMU_BODY, [0.8, 0.8, 0.8]), 4);
   }
 
-  // neck: S-curve of 3 tapered segments, leaning forward with panic
-  const nx0 = cx + bodyLen * 0.42, ny0 = hipY - 110;
-  const nx1 = nx0 + Math.sin(rad(neckLean)) * 70, ny1 = ny0 - Math.cos(rad(neckLean)) * 70;
-  const nx2 = nx1 + Math.sin(rad(neckLean * 1.3)) * 58, ny2 = ny1 - Math.cos(rad(neckLean * 1.3)) * 58;
-  p.line([[nx0, ny0], [nx1, ny1], [nx2, ny2]], EMU_BODY, 30);
-  p.line([[nx0, ny0], [nx1, ny1], [nx2, ny2]], EMU_BODY, 24);
+  // neck: S-curve of 2 tapered segments, leaning forward with panic, rising from the top of the body
+  const nx0 = cx + bodyLen * 0.4, ny0 = bodyCy - bodyH * 0.42;
+  const nx1 = nx0 + Math.sin(rad(neckLean)) * 46, ny1 = ny0 - Math.cos(rad(neckLean)) * 46;
+  const nx2 = nx1 + Math.sin(rad(neckLean * 1.3)) * 38, ny2 = ny1 - Math.cos(rad(neckLean * 1.3)) * 38;
+  p.line([[nx0, ny0], [nx1, ny1], [nx2, ny2]], EMU_BODY, 20);
+  p.line([[nx0, ny0], [nx1, ny1], [nx2, ny2]], EMU_BODY, 15);
 
   // head + beak
-  const hx = nx2 + Math.sin(rad(neckLean * 1.3)) * 16, hy = ny2 - Math.cos(rad(neckLean * 1.3)) * 16;
-  p.ell(hx, hy, 20, 16, EMU_DARK, 9, 0, 360, neckLean);
-  const bx = hx + Math.sin(rad(neckLean * 1.3)) * 22, by = hy - Math.cos(rad(neckLean * 1.3)) * 10;
-  p.poly([[hx + 8, hy - 6], [bx, by], [hx + 10, hy + 4]], "#2c2420", 6);
-  p.dot(hx - 4, hy - 4, 3.4, "#1a1511");
+  const hx = nx2 + Math.sin(rad(neckLean * 1.3)) * 11, hy = ny2 - Math.cos(rad(neckLean * 1.3)) * 11;
+  p.ell(hx, hy, 14, 11, EMU_DARK, 7, 0, 360, neckLean);
+  const bx = hx + Math.sin(rad(neckLean * 1.3)) * 16, by = hy - Math.cos(rad(neckLean * 1.3)) * 7;
+  p.poly([[hx + 5, hy - 4], [bx, by], [hx + 6, hy + 3]], "#2c2420", 4);
+  p.dot(hx - 3, hy - 3, 2.4, "#1a1511");
 
   p.rot = null;
 };
