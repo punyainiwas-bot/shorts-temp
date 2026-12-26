@@ -451,5 +451,31 @@
    "15: desert/day wide camera,question",
    "16: desert/night wide "
   ]
+ },
+ {
+  "ts": 1798245309,
+  "title": "Clever Hans: The Horse That Did Math",
+  "camera": "low heroic angles looking up",
+  "opening": "open at the moment of impact, freeze the feeling",
+  "motif": "everything slightly oversize, like a storybook",
+  "times": "dusk|night|storm|dawn",
+  "scenes": [
+   "1: stage/dusk medium boulder,clock,book",
+   "2: stage/night medium rock,boulder,clock",
+   "3: lab/dusk medium tablet,bottle,crystal",
+   "4: lab/night medium binoculars,ruins,tablet",
+   "5: stage/storm medium volcano,iceberg,hourglass",
+   "6: stage/dawn medium backpack,bottle,ruins",
+   "7: lab/night medium binoculars,pyramid,tablet",
+   "8: stage/dusk medium boulder,rock,hourglass",
+   "9: stage/night medium clock",
+   "10: stage/dusk medium rock",
+   "11: stage/night medium camera",
+   "12: stage/dawn wide volcano,iceberg",
+   "13: stage/storm macro volcano,iceberg",
+   "14: lab/night wide binoculars,ruins",
+   "15: lab/night medium pyramid",
+   "16: stage/night medium "
+  ]
  }
 ]

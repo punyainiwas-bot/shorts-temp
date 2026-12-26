@@ -122,6 +122,21 @@
    "fmt": "survival",
    "page": "Mauro Prosperi",
    "ts": 1798168644
+  },
+  {
+   "fmt": "whatif",
+   "page": "Year Without a Summer",
+   "ts": 1798239634
+  },
+  {
+   "fmt": "human",
+   "page": "Rick Hansen",
+   "ts": 1798241464
+  },
+  {
+   "fmt": "experiment",
+   "page": "Clever Hans",
+   "ts": 1798242439
   }
  ]
 }

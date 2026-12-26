@@ -1,22 +1,22 @@
 {
- "date": "2026-12-25 03:17 UTC",
+ "date": "2026-12-25 23:00 UTC",
  "status": "published",
- "topic": "Mauro Prosperi",
- "title": "Mauro Prosperi's 9-Day Sahara Survival",
+ "topic": "Clever Hans",
+ "title": "Clever Hans: The Horse That Did Math",
  "results": {
   "facebook": {
-   "id": "6b2dff0c2b0a871074af8168",
+   "id": "6b2f272db240e18b87c1ec40",
    "url": ""
   },
   "instagram": {
-   "id": "6b2dff1720526577bb35c8e7",
+   "id": "6b2f2737b240e18b87c1ee0b",
    "url": ""
   },
   "youtube": {
-   "id": "6b2dff0b1444d0e1aa28e5aa",
+   "id": "6b2f272a20526577bb994a03",
    "url": ""
   }
  },
  "errors": {},
- "duration": 55.5
+ "duration": 62.9
 }

@@ -1,25 +1,25 @@
 {
- "title": "Mauro Prosperi's 9-Day Sahara Survival",
- "hook_line": "Mauro Prosperi vanished in the Sahara for nine days during a marathon.",
- "takeaway": "Mauro Prosperi survived nine days in the Sahara by drinking his own urine.",
+ "title": "Clever Hans: The Horse That Did Math",
+ "hook_line": "A horse named Hans could solve math problems and tell time.",
+ "takeaway": "Clever Hans wasn't actually doing math; he was reading his owner's body language.",
  "learn": {
   "src": "plan",
   "forced": [],
   "genre": "viral_stories",
-  "hook_style": "number_shock",
+  "hook_style": "stakes_to_you",
   "comment_style": "prediction",
   "cta_style": "daily_promise",
   "speed": 1.0,
-  "music_db": -28,
-  "ts": 1798169958
+  "music_db": -32,
+  "ts": 1798243817
  },
  "icons": [],
  "keywords": [
-  "Mauro Prosperi",
-  "Sahara survival",
-  "Marathon des Sables",
-  "extreme survival",
-  "desert marathon"
+  "Clever Hans",
+  "horse math",
+  "Oskar Pfungst",
+  "animal cognition",
+  "body language"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -27,7 +27,7 @@
   "am_michael"
  ],
  "speed": 1.0,
- "music_db": -28,
+ "music_db": -32,
  "sfx": false,
  "pluck": false,
  "lead": 0.12,
@@ -36,171 +36,186 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Wikipedia: https://en.wikipedia.org/wiki/Mauro_Prosperi",
-  "Wikipedia: https://en.wikipedia.org/wiki/Mauro_Prosperi"
+  "Wikipedia: https://en.wikipedia.org/wiki/Clever_Hans",
+  "Wikipedia: https://en.wikipedia.org/wiki/Clever_Hans"
  ],
  "source_label": "Wikipedia",
- "topic": "Mauro Prosperi",
+ "topic": "Clever Hans",
  "lines": [
   {
-   "text": "Mauro Prosperi vanished for nine days in the Sahara.",
-   "show": "Mauro Prosperi vanished for nine days in the Sahara.",
+   "text": "A horse named Hans could solve math problems and tell time.",
+   "show": "A horse named Hans could solve math problems and tell time.",
    "scene": {
     "type": "hook",
-    "headline": "Vanished",
-    "visual": "Mauro Prosperi standing alone in the vast, barren Sahara desert as the sun sets."
+    "headline": "Hans",
+    "visual": "A horse standing in a barn with a blackboard behind it, a questioner standing next to it, the horse's hoof tapping on the ground."
    }
   },
   {
-   "text": "He was lost, with no water or food.",
-   "show": "He was lost, with no water or food.",
-   "scene": {
-    "type": "stat",
-    "value": "nine",
-    "label": "days",
-    "visual": "A close-up of Mauro Prosperi's dehydrated face, looking desperately around the desert."
-   }
-  },
-  {
-   "text": "He was competing in the Marathon des Sables.",
-   "show": "He was competing in the Marathon des Sables.",
-   "scene": {
-    "type": "timeline",
-    "from": "1994",
-    "to": "now",
-    "label": "years",
-    "visual": "A wide shot of Mauro Prosperi running through the desert, with the sun high in the sky."
-   }
-  },
-  {
-   "text": "But a sandstorm wiped out all signs and landmarks.",
-   "show": "But a sandstorm wiped out all signs and landmarks.",
-   "scene": {
-    "type": "claim",
-    "who": "Mauro Prosperi",
-    "says": "All signs and landmarks disappeared.",
-    "hi": "vanished",
-    "visual": "A swirling sandstorm engulfing the desert landscape."
-   }
-  },
-  {
-   "text": "According to Wikipedia: But then, a miracle happened.",
-   "show": "According to Wikipedia: But then, a miracle happened.",
+   "text": "But how could a horse understand numbers and time?",
+   "show": "But how could a horse understand numbers and time?",
    "scene": {
     "type": "question",
-    "q": "What miracle?",
-    "hi": "miracle",
-    "visual": "Mauro Prosperi's face in close-up, looking shocked and relieved."
+    "q": "How could a horse understand numbers?",
+    "hi": "question",
+    "visual": "A person standing next to the horse, looking puzzled, hand on chin."
    }
   },
   {
-   "text": "He drank his urine to survive, hoping for rescue.",
-   "show": "He drank his urine to survive, hoping for rescue.",
-   "scene": {
-    "type": "stat",
-    "value": "nine days",
-    "label": "alone",
-    "visual": "Prosperi, dehydrated and desperate, drinking from a water bottle with a grimace, wide reveal."
-   }
-  },
-  {
-   "text": "His food ran out, and he faced starvation.",
-   "show": "His food ran out, and he faced starvation.",
-   "scene": {
-    "type": "timeline",
-    "from": "fourth day",
-    "to": "sixth day",
-    "label": "starvation",
-    "visual": "A barren desert landscape, with Prosperi lying on the sand, looking at his empty backpack, push-in."
-   }
-  },
-  {
-   "text": "Temperatures hit forty-six degrees Celsius, risking heat stroke.",
-   "show": "Temperatures hit 46 degrees Celsius, risking heat stroke.",
-   "scene": {
-    "type": "stat",
-    "value": "46",
-    "label": "degrees",
-    "visual": "Prosperi, sweating heavily, wiping his brow under a scorching sun, whip pan."
-   }
-  },
-  {
-   "text": "But no one found him, and hope seemed lost.",
-   "show": "But no one found him, and hope seemed lost.",
-   "scene": {
-    "type": "question",
-    "q": "Would anyone find him?",
-    "hi": "hope",
-    "visual": "Prosperi sitting alone in the desert, looking up at the sky, macro close-up."
-   }
-  },
-  {
-   "text": "Then, a helicopter appeared on the horizon.",
-   "show": "Then, a helicopter appeared on the horizon.",
+   "text": "In nineteen oh-seven, psychologist Oskar Pfungst investigated.",
+   "show": "In 1907, psychologist Oskar Pfungst investigated.",
    "scene": {
     "type": "hook",
-    "headline": "helicopter",
-    "visual": "A small helicopter flying over the desert, with Prosperi waving frantically below, pull-back."
+    "headline": "1907 psychologist Oskar Pfungst",
+    "visual": "A man in a lab coat standing next to the horse, notebook in hand, looking at the horse."
    }
   },
   {
-   "text": "But it was just a search helicopter for another runner.",
-   "show": "But it was just a search helicopter for another runner.",
+   "text": "He found Hans wasn't doing math, but reading cues.",
+   "show": "He found Hans wasn't doing math, but reading cues.",
    "scene": {
     "type": "claim",
-    "who": "Prosperi",
-    "says": "It was not meant for me",
-    "hi": "disappointment",
-    "visual": "Mauro Prosperi standing alone in the desert, looking up at the helicopter, camera whip pan to the helicopter flying away"
+    "who": "Oskar Pfungst",
+    "says": "Hans wasn't doing math, but reading cues.",
+    "hi": "Cues",
+    "visual": "The man in the lab coat pointing to the horse's eyes, then to the questioner's face."
    }
   },
   {
-   "text": "He was found nine days later, near death.",
-   "show": "He was found nine days later, near death.",
+   "text": "According to Wikipedia: But Hans still got the answers right.",
+   "show": "According to Wikipedia: But Hans still got the answers right.",
    "scene": {
-    "type": "stat",
-    "value": "nine",
-    "label": "days",
-    "visual": "Mauro Prosperi lying on the sand, weak and dehydrated, camera slowly pulling back to show the vast desert around him"
+    "type": "question",
+    "q": "But Hans still got the answers right?",
+    "hi": "Right",
+    "visual": "The horse's hoof tapping rapidly on the ground, the questioner's face showing surprise."
    }
   },
   {
-   "text": "Prosperi returned home, a survivor of the Sahara's wrath.",
-   "show": "Prosperi returned home, a survivor of the Sahara's wrath.",
-   "scene": {
-    "type": "timeline",
-    "from": "1994",
-    "to": "present",
-    "label": "survivor",
-    "visual": "Mauro Prosperi walking out of the desert, camera pulling back to show him walking towards the horizon"
-   }
-  },
-  {
-   "text": "His story became a testament to human resilience and luck.",
-   "show": "His story became a testament to human resilience and luck.",
+   "text": "Pfungst used blinders to hide questioners' body language.",
+   "show": "Pfungst used blinders to hide questioners' body language.",
    "scene": {
     "type": "compare",
     "left": {
-     "title": "Survival",
-     "sub": "Resilience",
-     "icon": "heart"
+     "title": "Blinders",
+     "sub": "hide cues",
+     "icon": "shield"
     },
     "right": {
-     "title": "Luck",
-     "sub": "",
-     "icon": "price_tag"
-    },
-    "visual": "Mauro Prosperi looking at the desert sky, camera macro close-up on his face showing a mix of gratitude and awe"
+     "title": "Hans",
+     "sub": "still answers",
+     "icon": "truck"
+    }
    }
   },
   {
-   "text": "Will Mauro Prosperi ever run the Marathon des Sables again? Comment yes or no, and tell us why.",
-   "show": "Will Mauro Prosperi ever run the Marathon des Sables again? Comment yes or no, and tell us why.",
+   "text": "Pfungst found Hans could read subtle changes in questioners' faces.",
+   "show": "Pfungst found Hans could read subtle changes in questioners' faces.",
+   "scene": {
+    "type": "stat",
+    "value": "subtle",
+    "label": "changes"
+   }
+  },
+  {
+   "text": "As Hans tapped, tension in questioners' faces decreased.",
+   "show": "As Hans tapped, tension in questioners' faces decreased.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "tension",
+      "icon": "heart"
+     },
+     {
+      "text": "decreases",
+      "icon": "chart_down"
+     },
+     {
+      "text": "correct",
+      "icon": "bar_chart"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Critics argued Pfungst should prove cues could give wrong answers.",
+   "show": "Critics argued Pfungst should prove cues could give wrong answers.",
    "scene": {
     "type": "question",
-    "q": "Will Mauro Prosperi run again?",
-    "hi": "survivor",
-    "visual": "Mauro Prosperi standing on the starting line of the race, camera whip pan to the race participants running in the distance"
+    "q": "prove wrong",
+    "hi": "prove"
+   }
+  },
+  {
+   "text": "But Pfungst couldn't make Hans give wrong answers on purpose.",
+   "show": "But Pfungst couldn't make Hans give wrong answers on purpose.",
+   "scene": {
+    "type": "claim",
+    "who": "Pfungst",
+    "says": "can't make wrong",
+    "hi": "can't"
+   }
+  },
+  {
+   "text": "Pfungst realized he couldn't control his own cues, even when trying.",
+   "show": "Pfungst realized he couldn't control his own cues, even when trying.",
+   "scene": {
+    "type": "hook",
+    "headline": "Pfungst realized he couldn't",
+    "visual": "Pfungst frustrated, trying to control his cues, camera whip pan"
+   }
+  },
+  {
+   "text": "This shows how our expectations can unconsciously influence others.",
+   "show": "This shows how our expectations can unconsciously influence others.",
+   "scene": {
+    "type": "stat",
+    "value": "Clever Hans effect",
+    "label": "effect",
+    "visual": "Pfungst thinking deeply, camera pull-back"
+   }
+  },
+  {
+   "text": "Hans was clever, but not at math; he read body language instead.",
+   "show": "Hans was clever, but not at math; he read body language instead.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "clever",
+      "icon": "store"
+     },
+     {
+      "text": "not math",
+      "icon": "globe"
+     },
+     {
+      "text": "read cues",
+      "icon": "price_tag"
+     }
+    ],
+    "visual": "Hans the horse looking at Pfungst, camera macro close-up"
+   }
+  },
+  {
+   "text": "We now test humans and animals in isolated setups to avoid cues.",
+   "show": "We now test humans and animals in isolated setups to avoid cues.",
+   "scene": {
+    "type": "timeline",
+    "from": "1907",
+    "to": "now",
+    "label": "now",
+    "visual": "Laboratory testing animals isolated, wide reveal"
+   }
+  },
+  {
+   "text": "Will Hans' trick ever be replicated in a controlled experiment? Comment yes or no, and tell us why.",
+   "show": "Will Hans' trick ever be replicated in a controlled experiment? Comment yes or no, and tell us why.",
+   "scene": {
+    "type": "hook",
+    "headline": "Hans' trick ever be",
+    "visual": "Hans looking at the camera, camera whip pan"
    }
   },
   {
@@ -211,6 +226,6 @@
    "gap": 0.2
   }
  ],
- "genre_slot": 2,
- "story_format": "survival"
+ "genre_slot": 1,
+ "story_format": "experiment"
 }

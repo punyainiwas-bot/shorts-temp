@@ -23,12 +23,18 @@
    "kind": "other",
    "aspect": "none",
    "wants": ""
+  },
+  {
+   "d": "2026-12-25",
+   "kind": "other",
+   "aspect": "none",
+   "wants": ""
   }
  ],
- "when": "2026-12-25 03:17 UTC",
+ "when": "2026-12-25 23:00 UTC",
  "summary": {
   "days": 14,
-  "comments": 4,
+  "comments": 5,
   "praise": 1,
   "complaints": {
    "visuals": 1
