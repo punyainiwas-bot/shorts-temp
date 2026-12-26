@@ -1,0 +1,37 @@
+name: Emu war video voice
+
+# Makes the narration and word timings for cartoon3d/emuwar/script.json with the channel voice chain
+# (Speechify "alec", then edge-tts, then Kokoro) and pushes narration.wav, lines.json and words.json to the emuwar-voice branch.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg
+          pip install numpy scipy requests edge-tts kokoro-onnx faster-whisper
+      - name: Narration
+        env:
+          SPEECHIFY_API_KEY: ${{ secrets.SPEECHIFY_API_KEY }}
+        run: python pipeline/voice.py cartoon3d/emuwar
+      - name: Word timings
+        run: python pipeline/words.py cartoon3d/emuwar
+      - name: Push to the emuwar-voice branch
+        if: always()
+        run: |
+          mkdir -p /tmp/keep && cp cartoon3d/emuwar/data/narration.wav cartoon3d/emuwar/data/lines.json cartoon3d/emuwar/data/words.json cartoon3d/emuwar/data/words.txt /tmp/keep/ || true
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git checkout --orphan voice-out; git rm -rf . -q
+          cp /tmp/keep/* . ; git add -f .
+          git commit -m "emuwar narration"
+          git push -f origin HEAD:refs/heads/emuwar-voice
