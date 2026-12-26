@@ -946,13 +946,16 @@ export const emuSide = (p: Pen, phase: number, panic = 1, facing = 1, light = DE
   const bodyCy = hipY - 44;
   const bodyPts = ellPts(cx, bodyCy, bodyLen * 0.5, bodyH * 0.5, 0, 360, -10 - 10 * panic);
   p.shadedFill(bodyPts, EMU_BODY, mul(EMU_BODY, EMU_SH), light, 60);
+  // shaggy feather strokes (a few short dark dashes along the back, cheap texture), clipped inside the body
+  // so they never break the clean ink silhouette drawn on top of them
+  p.clip(bodyPts, () => {
+    for (let i = 0; i < 6; i++) {
+      const a = rad(-150 + i * 18), r = bodyLen * 0.46;
+      const x0 = cx + Math.cos(a) * r, y0 = bodyCy + Math.sin(a) * r * (bodyH / bodyLen);
+      p.line([[x0, y0], [x0 - 9, y0 + 7]], mul(EMU_BODY, [0.8, 0.8, 0.8]), 4);
+    }
+  });
   p.poly(bodyPts, null, 9);
-  // shaggy feather strokes (a few short dark dashes along the back, cheap texture)
-  for (let i = 0; i < 6; i++) {
-    const a = rad(-150 + i * 18), r = bodyLen * 0.46;
-    const x0 = cx + Math.cos(a) * r, y0 = bodyCy + Math.sin(a) * r * (bodyH / bodyLen);
-    p.line([[x0, y0], [x0 - 9, y0 + 7]], mul(EMU_BODY, [0.8, 0.8, 0.8]), 4);
-  }
 
   // neck: S-curve of 2 tapered segments, leaning forward with panic, rising from the top of the body
   const nx0 = cx + bodyLen * 0.4, ny0 = bodyCy - bodyH * 0.42;
