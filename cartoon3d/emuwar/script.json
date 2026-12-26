@@ -1,0 +1,32 @@
+{
+ "voice": "speechify:alec",
+ "fallbacks": [
+  "edge:en-US-AndrewMultilingualNeural",
+  "am_michael"
+ ],
+ "speed": 1.05,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.28,
+ "lines": [
+  {"text": "In nineteen thirty-two, Australia sent its army to lose a war against birds.", "gap": 0.3},
+  {"text": "Western Australia. Farmers who'd fought in World War One were now fighting drought,"},
+  {"text": "and losing their wheat to twenty thousand emus storming in from the outback.", "gap": 0.25},
+  {"text": "So the government did what governments do: it sent in the military.", "gap": 0.15},
+  {"text": "Soldiers, trucks, and two machine guns, rolling out to the farms like it was a real campaign.", "gap": 0.25},
+  {"text": "The birds didn't form a herd. They didn't run in a line."},
+  {"text": "They split into dozens of little groups, and scattered the second the guns opened up.", "gap": 0.2},
+  {"text": "The gunners found one bird in their sights for about a second"},
+  {"text": "before it vanished behind twenty others, running flat out in twenty different directions.", "gap": 0.2},
+  {"text": "Then the guns themselves started jamming, choked by the dust the stampede kicked up,"},
+  {"text": "one of them after barely a dozen shots.", "gap": 0.3},
+  {"text": "Luckily, nobody in uniform was hurt.", "gap": 0.2},
+  {"text": "Unluckily, neither were most of the emus. Weeks of ammunition, for a few hundred birds.", "gap": 0.3},
+  {"text": "You see, a machine gun is built to stop a wall of men walking straight at it together."},
+  {"text": "Spray a swarm instead, and every shot has nowhere to land, because there's no wall left to hit.", "gap": 0.3},
+  {"text": "So Australia quietly called off its own army,"},
+  {"text": "and solved the problem with something far less glamorous: fences, and a bounty for every beak a farmer brought in himself.", "gap": 0.3},
+  {"text": "The emus, officially, were never defeated.", "gap": 0.25},
+  {"text": "Do you think twenty thousand birds really beat the army? Comment yes or no."}
+ ]
+}
