@@ -25,10 +25,10 @@ const rng = (seed: number) => { let s = seed >>> 0; return () => { s = (s * 1664
 
 export const wheatTex = () => paintTex("wheat", 512, 512, (g, w, h) => {
   const r = rng(7);
-  g.fillStyle = "#c7a94a"; g.fillRect(0, 0, w, h);
+  g.fillStyle = "#a9873f"; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 2600; i++) {
     const x = r() * w, y = r() * h, l = 6 + r() * 10;
-    g.strokeStyle = `rgba(${140 + r() * 60 | 0},${110 + r() * 50 | 0},${40 + r() * 30 | 0},0.55)`;
+    g.strokeStyle = `rgba(${120 + r() * 50 | 0},${92 + r() * 40 | 0},${35 + r() * 25 | 0},0.5)`;
     g.lineWidth = 1.2;
     g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 3, y - l); g.stroke();
   }

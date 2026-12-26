@@ -136,7 +136,7 @@ export const stage = (pool: Pool, root: THREE.Object3D, id: number, f: number, l
     const so: SideOpts = { mode: "stand", expr: "stern", light: 2.1, seed: (i % 7) + 1, phase: (t * 1.2 + i) % 1 } as SideOpts;
     const key = side ? `S|${i}|${JSON.stringify(so)}` : `F|${i}|${JSON.stringify(fo)}`;
     a.r = pool.req(key, w, h, k * 1.5, (p) => (side ? bodySide(p, outfit, so) : bodyFront(p, outfit, fo)));
-    a.bind();
+    
     a.mesh.position.set(x, y, z);
     a.mesh.scale.setScalar(scale);
     a.mesh.rotation.y = mirror ? Math.PI : 0;
@@ -148,7 +148,7 @@ export const stage = (pool: Pool, root: THREE.Object3D, id: number, f: number, l
     const ph = Math.round(phase * 12) / 12, pn = Math.round(panic * 6) / 6;
     const key = `E|${ph}|${pn}|${facing}`;
     a.r = pool.req(key, w, h, k, (p) => emuSide(p, ph, pn, facing));
-    a.bind();
+    
     a.mesh.position.set(x, y, z);
     a.mesh.scale.setScalar(scale);
     a.mesh.visible = true;
@@ -180,7 +180,7 @@ export const stage = (pool: Pool, root: THREE.Object3D, id: number, f: number, l
       const pts = flock(t - 761 / FPS, 8, panic, 0, -12, 6);
       pts.forEach((p, i) => { placeEmu(i + 3, p[0], p[1], p[2], (runPhase(t) + i * 0.2) % 1, panic, 1, 0.9); if (DF[i]) {
         const a = DF[i]; const u = ((t * 1.6 + i) % 1);
-        a.r = pool.req(`dust|${Math.round(u * 8)}`, 220, 220, 1, (p) => fxDust(p, u)); a.bind(); a.use(true);
+        a.r = pool.req(`dust|${Math.round(u * 8)}`, 220, 220, 1, (p) => fxDust(p, u)); a.use(true);
         a.mesh.position.set(p[0], 0.1, p[2]); a.mesh.scale.setScalar(1.6); a.mesh.rotation.x = -Math.PI / 2; a.mesh.visible = true;
       } });
       break;
@@ -226,4 +226,9 @@ export const stage = (pool: Pool, root: THREE.Object3D, id: number, f: number, l
       break;
     }
   }
+
+  // the pool needs every req() queued above before any canvas is actually drawn (flush), and bind() (which reads
+  // the resulting texture) must run only after that: do both here, once, after every placement this frame.
+  pool.flush();
+  for (const a of [...SA, ...EA, ...DF, ...BF]) if (a.mesh.visible) a.bind();
 };

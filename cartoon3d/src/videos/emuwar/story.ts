@@ -89,7 +89,7 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => {
 // the "wall" formation demo for shot 10 standing at z=18.
 export const FENCE_Z = 0;
 const S1a = (f: number) => dolly([0, 9, 34], [0, 2, -14], pushK(f, 0, 0.0014), { fov: 46 });
-const S2a = (f: number) => dolly([-10, 2.2, -16], [-18, 1.7, -28], pushK(f, 164, 0.0022), { fov: 40 });
+const S2a = (f: number) => dolly([-9, 2.0, -5], [-18, 1.4, -27], pushK(f, 164, 0.0014), { fov: 42 });
 const S3a = (f: number) => dolly([6, 3.4, 10], [0, 1.4, -6], pushK(f, 316, 0.0022), { fov: 42 });
 const S4a = (f: number) => dolly([16, 3.2, 20 - T(f) * 0.0], [2, 1.6, 6], pushK(f, 454, 0.0016), { fov: 40 });
 const S4b = (f: number) => dolly([10, 2.2, 10], [0, 1.4, -2], pushK(f, 600, 0.0018, 0.004, 26), { fov: 38, roll: 0.02 });
@@ -148,8 +148,8 @@ export const keyEnd = (id: number, f: number) => {
 // ---------------- lens: depth of field ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 12 },
-  { f: 164, cInf: 10 },
+  { f: 0, cInf: 0 },
+  { f: 164, cInf: 7 },
   { f: 316, cInf: 0 },
   { f: 454, cInf: 0 },
   { f: 761, cInf: 0 },

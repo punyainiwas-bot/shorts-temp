@@ -96,8 +96,7 @@ export class World {
       this.truckB.rotation.y = Math.PI * 0.08;
     }
 
-    stage(this.pool, this.root, id, f, key);
-    this.pool.flush();
+    stage(this.pool, this.root, id, f, key); // flushes the pool and binds actor textures itself
     return look;
   }
 }
