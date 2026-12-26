@@ -606,5 +606,45 @@
   "facebook": "",
   "instagram": "",
   "youtube": ""
+ },
+ {
+  "date": "2026-12-25",
+  "topic": "Clever Hans",
+  "title": "Clever Hans: The Horse That Did Math",
+  "tags": {
+   "src": "plan",
+   "forced": [],
+   "genre": "viral_stories",
+   "hook_style": "stakes_to_you",
+   "comment_style": "prediction",
+   "cta_style": "daily_promise",
+   "speed": 1.0,
+   "music_db": -32,
+   "ts": 1798243817
+  },
+  "icons": [],
+  "facebook": "",
+  "instagram": "",
+  "youtube": ""
+ },
+ {
+  "date": "2026-12-26",
+  "topic": "Kryptos",
+  "title": "Kryptos: The CIA's Unsolved Code",
+  "tags": {
+   "src": "plan",
+   "forced": [],
+   "genre": "viral_stories",
+   "hook_style": "stakes_to_you",
+   "comment_style": "prediction",
+   "cta_style": "daily_promise",
+   "speed": 1.0,
+   "music_db": -32,
+   "ts": 1798256676
+  },
+  "icons": [],
+  "facebook": "",
+  "instagram": "",
+  "youtube": ""
  }
 ]

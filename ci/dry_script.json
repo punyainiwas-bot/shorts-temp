@@ -1,25 +1,25 @@
 {
- "title": "Mauro Prosperi's 9-Day Sahara Survival",
- "hook_line": "Mauro Prosperi vanished in the Sahara for nine days during a marathon.",
- "takeaway": "Mauro Prosperi survived nine days in the Sahara by drinking his own urine.",
+ "title": "Kryptos: The CIA's Unsolved Code",
+ "hook_line": "A sculpture with a code that baffles cryptanalysts worldwide",
+ "takeaway": "Kryptos remains one of the most famous unsolved codes in the world.",
  "learn": {
   "src": "plan",
   "forced": [],
   "genre": "viral_stories",
-  "hook_style": "number_shock",
+  "hook_style": "stakes_to_you",
   "comment_style": "prediction",
   "cta_style": "daily_promise",
   "speed": 1.0,
-  "music_db": -28,
-  "ts": 1798169958
+  "music_db": -32,
+  "ts": 1798256676
  },
  "icons": [],
  "keywords": [
-  "Mauro Prosperi",
-  "Sahara survival",
-  "Marathon des Sables",
-  "extreme survival",
-  "desert marathon"
+  "Kryptos sculpture",
+  "CIA code",
+  "unsolved cipher",
+  "Jim Sanborn",
+  "Vigenère cipher"
  ],
  "voice": "speechify:alec",
  "fallbacks": [
@@ -27,7 +27,7 @@
   "am_michael"
  ],
  "speed": 1.0,
- "music_db": -28,
+ "music_db": -32,
  "sfx": false,
  "pluck": false,
  "lead": 0.12,
@@ -36,171 +36,166 @@
  "music": "bed",
  "channel": "LEARNFROMANSHH",
  "sources": [
-  "Wikipedia: https://en.wikipedia.org/wiki/Mauro_Prosperi",
-  "Wikipedia: https://en.wikipedia.org/wiki/Mauro_Prosperi"
+  "Wikipedia: https://en.wikipedia.org/wiki/Kryptos",
+  "Wikipedia: https://en.wikipedia.org/wiki/Kryptos"
  ],
  "source_label": "Wikipedia",
- "topic": "Mauro Prosperi",
+ "topic": "Kryptos",
  "lines": [
   {
-   "text": "Mauro Prosperi vanished for nine days in the Sahara.",
-   "show": "Mauro Prosperi vanished for nine days in the Sahara.",
+   "text": "A sculpture with a code no one can crack.",
+   "show": "A sculpture with a code no one can crack.",
    "scene": {
     "type": "hook",
-    "headline": "Vanished",
-    "visual": "Mauro Prosperi standing alone in the vast, barren Sahara desert as the sun sets."
+    "headline": "Unsolvable",
+    "visual": "A copper sculpture with encrypted text, wide reveal."
    }
   },
   {
-   "text": "He was lost, with no water or food.",
-   "show": "He was lost, with no water or food.",
+   "text": "But it's not just any code, it's a Vigenère cipher.",
+   "show": "But it's not just any code, it's a Vigenère cipher.",
    "scene": {
     "type": "stat",
-    "value": "nine",
-    "label": "days",
-    "visual": "A close-up of Mauro Prosperi's dehydrated face, looking desperately around the desert."
+    "value": "Vigenère",
+    "label": "cipher",
+    "visual": "Close-up of the encrypted text on the sculpture, push-in."
    }
   },
   {
-   "text": "He was competing in the Marathon des Sables.",
-   "show": "He was competing in the Marathon des Sables.",
+   "text": "Jim Sanborn created it in nineteen ninety, a puzzle for the CIA.",
+   "show": "Jim Sanborn created it in 1990, a puzzle for the CIA.",
    "scene": {
     "type": "timeline",
-    "from": "1994",
+    "from": "1990",
     "to": "now",
     "label": "years",
-    "visual": "A wide shot of Mauro Prosperi running through the desert, with the sun high in the sky."
+    "visual": "A timeline showing the years from 1990 to present, whip pan."
    }
   },
   {
-   "text": "But a sandstorm wiped out all signs and landmarks.",
-   "show": "But a sandstorm wiped out all signs and landmarks.",
+   "text": "The first three parts were solved, but the fourth remains a mystery.",
+   "show": "The first three parts were solved, but the fourth remains a mystery.",
    "scene": {
     "type": "claim",
-    "who": "Mauro Prosperi",
-    "says": "All signs and landmarks disappeared.",
-    "hi": "vanished",
-    "visual": "A swirling sandstorm engulfing the desert landscape."
+    "who": "Jim Sanborn",
+    "says": "The fourth remains unsolved",
+    "hi": "mystery",
+    "visual": "Jim Sanborn standing next to the sculpture, thumbs_up."
    }
   },
   {
-   "text": "According to Wikipedia: But then, a miracle happened.",
-   "show": "According to Wikipedia: But then, a miracle happened.",
-   "scene": {
-    "type": "question",
-    "q": "What miracle?",
-    "hi": "miracle",
-    "visual": "Mauro Prosperi's face in close-up, looking shocked and relieved."
-   }
-  },
-  {
-   "text": "He drank his urine to survive, hoping for rescue.",
-   "show": "He drank his urine to survive, hoping for rescue.",
+   "text": "According to Wikipedia, Sanborn hinted at a fifth message.",
+   "show": "According to Wikipedia, Sanborn hinted at a fifth message.",
    "scene": {
     "type": "stat",
-    "value": "nine days",
-    "label": "alone",
-    "visual": "Prosperi, dehydrated and desperate, drinking from a water bottle with a grimace, wide reveal."
+    "value": "fifth",
+    "label": "message",
+    "visual": "A close-up of Sanborn's face as he hints, macro close-up."
    }
   },
   {
-   "text": "His food ran out, and he faced starvation.",
-   "show": "His food ran out, and he faced starvation.",
-   "scene": {
-    "type": "timeline",
-    "from": "fourth day",
-    "to": "sixth day",
-    "label": "starvation",
-    "visual": "A barren desert landscape, with Prosperi lying on the sand, looking at his empty backpack, push-in."
-   }
-  },
-  {
-   "text": "Temperatures hit forty-six degrees Celsius, risking heat stroke.",
-   "show": "Temperatures hit 46 degrees Celsius, risking heat stroke.",
-   "scene": {
-    "type": "stat",
-    "value": "46",
-    "label": "degrees",
-    "visual": "Prosperi, sweating heavily, wiping his brow under a scorching sun, whip pan."
-   }
-  },
-  {
-   "text": "But no one found him, and hope seemed lost.",
-   "show": "But no one found him, and hope seemed lost.",
-   "scene": {
-    "type": "question",
-    "q": "Would anyone find him?",
-    "hi": "hope",
-    "visual": "Prosperi sitting alone in the desert, looking up at the sky, macro close-up."
-   }
-  },
-  {
-   "text": "Then, a helicopter appeared on the horizon.",
-   "show": "Then, a helicopter appeared on the horizon.",
+   "text": "The fourth part has stumped everyone for decades.",
+   "show": "The fourth part has stumped everyone for decades.",
    "scene": {
     "type": "hook",
-    "headline": "helicopter",
-    "visual": "A small helicopter flying over the desert, with Prosperi waving frantically below, pull-back."
+    "headline": "fourth part has stumped",
+    "visual": "A large copper plate with encrypted text, the camera slowly zooms in on the unreadable symbols."
    }
   },
   {
-   "text": "But it was just a search helicopter for another runner.",
-   "show": "But it was just a search helicopter for another runner.",
+   "text": "Even the NSA couldn't crack it, despite their best efforts.",
+   "show": "Even the NSA couldn't crack it, despite their best efforts.",
    "scene": {
     "type": "claim",
-    "who": "Prosperi",
-    "says": "It was not meant for me",
-    "hi": "disappointment",
-    "visual": "Mauro Prosperi standing alone in the desert, looking up at the helicopter, camera whip pan to the helicopter flying away"
+    "who": "NSA",
+    "says": "couldn't crack it",
+    "hi": "failed",
+    "visual": "A group of NSA analysts huddled around a table, looking frustrated at a pile of papers."
    }
   },
   {
-   "text": "He was found nine days later, near death.",
-   "show": "He was found nine days later, near death.",
+   "text": "Sanborn himself has only given four vague clues, keeping everyone guessing.",
+   "show": "Sanborn himself has only given four vague clues, keeping everyone guessing.",
    "scene": {
     "type": "stat",
-    "value": "nine",
-    "label": "days",
-    "visual": "Mauro Prosperi lying on the sand, weak and dehydrated, camera slowly pulling back to show the vast desert around him"
+    "value": "four",
+    "label": "clues",
+    "visual": "Jim Sanborn standing in front of the sculpture, holding a small notebook with cryptic notes."
    }
   },
   {
-   "text": "Prosperi returned home, a survivor of the Sahara's wrath.",
-   "show": "Prosperi returned home, a survivor of the Sahara's wrath.",
+   "text": "The code's complexity increases, making it even harder to solve.",
+   "show": "The code's complexity increases, making it even harder to solve.",
    "scene": {
     "type": "timeline",
-    "from": "1994",
-    "to": "present",
-    "label": "survivor",
-    "visual": "Mauro Prosperi walking out of the desert, camera pulling back to show him walking towards the horizon"
+    "from": "1990",
+    "to": "2025",
+    "label": "complexity",
+    "visual": "A timeline showing the years from 1990 to 2025, with the complexity of the code increasing over time."
    }
   },
   {
-   "text": "His story became a testament to human resilience and luck.",
-   "show": "His story became a testament to human resilience and luck.",
-   "scene": {
-    "type": "compare",
-    "left": {
-     "title": "Survival",
-     "sub": "Resilience",
-     "icon": "heart"
-    },
-    "right": {
-     "title": "Luck",
-     "sub": "",
-     "icon": "price_tag"
-    },
-    "visual": "Mauro Prosperi looking at the desert sky, camera macro close-up on his face showing a mix of gratitude and awe"
-   }
-  },
-  {
-   "text": "Will Mauro Prosperi ever run the Marathon des Sables again? Comment yes or no, and tell us why.",
-   "show": "Will Mauro Prosperi ever run the Marathon des Sables again? Comment yes or no, and tell us why.",
+   "text": "Some believe the solution is hidden somewhere on the CIA grounds.",
+   "show": "Some believe the solution is hidden somewhere on the CIA grounds.",
    "scene": {
     "type": "question",
-    "q": "Will Mauro Prosperi run again?",
-    "hi": "survivor",
-    "visual": "Mauro Prosperi standing on the starting line of the race, camera whip pan to the race participants running in the distance"
+    "q": "hidden somewhere",
+    "hi": "where",
+    "visual": "A wide shot of the CIA grounds, with the sculpture in the center, and a person looking around suspiciously."
+   }
+  },
+  {
+   "text": "But the real mystery lies in the artist's intentions.",
+   "show": "But the real mystery lies in the artist's intentions.",
+   "scene": {
+    "type": "flow",
+    "steps": [
+     {
+      "text": "intentions",
+      "icon": "brain"
+     },
+     {
+      "text": "?",
+      "icon": "question"
+     }
+    ],
+    "visual": "Jim Sanborn sitting at a desk, staring at a piece of paper with the Kryptos design, a look of deep thought on his face."
+   }
+  },
+  {
+   "text": "The final clue might not even be a clue at all.",
+   "show": "The final clue might not even be a clue at all.",
+   "scene": {
+    "type": "question",
+    "q": "Is it a riddle?",
+    "hi": "riddle"
+   }
+  },
+  {
+   "text": "Sanborn's hints could be misleading, a red herring.",
+   "show": "Sanborn's hints could be misleading, a red herring.",
+   "scene": {
+    "type": "claim",
+    "who": "Jim Sanborn",
+    "says": "hints are misleading",
+    "hi": "misleading"
+   }
+  },
+  {
+   "text": "Maybe the solution is a question, not a code.",
+   "show": "Maybe the solution is a question, not a code.",
+   "scene": {
+    "type": "hook",
+    "headline": "Maybe the solution"
+   }
+  },
+  {
+   "text": "Would you solve it if you had the key? Comment yes or no.",
+   "show": "Would you solve it if you had the key? Comment yes or no.",
+   "scene": {
+    "type": "question",
+    "q": "Would you solve it?",
+    "hi": "solve"
    }
   },
   {
@@ -212,5 +207,5 @@
   }
  ],
  "genre_slot": 2,
- "story_format": "survival"
+ "story_format": "mystery"
 }

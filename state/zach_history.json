@@ -451,5 +451,57 @@
    "15: desert/day wide camera,question",
    "16: desert/night wide "
   ]
+ },
+ {
+  "ts": 1798245309,
+  "title": "Clever Hans: The Horse That Did Math",
+  "camera": "low heroic angles looking up",
+  "opening": "open at the moment of impact, freeze the feeling",
+  "motif": "everything slightly oversize, like a storybook",
+  "times": "dusk|night|storm|dawn",
+  "scenes": [
+   "1: stage/dusk medium boulder,clock,book",
+   "2: stage/night medium rock,boulder,clock",
+   "3: lab/dusk medium tablet,bottle,crystal",
+   "4: lab/night medium binoculars,ruins,tablet",
+   "5: stage/storm medium volcano,iceberg,hourglass",
+   "6: stage/dawn medium backpack,bottle,ruins",
+   "7: lab/night medium binoculars,pyramid,tablet",
+   "8: stage/dusk medium boulder,rock,hourglass",
+   "9: stage/night medium clock",
+   "10: stage/dusk medium rock",
+   "11: stage/night medium camera",
+   "12: stage/dawn wide volcano,iceberg",
+   "13: stage/storm macro volcano,iceberg",
+   "14: lab/night wide binoculars,ruins",
+   "15: lab/night medium pyramid",
+   "16: stage/night medium "
+  ]
+ },
+ {
+  "ts": 1798259005,
+  "title": "Kryptos: The CIA's Unsolved Code",
+  "camera": "vertigo zooms on the big moments",
+  "opening": "open with a whip-in on the hero mid-action",
+  "motif": "heavy atmosphere: dust, snow or rain in the air",
+  "times": "day|dawn|night",
+  "scenes": [
+   "1: cave/dawn wide screen,statue",
+   "2: cave/dawn close statue,paper",
+   "3: cave/night medium clock,book",
+   "4: cave/dawn medium statue,tablet",
+   "5: cave/dawn macro hourglass",
+   "6: cave/night close question",
+   "7: cave/dawn medium tablet",
+   "8: cave/dawn close brain",
+   "9: cave/day wide screen,hourglass",
+   "10: cave/night wide clock",
+   "11: cave/dawn medium table,paper",
+   "12: cave/day close tablet,hourglass",
+   "13: cave/night wide book",
+   "14: cave/dawn medium brain",
+   "15: cave/day close key,question",
+   "16: cave/night wide brain"
+  ]
  }
 ]

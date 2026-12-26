@@ -1,29 +1,29 @@
-# Weekly report, week ending 2026-12-25
+# Weekly report, week ending 2026-12-26
 
-Subscribers 10 against a target of 13 today (-3). Views 6,991, videos 41. Subscribers gained in 7 days: 0.
+Subscribers 10 against a target of 13 today (-3). Views 7,264, videos 42. Subscribers gained in 7 days: 0.
 
 ## Best videos this week
 
 | Views | Views per day | Retention % | Title |
 | --- | --- | --- | --- |
-| 305 | 51 | 30.0 | Mosquito Magnet Test: 465 Festival-Goers vs 1,700 Mosquitoes |
-| 127 | 0 |  | Norwegian Built a Raft to Prove a Theory |
-| 98 | 25 | 40.2 | Was Earth Once a Snowball? The Shocking Truth |
-| 65 | 13 | 36.2 | Yossi Ghinsberg's Amazon Survival |
-| 63 | 12 | 18.0 | Grandpa's Cricket Catastrophe |
+| 321 | 176 | 66.3 | Norwegian Built a Raft to Prove a Theory |
+| 98 | 20 | 37.9 | Was Earth Once a Snowball? The Shocking Truth |
+| 65 | 11 | 36.2 | Yossi Ghinsberg's Amazon Survival |
+| 63 | 10 | 18.0 | Grandpa's Cricket Catastrophe |
+| 59 | 12 | 43.9 | Last Soviet Citizen: 311 Days in Space Alone |
 
 ## Weakest videos this week
 
 - 0 views: Top stories explained: Micron's Revenue Quadruples but Stock Drops and 4 more
-- 4 views: Top stories explained: 2026 Global Economy: War and AI Growth and 4 more
 - 8 views: How a Summer Camp Experiment Spawned Intergroup Hatred
+- 10 views: Clever Hans: The Horse That Did Math
 
 ## Average views per video by genre (all tracked videos)
 
 | Genre | Average views | Videos |
 | --- | --- | --- |
 | science | 309 | 5 |
-| business_economics | 120 | 19 |
+| business_economics | 124 | 20 |
 | tech_ai | 92 | 9 |
 | personal_finance | 19 | 4 |
 
