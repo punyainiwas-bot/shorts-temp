@@ -1,0 +1,49 @@
+name: Emu war look check (stills)
+
+# Renders a handful of still frames of the EmuWar composition (software GL) so the scene can be eyeballed before
+# committing to a full sharded render. Pushes the jpgs to the emuwar-stills branch.
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: 'Comma-separated frame numbers'
+        required: false
+        default: '20,200,400,600,900,1050,1150,1300,1500,1800,1950,2150,2300,2500,2620'
+      scale:
+        description: 'Render scale (0.4 = quick look, 1.0 = full res)'
+        required: false
+        default: '0.5'
+
+permissions:
+  contents: write
+
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install
+        working-directory: cartoon3d
+        run: npm ci --no-audit --no-fund
+      - name: Stills
+        working-directory: cartoon3d
+        env:
+          COMP: EmuWar
+        run: |
+          export TEMP=/tmp/remotion-tmp TMP=/tmp/remotion-tmp
+          mkdir -p out/emuwar-stills
+          SOFTWARE_GL=1 node scripts/stills.mjs out/emuwar-stills/x_ "${{ github.event.inputs.frames }}" "${{ github.event.inputs.scale }}"
+      - name: Push to the emuwar-stills branch
+        if: always()
+        run: |
+          mkdir -p /tmp/keep && cp cartoon3d/out/emuwar-stills/*.jpg /tmp/keep/ 2>/dev/null || true
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git checkout --orphan stills-out; git rm -rf . -q 2>/dev/null || true
+          cp /tmp/keep/*.jpg . 2>/dev/null || true
+          git add -f . 2>/dev/null || true
+          git commit -m "emuwar stills" --allow-empty
+          git push -f origin HEAD:refs/heads/emuwar-stills
