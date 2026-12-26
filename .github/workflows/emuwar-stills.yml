@@ -34,6 +34,7 @@ jobs:
         env:
           COMP: EmuWar
         run: |
+          mkdir -p /tmp/remotion-tmp
           export TEMP=/tmp/remotion-tmp TMP=/tmp/remotion-tmp
           mkdir -p out/emuwar-stills
           SOFTWARE_GL=1 node scripts/stills.mjs out/emuwar-stills/x_ "${{ github.event.inputs.frames }}" "${{ github.event.inputs.scale }}"
